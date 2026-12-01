@@ -1,0 +1,55 @@
+/* =========================================================
+   Kakao RTB · 상품 고정 목록 (k_fixed.html) 전용
+   - 공통은 common.css
+   ========================================================= */
+
+/* ---------- 상태 카드 ---------- */
+
+/* ---------- 검색 ---------- */
+.other-hint {
+  flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding: 10px 12px; border-radius: 8px; background: #FFF8E6; border: 1px solid #F3DDA8; font-size: 13px; color: #6B4A00;
+}
+
+/* ---------- 목록 표 ---------- */
+.panel { border: 1px solid var(--c-line); border-radius: var(--radius); background: #FFFFFF; overflow-x: auto; }
+.panel + .panel { margin-top: 0; }
+.list-tbl { width: 100%; min-width: 1040px; table-layout: fixed; }
+.list-tbl th {
+  padding: 10px 12px; background: #FAFBFC; border-bottom: 1px solid var(--c-line);
+  font-size: 12px; font-weight: 500; color: var(--c-text-3); text-align: left;
+}
+.list-tbl th:first-child, .list-tbl td:first-child { padding-left: 20px; }
+.list-tbl th:last-child, .list-tbl td:last-child { padding-right: 20px; }
+.list-tbl td { padding: 8px 12px; border-bottom: 1px solid var(--c-line-2); vertical-align: middle; }
+.list-tbl .col-file { width: 26%; }
+.list-tbl .col-code { width: 170px; }
+.list-tbl .col-manage { width: 160px; }
+.list-tbl .col-use { width: 72px; }
+.frame-cell { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.frame-name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.frame-meta { display: flex; flex-direction: column; font-size: 13px; color: var(--c-text-2); }
+.frame-meta small { font-size: 12px; color: var(--c-text-3); }
+.manage { display: flex; gap: 2px; }
+.expand-btn {
+  width: 32px; height: 32px; flex: none; border: 1px solid #D3D9E1; border-radius: 8px; background: #FFFFFF;
+  display: inline-flex; align-items: center; justify-content: center; color: var(--c-text-2);
+}
+.expand-btn svg { transition: transform .15s; }
+.expand-btn[aria-expanded="true"] svg { transform: rotate(90deg); }
+
+/* 사이즈 줄 (펼침) */
+.size-head td { background: #FAFBF8; padding-top: 8px; padding-bottom: 8px; font-size: 11px; color: var(--c-text-3); border-bottom: 0; }
+.size-row td { background: #FAFBF8; padding-top: 4px; padding-bottom: 4px; font-size: 13px; }
+.size-row.is-off td { color: var(--c-text-4); }
+.size-row.is-hit td { background: var(--c-hit); }
+.size-row.is-hit td:first-child { box-shadow: inset 3px 0 0 #E5A800; }
+.size-label { display: flex; align-items: center; gap: 8px; padding-left: 82px; }
+.size-prod { font-size: 12px; color: var(--c-text-3); }
+.more-row td { background: #FAFBF8; padding-left: 82px !important; }
+.link-btn { min-height: 32px; padding: 0 10px; color: var(--c-primary-dark); font-size: 13px; font-weight: 700; }
+.empty-row td { padding: 32px 20px; text-align: center; color: var(--c-text-3); }
+
+/* 관리 열 가운데 정렬 */
+.list-tbl th:nth-child(4), .list-tbl td:nth-child(4) { text-align: center; }
+.list-tbl .manage { justify-content: center; }

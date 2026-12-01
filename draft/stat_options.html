@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>전체 · 사용 중 · 중지 시안</title>
+	<link rel="stylesheet" href="../css/common.css">
+	<style>
+		/* 시안 비교 화면 */
+		body { background: var(--c-bg); }
+		.wrap { max-width: 1180px; margin: 0 auto; padding: 32px 26px 80px; display: flex; flex-direction: column; gap: 28px; }
+		.opt { display: flex; flex-direction: column; gap: 10px; }
+		.opt-name { font-size: 15px; font-weight: 700; }
+		.opt-name span { margin-left: 6px; font-size: 13px; font-weight: 400; color: var(--c-text-3); }
+		.stage { padding: 22px; border: 1px dashed #D3D9E1; border-radius: 16px; background: var(--c-bg); display: flex; flex-direction: column; gap: 14px; }
+		.fake-search { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; border: 1px solid var(--c-line); border-radius: 14px; background: #FFFFFF; color: var(--c-text-4); font-size: 14px; flex: 1; }
+
+		/* A. 아이콘 카드 */
+		.a-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+		.a-card { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border: 1px solid var(--c-line); border-radius: 14px; background: #FFFFFF; text-align: left; }
+		.a-card.is-on { border-color: var(--c-primary); box-shadow: inset 0 0 0 1px var(--c-primary); }
+		.a-ic { width: 44px; height: 44px; flex: none; border-radius: 12px; display: grid; place-items: center; }
+		.a-ic--all { background: #EEF1F5; color: var(--c-navy); }
+		.a-ic--live { background: #EEF7E3; color: #4E8A12; }
+		.a-ic--paused { background: #F3F4F6; color: #6A7482; }
+		.a-txt { display: flex; flex-direction: column; }
+		.a-txt span { font-size: 13px; color: var(--c-text-3); }
+		.a-txt b { font-size: 24px; line-height: 1.2; }
+
+		/* B. 세그먼트 */
+		.b-seg { display: inline-flex; padding: 4px; border-radius: 14px; background: #FFFFFF; border: 1px solid var(--c-line); align-self: flex-start; }
+		.b-seg button { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 18px; border-radius: 10px; font-size: 14px; color: var(--c-text-2); }
+		.b-seg button b { font-size: 15px; }
+		.b-seg button.is-on { background: var(--c-navy); color: #FFFFFF; }
+		.b-seg button.is-on b { color: #A6D96A; }
+
+		/* C. 사용률 막대 */
+		.c-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px; padding: 18px 22px; border: 1px solid var(--c-line); border-radius: 14px; background: #FFFFFF; }
+		.c-main { display: flex; flex-direction: column; gap: 10px; }
+		.c-head { display: flex; align-items: baseline; gap: 8px; font-size: 14px; color: var(--c-text-3); }
+		.c-head b { font-size: 26px; color: var(--c-text); }
+		.c-head .pct { margin-left: auto; font-weight: 700; color: #4E8A12; }
+		.c-bar { height: 10px; border-radius: 999px; background: #E6E9EE; overflow: hidden; display: flex; }
+		.c-bar i { display: block; height: 100%; background: var(--c-primary); }
+		.c-legend { display: flex; gap: 16px; font-size: 12px; color: var(--c-text-3); }
+		.c-legend span::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--c-primary); }
+		.c-legend span.off::before { background: #C6CCD5; }
+		.c-chips { display: flex; gap: 6px; }
+		.chip2 { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #D3D9E1; background: #FFFFFF; font-size: 13px; color: var(--c-text-2); }
+		.chip2.is-on { border-color: var(--c-navy); background: var(--c-navy); color: #FFFFFF; font-weight: 700; }
+
+		/* D. 표 위 밑줄 탭 */
+		.d-panel { border: 1px solid var(--c-line); border-radius: 14px; background: #FFFFFF; overflow: hidden; }
+		.d-tabs { display: flex; gap: 4px; padding: 0 16px; border-bottom: 1px solid var(--c-line); }
+		.d-tabs button { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 12px; border-bottom: 3px solid transparent; margin-bottom: -1px; font-size: 14px; color: var(--c-text-3); }
+		.d-tabs button b { min-width: 26px; padding: 1px 8px; border-radius: 999px; background: #F0F2F5; font-size: 12px; color: var(--c-text-2); }
+		.d-tabs button.is-on { color: var(--c-text); font-weight: 700; border-bottom-color: var(--c-primary); }
+		.d-tabs button.is-on b { background: var(--c-primary); color: var(--c-navy); }
+		.d-rows { padding: 14px 20px; font-size: 13px; color: var(--c-text-4); }
+
+		/* E. 검색 옆 점 칩 */
+		.e-row { display: flex; align-items: center; gap: 10px; }
+		.e-chips { display: flex; gap: 6px; flex: none; }
+		.e-chip { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; border: 1px solid var(--c-line); border-radius: 14px; background: #FFFFFF; font-size: 14px; color: var(--c-text-2); }
+		.e-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--c-navy); }
+		.e-chip i.live { background: var(--c-primary); }
+		.e-chip i.paused { background: #C6CCD5; }
+		.e-chip b { font-size: 15px; color: var(--c-text); }
+		.e-chip.is-on { border-color: var(--c-primary); box-shadow: inset 0 0 0 1px var(--c-primary); }
+
+		/* F. 큰 숫자 한 줄 */
+		.f-card { display: flex; align-items: stretch; border: 1px solid var(--c-line); border-radius: 14px; background: #FFFFFF; overflow: hidden; }
+		.f-item { flex: 1; display: flex; flex-direction: column; gap: 2px; padding: 16px 22px; text-align: left; border-right: 1px solid var(--c-line); position: relative; }
+		.f-item:last-child { border-right: 0; }
+		.f-item span { font-size: 13px; color: var(--c-text-3); }
+		.f-item b { font-size: 28px; line-height: 1.2; }
+		.f-item.is-on { background: #F7FBF2; }
+		.f-item.is-on::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--c-primary); }
+	</style>
+</head>
+<body>
+	<main class="wrap">
+		<h1 class="page-title">전체 · 사용 중 · 중지 시안</h1>
+
+		<!-- A -->
+		<section class="opt">
+			<p class="opt-name">A. 아이콘 카드 <span>지금 카드에 상태 아이콘을 더함</span></p>
+			<div class="stage">
+				<div class="a-cards" data-group>
+					<button type="button" class="a-card is-on"><span class="a-ic a-ic--all"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span><span class="a-txt"><span>전체</span><b>10</b></span></button>
+					<button type="button" class="a-card"><span class="a-ic a-ic--live"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg></span><span class="a-txt"><span>사용 중</span><b style="color:#4E8A12">9</b></span></button>
+					<button type="button" class="a-card"><span class="a-ic a-ic--paused"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg></span><span class="a-txt"><span>중지</span><b>1</b></span></button>
+				</div>
+				<div class="fake-search">프레임 이름, 프레임 코드, 사이즈 검색</div>
+			</div>
+		</section>
+
+		<!-- B -->
+		<section class="opt">
+			<p class="opt-name">B. 세그먼트 한 줄 <span>높이를 줄인 탭 버튼, 선택은 남색</span></p>
+			<div class="stage">
+				<div class="b-seg" data-group>
+					<button type="button" class="is-on">전체 <b>10</b></button>
+					<button type="button">사용 중 <b>9</b></button>
+					<button type="button">중지 <b>1</b></button>
+				</div>
+				<div class="fake-search">프레임 이름, 프레임 코드, 사이즈 검색</div>
+			</div>
+		</section>
+
+		<!-- C -->
+		<section class="opt">
+			<p class="opt-name">C. 사용률 막대 + 고르기 칩 <span>사용 비율을 한눈에, 거르기는 오른쪽 칩</span></p>
+			<div class="stage">
+				<div class="c-card">
+					<div class="c-main">
+						<div class="c-head"><span>사용 중</span><b>9</b><span>/ 전체 10</span><span class="pct">90%</span></div>
+						<div class="c-bar" aria-hidden="true"><i style="width:90%"></i></div>
+						<div class="c-legend"><span>사용 중 9</span><span class="off">중지 1</span></div>
+					</div>
+					<div class="c-chips" data-group>
+						<button type="button" class="chip2 is-on">전체</button>
+						<button type="button" class="chip2">사용 중</button>
+						<button type="button" class="chip2">중지</button>
+					</div>
+				</div>
+				<div class="fake-search">프레임 이름, 프레임 코드, 사이즈 검색</div>
+			</div>
+		</section>
+
+		<!-- D -->
+		<section class="opt">
+			<p class="opt-name">D. 표 위 밑줄 탭 <span>카드 없이 표 머리에 붙임, 화면 높이 절약</span></p>
+			<div class="stage">
+				<div class="fake-search">프레임 이름, 프레임 코드, 사이즈 검색</div>
+				<div class="d-panel">
+					<div class="d-tabs" data-group>
+						<button type="button" class="is-on">전체 <b>10</b></button>
+						<button type="button">사용 중 <b>9</b></button>
+						<button type="button">중지 <b>1</b></button>
+					</div>
+					<div class="d-rows">프레임 목록 표 …</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- E -->
+		<section class="opt">
+			<p class="opt-name">E. 검색 옆 점 칩 <span>검색과 한 줄, 상태는 색 점으로</span></p>
+			<div class="stage">
+				<div class="e-row">
+					<div class="fake-search">프레임 이름, 프레임 코드, 사이즈 검색</div>
+					<div class="e-chips" data-group>
+						<button type="button" class="e-chip is-on"><i></i>전체 <b>10</b></button>
+						<button type="button" class="e-chip"><i class="live"></i>사용 중 <b>9</b></button>
+						<button type="button" class="e-chip"><i class="paused"></i>중지 <b>1</b></button>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- F -->
+		<section class="opt">
+			<p class="opt-name">F. 큰 숫자 한 판 <span>카드 셋을 한 판으로 묶고, 선택은 아래 연두 막대</span></p>
+			<div class="stage">
+				<div class="f-card" data-group>
+					<button type="button" class="f-item is-on"><span>전체</span><b>10</b></button>
+					<button type="button" class="f-item"><span>사용 중</span><b style="color:#4E8A12">9</b></button>
+					<button type="button" class="f-item"><span>중지</span><b>1</b></button>
+				</div>
+				<div class="fake-search">프레임 이름, 프레임 코드, 사이즈 검색</div>
+			</div>
+		</section>
+	</main>
+	<script>
+		// 시안마다 눌러서 선택 바꿔 보기
+		for (const g of document.querySelectorAll('[data-group]')) {
+			for (const b of g.querySelectorAll('button')) {
+				b.addEventListener('click', () => g.querySelectorAll('button').forEach((x) => x.classList.toggle('is-on', x === b)));
+			}
+		}
+	</script>
+</body>
+</html>

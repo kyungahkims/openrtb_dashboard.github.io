@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Google RTB 프레임 전체 보기 | 프레임 어드민</title>
+	<link rel="stylesheet" href="../css/common.css">
+	<link rel="stylesheet" href="../css/g_all.css">
+	<style>
+		.btn-new { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 10px; background: var(--c-navy); color: #FFFFFF; font-weight: 700; white-space: nowrap; }
+		.gicon { width: 100%; height: 100%; object-fit: cover; display: block; }
+		.h2 h1 { color: #FFFFFF; }
+		/* H-1 매체 아이콘 + 제목 */
+		.h1 { display: flex; align-items: center; gap: 16px; }
+		.h1 .tile { width: 56px; height: 56px; flex: none; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 12px rgba(20,32,58,.14); }
+		.h1 .t { display: flex; flex-direction: column; gap: 2px; }
+		.h1 .cate { font-size: 13px; color: var(--c-text-3); }
+		.h1 h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+		.h1 .btn-new { margin-left: auto; }
+		/* H-2 그림 배너 */
+		.h2 { position: relative; overflow: hidden; display: flex; align-items: center; gap: 18px; min-height: 132px; padding: 24px 28px; border-radius: 18px; color: #FFFFFF; background: linear-gradient(120deg, #14203A 0%, #1E3358 55%, #2B4A3A 100%); }
+		.h2 .tile { width: 52px; height: 52px; flex: none; border-radius: 15px; overflow: hidden; background: #FFFFFF; box-shadow: 0 0 0 4px rgba(255,255,255,.12); }
+		.h2 .cate { font-size: 13px; color: rgba(255,255,255,.7); }
+		.h2 h1 { font-size: 28px; font-weight: 700; }
+		.h2 .ill { position: absolute; right: 170px; bottom: -8px; width: 230px; height: 130px; opacity: .9; }
+		.h2 .btn-new { position: relative; margin-left: auto; background: var(--c-primary); color: var(--c-navy); }
+		.h2 .dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.08) 1.2px, transparent 1.2px); background-size: 16px 16px; }
+		/* H-3 연두 형광펜 제목 + 알약 */
+		.h3 { display: flex; align-items: flex-end; gap: 16px; }
+		.h3 .t { display: flex; flex-direction: column; gap: 10px; }
+		.h3 .pill { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 999px; background: #FFFFFF; border: 1px solid var(--c-line); font-size: 13px; font-weight: 600; color: var(--c-text-2); }
+		.h3 .pill i { width: 24px; height: 24px; border-radius: 50%; overflow: hidden; }
+		.h3 h1 { font-size: 30px; font-weight: 800; letter-spacing: -.02em; background: linear-gradient(transparent 62%, #D6EDB8 62%); align-self: flex-start; padding: 0 4px; }
+		.h3 .btn-new { margin-left: auto; }
+		/* H-4 제목 + 밑줄 탭 */
+		.h4 { display: flex; flex-direction: column; gap: 14px; }
+		.h4 .row { display: flex; align-items: center; gap: 14px; }
+		.h4 .tile { width: 40px; height: 40px; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 6px rgba(20,32,58,.14); }
+		.h4 h1 { font-size: 24px; font-weight: 700; }
+		.h4 .btn-new { margin-left: auto; }
+		.h4 .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--c-line); }
+		.h4 .tabs a { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 14px; margin-bottom: -1px; border-bottom: 3px solid transparent; color: var(--c-text-3); font-size: 14px; }
+		.h4 .tabs a b { min-width: 24px; padding: 1px 8px; border-radius: 999px; background: #E8EBEF; font-size: 12px; color: var(--c-text-2); text-align: center; }
+		.h4 .tabs a.on { color: var(--c-text); font-weight: 700; border-bottom-color: var(--c-primary); }
+		.h4 .tabs a.on b { background: var(--c-primary); color: var(--c-navy); }
+		/* H-5 흰 카드 머리 + 숫자 요약 */
+		.h5 { display: flex; align-items: center; gap: 16px; padding: 20px 24px; border-radius: 18px; background: #FFFFFF; border: 1px solid var(--c-line); box-shadow: 0 2px 8px rgba(20,32,58,.04); }
+		.h5 .tile { width: 52px; height: 52px; flex: none; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 12px rgba(20,32,58,.14); }
+		.h5 .t { display: flex; flex-direction: column; gap: 4px; }
+		.h5 .cate { font-size: 13px; color: var(--c-text-3); }
+		.h5 h1 { font-size: 24px; font-weight: 700; }
+		.h5 .meta { display: flex; gap: 8px; margin-left: auto; }
+		.h5 .meta span { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--c-bg); font-size: 13px; color: var(--c-text-2); }
+		.h5 .meta i { width: 8px; height: 8px; border-radius: 50%; background: var(--c-primary); }
+		.h5 .meta i.off { background: #C6CCD5; }
+		.h5 .btn-new { margin-left: 8px; }
+		/* H-6 큰 글자 + 연한 배경 그림 */
+		.h6 { position: relative; overflow: hidden; display: flex; align-items: center; gap: 16px; min-height: 120px; padding: 22px 26px; border-radius: 18px; background: linear-gradient(90deg, #FFFFFF 40%, #F1F8E8 100%); border: 1px solid #E3ECD7; }
+		.h6 .t { position: relative; display: flex; flex-direction: column; gap: 4px; }
+		.h6 .cate { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--c-text-3); }
+		.h6 .cate i { width: 20px; height: 20px; border-radius: 6px; overflow: hidden; }
+		.h6 h1 { font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
+		.h6 .big { position: absolute; right: 190px; top: 50%; transform: translateY(-50%); width: 260px; height: 120px; }
+		.h6 .btn-new { position: relative; margin-left: auto; }
+		.h1 h1, .h3 h1, .h4 h1, .h5 h1, .h6 h1 { color: var(--c-text); }
+		.h2 h1 { color: #FFFFFF; }
+		.hv { display: none; } .hv.is-on { display: block; }
+		.hv > div { width: 100%; }
+		.hbar { position: fixed; right: 16px; bottom: 16px; z-index: 99; display: flex; gap: 4px; padding: 6px; border-radius: 12px; background: rgba(20,24,31,.9); }
+		.hbar button { padding: 8px 12px; border-radius: 8px; font-size: 12px; color: #D5DAE2; }
+		.hbar button.is-on { background: #79BD2F; color: #14203A; font-weight: 700; }
+
+	</style>
+</head>
+<body>
+	<div class="layout">
+		<!-- ===== 왼쪽 메뉴 (공통) ===== -->
+		<nav class="sidebar" aria-label="어드민 메뉴">
+			<div class="sb-brand"><img src="../img/mobion_log.jpg" alt="MOBON" class="sb-logo"></div>
+			<div class="sb-group is-open" data-group="g">
+				<button type="button" class="sb-group-head" aria-expanded="true"><span class="sb-tile sb-tile--g"><img src="../img/google_56.png" alt=""></span>Google RTB 프레임 관리<span class="sb-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
+				<ul class="sb-sub">
+						<li><a href="../html/g_all.html" class="is-active" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg><span>전체 보기</span><span class="sb-count">10</span></a></li>
+						<li><a href="../html/g_fixed.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/></svg><span>상품 고정</span><span class="sb-count">3</span></a></li>
+						<li><a href="../html/g_auto.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 12l1.5 1.5L14 11"/></svg><span>상품 오토</span><span class="sb-count">6</span></a></li>
+						<li><a href="../html/g_nonprod.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg><span>비상품</span><span class="sb-count">1</span></a></li>
+				</ul>
+			</div>
+			<div class="sb-group is-open" data-group="k">
+				<button type="button" class="sb-group-head" aria-expanded="true"><span class="sb-tile sb-tile--k"><img src="../img/kakaotalk_56.png" alt=""></span>Kakao RTB 프레임 관리<span class="sb-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
+				<ul class="sb-sub">
+						<li><a href="../html/k_all.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg><span>전체 보기</span><span class="sb-count">5</span></a></li>
+						<li><a href="../html/k_fixed.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/></svg><span>상품 고정</span><span class="sb-count">4</span></a></li>
+						<li><a href="../html/k_nonprod.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg><span>비상품</span><span class="sb-count">1</span></a></li>
+				</ul>
+			</div>
+		</nav>
+		<div class="content">
+			<!-- ===== 위 막대 (위치 · 담당자) ===== -->
+			<header class="topbar">
+				<nav class="crumb" aria-label="위치"><span>Google RTB 프레임 관리</span><span aria-hidden="true">›</span><b>전체 보기</b></nav>
+				<span class="topbar-user"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>개발지원본부 김경아</span>
+			</header>
+			<!-- ===== 본문 ===== -->
+			<main class="main">
+			<!-- 제목 영역 시안 (오른쪽 아래 버튼으로 바꿔 보기) -->
+			<div class="hv is-on" data-hv="0"><div class="h1"><span class="tile"><img class="gicon" src="../img/google_56.png" alt=""></span><div class="t"><span class="cate">Google RTB 프레임 관리</span><h1>전체 보기</h1></div></div></div>
+			<div class="hv" data-hv="1"><div class="h2"><i class="dots"></i><span class="tile" style="position:relative"><img class="gicon" src="../img/google_56.png" alt=""></span><div class="t" style="position:relative"><span class="cate">Google RTB 프레임 관리</span><h1>전체 보기</h1></div><svg class="ill" viewBox="0 0 230 130" aria-hidden="true">
+						<rect x="110" y="14" width="110" height="76" rx="10" fill="rgba(255,255,255,.10)"/>
+						<rect x="86" y="30" width="110" height="76" rx="10" fill="rgba(255,255,255,.16)"/>
+						<rect x="60" y="46" width="112" height="80" rx="10" fill="#FFFFFF"/>
+						<rect x="70" y="56" width="40" height="40" rx="6" fill="#F3EDE2"/><rect x="70" y="86" width="40" height="10" rx="2" fill="#1B1F24"/>
+						<rect x="118" y="60" width="44" height="6" rx="3" fill="#CBD5E6"/><rect x="118" y="72" width="30" height="6" rx="3" fill="#E3E8F1"/>
+						<rect x="118" y="100" width="40" height="14" rx="7" fill="#79BD2F"/>
+						<circle cx="36" cy="40" r="4" fill="#A6D96A"/><circle cx="20" cy="78" r="2.5" fill="rgba(255,255,255,.4)"/>
+					</svg></div></div>
+			<div class="hv" data-hv="2"><div class="h3"><div class="t"><span class="pill"><i><img class="gicon" src="../img/google_56.png" alt=""></i>Google RTB 프레임 관리</span><h1>전체 보기</h1></div></div></div>
+			<div class="hv" data-hv="3"><div class="h4"><div class="row"><span class="tile"><img class="gicon" src="../img/google_56.png" alt=""></span><h1>Google RTB 프레임 관리</h1></div><nav class="tabs"><a class="on" href="../html/g_all.html">전체 보기 <b>10</b></a><a class="" href="../html/g_fixed.html">상품 고정 <b>3</b></a><a class="" href="../html/g_auto.html">상품 오토 <b>6</b></a><a class="" href="../html/g_nonprod.html">비상품 <b>1</b></a></nav></div></div>
+			<div class="hv" data-hv="4"><div class="h5"><span class="tile"><img class="gicon" src="../img/google_56.png" alt=""></span><div class="t"><span class="cate">Google RTB 프레임 관리</span><h1>전체 보기</h1></div><div class="meta"><span><i></i>사용 중 9</span><span><i class="off"></i>중지 1</span></div></div></div>
+			<div class="hv" data-hv="5"><div class="h6"><div class="t"><span class="cate"><i><img class="gicon" src="../img/google_56.png" alt=""></i>Google RTB 프레임 관리</span><h1>전체 보기</h1></div><svg class="big" viewBox="0 0 260 120" aria-hidden="true" opacity=".55">
+						<rect x="120" y="8" width="120" height="80" rx="12" fill="#DDEDC8"/>
+						<rect x="80" y="24" width="124" height="86" rx="12" fill="#FFFFFF" stroke="#CFE6B0"/>
+						<rect x="92" y="36" width="44" height="44" rx="7" fill="#F3EDE2"/><rect x="92" y="70" width="44" height="10" rx="2" fill="#1B1F24"/>
+						<rect x="146" y="40" width="46" height="7" rx="3.5" fill="#CFE6B0"/><rect x="146" y="54" width="32" height="7" rx="3.5" fill="#E2F0D0"/>
+						<rect x="146" y="84" width="44" height="14" rx="7" fill="#79BD2F"/>
+						<circle cx="50" cy="30" r="5" fill="#BFE08F"/><circle cx="30" cy="80" r="3" fill="#CFE6B0"/>
+					</svg></div></div>
+			<!-- 상태 요약 (누르면 그 상태만 보기) -->
+			<section class="stat-cards" aria-label="상태 요약">
+				<button type="button" class="stat-card stat-card--all is-active" data-filter="all" aria-pressed="true">
+					<span class="stat-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span>
+					<span class="stat-text"><span class="stat-label">전체</span><span class="stat-num" data-count="all">0</span><small class="stat-sub">프레임</small></span>
+					<svg class="stat-ill" viewBox="0 0 140 92" aria-hidden="true"><rect x="44" y="6" width="80" height="56" rx="8" fill="#E3E8F1"/><rect x="32" y="16" width="80" height="56" rx="8" fill="#CBD5E6"/><rect x="20" y="26" width="80" height="58" rx="8" fill="#FFFFFF" stroke="#B9C5DA"/><rect x="28" y="34" width="30" height="30" rx="5" fill="#F3EDE2"/><rect x="28" y="56" width="30" height="8" rx="2" fill="#1B1F24"/><rect x="64" y="38" width="28" height="5" rx="2.5" fill="#B9C5DA"/><rect x="64" y="48" width="20" height="5" rx="2.5" fill="#D6DDE9"/><rect x="64" y="64" width="26" height="12" rx="6" fill="#14203A"/></svg>
+				</button>
+				<button type="button" class="stat-card stat-card--live" data-filter="live" aria-pressed="false">
+					<span class="stat-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg></span>
+					<span class="stat-text"><span class="stat-label">사용 중</span><span class="stat-num" data-count="live">0</span><small class="stat-sub">송출 중</small></span>
+					<svg class="stat-ill" viewBox="0 0 140 92" aria-hidden="true"><path d="M108 20a22 22 0 0 1 0 30M116 12a34 34 0 0 1 0 46" fill="none" stroke="#A6D96A" stroke-width="4" stroke-linecap="round"/><rect x="18" y="16" width="84" height="62" rx="9" fill="#FFFFFF" stroke="#BFE08F"/><rect x="26" y="24" width="32" height="32" rx="5" fill="#F3EDE2"/><rect x="26" y="48" width="32" height="8" rx="2" fill="#1B1F24"/><rect x="64" y="28" width="30" height="5" rx="2.5" fill="#CFE6B0"/><rect x="64" y="38" width="22" height="5" rx="2.5" fill="#E2F0D0"/><rect x="26" y="62" width="68" height="8" rx="4" fill="#EEF7E3"/><rect x="26" y="62" width="50" height="8" rx="4" fill="#79BD2F"/><circle cx="98" cy="20" r="11" fill="#79BD2F"/><path d="M93 20l3.5 3.5L103 17" fill="none" stroke="#14203A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+				</button>
+				<button type="button" class="stat-card stat-card--paused" data-filter="paused" aria-pressed="false">
+					<span class="stat-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg></span>
+					<span class="stat-text"><span class="stat-label">중지</span><span class="stat-num" data-count="paused">0</span><small class="stat-sub">송출 멈춤</small></span>
+					<svg class="stat-ill" viewBox="0 0 140 92" aria-hidden="true"><rect x="18" y="16" width="84" height="62" rx="9" fill="#F4F5F7" stroke="#D6DAE0"/><rect x="26" y="24" width="32" height="32" rx="5" fill="#E6E8EC"/><rect x="26" y="48" width="32" height="8" rx="2" fill="#C6CCD5"/><rect x="64" y="28" width="30" height="5" rx="2.5" fill="#DCE0E5"/><rect x="64" y="38" width="22" height="5" rx="2.5" fill="#E6E8EC"/><rect x="26" y="62" width="68" height="8" rx="4" fill="#E6E8EC"/><circle cx="98" cy="20" r="11" fill="#8A929E"/><rect x="94" y="15" width="3" height="10" rx="1" fill="#FFFFFF"/><rect x="99.5" y="15" width="3" height="10" rx="1" fill="#FFFFFF"/><text x="112" y="62" font-family="Pretendard, sans-serif" font-size="13" font-weight="700" fill="#B5BCC6">z</text><text x="120" y="52" font-family="Pretendard, sans-serif" font-size="10" font-weight="700" fill="#C6CCD5">z</text></svg>
+				</button>
+			</section>
+			<!-- 검색: 이름 · 프레임 코드 · 사이즈 · 파일 이름 (대소문자 · 기호 무시) -->
+			<section class="search-bar" aria-label="검색">
+				<label class="search-field">
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B6470" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+					<span class="sr-only">프레임 검색</span>
+					<input type="search" placeholder="프레임 이름, 프레임 코드, 사이즈 검색" data-search-input>
+					<button type="button" class="search-clear" aria-label="검색어 지우기" data-search-clear hidden>×</button>
+				</label>
+				<span class="search-result" role="status" data-search-result hidden></span>
+				<div class="other-hint" data-other-hint data-other-prefix="K" hidden>
+					<span>Kakao RTB 프레임 코드입니다.</span>
+					<a href="../html/k_all.html">Kakao RTB 전체 보기</a>
+				</div>
+			</section>
+			<section class="panel" aria-label="상품 고정">
+				<div class="panel-head"><h2 class="panel-title">상품 고정</h2><span class="panel-sub" data-group-sum="fixed"></span><a href="../html/g_fixed.html" class="panel-link">바로가기</a></div>
+				<table class="list-tbl">
+					<colgroup><col><col class="col-file"><col class="col-code"><col class="col-manage"><col class="col-use"></colgroup>
+					<thead><tr><th scope="col">프레임</th><th scope="col">파일 · 상품 수</th><th scope="col">프레임 코드</th><th scope="col">관리</th><th scope="col">사용</th></tr></thead>
+					<tbody>
+					<!-- 프레임: 매거진 -->
+					<tr data-frame-row data-id="gf-magazine" data-state="live" data-group="fixed" data-search="매거진 magazine GF0007">
+						<td><div class="frame-cell"><button type="button" class="expand-btn" data-expand="gf-magazine" aria-expanded="true" aria-label="매거진 사이즈 펼치기 / 접기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span class="frame-name">매거진</span></div></td>
+						<td><div class="frame-meta"><span>14개 사이즈</span><small data-size-sum></small></div></td>
+						<td></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-sm" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="../html/g_fixed_edit.html" class="btn btn-gray btn-sm">수정</a></div></td>
+						<td><label class="switch"><input type="checkbox" data-frame-switch checked aria-label="매거진 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-head" data-size-head data-frame="gf-magazine"><td><span style="padding-left:82px">사이즈 · 상품 수</span></td><td>파일</td><td>프레임 코드</td><td>관리</td><td>사용</td></tr>
+					<tr class="size-row" data-size-row data-frame="gf-magazine" data-search="300x250 GF0007S001 magazine_300x250.html">
+						<td><span class="size-label"><span class="size-name">300x250</span><span class="size-prod">· 상품 3개</span></span></td>
+						<td><span class="code">magazine_300x250.html</span></td>
+						<td><span class="code">GF0007S001</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="300x250">미리보기</button><a href="../html/g_fixed_edit.html?size=300x250" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-magazine" checked aria-label="매거진 300x250 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-magazine" data-search="336x280 GF0007S002 magazine_336x280.html">
+						<td><span class="size-label"><span class="size-name">336x280</span><span class="size-prod">· 상품 3개</span></span></td>
+						<td><span class="code">magazine_336x280.html</span></td>
+						<td><span class="code">GF0007S002</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="336x280">미리보기</button><a href="../html/g_fixed_edit.html?size=336x280" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-magazine" checked aria-label="매거진 336x280 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-magazine" data-search="250x250 GF0007S003 magazine_250x250.html">
+						<td><span class="size-label"><span class="size-name">250x250</span><span class="size-prod">· 상품 1~2개</span></span></td>
+						<td><span class="code">magazine_250x250.html</span></td>
+						<td><span class="code">GF0007S003</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="250x250">미리보기</button><a href="../html/g_fixed_edit.html?size=250x250" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-magazine" checked aria-label="매거진 250x250 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-magazine" data-search="200x200 GF0007S004 magazine_200x200.html">
+						<td><span class="size-label"><span class="size-name">200x200</span><span class="size-prod">· 상품 1개</span></span></td>
+						<td><span class="code">magazine_200x200.html</span></td>
+						<td><span class="code">GF0007S004</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="200x200">미리보기</button><a href="../html/g_fixed_edit.html?size=200x200" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-magazine" checked aria-label="매거진 200x200 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-magazine" data-search="160x600 GF0007S005 magazine_160x600.html">
+						<td><span class="size-label"><span class="size-name">160x600</span><span class="size-prod">· 상품 1개 이상</span></span></td>
+						<td><span class="code">magazine_160x600.html</span></td>
+						<td><span class="code">GF0007S005</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="160x600">미리보기</button><a href="../html/g_fixed_edit.html?size=160x600" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-magazine" checked aria-label="매거진 160x600 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-magazine" data-search="120x600 GF0007S006 magazine_120x600.html">
+						<td><span class="size-label"><span class="size-name">120x600</span><span class="size-prod">· 상품 1~3개</span></span></td>
+						<td><span class="code">magazine_120x600.html</span></td>
+						<td><span class="code">GF0007S006</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="120x600">미리보기</button><a href="../html/g_fixed_edit.html?size=120x600" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-magazine" checked aria-label="매거진 120x600 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-magazine" data-search="300x600 GF0007S007 magazine_300x600.html">
+						<td><span class="size-label"><span class="size-name">300x600</span><span class="size-prod">· 상품 2~4개</span></span></td>
+						<td><span class="code">magazine_300x600.html</span></td>
+						<td><span class="code">GF0007S007</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="300x600">미리보기</button><a href="../html/g_fixed_edit.html?size=300x600" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-magazine" checked aria-label="매거진 300x600 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-magazine" data-search="728x90 GF0007S008 magazine_728x90.html">
+						<td><span class="size-label"><span class="size-name">728x90</span><span class="size-prod">· 상품 1~4개</span></span></td>
+						<td><span class="code">magazine_728x90.html</span></td>
+						<td><span class="code">GF0007S008</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="728x90">미리보기</button><a href="../html/g_fixed_edit.html?size=728x90" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-magazine" checked aria-label="매거진 728x90 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-magazine" data-search="970x250 GF0007S009 magazine_970x250.html">
+						<td><span class="size-label"><span class="size-name">970x250</span><span class="size-prod">· 상품 2개 이상</span></span></td>
+						<td><span class="code">magazine_970x250.html</span></td>
+						<td><span class="code">GF0007S009</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="970x250">미리보기</button><a href="../html/g_fixed_edit.html?size=970x250" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-magazine" checked aria-label="매거진 970x250 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-magazine" data-search="468x60 GF0007S010 magazine_468x60.html">
+						<td><span class="size-label"><span class="size-name">468x60</span><span class="size-prod">· 상품 2개</span></span></td>
+						<td><span class="code">magazine_468x60.html</span></td>
+						<td><span class="code">GF0007S010</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="468x60">미리보기</button><a href="../html/g_fixed_edit.html?size=468x60" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-magazine" checked aria-label="매거진 468x60 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-magazine" data-search="234x60 GF0007S011 magazine_234x60.html">
+						<td><span class="size-label"><span class="size-name">234x60</span><span class="size-prod">· 상품 1개</span></span></td>
+						<td><span class="code">magazine_234x60.html</span></td>
+						<td><span class="code">GF0007S011</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="234x60">미리보기</button><a href="../html/g_fixed_edit.html?size=234x60" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-magazine" checked aria-label="매거진 234x60 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-magazine" data-search="320x50 GF0007S012 magazine_320x50.html">
+						<td><span class="size-label"><span class="size-name">320x50</span><span class="size-prod">· 상품 1개</span></span></td>
+						<td><span class="code">magazine_320x50.html</span></td>
+						<td><span class="code">GF0007S012</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="320x50">미리보기</button><a href="../html/g_fixed_edit.html?size=320x50" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-magazine" checked aria-label="매거진 320x50 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-magazine" data-search="320x100 GF0007S013 magazine_320x100.html">
+						<td><span class="size-label"><span class="size-name">320x100</span><span class="size-prod">· 상품 1~2개</span></span></td>
+						<td><span class="code">magazine_320x100.html</span></td>
+						<td><span class="code">GF0007S013</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="320x100">미리보기</button><a href="../html/g_fixed_edit.html?size=320x100" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-magazine" checked aria-label="매거진 320x100 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-magazine" data-search="300x100 GF0007S014 magazine_300x100.html">
+						<td><span class="size-label"><span class="size-name">300x100</span><span class="size-prod">· 상품 2개</span></span></td>
+						<td><span class="code">magazine_300x100.html</span></td>
+						<td><span class="code">GF0007S014</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="300x100">미리보기</button><a href="../html/g_fixed_edit.html?size=300x100" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-magazine" checked aria-label="매거진 300x100 사용"><span></span></label></td>
+					</tr>
+					<tr class="more-row" data-more-row data-frame="gf-magazine" hidden><td colspan="5"><button type="button" class="link-btn"><span data-more-text></span></button></td></tr>
+					<!-- 프레임: 매거진 (가격 숨김) -->
+					<tr data-frame-row data-id="gf-magazineNo" data-state="live" data-group="fixed" data-search="매거진 (가격 숨김) magazineNo GF0006">
+						<td><div class="frame-cell"><button type="button" class="expand-btn" data-expand="gf-magazineNo" aria-expanded="true" aria-label="매거진 (가격 숨김) 사이즈 펼치기 / 접기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span class="frame-name">매거진 (가격 숨김)</span></div></td>
+						<td><div class="frame-meta"><span>14개 사이즈</span><small data-size-sum></small></div></td>
+						<td></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-sm" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="../html/g_fixed_edit.html" class="btn btn-gray btn-sm">수정</a></div></td>
+						<td><label class="switch"><input type="checkbox" data-frame-switch checked aria-label="매거진 (가격 숨김) 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-head" data-size-head data-frame="gf-magazineNo"><td><span style="padding-left:82px">사이즈 · 상품 수</span></td><td>파일</td><td>프레임 코드</td><td>관리</td><td>사용</td></tr>
+					<tr class="size-row" data-size-row data-frame="gf-magazineNo" data-search="300x250 GF0006S001 magazineNo_300x250.html">
+						<td><span class="size-label"><span class="size-name">300x250</span><span class="size-prod">· 상품 3개</span></span></td>
+						<td><span class="code">magazineNo_300x250.html</span></td>
+						<td><span class="code">GF0006S001</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="300x250">미리보기</button><a href="../html/g_fixed_edit.html?size=300x250" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-magazineNo" checked aria-label="매거진 (가격 숨김) 300x250 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-magazineNo" data-search="336x280 GF0006S002 magazineNo_336x280.html">
+						<td><span class="size-label"><span class="size-name">336x280</span><span class="size-prod">· 상품 3개</span></span></td>
+						<td><span class="code">magazineNo_336x280.html</span></td>
+						<td><span class="code">GF0006S002</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="336x280">미리보기</button><a href="../html/g_fixed_edit.html?size=336x280" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-magazineNo" checked aria-label="매거진 (가격 숨김) 336x280 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-magazineNo" data-search="250x250 GF0006S003 magazineNo_250x250.html">
+						<td><span class="size-label"><span class="size-name">250x250</span><span class="size-prod">· 상품 1~2개</span></span></td>
+						<td><span class="code">magazineNo_250x250.html</span></td>
+						<td><span class="code">GF0006S003</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="250x250">미리보기</button><a href="../html/g_fixed_edit.html?size=250x250" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-magazineNo" checked aria-label="매거진 (가격 숨김) 250x250 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-magazineNo" data-search="200x200 GF0006S004 magazineNo_200x200.html">
+						<td><span class="size-label"><span class="size-name">200x200</span><span class="size-prod">· 상품 1개</span></span></td>
+						<td><span class="code">magazineNo_200x200.html</span></td>
+						<td><span class="code">GF0006S004</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="200x200">미리보기</button><a href="../html/g_fixed_edit.html?size=200x200" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-magazineNo" checked aria-label="매거진 (가격 숨김) 200x200 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-magazineNo" data-search="160x600 GF0006S005 magazineNo_160x600.html">
+						<td><span class="size-label"><span class="size-name">160x600</span><span class="size-prod">· 상품 1개 이상</span></span></td>
+						<td><span class="code">magazineNo_160x600.html</span></td>
+						<td><span class="code">GF0006S005</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="160x600">미리보기</button><a href="../html/g_fixed_edit.html?size=160x600" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-magazineNo" checked aria-label="매거진 (가격 숨김) 160x600 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-magazineNo" data-search="120x600 GF0006S006 magazineNo_120x600.html">
+						<td><span class="size-label"><span class="size-name">120x600</span><span class="size-prod">· 상품 1~3개</span></span></td>
+						<td><span class="code">magazineNo_120x600.html</span></td>
+						<td><span class="code">GF0006S006</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="120x600">미리보기</button><a href="../html/g_fixed_edit.html?size=120x600" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-magazineNo" checked aria-label="매거진 (가격 숨김) 120x600 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-magazineNo" data-search="300x600 GF0006S007 magazineNo_300x600.html">
+						<td><span class="size-label"><span class="size-name">300x600</span><span class="size-prod">· 상품 2~4개</span></span></td>
+						<td><span class="code">magazineNo_300x600.html</span></td>
+						<td><span class="code">GF0006S007</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="300x600">미리보기</button><a href="../html/g_fixed_edit.html?size=300x600" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-magazineNo" checked aria-label="매거진 (가격 숨김) 300x600 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-magazineNo" data-search="728x90 GF0006S008 magazineNo_728x90.html">
+						<td><span class="size-label"><span class="size-name">728x90</span><span class="size-prod">· 상품 1~4개</span></span></td>
+						<td><span class="code">magazineNo_728x90.html</span></td>
+						<td><span class="code">GF0006S008</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="728x90">미리보기</button><a href="../html/g_fixed_edit.html?size=728x90" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-magazineNo" checked aria-label="매거진 (가격 숨김) 728x90 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-magazineNo" data-search="970x250 GF0006S009 magazineNo_970x250.html">
+						<td><span class="size-label"><span class="size-name">970x250</span><span class="size-prod">· 상품 2개 이상</span></span></td>
+						<td><span class="code">magazineNo_970x250.html</span></td>
+						<td><span class="code">GF0006S009</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="970x250">미리보기</button><a href="../html/g_fixed_edit.html?size=970x250" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-magazineNo" checked aria-label="매거진 (가격 숨김) 970x250 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-magazineNo" data-search="468x60 GF0006S010 magazineNo_468x60.html">
+						<td><span class="size-label"><span class="size-name">468x60</span><span class="size-prod">· 상품 2개</span></span></td>
+						<td><span class="code">magazineNo_468x60.html</span></td>
+						<td><span class="code">GF0006S010</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="468x60">미리보기</button><a href="../html/g_fixed_edit.html?size=468x60" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-magazineNo" checked aria-label="매거진 (가격 숨김) 468x60 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-magazineNo" data-search="234x60 GF0006S011 magazineNo_234x60.html">
+						<td><span class="size-label"><span class="size-name">234x60</span><span class="size-prod">· 상품 1개</span></span></td>
+						<td><span class="code">magazineNo_234x60.html</span></td>
+						<td><span class="code">GF0006S011</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="234x60">미리보기</button><a href="../html/g_fixed_edit.html?size=234x60" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-magazineNo" checked aria-label="매거진 (가격 숨김) 234x60 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-magazineNo" data-search="320x50 GF0006S012 magazineNo_320x50.html">
+						<td><span class="size-label"><span class="size-name">320x50</span><span class="size-prod">· 상품 1개</span></span></td>
+						<td><span class="code">magazineNo_320x50.html</span></td>
+						<td><span class="code">GF0006S012</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="320x50">미리보기</button><a href="../html/g_fixed_edit.html?size=320x50" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-magazineNo" checked aria-label="매거진 (가격 숨김) 320x50 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-magazineNo" data-search="320x100 GF0006S013 magazineNo_320x100.html">
+						<td><span class="size-label"><span class="size-name">320x100</span><span class="size-prod">· 상품 1~2개</span></span></td>
+						<td><span class="code">magazineNo_320x100.html</span></td>
+						<td><span class="code">GF0006S013</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="320x100">미리보기</button><a href="../html/g_fixed_edit.html?size=320x100" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-magazineNo" checked aria-label="매거진 (가격 숨김) 320x100 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-magazineNo" data-search="300x100 GF0006S014 magazineNo_300x100.html">
+						<td><span class="size-label"><span class="size-name">300x100</span><span class="size-prod">· 상품 2개</span></span></td>
+						<td><span class="code">magazineNo_300x100.html</span></td>
+						<td><span class="code">GF0006S014</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="300x100">미리보기</button><a href="../html/g_fixed_edit.html?size=300x100" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-magazineNo" checked aria-label="매거진 (가격 숨김) 300x100 사용"><span></span></label></td>
+					</tr>
+					<tr class="more-row" data-more-row data-frame="gf-magazineNo" hidden><td colspan="5"><button type="button" class="link-btn"><span data-more-text></span></button></td></tr>
+					<!-- 프레임: 비비 (블프 블라인드) -->
+					<tr data-frame-row data-id="gf-bb" data-state="live" data-group="fixed" data-search="비비 (블프 블라인드) bb GF0005">
+						<td><div class="frame-cell"><button type="button" class="expand-btn" data-expand="gf-bb" aria-expanded="true" aria-label="비비 (블프 블라인드) 사이즈 펼치기 / 접기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span class="frame-name">비비 (블프 블라인드)</span></div></td>
+						<td><div class="frame-meta"><span>14개 사이즈</span><small data-size-sum></small></div></td>
+						<td></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-sm" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="../html/g_fixed_edit.html" class="btn btn-gray btn-sm">수정</a></div></td>
+						<td><label class="switch"><input type="checkbox" data-frame-switch checked aria-label="비비 (블프 블라인드) 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-head" data-size-head data-frame="gf-bb"><td><span style="padding-left:82px">사이즈 · 상품 수</span></td><td>파일</td><td>프레임 코드</td><td>관리</td><td>사용</td></tr>
+					<tr class="size-row" data-size-row data-frame="gf-bb" data-search="300x250 GF0005S001 bb_300x250.html">
+						<td><span class="size-label"><span class="size-name">300x250</span><span class="size-prod">· 상품 3개</span></span></td>
+						<td><span class="code">bb_300x250.html</span></td>
+						<td><span class="code">GF0005S001</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="300x250">미리보기</button><a href="../html/g_fixed_edit.html?size=300x250" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-bb" checked aria-label="비비 (블프 블라인드) 300x250 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-bb" data-search="336x280 GF0005S002 bb_336x280.html">
+						<td><span class="size-label"><span class="size-name">336x280</span><span class="size-prod">· 상품 3개</span></span></td>
+						<td><span class="code">bb_336x280.html</span></td>
+						<td><span class="code">GF0005S002</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="336x280">미리보기</button><a href="../html/g_fixed_edit.html?size=336x280" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-bb" checked aria-label="비비 (블프 블라인드) 336x280 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-bb" data-search="250x250 GF0005S003 bb_250x250.html">
+						<td><span class="size-label"><span class="size-name">250x250</span><span class="size-prod">· 상품 1~2개</span></span></td>
+						<td><span class="code">bb_250x250.html</span></td>
+						<td><span class="code">GF0005S003</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="250x250">미리보기</button><a href="../html/g_fixed_edit.html?size=250x250" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-bb" checked aria-label="비비 (블프 블라인드) 250x250 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-bb" data-search="200x200 GF0005S004 bb_200x200.html">
+						<td><span class="size-label"><span class="size-name">200x200</span><span class="size-prod">· 상품 1개</span></span></td>
+						<td><span class="code">bb_200x200.html</span></td>
+						<td><span class="code">GF0005S004</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="200x200">미리보기</button><a href="../html/g_fixed_edit.html?size=200x200" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-bb" checked aria-label="비비 (블프 블라인드) 200x200 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-bb" data-search="160x600 GF0005S005 bb_160x600.html">
+						<td><span class="size-label"><span class="size-name">160x600</span><span class="size-prod">· 상품 1개 이상</span></span></td>
+						<td><span class="code">bb_160x600.html</span></td>
+						<td><span class="code">GF0005S005</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="160x600">미리보기</button><a href="../html/g_fixed_edit.html?size=160x600" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-bb" checked aria-label="비비 (블프 블라인드) 160x600 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-bb" data-search="120x600 GF0005S006 bb_120x600.html">
+						<td><span class="size-label"><span class="size-name">120x600</span><span class="size-prod">· 상품 1~3개</span></span></td>
+						<td><span class="code">bb_120x600.html</span></td>
+						<td><span class="code">GF0005S006</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="120x600">미리보기</button><a href="../html/g_fixed_edit.html?size=120x600" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-bb" checked aria-label="비비 (블프 블라인드) 120x600 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-bb" data-search="300x600 GF0005S007 bb_300x600.html">
+						<td><span class="size-label"><span class="size-name">300x600</span><span class="size-prod">· 상품 2~4개</span></span></td>
+						<td><span class="code">bb_300x600.html</span></td>
+						<td><span class="code">GF0005S007</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="300x600">미리보기</button><a href="../html/g_fixed_edit.html?size=300x600" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-bb" checked aria-label="비비 (블프 블라인드) 300x600 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-bb" data-search="728x90 GF0005S008 bb_728x90.html">
+						<td><span class="size-label"><span class="size-name">728x90</span><span class="size-prod">· 상품 1~4개</span></span></td>
+						<td><span class="code">bb_728x90.html</span></td>
+						<td><span class="code">GF0005S008</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="728x90">미리보기</button><a href="../html/g_fixed_edit.html?size=728x90" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-bb" checked aria-label="비비 (블프 블라인드) 728x90 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-bb" data-search="970x250 GF0005S009 bb_970x250.html">
+						<td><span class="size-label"><span class="size-name">970x250</span><span class="size-prod">· 상품 2개 이상</span></span></td>
+						<td><span class="code">bb_970x250.html</span></td>
+						<td><span class="code">GF0005S009</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="970x250">미리보기</button><a href="../html/g_fixed_edit.html?size=970x250" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-bb" checked aria-label="비비 (블프 블라인드) 970x250 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-bb" data-search="468x60 GF0005S010 bb_468x60.html">
+						<td><span class="size-label"><span class="size-name">468x60</span><span class="size-prod">· 상품 2개</span></span></td>
+						<td><span class="code">bb_468x60.html</span></td>
+						<td><span class="code">GF0005S010</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="468x60">미리보기</button><a href="../html/g_fixed_edit.html?size=468x60" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-bb" checked aria-label="비비 (블프 블라인드) 468x60 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-bb" data-search="234x60 GF0005S011 bb_234x60.html">
+						<td><span class="size-label"><span class="size-name">234x60</span><span class="size-prod">· 상품 1개</span></span></td>
+						<td><span class="code">bb_234x60.html</span></td>
+						<td><span class="code">GF0005S011</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="234x60">미리보기</button><a href="../html/g_fixed_edit.html?size=234x60" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-bb" checked aria-label="비비 (블프 블라인드) 234x60 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-bb" data-search="320x50 GF0005S012 bb_320x50.html">
+						<td><span class="size-label"><span class="size-name">320x50</span><span class="size-prod">· 상품 1개</span></span></td>
+						<td><span class="code">bb_320x50.html</span></td>
+						<td><span class="code">GF0005S012</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="320x50">미리보기</button><a href="../html/g_fixed_edit.html?size=320x50" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-bb" checked aria-label="비비 (블프 블라인드) 320x50 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-bb" data-search="320x100 GF0005S013 bb_320x100.html">
+						<td><span class="size-label"><span class="size-name">320x100</span><span class="size-prod">· 상품 1~2개</span></span></td>
+						<td><span class="code">bb_320x100.html</span></td>
+						<td><span class="code">GF0005S013</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="320x100">미리보기</button><a href="../html/g_fixed_edit.html?size=320x100" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-bb" checked aria-label="비비 (블프 블라인드) 320x100 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="gf-bb" data-search="300x100 GF0005S014 bb_300x100.html">
+						<td><span class="size-label"><span class="size-name">300x100</span><span class="size-prod">· 상품 2개</span></span></td>
+						<td><span class="code">bb_300x100.html</span></td>
+						<td><span class="code">GF0005S014</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="300x100">미리보기</button><a href="../html/g_fixed_edit.html?size=300x100" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="gf-bb" checked aria-label="비비 (블프 블라인드) 300x100 사용"><span></span></label></td>
+					</tr>
+					<tr class="more-row" data-more-row data-frame="gf-bb" hidden><td colspan="5"><button type="button" class="link-btn"><span data-more-text></span></button></td></tr>
+					<tr class="empty-row" data-empty-row hidden><td colspan="5" data-empty-text></td></tr>
+					</tbody>
+				</table>
+			</section>
+			<section class="panel" aria-label="상품 오토">
+				<div class="panel-head"><h2 class="panel-title">상품 오토</h2><span class="panel-sub" data-group-sum="auto"></span><a href="../html/g_auto.html" class="panel-link">바로가기</a></div>
+				<table class="list-tbl">
+					<colgroup><col><col class="col-file"><col class="col-code"><col class="col-manage"><col class="col-use"></colgroup>
+					<thead><tr><th scope="col">프레임</th><th scope="col">파일 · 상품 수</th><th scope="col">프레임 코드</th><th scope="col">관리</th><th scope="col">사용</th></tr></thead>
+					<tbody>
+					<tr data-frame-row data-id="ga-web-red" data-state="live" data-group="auto" data-search="레드오토 RED GAW0050000">
+						<td><div class="frame-cell"><span class="tag tag--web">웹 · 모바일</span><span class="frame-name">레드오토</span></div></td>
+						<td><div class="frame-meta"><span>1개 · 모든 사이즈</span><small>상품 1~4개</small></div></td>
+						<td><span class="code code--strong">GAW0050000</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-sm" data-preview-sizes="300x250,728x90,160x600,320x50,336x280,300x600">미리보기</button><a href="../html/g_auto_edit.html" class="btn btn-gray btn-sm">수정</a></div></td>
+						<td><label class="switch"><input type="checkbox" data-frame-switch checked aria-label="레드오토 사용"><span></span></label></td>
+					</tr>
+					<tr data-frame-row data-id="ga-web-mag" data-state="live" data-group="auto" data-search="매거진오토 MAGAZINE GAW0040000">
+						<td><div class="frame-cell"><span class="tag tag--web">웹 · 모바일</span><span class="frame-name">매거진오토</span></div></td>
+						<td><div class="frame-meta"><span>1개 · 모든 사이즈</span><small>상품 2~4개</small></div></td>
+						<td><span class="code code--strong">GAW0040000</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-sm" data-preview-sizes="300x250,728x90,160x600,320x50,336x280,300x600">미리보기</button><a href="../html/g_auto_edit.html" class="btn btn-gray btn-sm">수정</a></div></td>
+						<td><label class="switch"><input type="checkbox" data-frame-switch checked aria-label="매거진오토 사용"><span></span></label></td>
+					</tr>
+					<tr data-frame-row data-id="ga-web-magno" data-state="paused" data-group="auto" data-search="매거진오토 (가격 숨김) MAGAZINENO GAW0030000">
+						<td><div class="frame-cell"><span class="tag tag--web">웹 · 모바일</span><span class="frame-name">매거진오토 (가격 숨김)</span></div></td>
+						<td><div class="frame-meta"><span>1개 · 모든 사이즈</span><small>상품 2~4개</small></div></td>
+						<td><span class="code code--strong">GAW0030000</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-sm" data-preview-sizes="300x250,728x90,160x600,320x50,336x280,300x600">미리보기</button><a href="../html/g_auto_edit.html" class="btn btn-gray btn-sm">수정</a></div></td>
+						<td><label class="switch"><input type="checkbox" data-frame-switch aria-label="매거진오토 (가격 숨김) 사용"><span></span></label></td>
+					</tr>
+					<tr data-frame-row data-id="ga-app-red" data-state="live" data-group="auto" data-search="레드오토 RED GAA0050000">
+						<td><div class="frame-cell"><span class="tag tag--app">앱</span><span class="frame-name">레드오토</span></div></td>
+						<td><div class="frame-meta"><span>1개 · 모든 사이즈</span><small>상품 1~4개</small></div></td>
+						<td><span class="code code--strong">GAA0050000</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-sm" data-preview-sizes="320x50,320x100,300x250,320x480,250x250,200x200">미리보기</button><a href="../html/g_auto_edit.html" class="btn btn-gray btn-sm">수정</a></div></td>
+						<td><label class="switch"><input type="checkbox" data-frame-switch checked aria-label="레드오토 사용"><span></span></label></td>
+					</tr>
+					<tr data-frame-row data-id="ga-app-mag" data-state="live" data-group="auto" data-search="매거진오토 MAGAZINE GAA0040000">
+						<td><div class="frame-cell"><span class="tag tag--app">앱</span><span class="frame-name">매거진오토</span></div></td>
+						<td><div class="frame-meta"><span>1개 · 모든 사이즈</span><small>상품 2~4개</small></div></td>
+						<td><span class="code code--strong">GAA0040000</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-sm" data-preview-sizes="320x50,320x100,300x250,320x480,250x250,200x200">미리보기</button><a href="../html/g_auto_edit.html" class="btn btn-gray btn-sm">수정</a></div></td>
+						<td><label class="switch"><input type="checkbox" data-frame-switch checked aria-label="매거진오토 사용"><span></span></label></td>
+					</tr>
+					<tr data-frame-row data-id="ga-app-magno" data-state="live" data-group="auto" data-search="매거진오토 (가격 숨김) MAGAZINENO GAA0030000">
+						<td><div class="frame-cell"><span class="tag tag--app">앱</span><span class="frame-name">매거진오토 (가격 숨김)</span></div></td>
+						<td><div class="frame-meta"><span>1개 · 모든 사이즈</span><small>상품 2~4개</small></div></td>
+						<td><span class="code code--strong">GAA0030000</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-sm" data-preview-sizes="320x50,320x100,300x250,320x480,250x250,200x200">미리보기</button><a href="../html/g_auto_edit.html" class="btn btn-gray btn-sm">수정</a></div></td>
+						<td><label class="switch"><input type="checkbox" data-frame-switch checked aria-label="매거진오토 (가격 숨김) 사용"><span></span></label></td>
+					</tr>
+					<tr class="empty-row" data-empty-row hidden><td colspan="5" data-empty-text></td></tr>
+					</tbody>
+				</table>
+			</section>
+			<section class="panel" aria-label="비상품">
+				<div class="panel-head"><h2 class="panel-title">비상품</h2><span class="panel-sub" data-group-sum="np"></span><a href="../html/g_nonprod.html" class="panel-link">바로가기</a></div>
+				<table class="list-tbl">
+					<colgroup><col><col class="col-file"><col class="col-code"><col class="col-manage"><col class="col-use"></colgroup>
+					<thead><tr><th scope="col">프레임</th><th scope="col">파일 · 상품 수</th><th scope="col">프레임 코드</th><th scope="col">관리</th><th scope="col">사용</th></tr></thead>
+					<tbody>
+					<tr data-frame-row data-id="gn-blackgold" data-state="live" data-group="np" data-search="블랙골드 auto_i_blackGold GN00040000">
+						<td><div class="frame-cell"><span class="frame-name">블랙골드</span></div></td>
+						<td><div class="frame-meta"><span>1개 · 모든 사이즈</span></div></td>
+						<td><span class="code code--strong">GN00040000</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-sm" data-preview-sizes="300x250,728x90,160x600,320x50,336x280,300x600">미리보기</button><a href="../html/g_nonprod_edit.html" class="btn btn-gray btn-sm">수정</a></div></td>
+						<td><label class="switch"><input type="checkbox" data-frame-switch checked aria-label="블랙골드 사용"><span></span></label></td>
+					</tr>
+					<tr class="empty-row" data-empty-row hidden><td colspan="5" data-empty-text></td></tr>
+					</tbody>
+				</table>
+			</section>
+			</main>
+		</div>
+	</div>
+	<!-- ===== 프레임 미리보기 모달 (실제 크기, 체크 바탕) ===== -->
+	<div class="modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="pvTitle" hidden>
+		<div class="modal-box">
+			<div class="modal-head"><h2 class="modal-title" id="pvTitle" data-pv-title>프레임 미리보기</h2><button type="button" class="modal-close" aria-label="닫기" data-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+			<div class="modal-chips" data-pv-chips></div>
+			<div class="modal-body checker"><div class="pv-stage" data-pv-stage></div></div>
+		</div>
+	</div>
+	<nav class="hbar" aria-label="제목 시안"><button type="button" data-hv-btn="0" class="is-on">H-1 아이콘</button><button type="button" data-hv-btn="1" class="">H-2 그림 배너</button><button type="button" data-hv-btn="2" class="">H-3 형광펜</button><button type="button" data-hv-btn="3" class="">H-4 밑줄 탭</button><button type="button" data-hv-btn="4" class="">H-5 흰 카드</button><button type="button" data-hv-btn="5" class="">H-6 연두 그림</button></nav>
+	<script>
+		for (const b of document.querySelectorAll('[data-hv-btn]')) {
+			b.addEventListener('click', () => {
+				const k = b.dataset.hvBtn;
+				document.querySelectorAll('[data-hv]').forEach((v) => v.classList.toggle('is-on', v.dataset.hv === k));
+				document.querySelectorAll('[data-hv-btn]').forEach((x) => x.classList.toggle('is-on', x === b));
+			});
+		}
+	</script>
+	<script src="../js/common.js"></script>
+	<script src="../js/frame_list.js"></script>
+</body>
+</html>

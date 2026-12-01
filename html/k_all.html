@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Kakao RTB 프레임 전체 보기 | 프레임 어드민</title>
+	<link rel="stylesheet" href="../css/common.css">
+	<link rel="stylesheet" href="../css/k_all.css">
+</head>
+<body>
+	<div class="layout">
+		<!-- ===== 왼쪽 메뉴 (공통) ===== -->
+		<nav class="sidebar" aria-label="어드민 메뉴">
+			<div class="sb-brand"><img src="../img/mobion_log.jpg" alt="MOBON" class="sb-logo"></div>
+			<div class="sb-group is-open" data-group="g">
+				<button type="button" class="sb-group-head" aria-expanded="true"><span class="sb-tile sb-tile--g"><img src="../img/google_56.png" alt=""></span>Google RTB 프레임 관리<span class="sb-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
+				<ul class="sb-sub">
+						<li><a href="g_all.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="5" r="1.5" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="5" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg><span>전체 보기</span><span class="sb-count">10</span></a></li>
+						<li><a href="g_fixed.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="8" width="15" height="12" rx="2"/><path d="M6 4.5h15M6 3.5v2M21 3.5v2"/><path d="M2.5 8v12M1.5 8h2M1.5 20h2"/></svg><span>상품 고정</span><span class="sb-count">3</span></a></li>
+						<li><a href="g_auto.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l11-11"/><path d="M13 7l4 4"/><path d="M18 3v3M16.5 4.5h3M7 4v2M6 5h2M19 14v2M18 15h2"/></svg><span>상품 오토</span><span class="sb-count">6</span></a></li>
+						<li><a href="g_nonprod.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg><span>비상품</span><span class="sb-count">1</span></a></li>
+				</ul>
+			</div>
+			<div class="sb-group is-open" data-group="k">
+				<button type="button" class="sb-group-head" aria-expanded="true"><span class="sb-tile sb-tile--k"><img src="../img/kakaotalk_56.png" alt=""></span>Kakao RTB 프레임 관리<span class="sb-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
+				<ul class="sb-sub">
+						<li><a href="k_all.html" class="is-active" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="5" r="1.5" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="5" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg><span>전체 보기</span><span class="sb-count">5</span></a></li>
+						<li><a href="k_fixed.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="8" width="15" height="12" rx="2"/><path d="M6 4.5h15M6 3.5v2M21 3.5v2"/><path d="M2.5 8v12M1.5 8h2M1.5 20h2"/></svg><span>상품 고정</span><span class="sb-count">4</span></a></li>
+						<li><a href="k_nonprod.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg><span>비상품</span><span class="sb-count">1</span></a></li>
+				</ul>
+			</div>
+		</nav>
+		<div class="content">
+			<!-- ===== 위 막대 (위치 · 담당자) ===== -->
+			<header class="topbar">
+				<nav class="crumb" aria-label="위치"><span>Kakao RTB 프레임 관리</span><span aria-hidden="true">›</span><b>전체 보기</b></nav>
+				<span class="topbar-user"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>개발지원본부 김경아</span>
+			</header>
+			<!-- ===== 본문 ===== -->
+			<main class="main">
+			<!-- 페이지 머리 -->
+			<header class="page-head">
+				<div class="page-head-main">
+					<span class="page-tile"><img src="../img/kakaotalk_56.png" alt=""></span>
+					<h1 class="page-title">전체 보기</h1>
+				</div>
+			</header>
+			<!-- 상태 요약 (누르면 그 상태만 보기) -->
+			<section class="stat-cards" aria-label="상태 요약">
+				<button type="button" class="stat-card stat-card--all is-active" data-filter="all" aria-pressed="true">
+					<span class="stat-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="13" height="10" rx="2"/><rect x="3" y="9" width="14" height="12" rx="2"/></svg></span>
+					<span class="stat-text"><span class="stat-label">전체</span><span class="stat-num" data-count="all">0</span><small class="stat-sub">프레임</small></span>
+					<svg class="stat-ill" viewBox="0 0 140 92" aria-hidden="true"><rect x="44" y="6" width="80" height="56" rx="8" fill="#E3E8F1"/><rect x="32" y="16" width="80" height="56" rx="8" fill="#CBD5E6"/><rect x="20" y="26" width="80" height="58" rx="8" fill="#FFFFFF" stroke="#B9C5DA"/><rect x="28" y="34" width="30" height="30" rx="5" fill="#F3EDE2"/><rect x="28" y="56" width="30" height="8" rx="2" fill="#1B1F24"/><rect x="64" y="38" width="28" height="5" rx="2.5" fill="#B9C5DA"/><rect x="64" y="48" width="20" height="5" rx="2.5" fill="#D6DDE9"/><rect x="64" y="64" width="26" height="12" rx="6" fill="#14203A"/></svg>
+				</button>
+				<button type="button" class="stat-card stat-card--live" data-filter="live" aria-pressed="false">
+					<span class="stat-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg></span>
+					<span class="stat-text"><span class="stat-label">사용 중</span><span class="stat-num" data-count="live">0</span><small class="stat-sub">송출 중</small></span>
+					<svg class="stat-ill" viewBox="0 0 140 92" aria-hidden="true"><path d="M108 20a22 22 0 0 1 0 30M116 12a34 34 0 0 1 0 46" fill="none" stroke="#A6D96A" stroke-width="4" stroke-linecap="round"/><rect x="18" y="16" width="84" height="62" rx="9" fill="#FFFFFF" stroke="#BFE08F"/><rect x="26" y="24" width="32" height="32" rx="5" fill="#F3EDE2"/><rect x="26" y="48" width="32" height="8" rx="2" fill="#1B1F24"/><rect x="64" y="28" width="30" height="5" rx="2.5" fill="#CFE6B0"/><rect x="64" y="38" width="22" height="5" rx="2.5" fill="#E2F0D0"/><rect x="26" y="62" width="68" height="8" rx="4" fill="#EEF7E3"/><rect x="26" y="62" width="50" height="8" rx="4" fill="#79BD2F"/><circle cx="98" cy="20" r="11" fill="#79BD2F"/><path d="M93 20l3.5 3.5L103 17" fill="none" stroke="#14203A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+				</button>
+				<button type="button" class="stat-card stat-card--paused" data-filter="paused" aria-pressed="false">
+					<span class="stat-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg></span>
+					<span class="stat-text"><span class="stat-label">중지</span><span class="stat-num" data-count="paused">0</span><small class="stat-sub">송출 멈춤</small></span>
+					<svg class="stat-ill" viewBox="0 0 140 92" aria-hidden="true"><rect x="18" y="16" width="84" height="62" rx="9" fill="#F4F5F7" stroke="#D6DAE0"/><rect x="26" y="24" width="32" height="32" rx="5" fill="#E6E8EC"/><rect x="26" y="48" width="32" height="8" rx="2" fill="#C6CCD5"/><rect x="64" y="28" width="30" height="5" rx="2.5" fill="#DCE0E5"/><rect x="64" y="38" width="22" height="5" rx="2.5" fill="#E6E8EC"/><rect x="26" y="62" width="68" height="8" rx="4" fill="#E6E8EC"/><circle cx="98" cy="20" r="11" fill="#8A929E"/><rect x="94" y="15" width="3" height="10" rx="1" fill="#FFFFFF"/><rect x="99.5" y="15" width="3" height="10" rx="1" fill="#FFFFFF"/><text x="112" y="62" font-family="Pretendard, sans-serif" font-size="13" font-weight="700" fill="#B5BCC6">z</text><text x="120" y="52" font-family="Pretendard, sans-serif" font-size="10" font-weight="700" fill="#C6CCD5">z</text></svg>
+				</button>
+			</section>
+			<!-- 검색: 이름 · 프레임 코드 · 사이즈 · 파일 이름 (대소문자 · 기호 무시) -->
+			<section class="search-bar" aria-label="검색">
+				<div class="search-field">
+					<span class="search-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
+					<label class="sr-only" for="frameSearch">프레임 검색</label>
+					<input type="search" id="frameSearch" placeholder="프레임 이름, 프레임 코드, 사이즈 검색" data-search-input>
+					<button type="button" class="search-clear" aria-label="검색어 지우기" data-search-clear hidden>×</button>
+					<button type="button" class="search-go" data-search-go>검색</button>
+				</div>
+				<span class="search-result" role="status" data-search-result hidden></span>
+				<div class="other-hint" data-other-hint data-other-prefix="G" hidden>
+					<span>Google RTB 프레임 코드입니다.</span>
+					<a href="g_all.html">Google RTB 전체 보기</a>
+				</div>
+			</section>
+			<section class="panel" aria-label="상품 고정">
+				<div class="panel-head"><h2 class="panel-title">상품 고정</h2><span class="panel-sub" data-group-sum="fixed"></span><a href="k_fixed.html" class="panel-link">바로가기</a></div>
+				<table class="list-tbl">
+					<colgroup><col><col class="col-file"><col class="col-code"><col class="col-manage"><col class="col-use"></colgroup>
+					<thead><tr><th scope="col">프레임</th><th scope="col">파일 · 상품 수</th><th scope="col">프레임 코드</th><th scope="col">관리</th><th scope="col">사용</th></tr></thead>
+					<tbody>
+					<!-- 프레임: 매거진 -->
+					<tr data-frame-row data-id="kf-magazine" data-state="live" data-group="fixed" data-search="매거진 magazine KF0011">
+						<td><div class="frame-cell"><button type="button" class="expand-btn" data-expand="kf-magazine" aria-expanded="true" aria-label="매거진 사이즈 펼치기 / 접기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span class="frame-name">매거진</span></div></td>
+						<td><div class="frame-meta"><span>3개 사이즈</span><small data-size-sum></small></div></td>
+						<td></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-sm" data-preview-sizes="300x250,250x250,728x90">미리보기</button><a href="k_fixed_edit.html" class="btn btn-gray btn-sm">수정</a></div></td>
+						<td><label class="switch"><input type="checkbox" data-frame-switch checked aria-label="매거진 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-head" data-size-head data-frame="kf-magazine"><td><span style="padding-left:82px">사이즈 · 상품 수</span></td><td>파일</td><td>프레임 코드</td><td>관리</td><td>사용</td></tr>
+					<tr class="size-row" data-size-row data-frame="kf-magazine" data-search="300x250 KF0011S001 magazine_300x250.html">
+						<td><span class="size-label"><span class="size-name">300x250</span><span class="size-prod">· 상품 3개</span></span></td>
+						<td><span class="code">magazine_300x250.html</span></td>
+						<td><span class="code">KF0011S001</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="300x250">미리보기</button><a href="k_fixed_edit.html?size=300x250" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="kf-magazine" checked aria-label="매거진 300x250 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="kf-magazine" data-search="250x250 KF0011S003 magazine_250x250.html">
+						<td><span class="size-label"><span class="size-name">250x250</span><span class="size-prod">· 상품 1~2개</span></span></td>
+						<td><span class="code">magazine_250x250.html</span></td>
+						<td><span class="code">KF0011S003</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="250x250">미리보기</button><a href="k_fixed_edit.html?size=250x250" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="kf-magazine" checked aria-label="매거진 250x250 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="kf-magazine" data-search="728x90 KF0011S008 magazine_728x90.html">
+						<td><span class="size-label"><span class="size-name">728x90</span><span class="size-prod">· 상품 1~4개</span></span></td>
+						<td><span class="code">magazine_728x90.html</span></td>
+						<td><span class="code">KF0011S008</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="728x90">미리보기</button><a href="k_fixed_edit.html?size=728x90" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="kf-magazine" checked aria-label="매거진 728x90 사용"><span></span></label></td>
+					</tr>
+					<tr class="more-row" data-more-row data-frame="kf-magazine" hidden><td colspan="5"><button type="button" class="link-btn"><span data-more-text></span></button></td></tr>
+					<!-- 프레임: 테트리스 -->
+					<tr data-frame-row data-id="kf-tetris" data-state="live" data-group="fixed" data-search="테트리스 tetris KF0010">
+						<td><div class="frame-cell"><button type="button" class="expand-btn" data-expand="kf-tetris" aria-expanded="true" aria-label="테트리스 사이즈 펼치기 / 접기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span class="frame-name">테트리스</span></div></td>
+						<td><div class="frame-meta"><span>3개 사이즈</span><small data-size-sum></small></div></td>
+						<td></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-sm" data-preview-sizes="300x250,250x250,728x90">미리보기</button><a href="k_fixed_edit.html" class="btn btn-gray btn-sm">수정</a></div></td>
+						<td><label class="switch"><input type="checkbox" data-frame-switch checked aria-label="테트리스 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-head" data-size-head data-frame="kf-tetris"><td><span style="padding-left:82px">사이즈 · 상품 수</span></td><td>파일</td><td>프레임 코드</td><td>관리</td><td>사용</td></tr>
+					<tr class="size-row" data-size-row data-frame="kf-tetris" data-search="300x250 KF0010S001 tetris_300x250.html">
+						<td><span class="size-label"><span class="size-name">300x250</span><span class="size-prod">· 상품 3개</span></span></td>
+						<td><span class="code">tetris_300x250.html</span></td>
+						<td><span class="code">KF0010S001</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="300x250">미리보기</button><a href="k_fixed_edit.html?size=300x250" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="kf-tetris" checked aria-label="테트리스 300x250 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="kf-tetris" data-search="250x250 KF0010S003 tetris_250x250.html">
+						<td><span class="size-label"><span class="size-name">250x250</span><span class="size-prod">· 상품 1~2개</span></span></td>
+						<td><span class="code">tetris_250x250.html</span></td>
+						<td><span class="code">KF0010S003</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="250x250">미리보기</button><a href="k_fixed_edit.html?size=250x250" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="kf-tetris" checked aria-label="테트리스 250x250 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="kf-tetris" data-search="728x90 KF0010S008 tetris_728x90.html">
+						<td><span class="size-label"><span class="size-name">728x90</span><span class="size-prod">· 상품 1~4개</span></span></td>
+						<td><span class="code">tetris_728x90.html</span></td>
+						<td><span class="code">KF0010S008</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="728x90">미리보기</button><a href="k_fixed_edit.html?size=728x90" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="kf-tetris" checked aria-label="테트리스 728x90 사용"><span></span></label></td>
+					</tr>
+					<tr class="more-row" data-more-row data-frame="kf-tetris" hidden><td colspan="5"><button type="button" class="link-btn"><span data-more-text></span></button></td></tr>
+					<!-- 프레임: 아코디언 -->
+					<tr data-frame-row data-id="kf-accordion" data-state="live" data-group="fixed" data-search="아코디언 accordion KF0009">
+						<td><div class="frame-cell"><button type="button" class="expand-btn" data-expand="kf-accordion" aria-expanded="true" aria-label="아코디언 사이즈 펼치기 / 접기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span class="frame-name">아코디언</span></div></td>
+						<td><div class="frame-meta"><span>3개 사이즈</span><small data-size-sum></small></div></td>
+						<td></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-sm" data-preview-sizes="300x250,250x250,728x90">미리보기</button><a href="k_fixed_edit.html" class="btn btn-gray btn-sm">수정</a></div></td>
+						<td><label class="switch"><input type="checkbox" data-frame-switch checked aria-label="아코디언 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-head" data-size-head data-frame="kf-accordion"><td><span style="padding-left:82px">사이즈 · 상품 수</span></td><td>파일</td><td>프레임 코드</td><td>관리</td><td>사용</td></tr>
+					<tr class="size-row" data-size-row data-frame="kf-accordion" data-search="300x250 KF0009S001 accordion_300x250.html">
+						<td><span class="size-label"><span class="size-name">300x250</span><span class="size-prod">· 상품 3개</span></span></td>
+						<td><span class="code">accordion_300x250.html</span></td>
+						<td><span class="code">KF0009S001</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="300x250">미리보기</button><a href="k_fixed_edit.html?size=300x250" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="kf-accordion" checked aria-label="아코디언 300x250 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="kf-accordion" data-search="250x250 KF0009S003 accordion_250x250.html">
+						<td><span class="size-label"><span class="size-name">250x250</span><span class="size-prod">· 상품 1~2개</span></span></td>
+						<td><span class="code">accordion_250x250.html</span></td>
+						<td><span class="code">KF0009S003</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="250x250">미리보기</button><a href="k_fixed_edit.html?size=250x250" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="kf-accordion" checked aria-label="아코디언 250x250 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="kf-accordion" data-search="728x90 KF0009S008 accordion_728x90.html">
+						<td><span class="size-label"><span class="size-name">728x90</span><span class="size-prod">· 상품 1~4개</span></span></td>
+						<td><span class="code">accordion_728x90.html</span></td>
+						<td><span class="code">KF0009S008</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="728x90">미리보기</button><a href="k_fixed_edit.html?size=728x90" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="kf-accordion" checked aria-label="아코디언 728x90 사용"><span></span></label></td>
+					</tr>
+					<tr class="more-row" data-more-row data-frame="kf-accordion" hidden><td colspan="5"><button type="button" class="link-btn"><span data-more-text></span></button></td></tr>
+					<!-- 프레임: 베리굿투어 -->
+					<tr data-frame-row data-id="kf-verygoodtour" data-state="paused" data-group="fixed" data-search="베리굿투어 verygoodtour KF0008">
+						<td><div class="frame-cell"><button type="button" class="expand-btn" data-expand="kf-verygoodtour" aria-expanded="true" aria-label="베리굿투어 사이즈 펼치기 / 접기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span class="frame-name">베리굿투어</span></div></td>
+						<td><div class="frame-meta"><span>3개 사이즈</span><small data-size-sum></small></div></td>
+						<td></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-sm" data-preview-sizes="300x250,250x250,728x90">미리보기</button><a href="k_fixed_edit.html" class="btn btn-gray btn-sm">수정</a></div></td>
+						<td><label class="switch"><input type="checkbox" data-frame-switch aria-label="베리굿투어 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-head" data-size-head data-frame="kf-verygoodtour"><td><span style="padding-left:82px">사이즈 · 상품 수</span></td><td>파일</td><td>프레임 코드</td><td>관리</td><td>사용</td></tr>
+					<tr class="size-row" data-size-row data-frame="kf-verygoodtour" data-search="300x250 KF0008S001 verygoodtour_300x250.html">
+						<td><span class="size-label"><span class="size-name">300x250</span><span class="size-prod">· 상품 3개</span></span></td>
+						<td><span class="code">verygoodtour_300x250.html</span></td>
+						<td><span class="code">KF0008S001</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="300x250">미리보기</button><a href="k_fixed_edit.html?size=300x250" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="kf-verygoodtour" aria-label="베리굿투어 300x250 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="kf-verygoodtour" data-search="250x250 KF0008S003 verygoodtour_250x250.html">
+						<td><span class="size-label"><span class="size-name">250x250</span><span class="size-prod">· 상품 1~2개</span></span></td>
+						<td><span class="code">verygoodtour_250x250.html</span></td>
+						<td><span class="code">KF0008S003</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="250x250">미리보기</button><a href="k_fixed_edit.html?size=250x250" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="kf-verygoodtour" aria-label="베리굿투어 250x250 사용"><span></span></label></td>
+					</tr>
+					<tr class="size-row" data-size-row data-frame="kf-verygoodtour" data-search="728x90 KF0008S008 verygoodtour_728x90.html">
+						<td><span class="size-label"><span class="size-name">728x90</span><span class="size-prod">· 상품 1~4개</span></span></td>
+						<td><span class="code">verygoodtour_728x90.html</span></td>
+						<td><span class="code">KF0008S008</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="728x90">미리보기</button><a href="k_fixed_edit.html?size=728x90" class="btn btn-gray btn-xs">수정</a></div></td>
+						<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="kf-verygoodtour" aria-label="베리굿투어 728x90 사용"><span></span></label></td>
+					</tr>
+					<tr class="more-row" data-more-row data-frame="kf-verygoodtour" hidden><td colspan="5"><button type="button" class="link-btn"><span data-more-text></span></button></td></tr>
+					<tr class="empty-row" data-empty-row hidden><td colspan="5" data-empty-text></td></tr>
+					</tbody>
+				</table>
+			</section>
+			<section class="panel" aria-label="비상품">
+				<div class="panel-head"><h2 class="panel-title">비상품</h2><span class="panel-sub" data-group-sum="np"></span><a href="k_nonprod.html" class="panel-link">바로가기</a></div>
+				<table class="list-tbl">
+					<colgroup><col><col class="col-file"><col class="col-code"><col class="col-manage"><col class="col-use"></colgroup>
+					<thead><tr><th scope="col">프레임</th><th scope="col">파일 · 상품 수</th><th scope="col">프레임 코드</th><th scope="col">관리</th><th scope="col">사용</th></tr></thead>
+					<tbody>
+					<tr data-frame-row data-id="kn-blackgold" data-state="live" data-group="np" data-search="블랙골드 auto_i_blackGold KN00040000">
+						<td><div class="frame-cell"><span class="frame-name">블랙골드</span></div></td>
+						<td><div class="frame-meta"><span>1개 · 모든 사이즈</span></div></td>
+						<td><span class="code code--strong">KN00040000</span></td>
+						<td><div class="manage"><button type="button" class="btn btn-gray btn-sm" data-preview-sizes="300x250,250x250,728x90">미리보기</button><a href="k_nonprod_edit.html" class="btn btn-gray btn-sm">수정</a></div></td>
+						<td><label class="switch"><input type="checkbox" data-frame-switch checked aria-label="블랙골드 사용"><span></span></label></td>
+					</tr>
+					<tr class="empty-row" data-empty-row hidden><td colspan="5" data-empty-text></td></tr>
+					</tbody>
+				</table>
+			</section>
+			</main>
+		</div>
+	</div>
+	<!-- ===== 프레임 미리보기 모달 (실제 크기, 체크 바탕) ===== -->
+	<div class="modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="pvTitle" hidden>
+		<div class="modal-box">
+			<div class="modal-head"><h2 class="modal-title" id="pvTitle" data-pv-title>프레임 미리보기</h2><button type="button" class="modal-close" aria-label="닫기" data-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+			<div class="modal-chips" data-pv-chips></div>
+			<div class="modal-body checker"><div class="pv-stage" data-pv-stage></div></div>
+		</div>
+	</div>
+	<script src="../js/common.js"></script>
+	<script src="../js/frame_list.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+/* =========================================================
+   Google RTB · 상품 오토 등록 (g_auto_new.html) 전용
+   - 공통은 common.css
+   ========================================================= */
+.check-group { display: flex; align-items: center; gap: 18px; min-height: 44px; }
+.check { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--c-text); cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--c-primary-dark); }
+.code-pending { font-size: 12px; color: var(--c-text-4); }

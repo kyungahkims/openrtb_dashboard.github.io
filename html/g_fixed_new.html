@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Google RTB 상품 고정 · 새 프레임 등록 | 프레임 어드민</title>
+	<link rel="stylesheet" href="../css/common.css">
+	<link rel="stylesheet" href="../css/g_fixed_new.css">
+</head>
+<body>
+	<div class="layout">
+		<!-- ===== 왼쪽 메뉴 (공통) ===== -->
+		<nav class="sidebar" aria-label="어드민 메뉴">
+			<div class="sb-brand"><img src="../img/mobion_log.jpg" alt="MOBON" class="sb-logo"></div>
+			<div class="sb-group is-open" data-group="g">
+				<button type="button" class="sb-group-head" aria-expanded="true"><span class="sb-tile sb-tile--g"><img src="../img/google_56.png" alt=""></span>Google RTB 프레임 관리<span class="sb-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
+				<ul class="sb-sub">
+						<li><a href="g_all.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="5" r="1.5" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="5" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg><span>전체 보기</span><span class="sb-count">10</span></a></li>
+						<li><a href="g_fixed.html" class="is-active" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="8" width="15" height="12" rx="2"/><path d="M6 4.5h15M6 3.5v2M21 3.5v2"/><path d="M2.5 8v12M1.5 8h2M1.5 20h2"/></svg><span>상품 고정</span><span class="sb-count">3</span></a></li>
+						<li><a href="g_auto.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l11-11"/><path d="M13 7l4 4"/><path d="M18 3v3M16.5 4.5h3M7 4v2M6 5h2M19 14v2M18 15h2"/></svg><span>상품 오토</span><span class="sb-count">6</span></a></li>
+						<li><a href="g_nonprod.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg><span>비상품</span><span class="sb-count">1</span></a></li>
+				</ul>
+			</div>
+			<div class="sb-group is-open" data-group="k">
+				<button type="button" class="sb-group-head" aria-expanded="true"><span class="sb-tile sb-tile--k"><img src="../img/kakaotalk_56.png" alt=""></span>Kakao RTB 프레임 관리<span class="sb-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
+				<ul class="sb-sub">
+						<li><a href="k_all.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="5" r="1.5" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="5" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg><span>전체 보기</span><span class="sb-count">5</span></a></li>
+						<li><a href="k_fixed.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="8" width="15" height="12" rx="2"/><path d="M6 4.5h15M6 3.5v2M21 3.5v2"/><path d="M2.5 8v12M1.5 8h2M1.5 20h2"/></svg><span>상품 고정</span><span class="sb-count">4</span></a></li>
+						<li><a href="k_nonprod.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg><span>비상품</span><span class="sb-count">1</span></a></li>
+				</ul>
+			</div>
+		</nav>
+		<div class="content">
+			<!-- ===== 위 막대 (위치 · 담당자) ===== -->
+			<header class="topbar">
+				<nav class="crumb" aria-label="위치"><a href="g_fixed.html">Google RTB 프레임 관리 › 상품 고정</a><span aria-hidden="true">›</span><span>새 프레임 등록</span></nav>
+				<span class="topbar-user"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>개발지원본부 김경아</span>
+			</header>
+			<!-- ===== 본문 ===== -->
+			<main class="main">
+			<header class="page-head"><div class="page-head-text"><h1 class="page-title">새 프레임 등록</h1></div></header>
+			<form class="form-wrap" data-reg-form action="#" method="post" enctype="multipart/form-data">
+				<section class="box" aria-labelledby="b1">
+					<h2 class="box-title" id="b1">1. 기본 정보</h2>
+					<div class="field-row">
+						<label class="field field--grow"><span>프레임 이름 <span class="req" aria-hidden="true">*</span><span class="sr-only">(필수)</span></span>
+							<input type="text" class="input" name="frame_name" value="" required data-reg-name></label>
+					</div>
+					<label class="field"><span>메모 <span class="opt">(선택)</span></span>
+						<textarea class="textarea" name="frame_memo" rows="2"></textarea></label>
+				</section>
+				<section class="box" aria-labelledby="b2">
+					<div class="box-head"><h2 class="box-title" id="b2">2. 사이즈별 파일</h2><span class="box-count" data-file-count></span></div>
+						<div class="dropzone" data-dropzone>
+							<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3F7A0E" stroke-width="1.8" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+							<div class="dropzone-text"><strong>사이즈별 파일을 끌어 놓으세요</strong><span>파일 이름의 사이즈로 연결 (예: newTheme_300x250.html · newTheme_300X250.html · newTheme_300_250.html)</span></div>
+							<label class="btn btn-line" style="cursor:pointer"><input type="file" accept=".html,.htm,.zip" multiple hidden>파일 고르기</label>
+						</div>
+					<div class="bulk-bar" data-bulk-prod="all">
+						<strong>상품 수 한 번에 바꾸기</strong><span>전체 사이즈를</span>
+						<span class="prod"><select aria-label="전체 상품 수 방식"><option value="fixed" selected>고정</option><option value="range">범위</option><option value="min">이상</option></select><input type="number" min="1" class="prod-a" value="2" aria-label="전체 상품 수"><span class="prod-sep" aria-hidden="true">~</span><input type="number" min="1" class="prod-b" value="3" aria-label="전체 최대 상품 수"><span class="prod-unit">개</span></span>
+						<span>로</span>
+						<button type="button" class="btn btn-primary btn-sm" data-bulk-apply>전체에 적용</button>
+					</div>
+					<div class="add-size">
+						<label for="addSize">목록에 없는 사이즈</label>
+						<input type="text" id="addSize" placeholder="예: 300x300" data-add-size-input>
+						<button type="button" class="btn-add" data-add-size-btn>＋ 추가</button>
+						<span class="add-msg" role="status" data-add-size-msg></span>
+					</div>
+					<div class="form-tbl-wrap">
+						<table class="form-tbl">
+							<colgroup><col class="col-no"><col class="col-size"><col><col class="col-prod"><col class="col-check"><col class="col-icon"><col class="col-icon2"></colgroup>
+							<thead><tr><th scope="col" class="ta-c">번호</th><th scope="col">사이즈</th><th scope="col">파일</th><th scope="col">상품 수 (고정 · 범위 · 이상)</th><th scope="col">점검</th><th scope="col" class="ta-c">미리보기</th><th scope="col" class="ta-c">소스</th></tr></thead>
+							<tbody data-size-tbody>
+								<tr data-size="300x250" data-file-key="300x250" data-prod-row>
+									<td class="no ta-c"></td>
+									<td><span class="size-name">300x250</span></td>
+									<td><div class="file-cell"><div class="file-line"><label class="file-add"><input type="file" accept=".html,.htm,.zip">＋ 파일 등록<span class="sr-only"> (300x250)</span></label><span class="file-name" hidden></span><button type="button" class="icon-x" aria-label="300x250 파일 삭제" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><span class="file-meta"></span></div></td>
+									<td><span class="prod"><select aria-label="300x250 상품 수 방식"><option value="fixed" selected>고정</option><option value="range">범위</option><option value="min">이상</option></select><input type="number" min="1" class="prod-a" value="3" aria-label="300x250 상품 수"><span class="prod-sep" aria-hidden="true">~</span><input type="number" min="1" class="prod-b" value="4" aria-label="300x250 최대 상품 수"><span class="prod-unit">개</span></span></td>
+									<td><span class="check-text" data-check></span></td>
+									<td class="ta-c"><button type="button" class="icon-btn icon-btn--preview" data-preview="300x250" aria-label="300x250 미리보기" title="미리보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button></td>
+									<td class="ta-c"><button type="button" class="icon-btn" data-source="300x250" data-file="newTheme_300x250.html" aria-label="300x250 소스보기" title="소스보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></button></td>
+								</tr>
+								<tr data-size="336x280" data-file-key="336x280" data-prod-row>
+									<td class="no ta-c"></td>
+									<td><span class="size-name">336x280</span></td>
+									<td><div class="file-cell"><div class="file-line"><label class="file-add"><input type="file" accept=".html,.htm,.zip">＋ 파일 등록<span class="sr-only"> (336x280)</span></label><span class="file-name" hidden></span><button type="button" class="icon-x" aria-label="336x280 파일 삭제" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><span class="file-meta"></span></div></td>
+									<td><span class="prod"><select aria-label="336x280 상품 수 방식"><option value="fixed" selected>고정</option><option value="range">범위</option><option value="min">이상</option></select><input type="number" min="1" class="prod-a" value="3" aria-label="336x280 상품 수"><span class="prod-sep" aria-hidden="true">~</span><input type="number" min="1" class="prod-b" value="4" aria-label="336x280 최대 상품 수"><span class="prod-unit">개</span></span></td>
+									<td><span class="check-text" data-check></span></td>
+									<td class="ta-c"><button type="button" class="icon-btn icon-btn--preview" data-preview="336x280" aria-label="336x280 미리보기" title="미리보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button></td>
+									<td class="ta-c"><button type="button" class="icon-btn" data-source="336x280" data-file="newTheme_336x280.html" aria-label="336x280 소스보기" title="소스보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></button></td>
+								</tr>
+								<tr data-size="250x250" data-file-key="250x250" data-prod-row>
+									<td class="no ta-c"></td>
+									<td><span class="size-name">250x250</span></td>
+									<td><div class="file-cell"><div class="file-line"><label class="file-add"><input type="file" accept=".html,.htm,.zip">＋ 파일 등록<span class="sr-only"> (250x250)</span></label><span class="file-name" hidden></span><button type="button" class="icon-x" aria-label="250x250 파일 삭제" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><span class="file-meta"></span></div></td>
+									<td><span class="prod is-range"><select aria-label="250x250 상품 수 방식"><option value="fixed">고정</option><option value="range" selected>범위</option><option value="min">이상</option></select><input type="number" min="1" class="prod-a" value="1" aria-label="250x250 상품 수"><span class="prod-sep" aria-hidden="true">~</span><input type="number" min="1" class="prod-b" value="2" aria-label="250x250 최대 상품 수"><span class="prod-unit">개</span></span></td>
+									<td><span class="check-text" data-check></span></td>
+									<td class="ta-c"><button type="button" class="icon-btn icon-btn--preview" data-preview="250x250" aria-label="250x250 미리보기" title="미리보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button></td>
+									<td class="ta-c"><button type="button" class="icon-btn" data-source="250x250" data-file="newTheme_250x250.html" aria-label="250x250 소스보기" title="소스보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></button></td>
+								</tr>
+								<tr data-size="200x200" data-file-key="200x200" data-prod-row>
+									<td class="no ta-c"></td>
+									<td><span class="size-name">200x200</span></td>
+									<td><div class="file-cell"><div class="file-line"><label class="file-add"><input type="file" accept=".html,.htm,.zip">＋ 파일 등록<span class="sr-only"> (200x200)</span></label><span class="file-name" hidden></span><button type="button" class="icon-x" aria-label="200x200 파일 삭제" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><span class="file-meta"></span></div></td>
+									<td><span class="prod"><select aria-label="200x200 상품 수 방식"><option value="fixed" selected>고정</option><option value="range">범위</option><option value="min">이상</option></select><input type="number" min="1" class="prod-a" value="1" aria-label="200x200 상품 수"><span class="prod-sep" aria-hidden="true">~</span><input type="number" min="1" class="prod-b" value="2" aria-label="200x200 최대 상품 수"><span class="prod-unit">개</span></span></td>
+									<td><span class="check-text" data-check></span></td>
+									<td class="ta-c"><button type="button" class="icon-btn icon-btn--preview" data-preview="200x200" aria-label="200x200 미리보기" title="미리보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button></td>
+									<td class="ta-c"><button type="button" class="icon-btn" data-source="200x200" data-file="newTheme_200x200.html" aria-label="200x200 소스보기" title="소스보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></button></td>
+								</tr>
+								<tr data-size="160x600" data-file-key="160x600" data-prod-row>
+									<td class="no ta-c"></td>
+									<td><span class="size-name">160x600</span></td>
+									<td><div class="file-cell"><div class="file-line"><label class="file-add"><input type="file" accept=".html,.htm,.zip">＋ 파일 등록<span class="sr-only"> (160x600)</span></label><span class="file-name" hidden></span><button type="button" class="icon-x" aria-label="160x600 파일 삭제" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><span class="file-meta"></span></div></td>
+									<td><span class="prod"><select aria-label="160x600 상품 수 방식"><option value="fixed">고정</option><option value="range">범위</option><option value="min" selected>이상</option></select><input type="number" min="1" class="prod-a" value="1" aria-label="160x600 상품 수"><span class="prod-sep" aria-hidden="true">~</span><input type="number" min="1" class="prod-b" value="2" aria-label="160x600 최대 상품 수"><span class="prod-unit">개 이상</span></span></td>
+									<td><span class="check-text" data-check></span></td>
+									<td class="ta-c"><button type="button" class="icon-btn icon-btn--preview" data-preview="160x600" aria-label="160x600 미리보기" title="미리보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button></td>
+									<td class="ta-c"><button type="button" class="icon-btn" data-source="160x600" data-file="newTheme_160x600.html" aria-label="160x600 소스보기" title="소스보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></button></td>
+								</tr>
+								<tr data-size="120x600" data-file-key="120x600" data-prod-row>
+									<td class="no ta-c"></td>
+									<td><span class="size-name">120x600</span></td>
+									<td><div class="file-cell"><div class="file-line"><label class="file-add"><input type="file" accept=".html,.htm,.zip">＋ 파일 등록<span class="sr-only"> (120x600)</span></label><span class="file-name" hidden></span><button type="button" class="icon-x" aria-label="120x600 파일 삭제" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><span class="file-meta"></span></div></td>
+									<td><span class="prod is-range"><select aria-label="120x600 상품 수 방식"><option value="fixed">고정</option><option value="range" selected>범위</option><option value="min">이상</option></select><input type="number" min="1" class="prod-a" value="1" aria-label="120x600 상품 수"><span class="prod-sep" aria-hidden="true">~</span><input type="number" min="1" class="prod-b" value="3" aria-label="120x600 최대 상품 수"><span class="prod-unit">개</span></span></td>
+									<td><span class="check-text" data-check></span></td>
+									<td class="ta-c"><button type="button" class="icon-btn icon-btn--preview" data-preview="120x600" aria-label="120x600 미리보기" title="미리보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button></td>
+									<td class="ta-c"><button type="button" class="icon-btn" data-source="120x600" data-file="newTheme_120x600.html" aria-label="120x600 소스보기" title="소스보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></button></td>
+								</tr>
+								<tr data-size="300x600" data-file-key="300x600" data-prod-row>
+									<td class="no ta-c"></td>
+									<td><span class="size-name">300x600</span></td>
+									<td><div class="file-cell"><div class="file-line"><label class="file-add"><input type="file" accept=".html,.htm,.zip">＋ 파일 등록<span class="sr-only"> (300x600)</span></label><span class="file-name" hidden></span><button type="button" class="icon-x" aria-label="300x600 파일 삭제" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><span class="file-meta"></span></div></td>
+									<td><span class="prod is-range"><select aria-label="300x600 상품 수 방식"><option value="fixed">고정</option><option value="range" selected>범위</option><option value="min">이상</option></select><input type="number" min="1" class="prod-a" value="2" aria-label="300x600 상품 수"><span class="prod-sep" aria-hidden="true">~</span><input type="number" min="1" class="prod-b" value="4" aria-label="300x600 최대 상품 수"><span class="prod-unit">개</span></span></td>
+									<td><span class="check-text" data-check></span></td>
+									<td class="ta-c"><button type="button" class="icon-btn icon-btn--preview" data-preview="300x600" aria-label="300x600 미리보기" title="미리보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button></td>
+									<td class="ta-c"><button type="button" class="icon-btn" data-source="300x600" data-file="newTheme_300x600.html" aria-label="300x600 소스보기" title="소스보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></button></td>
+								</tr>
+								<tr data-size="728x90" data-file-key="728x90" data-prod-row>
+									<td class="no ta-c"></td>
+									<td><span class="size-name">728x90</span></td>
+									<td><div class="file-cell"><div class="file-line"><label class="file-add"><input type="file" accept=".html,.htm,.zip">＋ 파일 등록<span class="sr-only"> (728x90)</span></label><span class="file-name" hidden></span><button type="button" class="icon-x" aria-label="728x90 파일 삭제" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><span class="file-meta"></span></div></td>
+									<td><span class="prod is-range"><select aria-label="728x90 상품 수 방식"><option value="fixed">고정</option><option value="range" selected>범위</option><option value="min">이상</option></select><input type="number" min="1" class="prod-a" value="1" aria-label="728x90 상품 수"><span class="prod-sep" aria-hidden="true">~</span><input type="number" min="1" class="prod-b" value="4" aria-label="728x90 최대 상품 수"><span class="prod-unit">개</span></span></td>
+									<td><span class="check-text" data-check></span></td>
+									<td class="ta-c"><button type="button" class="icon-btn icon-btn--preview" data-preview="728x90" aria-label="728x90 미리보기" title="미리보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button></td>
+									<td class="ta-c"><button type="button" class="icon-btn" data-source="728x90" data-file="newTheme_728x90.html" aria-label="728x90 소스보기" title="소스보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></button></td>
+								</tr>
+								<tr data-size="970x250" data-file-key="970x250" data-prod-row>
+									<td class="no ta-c"></td>
+									<td><span class="size-name">970x250</span></td>
+									<td><div class="file-cell"><div class="file-line"><label class="file-add"><input type="file" accept=".html,.htm,.zip">＋ 파일 등록<span class="sr-only"> (970x250)</span></label><span class="file-name" hidden></span><button type="button" class="icon-x" aria-label="970x250 파일 삭제" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><span class="file-meta"></span></div></td>
+									<td><span class="prod"><select aria-label="970x250 상품 수 방식"><option value="fixed">고정</option><option value="range">범위</option><option value="min" selected>이상</option></select><input type="number" min="1" class="prod-a" value="2" aria-label="970x250 상품 수"><span class="prod-sep" aria-hidden="true">~</span><input type="number" min="1" class="prod-b" value="3" aria-label="970x250 최대 상품 수"><span class="prod-unit">개 이상</span></span></td>
+									<td><span class="check-text" data-check></span></td>
+									<td class="ta-c"><button type="button" class="icon-btn icon-btn--preview" data-preview="970x250" aria-label="970x250 미리보기" title="미리보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button></td>
+									<td class="ta-c"><button type="button" class="icon-btn" data-source="970x250" data-file="newTheme_970x250.html" aria-label="970x250 소스보기" title="소스보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></button></td>
+								</tr>
+								<tr data-size="468x60" data-file-key="468x60" data-prod-row>
+									<td class="no ta-c"></td>
+									<td><span class="size-name">468x60</span></td>
+									<td><div class="file-cell"><div class="file-line"><label class="file-add"><input type="file" accept=".html,.htm,.zip">＋ 파일 등록<span class="sr-only"> (468x60)</span></label><span class="file-name" hidden></span><button type="button" class="icon-x" aria-label="468x60 파일 삭제" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><span class="file-meta"></span></div></td>
+									<td><span class="prod"><select aria-label="468x60 상품 수 방식"><option value="fixed" selected>고정</option><option value="range">범위</option><option value="min">이상</option></select><input type="number" min="1" class="prod-a" value="2" aria-label="468x60 상품 수"><span class="prod-sep" aria-hidden="true">~</span><input type="number" min="1" class="prod-b" value="3" aria-label="468x60 최대 상품 수"><span class="prod-unit">개</span></span></td>
+									<td><span class="check-text" data-check></span></td>
+									<td class="ta-c"><button type="button" class="icon-btn icon-btn--preview" data-preview="468x60" aria-label="468x60 미리보기" title="미리보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button></td>
+									<td class="ta-c"><button type="button" class="icon-btn" data-source="468x60" data-file="newTheme_468x60.html" aria-label="468x60 소스보기" title="소스보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></button></td>
+								</tr>
+								<tr data-size="234x60" data-file-key="234x60" data-prod-row>
+									<td class="no ta-c"></td>
+									<td><span class="size-name">234x60</span></td>
+									<td><div class="file-cell"><div class="file-line"><label class="file-add"><input type="file" accept=".html,.htm,.zip">＋ 파일 등록<span class="sr-only"> (234x60)</span></label><span class="file-name" hidden></span><button type="button" class="icon-x" aria-label="234x60 파일 삭제" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><span class="file-meta"></span></div></td>
+									<td><span class="prod"><select aria-label="234x60 상품 수 방식"><option value="fixed" selected>고정</option><option value="range">범위</option><option value="min">이상</option></select><input type="number" min="1" class="prod-a" value="1" aria-label="234x60 상품 수"><span class="prod-sep" aria-hidden="true">~</span><input type="number" min="1" class="prod-b" value="2" aria-label="234x60 최대 상품 수"><span class="prod-unit">개</span></span></td>
+									<td><span class="check-text" data-check></span></td>
+									<td class="ta-c"><button type="button" class="icon-btn icon-btn--preview" data-preview="234x60" aria-label="234x60 미리보기" title="미리보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button></td>
+									<td class="ta-c"><button type="button" class="icon-btn" data-source="234x60" data-file="newTheme_234x60.html" aria-label="234x60 소스보기" title="소스보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></button></td>
+								</tr>
+								<tr data-size="320x50" data-file-key="320x50" data-prod-row>
+									<td class="no ta-c"></td>
+									<td><span class="size-name">320x50</span></td>
+									<td><div class="file-cell"><div class="file-line"><label class="file-add"><input type="file" accept=".html,.htm,.zip">＋ 파일 등록<span class="sr-only"> (320x50)</span></label><span class="file-name" hidden></span><button type="button" class="icon-x" aria-label="320x50 파일 삭제" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><span class="file-meta"></span></div></td>
+									<td><span class="prod"><select aria-label="320x50 상품 수 방식"><option value="fixed" selected>고정</option><option value="range">범위</option><option value="min">이상</option></select><input type="number" min="1" class="prod-a" value="1" aria-label="320x50 상품 수"><span class="prod-sep" aria-hidden="true">~</span><input type="number" min="1" class="prod-b" value="2" aria-label="320x50 최대 상품 수"><span class="prod-unit">개</span></span></td>
+									<td><span class="check-text" data-check></span></td>
+									<td class="ta-c"><button type="button" class="icon-btn icon-btn--preview" data-preview="320x50" aria-label="320x50 미리보기" title="미리보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button></td>
+									<td class="ta-c"><button type="button" class="icon-btn" data-source="320x50" data-file="newTheme_320x50.html" aria-label="320x50 소스보기" title="소스보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></button></td>
+								</tr>
+								<tr data-size="320x100" data-file-key="320x100" data-prod-row>
+									<td class="no ta-c"></td>
+									<td><span class="size-name">320x100</span></td>
+									<td><div class="file-cell"><div class="file-line"><label class="file-add"><input type="file" accept=".html,.htm,.zip">＋ 파일 등록<span class="sr-only"> (320x100)</span></label><span class="file-name" hidden></span><button type="button" class="icon-x" aria-label="320x100 파일 삭제" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><span class="file-meta"></span></div></td>
+									<td><span class="prod is-range"><select aria-label="320x100 상품 수 방식"><option value="fixed">고정</option><option value="range" selected>범위</option><option value="min">이상</option></select><input type="number" min="1" class="prod-a" value="1" aria-label="320x100 상품 수"><span class="prod-sep" aria-hidden="true">~</span><input type="number" min="1" class="prod-b" value="2" aria-label="320x100 최대 상품 수"><span class="prod-unit">개</span></span></td>
+									<td><span class="check-text" data-check></span></td>
+									<td class="ta-c"><button type="button" class="icon-btn icon-btn--preview" data-preview="320x100" aria-label="320x100 미리보기" title="미리보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button></td>
+									<td class="ta-c"><button type="button" class="icon-btn" data-source="320x100" data-file="newTheme_320x100.html" aria-label="320x100 소스보기" title="소스보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></button></td>
+								</tr>
+								<tr data-size="300x100" data-file-key="300x100" data-prod-row>
+									<td class="no ta-c"></td>
+									<td><span class="size-name">300x100</span></td>
+									<td><div class="file-cell"><div class="file-line"><label class="file-add"><input type="file" accept=".html,.htm,.zip">＋ 파일 등록<span class="sr-only"> (300x100)</span></label><span class="file-name" hidden></span><button type="button" class="icon-x" aria-label="300x100 파일 삭제" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><span class="file-meta"></span></div></td>
+									<td><span class="prod"><select aria-label="300x100 상품 수 방식"><option value="fixed" selected>고정</option><option value="range">범위</option><option value="min">이상</option></select><input type="number" min="1" class="prod-a" value="2" aria-label="300x100 상품 수"><span class="prod-sep" aria-hidden="true">~</span><input type="number" min="1" class="prod-b" value="3" aria-label="300x100 최대 상품 수"><span class="prod-unit">개</span></span></td>
+									<td><span class="check-text" data-check></span></td>
+									<td class="ta-c"><button type="button" class="icon-btn icon-btn--preview" data-preview="300x100" aria-label="300x100 미리보기" title="미리보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button></td>
+									<td class="ta-c"><button type="button" class="icon-btn" data-source="300x100" data-file="newTheme_300x100.html" aria-label="300x100 소스보기" title="소스보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></button></td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</section>
+				<div class="form-foot">
+					<span class="form-foot-note" data-reg-note></span>
+					<a href="g_fixed.html" class="btn btn-ghost">취소</a>
+					<button type="submit" class="btn btn-primary" data-reg-submit disabled>등록하기</button>
+				</div>
+			</form>
+			</main>
+		</div>
+	</div>
+	<!-- 목록에 없는 사이즈를 추가할 때 쓰는 줄 (JS 가 복제) -->
+	<template id="sizeRowTpl">
+		<tr data-prod-row>
+			<td class="no ta-c"></td>
+			<td><span class="cell-size"><span class="size-name" data-fill-size></span><span class="tag tag--added">추가</span></span></td>
+			<td><div class="file-cell"><div class="file-line"><label class="file-add"><input type="file" accept=".html,.htm,.zip">＋ 파일 등록<span class="sr-only"> (추가 사이즈)</span></label><span class="file-name" hidden></span><button type="button" class="icon-x" aria-label="추가 사이즈 파일 삭제" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><span class="file-meta"></span></div></td>
+			<td><span class="prod"><select aria-label="추가 사이즈 상품 수 방식"><option value="fixed" selected>고정</option><option value="range">범위</option><option value="min">이상</option></select><input type="number" min="1" class="prod-a" value="2" aria-label="추가 사이즈 상품 수"><span class="prod-sep" aria-hidden="true">~</span><input type="number" min="1" class="prod-b" value="3" aria-label="추가 사이즈 최대 상품 수"><span class="prod-unit">개</span></span></td>
+			<td><span class="check-text" data-check></span></td>
+			<td class="ta-c"><button type="button" class="icon-btn icon-btn--preview" data-preview="" aria-label="추가 사이즈 미리보기" title="미리보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button></td>
+			<td class="ta-c"><button type="button" class="icon-btn" data-source="" data-file="" aria-label="추가 사이즈 소스보기" title="소스보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></button></td>
+		</tr>
+	</template>
+	<!-- ===== 프레임 미리보기 모달 (실제 크기, 체크 바탕) ===== -->
+	<div class="modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="pvTitle" hidden>
+		<div class="modal-box">
+			<div class="modal-head"><h2 class="modal-title" id="pvTitle" data-pv-title>프레임 미리보기</h2><button type="button" class="modal-close" aria-label="닫기" data-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+			<div class="modal-chips" data-pv-chips></div>
+			<div class="modal-body checker"><div class="pv-stage" data-pv-stage></div></div>
+		</div>
+	</div>
+	<!-- ===== 프레임 소스보기 모달 (클릭한 사이즈만 · 소스 / 라이브 탭) ===== -->
+	<div class="modal" id="sourceModal" role="dialog" aria-modal="true" aria-labelledby="srcTitle" hidden>
+		<div class="modal-box" data-tab-scope>
+			<div class="modal-head"><h2 class="modal-title" id="srcTitle" data-src-title>프레임 소스보기</h2><span class="mono" style="font-size:12px;color:#5B6470" data-src-file></span><button type="button" class="modal-close" aria-label="닫기" data-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+			<div class="src-tabs" role="tablist" data-tabs>
+				<button type="button" role="tab" aria-selected="true" data-tab="src">소스</button>
+				<button type="button" role="tab" aria-selected="false" data-tab="live">라이브</button>
+			</div>
+			<div class="modal-body">
+				<div data-tab-panel="src" style="height:100%"><label class="sr-only" for="srcCode">프레임 소스</label><textarea class="src-code" id="srcCode" spellcheck="false">&lt;div class=&quot;frame&quot; data-size=&quot;300x250&quot;&gt;
+  &lt;div class=&quot;img&quot;&gt;
+    &lt;img src=&quot;{{product[0].image}}&quot; alt=&quot;&quot;&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;info&quot;&gt;
+    &lt;span class=&quot;label&quot;&gt;EDITOR&#x27;S PICK&lt;/span&gt;
+    &lt;p class=&quot;name&quot;&gt;{{product[0].name}}&lt;/p&gt;
+    &lt;p class=&quot;price&quot;&gt;{{product[0].price}}&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</textarea></div>
+				<div class="checker" data-tab-panel="live" data-src-live style="height:100%" hidden></div>
+			</div>
+			<div class="modal-foot">
+				<span class="note"></span>
+				<button type="button" class="btn btn-gray" data-src-download>파일로 받기</button>
+				<button type="button" class="btn btn-primary" data-src-apply>적용하고 닫기</button>
+			</div>
+		</div>
+	</div>
+	<script src="../js/common.js"></script>
+	<script src="../js/frame_new.js"></script>
+</body>
+</html>

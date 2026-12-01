@@ -1,0 +1,43 @@
+/* =========================================================
+   Google RTB · 상품 오토 목록 (g_auto.html) 전용
+   - 공통은 common.css
+   ========================================================= */
+
+/* ---------- 상태 카드 ---------- */
+
+/* ---------- 검색 ---------- */
+.other-hint {
+  flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding: 10px 12px; border-radius: 8px; background: #FFF8E6; border: 1px solid #F3DDA8; font-size: 13px; color: #6B4A00;
+}
+
+/* ---------- 목록 표 ---------- */
+.panel { border: 1px solid var(--c-line); border-radius: var(--radius); background: #FFFFFF; overflow-x: auto; }
+.panel-head {
+  display: flex; align-items: baseline; gap: 8px; padding: 14px 20px; border-bottom: 1px solid var(--c-line);
+}
+.panel-title { font-size: 16px; font-weight: 700; }
+.panel-sub { font-size: 13px; color: var(--c-text-3); }
+.panel + .panel { margin-top: 0; }
+.list-tbl { width: 100%; min-width: 1040px; table-layout: fixed; }
+.list-tbl th {
+  padding: 10px 12px; background: #FAFBFC; border-bottom: 1px solid var(--c-line);
+  font-size: 12px; font-weight: 500; color: var(--c-text-3); text-align: left;
+}
+.list-tbl th:first-child, .list-tbl td:first-child { padding-left: 20px; }
+.list-tbl th:last-child, .list-tbl td:last-child { padding-right: 20px; }
+.list-tbl td { padding: 8px 12px; border-bottom: 1px solid var(--c-line-2); vertical-align: middle; }
+.list-tbl .col-file { width: 26%; }
+.list-tbl .col-code { width: 170px; }
+.list-tbl .col-manage { width: 160px; }
+.list-tbl .col-use { width: 72px; }
+.frame-cell { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.frame-name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.frame-meta { display: flex; flex-direction: column; font-size: 13px; color: var(--c-text-2); }
+.frame-meta small { font-size: 12px; color: var(--c-text-3); }
+.manage { display: flex; gap: 2px; }
+.empty-row td { padding: 32px 20px; text-align: center; color: var(--c-text-3); }
+
+/* 관리 열 가운데 정렬 */
+.list-tbl th:nth-child(4), .list-tbl td:nth-child(4) { text-align: center; }
+.list-tbl .manage { justify-content: center; }

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>페이지 제목 영역 시안</title>
+	<link rel="stylesheet" href="../css/common.css">
+	<style>
+		body { background: var(--c-bg); }
+		.wrap { max-width: 1180px; margin: 0 auto; padding: 32px 26px 80px; display: flex; flex-direction: column; gap: 30px; }
+		.opt { display: flex; flex-direction: column; gap: 10px; }
+		.opt-name { font-size: 15px; font-weight: 700; }
+		.opt-name span { margin-left: 6px; font-size: 13px; font-weight: 400; color: var(--c-text-3); }
+		.stage { padding: 26px; border: 1px dashed #D3D9E1; border-radius: 16px; background: var(--c-bg); display: flex; flex-direction: column; gap: 18px; }
+		.ghost { height: 70px; border-radius: 16px; background: repeating-linear-gradient(90deg, #FFFFFF 0 32%, transparent 32% 34%); opacity: .8; }
+		.btn-new { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 10px; background: var(--c-navy); color: #FFFFFF; font-weight: 700; white-space: nowrap; }
+		.gicon { width: 100%; height: 100%; object-fit: cover; display: block; }
+		.stage h1 { color: var(--c-text); }
+		.h2 h1 { color: #FFFFFF; }
+
+		/* H-1 매체 아이콘 + 제목 */
+		.h1 { display: flex; align-items: center; gap: 16px; }
+		.h1 .tile { width: 56px; height: 56px; flex: none; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 12px rgba(20,32,58,.14); }
+		.h1 .t { display: flex; flex-direction: column; gap: 2px; }
+		.h1 .cate { font-size: 13px; color: var(--c-text-3); }
+		.h1 h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+		.h1 .btn-new { margin-left: auto; }
+
+		/* H-2 그림 배너 */
+		.h2 { position: relative; overflow: hidden; display: flex; align-items: center; gap: 18px; min-height: 132px; padding: 24px 28px; border-radius: 18px; color: #FFFFFF; background: linear-gradient(120deg, #14203A 0%, #1E3358 55%, #2B4A3A 100%); }
+		.h2 .tile { width: 52px; height: 52px; flex: none; border-radius: 15px; overflow: hidden; background: #FFFFFF; box-shadow: 0 0 0 4px rgba(255,255,255,.12); }
+		.h2 .cate { font-size: 13px; color: rgba(255,255,255,.7); }
+		.h2 h1 { font-size: 28px; font-weight: 700; }
+		.h2 .ill { position: absolute; right: 170px; bottom: -8px; width: 230px; height: 130px; opacity: .9; }
+		.h2 .btn-new { position: relative; margin-left: auto; background: var(--c-primary); color: var(--c-navy); }
+		.h2 .dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.08) 1.2px, transparent 1.2px); background-size: 16px 16px; }
+
+		/* H-3 연두 형광펜 제목 + 알약 */
+		.h3 { display: flex; align-items: flex-end; gap: 16px; }
+		.h3 .t { display: flex; flex-direction: column; gap: 10px; }
+		.h3 .pill { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 999px; background: #FFFFFF; border: 1px solid var(--c-line); font-size: 13px; font-weight: 600; color: var(--c-text-2); }
+		.h3 .pill i { width: 24px; height: 24px; border-radius: 50%; overflow: hidden; }
+		.h3 h1 { font-size: 30px; font-weight: 800; letter-spacing: -.02em; background: linear-gradient(transparent 62%, #D6EDB8 62%); align-self: flex-start; padding: 0 4px; }
+		.h3 .btn-new { margin-left: auto; }
+
+		/* H-4 제목 + 밑줄 탭 */
+		.h4 { display: flex; flex-direction: column; gap: 14px; }
+		.h4 .row { display: flex; align-items: center; gap: 14px; }
+		.h4 .tile { width: 40px; height: 40px; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 6px rgba(20,32,58,.14); }
+		.h4 h1 { font-size: 24px; font-weight: 700; }
+		.h4 .btn-new { margin-left: auto; }
+		.h4 .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--c-line); }
+		.h4 .tabs a { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 14px; margin-bottom: -1px; border-bottom: 3px solid transparent; color: var(--c-text-3); font-size: 14px; }
+		.h4 .tabs a b { min-width: 24px; padding: 1px 8px; border-radius: 999px; background: #E8EBEF; font-size: 12px; color: var(--c-text-2); text-align: center; }
+		.h4 .tabs a.on { color: var(--c-text); font-weight: 700; border-bottom-color: var(--c-primary); }
+		.h4 .tabs a.on b { background: var(--c-primary); color: var(--c-navy); }
+
+		/* H-5 흰 카드 머리 + 숫자 요약 */
+		.h5 { display: flex; align-items: center; gap: 16px; padding: 20px 24px; border-radius: 18px; background: #FFFFFF; border: 1px solid var(--c-line); box-shadow: 0 2px 8px rgba(20,32,58,.04); }
+		.h5 .tile { width: 52px; height: 52px; flex: none; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 12px rgba(20,32,58,.14); }
+		.h5 .t { display: flex; flex-direction: column; gap: 4px; }
+		.h5 .cate { font-size: 13px; color: var(--c-text-3); }
+		.h5 h1 { font-size: 24px; font-weight: 700; }
+		.h5 .meta { display: flex; gap: 8px; margin-left: auto; }
+		.h5 .meta span { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--c-bg); font-size: 13px; color: var(--c-text-2); }
+		.h5 .meta i { width: 8px; height: 8px; border-radius: 50%; background: var(--c-primary); }
+		.h5 .meta i.off { background: #C6CCD5; }
+		.h5 .btn-new { margin-left: 8px; }
+
+		/* H-6 큰 글자 + 연한 배경 그림 */
+		.h6 { position: relative; overflow: hidden; display: flex; align-items: center; gap: 16px; min-height: 120px; padding: 22px 26px; border-radius: 18px; background: linear-gradient(90deg, #FFFFFF 40%, #F1F8E8 100%); border: 1px solid #E3ECD7; }
+		.h6 .t { position: relative; display: flex; flex-direction: column; gap: 4px; }
+		.h6 .cate { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--c-text-3); }
+		.h6 .cate i { width: 20px; height: 20px; border-radius: 6px; overflow: hidden; }
+		.h6 h1 { font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
+		.h6 .big { position: absolute; right: 190px; top: 50%; transform: translateY(-50%); width: 260px; height: 120px; }
+		.h6 .btn-new { position: relative; margin-left: auto; }
+	</style>
+</head>
+<body>
+	<main class="wrap">
+		<h1 class="page-title">페이지 제목 영역 시안</h1>
+
+		<section class="opt">
+			<p class="opt-name">H-1. 매체 아이콘 + 제목 <span>제목 왼쪽에 구글 · 카카오 아이콘</span></p>
+			<div class="stage">
+				<div class="h1"><span class="tile"><img class="gicon" src="../img/google_56.png" alt=""></span><div class="t"><span class="cate">Google RTB 프레임 관리</span><h1>전체 보기</h1></div><a class="btn-new" href="#">＋ 프레임 등록</a></div>
+				<div class="ghost"></div>
+			</div>
+		</section>
+
+		<section class="opt">
+			<p class="opt-name">H-2. 그림 배너 <span>남색 배너에 배너 프레임 그림, 버튼은 연두</span></p>
+			<div class="stage">
+				<div class="h2"><i class="dots"></i>
+					<span class="tile" style="position:relative"><img class="gicon" src="../img/google_56.png" alt=""></span>
+					<div class="t" style="position:relative"><span class="cate">Google RTB 프레임 관리</span><h1>전체 보기</h1></div>
+					<svg class="ill" viewBox="0 0 230 130" aria-hidden="true">
+						<rect x="110" y="14" width="110" height="76" rx="10" fill="rgba(255,255,255,.10)"/>
+						<rect x="86" y="30" width="110" height="76" rx="10" fill="rgba(255,255,255,.16)"/>
+						<rect x="60" y="46" width="112" height="80" rx="10" fill="#FFFFFF"/>
+						<rect x="70" y="56" width="40" height="40" rx="6" fill="#F3EDE2"/><rect x="70" y="86" width="40" height="10" rx="2" fill="#1B1F24"/>
+						<rect x="118" y="60" width="44" height="6" rx="3" fill="#CBD5E6"/><rect x="118" y="72" width="30" height="6" rx="3" fill="#E3E8F1"/>
+						<rect x="118" y="100" width="40" height="14" rx="7" fill="#79BD2F"/>
+						<circle cx="36" cy="40" r="4" fill="#A6D96A"/><circle cx="20" cy="78" r="2.5" fill="rgba(255,255,255,.4)"/>
+					</svg>
+					<a class="btn-new" href="#">＋ 프레임 등록</a>
+				</div>
+				<div class="ghost"></div>
+			</div>
+		</section>
+
+		<section class="opt">
+			<p class="opt-name">H-3. 형광펜 제목 + 매체 알약 <span>위에 매체 알약, 제목 아래에 연두 형광펜</span></p>
+			<div class="stage">
+				<div class="h3"><div class="t"><span class="pill"><i><img class="gicon" src="../img/google_56.png" alt=""></i>Google RTB 프레임 관리</span><h1>전체 보기</h1></div><a class="btn-new" href="#">＋ 프레임 등록</a></div>
+				<div class="ghost"></div>
+			</div>
+		</section>
+
+		<section class="opt">
+			<p class="opt-name">H-4. 제목 + 밑줄 탭 <span>제목 아래에서 전체 보기 · 상품 고정 · 상품 오토 · 비상품 바로 이동</span></p>
+			<div class="stage">
+				<div class="h4">
+					<div class="row"><span class="tile"><img class="gicon" src="../img/google_56.png" alt=""></span><h1>Google RTB 프레임 관리</h1><a class="btn-new" href="#">＋ 프레임 등록</a></div>
+					<nav class="tabs"><a class="on" href="#">전체 보기 <b>10</b></a><a href="#">상품 고정 <b>3</b></a><a href="#">상품 오토 <b>6</b></a><a href="#">비상품 <b>1</b></a></nav>
+				</div>
+				<div class="ghost"></div>
+			</div>
+		</section>
+
+		<section class="opt">
+			<p class="opt-name">H-5. 흰 카드 머리 + 숫자 요약 <span>카드 안에 아이콘 · 제목 · 사용 현황 알약</span></p>
+			<div class="stage">
+				<div class="h5"><span class="tile"><img class="gicon" src="../img/google_56.png" alt=""></span><div class="t"><span class="cate">Google RTB 프레임 관리</span><h1>전체 보기</h1></div>
+					<div class="meta"><span><i></i>사용 중 9</span><span><i class="off"></i>중지 1</span></div><a class="btn-new" href="#">＋ 프레임 등록</a></div>
+				<div class="ghost"></div>
+			</div>
+		</section>
+
+		<section class="opt">
+			<p class="opt-name">H-6. 큰 제목 + 연두 바탕 그림 <span>오른쪽으로 연두가 번지고 큰 배너 그림이 옅게</span></p>
+			<div class="stage">
+				<div class="h6"><div class="t"><span class="cate"><i><img class="gicon" src="../img/google_56.png" alt=""></i>Google RTB 프레임 관리</span><h1>전체 보기</h1></div>
+					<svg class="big" viewBox="0 0 260 120" aria-hidden="true" opacity=".55">
+						<rect x="120" y="8" width="120" height="80" rx="12" fill="#DDEDC8"/>
+						<rect x="80" y="24" width="124" height="86" rx="12" fill="#FFFFFF" stroke="#CFE6B0"/>
+						<rect x="92" y="36" width="44" height="44" rx="7" fill="#F3EDE2"/><rect x="92" y="70" width="44" height="10" rx="2" fill="#1B1F24"/>
+						<rect x="146" y="40" width="46" height="7" rx="3.5" fill="#CFE6B0"/><rect x="146" y="54" width="32" height="7" rx="3.5" fill="#E2F0D0"/>
+						<rect x="146" y="84" width="44" height="14" rx="7" fill="#79BD2F"/>
+						<circle cx="50" cy="30" r="5" fill="#BFE08F"/><circle cx="30" cy="80" r="3" fill="#CFE6B0"/>
+					</svg>
+					<a class="btn-new" href="#">＋ 프레임 등록</a></div>
+				<div class="ghost"></div>
+			</div>
+		</section>
+	</main>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>⑩ 매체 버튼 + 하위 메뉴 | 대시보드 틀 시안</title>
+	<style>
+
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+* { margin: 0; padding: 0; box-sizing: border-box; }
+ul { list-style: none; } a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; border: 0; background: none; }
+button { cursor: pointer; } table { border-collapse: collapse; }
+body { font-family: 'Pretendard', system-ui, sans-serif; font-size: 14px; line-height: 1.5; color: #1C2430; background: var(--bg); letter-spacing: -.01em; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.mono { font-variant-numeric: tabular-nums; }
+.small { font-size: 12px; } .muted { color: #6A7482; font-size: 12px; }
+:focus-visible { outline: 2px solid #4E8A12; outline-offset: 2px; }
+.app { display: flex; min-height: 100vh; }
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.top { display: flex; align-items: center; gap: 10px; height: 60px; padding: 0 26px; background: #FFFFFF; border-bottom: 1px solid #E6E9EE; font-size: 13px; color: #6A7482; }
+.top b { color: #1C2430; font-weight: 600; }
+.top .me { margin-left: auto; display: flex; align-items: center; gap: 8px; color: #3A4452; }
+.body { padding: 26px 26px 48px; display: flex; flex-direction: column; gap: 18px; }
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.page-cate { font-size: 13px; color: #6A7482; }
+.page-title { font-size: 26px; font-weight: 700; }
+.btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 10px; font-weight: 700; white-space: nowrap; }
+.btn-primary { background: var(--btn); color: var(--btn-text); }
+.btn-line { border: 1px solid #D3D9E1; background: #FFFFFF; font-weight: 500; }
+.btn-sm { min-height: 34px; padding: 0 12px; font-size: 12px; border-radius: 8px; }
+.btn-xs { min-height: 30px; padding: 0 10px; font-size: 12px; border-radius: 8px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.stat { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 14px 18px; border: 1px solid #E6E9EE; border-radius: 14px; background: #FFFFFF; text-align: left; }
+.stat span { font-size: 13px; color: #6A7482; } .stat b { font-size: 24px; }
+.stat.is-active { border-color: #79BD2F; box-shadow: inset 0 0 0 1px #79BD2F; }
+.c-live { color: #4E8A12; }
+.search { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; border: 1px solid #E6E9EE; border-radius: 14px; background: #FFFFFF; color: #6A7482; }
+.search input { flex: 1; color: #1C2430; outline: none; }
+.panel { border: 1px solid #E6E9EE; border-radius: 14px; background: #FFFFFF; overflow: hidden; }
+.tbl { width: 100%; table-layout: fixed; }
+.tbl th { padding: 10px 12px; background: #FAFBFC; border-bottom: 1px solid #E6E9EE; font-size: 12px; font-weight: 500; color: #6A7482; text-align: left; }
+.tbl td { padding: 8px 12px; border-bottom: 1px solid #F0F2F5; vertical-align: middle; }
+.tbl th:first-child, .tbl td:first-child { padding-left: 20px; }
+.size-row td { background: #FAFBF8; font-size: 13px; }
+.size-label { display: flex; align-items: center; gap: 8px; padding-left: 82px; }
+.frame { display: flex; align-items: center; gap: 10px; }
+.expand { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #D3D9E1; border-radius: 8px; background: #FFFFFF; color: #3A4452; }
+.expand[aria-expanded="true"] svg { transform: rotate(90deg); }
+.thumb { width: 40px; height: 40px; border-radius: 8px; border: 1px solid #E6E9EE; }
+.thumb--mag { background: linear-gradient(#F3EDE2 60%, #1B1F24 60%); } .thumb--no { background: linear-gradient(#F3EDE2 60%, #8A929E 60%); } .thumb--bb { background: #111111; }
+.manage { display: flex; gap: 4px; }
+.switch { position: relative; display: inline-block; width: 44px; height: 26px; }
+.switch input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.switch span { position: absolute; inset: 0; border-radius: 999px; background: #C6CCD5; }
+.switch span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF; transition: left .15s; box-shadow: 0 1px 2px rgba(0,0,0,.15); }
+.switch input:checked + span { background: #79BD2F; } .switch input:checked + span::after { left: 21px; }
+.switch--sm { width: 36px; height: 22px; } .switch--sm span::after { width: 16px; height: 16px; } .switch--sm input:checked + span::after { left: 17px; }
+.mtile { flex: none; width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font-size: 13px; font-weight: 800; letter-spacing: 0; }
+.logo-img { display: block; height: 22px; width: auto; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-sub { padding-left: 10px; border-left: 1px solid #D3D9E1; font-size: 12px; font-weight: 600; color: #4A5462; white-space: nowrap; }
+.mtile img { display: block; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.mtile--k:has(img), .mtile--g:has(img) { background: none; }
+.count { margin-left: auto; min-width: 24px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; text-align: center; }
+
+
+.bicon { flex: none; display: grid; place-items: center; overflow: hidden; }
+.bicon img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.grp-head { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; }
+.grp-name { flex: 1; min-width: 0; white-space: nowrap; }
+.arrow { display: flex; transition: transform .15s; }
+.grp:not(.is-open) .arrow { transform: rotate(-90deg); }
+.grp:not(.is-open) ul { display: none; }
+
+:root { --bg: #F5F7F3; --btn: #79BD2F; --btn-text: #14203A; }
+.side { position: sticky; top: 0; width: 260px; height: 100vh; flex: none; padding: 0 14px 20px; background: #FFFFFF; border-right: 1px solid #E6E9EE; display: flex; flex-direction: column; gap: 10px; }
+.brand { height: 60px; margin: 0 -14px 6px; padding: 0 24px; border-bottom: 1px solid #E6E9EE; flex: none; }
+.mswitch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border-radius: 14px; background: #F1F3F5; }
+.mbtn { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 4px; border-radius: 11px; font-size: 12px; font-weight: 600; color: #6A7482; }
+.mbtn .bicon { width: 34px; height: 34px; border-radius: 10px; }
+.mbtn:not(.is-on) .bicon { filter: grayscale(.35); opacity: .75; }
+.mbtn.is-on { background: #FFFFFF; color: #1C2430; box-shadow: 0 1px 3px rgba(20,32,58,.14); }
+.mtitle { padding: 10px 10px 2px; font-size: 12px; font-weight: 700; color: #6A7482; }
+.mlist { display: flex; flex-direction: column; gap: 6px; }
+.sub { display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 0 10px; border-radius: 10px; color: #4A5462; font-size: 14px; }
+.sub svg { color: #9AA3AF; }
+.sub:hover { background: #F4F7F0; }
+.sub .count { background: #F0F2F5; color: #6A7482; }
+.sub.is-active { background: #14203A; color: #FFFFFF; font-weight: 700; }
+.sub.is-active svg { color: #A6D96A; }
+.sub.is-active .count { background: #79BD2F; color: #14203A; }
+
+/* 시안 바꾸기 (비교용) */
+.draft-bar { position: fixed; right: 16px; bottom: 16px; z-index: 99; display: flex; flex-wrap: wrap; justify-content: flex-end; max-width: 760px; gap: 4px; padding: 6px; border-radius: 12px; background: rgba(20,24,31,.9); }
+.draft-tab { padding: 8px 12px; border-radius: 8px; font-size: 12px; color: #D5DAE2; }
+.draft-tab.is-on { background: #79BD2F; color: #14203A; font-weight: 700; }
+	</style>
+</head>
+<body>
+<div class="app">
+	<nav class="side" aria-label="메뉴">
+		<div class="brand"><img src="../img/mobion_log.jpg" alt="MOBON" class="logo-img"></div>
+		<div class="mswitch" role="tablist" aria-label="매체">
+			<button type="button" role="tab" aria-selected="true" class="mbtn is-on"><span class="bicon"><img src="../img/google_56.png" alt=""></span>Google RTB</button>
+			<button type="button" role="tab" aria-selected="false" class="mbtn"><span class="bicon"><img src="../img/kakaotalk_56.png" alt=""></span>Kakao RTB</button>
+		</div>
+		<p class="mtitle">Google RTB 프레임 관리</p>
+		<ul class="mlist">
+					<li><a href="#" class="sub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg><span>전체 보기</span><span class="count">10</span></a></li>
+					<li><a href="#" class="sub is-active" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/></svg><span>상품 고정</span><span class="count">3</span></a></li>
+					<li><a href="#" class="sub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 12l1.5 1.5L14 11"/></svg><span>상품 오토</span><span class="count">6</span></a></li>
+					<li><a href="#" class="sub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg><span>비상품</span><span class="count">1</span></a></li>
+		</ul>
+	</nav>
+	<div class="main">
+		<header class="top"><span>Google RTB 프레임 관리</span><span aria-hidden="true">›</span><b>상품 고정</b><span class="me"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>개발지원본부 김경아</span></header>
+		<main class="body">
+		<div class="page-head">
+			<div><p class="page-cate">Google RTB 프레임 관리</p><h1 class="page-title">상품 고정</h1></div>
+			<button type="button" class="btn btn-primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>프레임 등록</button>
+		</div>
+		<div class="stats">
+			<button type="button" class="stat is-active"><span>전체</span><b>3</b></button>
+			<button type="button" class="stat"><span>사용 중</span><b class="c-live">2</b></button>
+			<button type="button" class="stat"><span>중지</span><b>1</b></button>
+		</div>
+		<label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="sr-only">검색</span><input type="search" placeholder="프레임 이름, 프레임 코드, 사이즈 검색"></label>
+		<div class="panel">
+			<table class="tbl">
+				<colgroup><col><col style="width:22%"><col style="width:150px"><col style="width:150px"><col style="width:70px"></colgroup>
+				<thead><tr><th>프레임</th><th>파일 · 상품 수</th><th>프레임 코드</th><th>관리</th><th>사용</th></tr></thead>
+				<tbody>
+				<tr><td><div class="frame"><button type="button" class="expand" aria-expanded="true" aria-label="매거진 사이즈 펼치기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><b>매거진</b></div></td><td>14개 사이즈<br><small class="muted">사용 14 · 끔 0</small></td><td></td>
+					<td><div class="manage"><button type="button" class="btn btn-line btn-sm">미리보기</button><button type="button" class="btn btn-line btn-sm">수정</button></div></td>
+					<td><label class="switch"><input type="checkbox" checked aria-label="매거진 사용"><span></span></label></td></tr>
+				<tr class="size-row"><td><span class="size-label"><b class="mono">300x250</b><span class="muted">상품 3개</span></span></td><td class="mono small">magazine_300x250.html</td><td class="mono small">GF0007S001</td>
+					<td><div class="manage"><button type="button" class="btn btn-line btn-xs">미리보기</button><button type="button" class="btn btn-line btn-xs">수정</button></div></td>
+					<td><label class="switch switch--sm"><input type="checkbox" checked aria-label="300x250 사용"><span></span></label></td></tr>
+				<tr class="size-row"><td><span class="size-label"><b class="mono">728x90</b><span class="muted">상품 1~4개</span></span></td><td class="mono small">magazine_728x90.html</td><td class="mono small">GF0007S008</td>
+					<td><div class="manage"><button type="button" class="btn btn-line btn-xs">미리보기</button><button type="button" class="btn btn-line btn-xs">수정</button></div></td>
+					<td><label class="switch switch--sm"><input type="checkbox" checked aria-label="728x90 사용"><span></span></label></td></tr>
+				<tr class="size-row"><td><span class="size-label"><b class="mono">160x600</b><span class="muted">상품 1개 이상</span></span></td><td class="mono small">magazine_160x600.html</td><td class="mono small">GF0007S005</td>
+					<td><div class="manage"><button type="button" class="btn btn-line btn-xs">미리보기</button><button type="button" class="btn btn-line btn-xs">수정</button></div></td>
+					<td><label class="switch switch--sm"><input type="checkbox" checked aria-label="160x600 사용"><span></span></label></td></tr>
+				<tr><td><div class="frame"><button type="button" class="expand" aria-expanded="false" aria-label="매거진 (가격 숨김) 사이즈 펼치기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><b>매거진 (가격 숨김)</b></div></td><td>14개 사이즈<br><small class="muted">사용 14 · 끔 0</small></td><td></td>
+					<td><div class="manage"><button type="button" class="btn btn-line btn-sm">미리보기</button><button type="button" class="btn btn-line btn-sm">수정</button></div></td>
+					<td><label class="switch"><input type="checkbox" checked aria-label="매거진 (가격 숨김) 사용"><span></span></label></td></tr>
+				<tr><td><div class="frame"><button type="button" class="expand" aria-expanded="false" aria-label="비비 (블프 블라인드) 사이즈 펼치기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><b>비비 (블프 블라인드)</b></div></td><td>14개 사이즈<br><small class="muted">전체 중지</small></td><td></td>
+					<td><div class="manage"><button type="button" class="btn btn-line btn-sm">미리보기</button><button type="button" class="btn btn-line btn-sm">수정</button></div></td>
+					<td><label class="switch"><input type="checkbox" aria-label="비비 (블프 블라인드) 사용"><span></span></label></td></tr>
+				</tbody>
+			</table>
+		</div>
+		</main>
+	</div>
+</div>
+<nav class="draft-bar" aria-label="시안"><a href="shell_d_green.html" class="draft-tab">D (이전)</a><a href="nav_1_icon.html" class="draft-tab">① 아이콘 메뉴</a><a href="nav_2_accordion.html" class="draft-tab">② 접이식 그룹 · 남색</a><a href="nav_3_rail.html" class="draft-tab">③ 매체 레일 + 메뉴 판</a><a href="nav_4_card.html" class="draft-tab">④ 매체별 카드</a><a href="nav_5_d_icon.html" class="draft-tab">⑤ D + 아이콘</a><a href="nav_6_ref.html" class="draft-tab">⑥ 기존 대시보드 네브바</a><a href="nav_2a_logo_navy.html" class="draft-tab">②-1 남색 위 흰 로고</a><a href="nav_2b_logo_topbar.html" class="draft-tab">②-2 위 가로 막대 로고</a><a href="nav_2c_logo_card.html" class="draft-tab">②-3 흰 카드 로고</a><a href="nav_2d_bar.html" class="draft-tab">②-4 막대형 선택</a><a href="nav_7_white_brand.html" class="draft-tab">⑦ 흰 메뉴 + 브랜드 아이콘</a><a href="nav_8_card_brand.html" class="draft-tab">⑧ 매체 카드 + 큰 아이콘</a><a href="nav_9_navy_ring.html" class="draft-tab">⑨ 남색 + 흰 원 받침</a><a href="nav_10_switch.html" class="draft-tab is-on">⑩ 매체 버튼 + 하위 메뉴</a></nav>
+<script>
+for (const b of document.querySelectorAll('.mbtn')) {
+  b.addEventListener('click', () => {
+    for (const x of document.querySelectorAll('.mbtn')) { x.classList.toggle('is-on', x === b); x.setAttribute('aria-selected', String(x === b)); }
+  });
+}</script>
+</body>
+</html>

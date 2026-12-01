@@ -1,0 +1,394 @@
+/* =========================================================
+   프레임 어드민 · 공통 동작
+   - 알림 모달 · 상품 수 · 파일 칸 · 끌어 놓기 · 탭 · 미리보기 / 소스보기 모달
+   - 페이지 JS 보다 먼저 불러옵니다
+   - [개발] : 서버 연결 위치
+   ========================================================= */
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const norm = (s) => String(s ?? '').toLowerCase().replace(/\.html?$/g, '').replace(/[^a-z0-9가-힣]/g, '');
+
+/* ---------- 알림 · 확인 모달 ----------
+   await openAlert({ title, message })                                            → 확인만
+   await openAlert({ title, message, cancel: '취소', ok: '삭제', danger: true }) → true / false */
+const openAlert = ({ title = '알림', message = '', ok = '확인', cancel = null, danger = false } = {}) => new Promise((resolve) => {
+  let box = $('#alertModal');
+  if (!box) {
+    document.body.insertAdjacentHTML('beforeend', `
+      <div class="modal modal--alert" id="alertModal" role="alertdialog" aria-modal="true" aria-labelledby="alertTitle" aria-describedby="alertMsg" hidden>
+        <div class="alert-box">
+          <h2 class="alert-title" id="alertTitle"></h2>
+          <p class="alert-msg" id="alertMsg"></p>
+          <div class="alert-actions">
+            <button type="button" class="btn btn-gray" data-alert-cancel></button>
+            <button type="button" class="btn btn-primary" data-alert-ok></button>
+          </div>
+        </div>
+      </div>`);
+    box = $('#alertModal');
+  }
+  const okBtn = $('[data-alert-ok]', box);
+  const cancelBtn = $('[data-alert-cancel]', box);
+  const back = document.activeElement;
+  $('#alertTitle', box).textContent = title;
+  $('#alertMsg', box).textContent = message;
+  okBtn.textContent = ok;
+  okBtn.className = `btn ${danger ? 'btn-danger-fill' : 'btn-primary'}`;
+  cancelBtn.textContent = cancel ?? '';
+  cancelBtn.hidden = !cancel;
+  const done = (result) => {
+    box.hidden = true;
+    okBtn.onclick = null;
+    cancelBtn.onclick = null;
+    box.onkeydown = null;
+    back?.focus?.();
+    resolve(result);
+  };
+  okBtn.onclick = () => done(true);
+  cancelBtn.onclick = () => done(false);
+  box.onkeydown = (ev) => {
+    if (ev.key === 'Escape') { ev.stopPropagation(); done(false); }
+  };
+  box.hidden = false;
+  okBtn.focus();
+});
+
+/* ---------- 상품 수 (고정 · 범위 · 이상) ---------- */
+const syncProd = (box) => {
+  const mode = $('select', box).value;
+  box.classList.toggle('is-range', mode === 'range');
+  $('.prod-unit', box).textContent = mode === 'min' ? '개 이상' : '개';
+  const a = $('.prod-a', box);
+  const b = $('.prod-b', box);
+  if (mode === 'range' && Number(b.value) <= Number(a.value)) b.value = Number(a.value) + 1;
+};
+const bindProd = (box) => {
+  syncProd(box);
+  $('select', box).addEventListener('change', () => syncProd(box));
+  $('.prod-a', box).addEventListener('change', () => syncProd(box));
+};
+
+/* 상품 수 한 번에 바꾸기: data-bulk-prod 줄의 값을 보이는 [data-prod-row] 에 복사 */
+const bindBulkProd = (bar) => {
+  const src = $('.prod', bar);
+  $('[data-bulk-apply]', bar).addEventListener('click', () => {
+    const targets = $$('tr[data-prod-row]').filter((tr) => !tr.hidden && tr.offsetParent !== null);
+    for (const tr of targets) {
+      const box = $('.prod', tr);
+      $('select', box).value = $('select', src).value;
+      $('.prod-a', box).value = $('.prod-a', src).value;
+      $('.prod-b', box).value = $('.prod-b', src).value;
+      syncProd(box);
+      box.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  });
+};
+
+/* ---------- 파일 이름에서 사이즈 읽기 ----------
+   300x250 · 300X250 · 300×250 · 300_250 · 300-250 · 300*250 모두 '300x250'
+   숫자 쌍이 여러 개면(예: 2026_300_250) 표에 있는 사이즈를 먼저, 없으면 마지막 쌍 */
+const sizeFromName = (fileName) => {
+  const base = fileName.replace(/\.[^.]+$/, '');
+  const nums = [...base.matchAll(/\d{2,4}/g)];
+  const pairs = [];
+  for (let i = 0; i < nums.length - 1; i += 1) {
+    const gap = base.slice(nums[i].index + nums[i][0].length, nums[i + 1].index);
+    if (/^\s*[xX×*_-]\s*$/.test(gap)) pairs.push(`${Number(nums[i][0])}x${Number(nums[i + 1][0])}`);
+  }
+  if (!pairs.length) return null;
+  return pairs.find((p) => $(`tr[data-file-key="${p}"]`)) ?? pairs.at(-1);
+};
+
+/* ---------- 파일 칸 ----------
+   - 등록: [＋ 파일 등록] → 파일 이름 + ×
+   - 수정(data-current 있음): [파일 올리기] → 새 파일 이름 + × (×는 지금 파일로 되돌림) */
+const setFile = (cell, file) => {
+  const name = $('.file-name', cell);
+  const meta = $('.file-meta', cell);
+  const add = $('.file-add', cell);
+  const up = $('.file-up', cell);
+  const x = $('.icon-x', cell);
+  const row = cell.closest('tr');
+  const check = row?.querySelector('[data-check]');
+  const isEdit = cell.hasAttribute('data-current');
+
+  if (file) {
+    name.textContent = file.name;
+    name.hidden = false;
+    name.classList.toggle('is-new', isEdit);
+    if (meta) meta.textContent = isEdit ? '새 파일' : `${Math.max(1, Math.round(file.size / 1024))}KB`;
+    if (add) add.hidden = true;
+    if (up) up.hidden = true;
+    if (x) x.hidden = false;
+    row?.classList.remove('is-missing');
+    row?.classList.toggle('is-changed', isEdit);
+    const srcBtn = row?.querySelector('[data-source]');
+    if (srcBtn) srcBtn.dataset.file = file.name;   // 소스보기는 올린 파일 이름으로
+    if (check) {
+      const fileSize = sizeFromName(file.name);
+      const size = row.dataset.size;
+      const bad = size && fileSize && fileSize !== size;
+      check.textContent = bad ? '파일 사이즈 다름' : (isEdit ? '새 파일' : '');
+      check.className = `check-text${bad ? ' check-text--warn' : ''}`;
+    }
+  } else {
+    const input = $('input[type=file]', cell);
+    if (input) input.value = '';
+    if (isEdit) {
+      name.textContent = cell.dataset.current;
+      name.classList.remove('is-new');
+      if (meta) meta.textContent = cell.dataset.currentMeta ?? '';
+      if (up) up.hidden = false;
+      row?.classList.remove('is-changed');
+    } else {
+      name.textContent = '';
+      name.hidden = true;
+      if (meta) meta.textContent = '';
+      if (add) add.hidden = false;
+      if (row?.hasAttribute('data-required')) row.classList.add('is-missing');
+    }
+    if (x) x.hidden = true;
+    if (check) {   // 수정: 새 파일을 취소하면 다시 '그대로'
+      check.textContent = isEdit ? '그대로' : '';
+      check.className = `check-text${isEdit ? ' check-text--same' : ''}`;
+    }
+  }
+  cell.dispatchEvent(new Event('filechange', { bubbles: true }));
+};
+/* 수정 화면: 그 칸의 사이즈와 파일 이름의 사이즈가 다르면 넣지 않음 */
+const wrongSizeFor = (row, fileName) => {
+  const size = row?.dataset.size;
+  const fileSize = sizeFromName(fileName);
+  return !!(size && fileSize && fileSize !== size && $('.file-cell[data-current]', row)) && fileSize;
+};
+const alertWrongSize = (size, names) => openAlert({
+  title: '파일을 확인해 주세요',
+  message: `${size} 사이즈에 다른 사이즈 파일은 넣을 수 없습니다.\n${names.join('\n')}`,
+});
+const bindFileCell = (cell) => {
+  for (const input of $$('input[type=file]', cell)) {
+    input.addEventListener('change', () => {
+      const file = input.files[0] ?? null;
+      const row = cell.closest('tr');
+      if (file && wrongSizeFor(row, file.name)) {
+        input.value = '';
+        alertWrongSize(row.dataset.size, [file.name]);
+        return;
+      }
+      setFile(cell, file);
+    });
+  }
+  $('.icon-x', cell)?.addEventListener('click', () => setFile(cell, null));
+};
+
+/* 끌어 놓기 / 여러 파일 한 번에
+   - 상품 고정 (사이즈 칸): 파일 이름의 사이즈(300x250)로 칸을 찾음
+   - 상품 오토 · 비상품 (사이즈 칸 없음): 파일 이름 상관없이 칸마다 1개, 위 칸부터 차례로 */
+const putFile = (row, f) => {
+  const cell = $('.file-cell', row);
+  const input = $('input[type=file]', cell);
+  try {
+    const dt = new DataTransfer();
+    dt.items.add(f);
+    input.files = dt.files;
+  } catch { /* files 를 바꿀 수 없는 브라우저 */ }
+  setFile(cell, f);
+};
+const routeFiles = (files) => {
+  if (!$('tr[data-file-key][data-size]')) {
+    const rows = $$('tr[data-file-key]:not([hidden])');
+    const list = [...files];
+    list.slice(0, rows.length).forEach((f, i) => putFile(rows[i], f));
+    const extra = list.slice(rows.length);
+    if (extra.length) {
+      openAlert({
+        title: '파일은 1개만',
+        message: `${rows.length > 1 ? '사용처마다 ' : ''}파일은 1개만 등록할 수 있습니다.\n넣지 않은 파일:\n${extra.map((f) => f.name).join('\n')}`,
+      });
+    }
+    return;
+  }
+  const missed = [];
+  const wrong = [];
+  // 사이즈 하나만 고치는 수정 화면(?size=) 이면 그 사이즈 파일만 받음
+  const onlySize = document.body.classList.contains('is-single') ? $('input[data-pick]:checked')?.dataset.pick : null;
+  for (const f of files) {
+    const size = sizeFromName(f.name);
+    let row = null;
+    if (onlySize && size !== onlySize) { wrong.push(f.name); continue; }
+    if (size) {
+      row = $(`tr[data-file-key="${size}"]`);
+      // 수정 화면: 체크 안 된 사이즈면 체크해서 보이게
+      if (row?.hidden && row.dataset.pickRow) {
+        const pick = $(`input[data-pick="${size}"]`);
+        if (pick) { pick.checked = true; pick.dispatchEvent(new Event('change', { bubbles: true })); }
+      }
+      // 등록 화면: 목록에 없는 사이즈면 표 맨 위에 줄을 새로 추가
+      if (!row && typeof window.addSizeRow === 'function') row = window.addSizeRow(size);
+    }
+    // 사이즈가 없는 이름은 사이즈 칸에 넣지 않음
+    if (!row || row.hidden) { missed.push(f.name); continue; }
+    putFile(row, f);
+  }
+  if (wrong.length) alertWrongSize(onlySize, wrong);
+  else if (missed.length) {
+    openAlert({ title: '넣지 못한 파일', message: `맞는 사이즈 칸이 없습니다.\n${missed.join('\n')}` });
+  }
+};
+const bindDropzone = (zone) => {
+  const input = $('input[type=file]', zone);
+  input?.addEventListener('change', () => { routeFiles(input.files); input.value = ''; });
+  zone.addEventListener('dragover', (ev) => { ev.preventDefault(); zone.classList.add('is-over'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('is-over'));
+  zone.addEventListener('drop', (ev) => {
+    ev.preventDefault();
+    zone.classList.remove('is-over');
+    routeFiles(ev.dataTransfer.files);
+  });
+};
+
+/* ---------- 탭 (data-tabs > [data-tab] ↔ [data-tab-panel]) ---------- */
+const bindTabs = (group) => {
+  const tabs = $$('[data-tab]', group);
+  for (const t of tabs) {
+    t.addEventListener('click', () => {
+      for (const x of tabs) x.setAttribute('aria-selected', String(x === t));
+      const scope = group.closest('[data-tab-scope]') ?? document;
+      for (const p of $$('[data-tab-panel]', scope)) p.hidden = p.dataset.tabPanel !== t.dataset.tab;
+    });
+  }
+};
+
+/* ---------- 미리보기 모달 ----------
+   data-preview="300x250" (하나) / data-preview-sizes="300x250,728x90,…" (칩으로 고르기) */
+const initPreview = () => {
+  const pv = $('#previewModal');
+  if (!pv) return;
+  const chips = $('[data-pv-chips]', pv);
+  const stage = $('[data-pv-stage]', pv);
+  const title = $('[data-pv-title]', pv);
+  const frameBox = (size) => {
+    const [w, h] = size.split('x');
+    return `<div class="pv-item"><div class="pv-frame" style="width:${w}px;height:${h}px"></div><span>${size}</span></div>`;
+  };
+  const show = (sizes, size) => {
+    title.textContent = `프레임 미리보기 · ${size === 'all' ? '전체 사이즈' : size}`;
+    for (const c of $$('.chip', chips)) c.setAttribute('aria-pressed', String(c.dataset.size === size));
+    stage.innerHTML = (size === 'all' ? sizes : [size]).map(frameBox).join('');
+  };
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-preview], [data-preview-sizes]');
+    if (!b) return;
+    const sizes = (b.dataset.previewSizes ?? b.dataset.preview).split(',');
+    const size = b.dataset.preview ?? sizes[0];
+    chips.innerHTML = sizes.map((s) => `<button type="button" class="chip" data-size="${s}">${s}</button>`).join('')
+      + (sizes.length > 1 ? '<button type="button" class="chip" data-size="all">전체 보기</button>' : '');
+    chips.hidden = sizes.length < 2;
+    for (const c of $$('.chip', chips)) c.addEventListener('click', () => show(sizes, c.dataset.size));
+    show(sizes, size);
+    pv.hidden = false;
+    $('.modal-close', pv).focus();
+  });
+};
+
+/* ---------- 소스보기 모달 (클릭한 사이즈만 · 소스 / 라이브 탭) ---------- */
+const source = { row: null, dirty: false };
+const initSource = () => {
+  const sm = $('#sourceModal');
+  if (!sm) return;
+  const code = $('textarea', sm);
+  const live = $('[data-src-live]', sm);
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-source]');
+    if (!b) return;
+    source.row = b.closest('tr');
+    source.dirty = false;
+    const size = b.dataset.source;
+    const [w, h] = /^\d+x\d+$/.test(size) ? size.split('x') : ['300', '250'];
+    $('[data-src-title]', sm).textContent = `프레임 소스보기 · ${size}`;
+    $('[data-src-file]', sm).textContent = b.dataset.file ?? '';
+    live.innerHTML = `<div class="pv-stage"><div class="pv-frame" style="width:${w}px;height:${h}px"></div></div>`;
+    sm.hidden = false;
+    code.focus();
+  });
+  code.addEventListener('input', () => { source.dirty = true; });
+  $('[data-src-apply]', sm).addEventListener('click', () => {
+    const row = source.row;
+    if (source.dirty && row) {
+      row.classList.add('is-changed');
+      const chk = row.querySelector('[data-check]');
+      if (chk) {   // 새 파일을 올린 뒤 소스까지 고치면 둘 다 표시
+        const hadNew = chk.textContent.includes('새 파일');
+        chk.textContent = hadNew ? '새 파일, 소스 고침' : '소스 고침';
+        chk.className = 'check-text';
+      }
+      row.querySelector('.file-name')?.classList.add('is-new');
+      const mt = row.querySelector('.file-meta');
+      if (mt) mt.textContent = '소스 수정';
+      row.closest('form')?.dispatchEvent(new Event('filechange'));
+    }
+    source.dirty = false;
+    sm.hidden = true;
+  });
+  $('[data-src-download]', sm).addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([code.value], { type: 'text/html' }));
+    a.download = $('[data-src-file]', sm).textContent || 'frame.html';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+};
+
+/* ---------- 모달 · 패널 닫기 (× / 바깥 / Esc) ---------- */
+const closeLayer = async (layer) => {
+  if (!layer || layer.hidden) return;
+  if (layer.id === 'sourceModal' && source.dirty) {
+    const ok = await openAlert({ title: '소스 수정', message: '적용하지 않은 수정 내용이 있습니다. 닫으시겠습니까?', cancel: '취소', ok: '닫기' });
+    if (!ok) return;
+    source.dirty = false;
+  }
+  layer.hidden = true;
+};
+const initLayers = () => {
+  for (const b of $$('[data-close]')) b.addEventListener('click', () => closeLayer(b.closest('.modal, .drawer')));
+  for (const m of $$('.modal')) m.addEventListener('click', (ev) => { if (ev.target === m) closeLayer(m); });
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape') $$('.modal:not(.modal--alert), .drawer').filter((l) => !l.hidden).forEach(closeLayer);
+  });
+};
+
+/* ---------- 왼쪽 메뉴: 매체 그룹 접기 / 펼치기 ----------
+   기본은 모두 펼침. 접은 상태는 브라우저에 기억해서 다른 페이지로 가도 그대로 (지금 페이지 그룹은 늘 펼침) */
+const NAV_STORE = 'frameAdminNavOpen.v2';
+const readNavOpen = () => {
+  try { return JSON.parse(localStorage.getItem(NAV_STORE)) ?? {}; } catch { return {}; }
+};
+const setGroupOpen = (g, open) => {
+  g.classList.toggle('is-open', open);
+  $('.sb-group-head', g).setAttribute('aria-expanded', String(open));
+};
+const initNav = () => {
+  const saved = readNavOpen();
+  for (const g of $$('.sb-group[data-group]')) {
+    const key = g.dataset.group;
+    const hasActive = !!$('.is-active', g);
+    if (key in saved) setGroupOpen(g, saved[key] || hasActive);
+    $('.sb-group-head', g).addEventListener('click', () => {
+      setGroupOpen(g, !g.classList.contains('is-open'));
+      const now = readNavOpen();
+      now[key] = g.classList.contains('is-open');
+      try { localStorage.setItem(NAV_STORE, JSON.stringify(now)); } catch { /* 저장 못 하는 환경 */ }
+    });
+  }
+};
+
+/* ---------- 시작 ---------- */
+initNav();
+$$('.prod').forEach(bindProd);
+$$('[data-bulk-prod]').forEach(bindBulkProd);
+$$('.file-cell').forEach(bindFileCell);
+$$('[data-dropzone]').forEach(bindDropzone);
+$$('[data-tabs]').forEach(bindTabs);
+initPreview();
+initSource();
+initLayers();
