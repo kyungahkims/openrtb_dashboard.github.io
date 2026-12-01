@@ -33,7 +33,10 @@
     if (one && $(`input[data-pick="${one}"]`, form)) {
       document.body.classList.add('is-single');
       for (const p of picks) p.checked = p.dataset.pick === one;
-      for (const el of $$('[data-single-name]')) el.textContent = ` · ${one}`;
+      for (const el of $$('[data-single-name]')) el.textContent = ` ${one}`;
+      // 위쪽 코드: 사이즈 하나만 고칠 때 그 사이즈 코드 (여러 사이즈를 고칠 땐 숨김)
+      const code = $(`tr[data-pick-row="${one}"] .code`, form)?.textContent.trim();
+      for (const el of $$('[data-single-code]')) { el.textContent = code ?? ''; el.hidden = !code; }
     }
     syncPick();
   }

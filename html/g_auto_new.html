@@ -42,16 +42,14 @@
 			<form class="form-wrap" data-reg-form action="#" method="post" enctype="multipart/form-data">
 				<section class="box" aria-labelledby="b1">
 					<h2 class="box-title" id="b1">1. 기본 정보</h2>
-					<div class="field-row">
-					<div class="field" role="group" aria-labelledby="useLabel">
+					<label class="field"><span>프레임 이름 <span class="req" aria-hidden="true">*</span><span class="sr-only">(필수)</span></span>
+						<input type="text" class="input" name="frame_name" value="" required data-reg-name></label>
+					<div class="field field--inline" role="group" aria-labelledby="useLabel">
 						<span id="useLabel">사용처 <span class="req" aria-hidden="true">*</span></span>
 						<div class="check-group">
 							<label class="check"><input type="checkbox" name="use[]" value="web" data-use="web" data-label="웹 · 모바일" checked>웹 · 모바일</label>
-							<label class="check"><input type="checkbox" name="use[]" value="app" data-use="app" data-label="앱">앱</label>
+							<label class="check"><input type="checkbox" name="use[]" value="app" data-use="app" data-label="앱" checked>앱</label>
 						</div>
-					</div>
-						<label class="field field--grow"><span>프레임 이름 <span class="req" aria-hidden="true">*</span><span class="sr-only">(필수)</span></span>
-							<input type="text" class="input" name="frame_name" value="" required data-reg-name></label>
 					</div>
 					<label class="field"><span>메모 <span class="opt">(선택)</span></span>
 						<textarea class="textarea" name="frame_memo" rows="2"></textarea></label>
@@ -126,6 +124,5 @@
 		</div>
 	</div>
 	<script src="../js/common.js"></script>
-	<script src="../js/frame_new.js"></script>
-</body>
+	<script src="../js/frame_new.js"></script></body>
 </html>

@@ -44,6 +44,7 @@
 					<span class="page-tile"><img src="../img/kakaotalk_56.png" alt=""></span>
 					<h1 class="page-title">전체 보기</h1>
 				</div>
+				<button type="button" class="btn btn-primary" data-open="registerModal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>카카오 프레임 등록</button>
 			</header>
 			<!-- 상태 요약 (누르면 그 상태만 보기) -->
 			<section class="stat-cards" aria-label="상태 요약">
@@ -249,6 +250,16 @@
 				<nav class="pager" data-pager aria-label="페이지 이동"></nav>
 			</section>
 			</main>
+		</div>
+	</div>
+	<!-- ===== 프레임 등록: 종류 고르기 모달 (고르면 그 등록 페이지로) ===== -->
+	<div class="modal" id="registerModal" role="dialog" aria-modal="true" aria-labelledby="regTitle" hidden>
+		<div class="pick-box">
+			<div class="pick-head"><h2 class="modal-title pick-title" id="regTitle"><span class="pick-media"><img src="../img/kakaotalk_56.png" alt=""><span class="sr-only">카카오</span></span>어떤 프레임을 등록할까요?</h2><button type="button" class="modal-close" aria-label="닫기" data-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+			<div class="pick-list">
+				<a href="k_fixed_new.html" class="pick-item pick-item--fixed"><span class="pick-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="8" width="15" height="12" rx="2"/><path d="M6 4.5h15M6 3.5v2M21 3.5v2"/><path d="M2.5 8v12M1.5 8h2M1.5 20h2"/></svg></span><span class="pick-text"><b>상품 고정</b><small>사이즈마다 파일을 하나씩 등록</small></span><svg class="pick-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+				<a href="k_nonprod_new.html" class="pick-item pick-item--np"><span class="pick-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg></span><span class="pick-text"><b>비상품</b><small>상품 없이 파일 1개로 모든 사이즈</small></span><svg class="pick-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+			</div>
 		</div>
 	</div>
 	<!-- ===== 프레임 미리보기 모달 (실제 크기, 체크 바탕) ===== -->

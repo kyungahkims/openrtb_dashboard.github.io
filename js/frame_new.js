@@ -14,10 +14,13 @@
     const rows = $$('tr[data-file-key]', form).filter((tr) => !tr.hidden);
     const left = rows.filter((tr) => tr.hasAttribute('data-required') && !hasFile(tr)).length;
     const count = rows.filter(hasFile).length;
-    $('[data-reg-submit]', form).disabled = !(nameOk && left === 0 && count > 0);
+    const uses = $$('input[data-use]', form);   // 사용처 (상품 오토만): 하나도 안 고르면 등록 못 함
+    const useOk = !uses.length || uses.some((c) => c.checked);
+    $('[data-reg-submit]', form).disabled = !(nameOk && useOk && left === 0 && count > 0);
     const total = $('[data-file-count]', form);
     if (total) total.innerHTML = `올린 파일 <b>${count}</b> / ${rows.length}개`;
     $('[data-reg-note]', form).textContent = !nameOk ? '프레임 이름을 입력해 주세요.'
+      : !useOk ? '사용처를 하나 이상 골라 주세요.'
       : left ? `파일 ${left}개를 더 올려 주세요.`
         : count === 0 ? '파일을 1개 이상 올려 주세요.' : '';
   };
@@ -30,13 +33,7 @@
     checkReady();
   };
   for (const c of useChecks) {
-    c.addEventListener('change', () => {
-      if (!useChecks.some((x) => x.checked)) {
-        c.checked = true;
-        openAlert({ message: '사용처를 하나 이상 선택해 주세요.' });
-      }
-      syncUse();
-    });
+    c.addEventListener('change', syncUse);   // 둘 다 풀 수 있음 — 등록 버튼에서 막음
   }
 
   /* ---------- 목록에 없는 사이즈 추가 (상품 고정) ---------- */

@@ -271,16 +271,40 @@ const initPreview = () => {
     const [w, h] = size.split('x');
     return `<div class="pv-item"><div class="pv-frame" style="width:${w}px;height:${h}px"></div><span>${size}</span></div>`;
   };
+  /* 사이즈 모양 나누기: 모바일(가로 320) · 정방형(가로세로 비 1.2 이하) · 세로형 · 가로형 */
+  const SHAPES = [['square', '정방형'], ['tall', '세로형'], ['wide', '가로형'], ['mobile', '모바일형']];
+  const shapeOf = (size) => {
+    const [w, h] = size.split('x').map(Number);
+    if (w === 320) return 'mobile';
+    if (Math.max(w, h) / Math.min(w, h) <= 1.2) return 'square';
+    return h > w ? 'tall' : 'wide';
+  };
+  const byShape = (sizes) => SHAPES.flatMap(([k]) => sizes.filter((s) => shapeOf(s) === k));
   const show = (sizes, size) => {
     title.textContent = `프레임 미리보기 · ${size === 'all' ? '전체 사이즈' : size}`;
     for (const c of $$('.chip', chips)) c.setAttribute('aria-pressed', String(c.dataset.size === size));
-    stage.innerHTML = (size === 'all' ? sizes : [size]).map(frameBox).join('');
+    if (size !== 'all') { stage.innerHTML = frameBox(size); return; }
+    // 전체 보기: 정방형 → 세로형 → 가로형 → 모바일형 순서로 묶어서
+    stage.innerHTML = SHAPES.map(([k, label]) => {
+      const list = sizes.filter((s) => shapeOf(s) === k);
+      return list.length ? `<section class="pv-group"><h3 class="pv-group-title">${label} <small>${list.length}</small></h3><div class="pv-group-items">${list.map(frameBox).join('')}</div></section>` : '';
+    }).join('');
   };
   document.addEventListener('click', (ev) => {
     const b = ev.target.closest('[data-preview], [data-preview-sizes]');
     if (!b) return;
-    const sizes = (b.dataset.previewSizes ?? b.dataset.preview).split(',');
-    const size = b.dataset.preview ?? sizes[0];
+    // 사이즈 줄에서 눌러도 그 프레임의 사이즈 칩을 모두 보여 줌
+    //   목록: 같은 프레임 줄의 data-preview-sizes / 등록 · 수정: 같은 표의 사이즈 버튼들
+    let all = b.dataset.previewSizes;
+    if (!all && b.dataset.preview) {
+      const tr = b.closest('tr');
+      const frameBtn = tr?.dataset.frame && $(`tr[data-frame-row][data-id="${tr.dataset.frame}"] [data-preview-sizes]`);
+      all = frameBtn?.dataset.previewSizes
+        ?? [...new Set($$('[data-preview]', b.closest('tbody') ?? document).map((x) => x.dataset.preview))].join(',');
+    }
+    const sizes = byShape((all || b.dataset.preview).split(','));
+    // 프레임 줄 → 전체 보기로 열기 / 사이즈 줄 → 그 사이즈 칩이 선택된 채로
+    const size = b.dataset.preview ?? (sizes.length > 1 ? 'all' : sizes[0]);
     chips.innerHTML = (sizes.length > 1 ? '<button type="button" class="chip" data-size="all">전체 보기</button>' : '')
       + sizes.map((s) => `<button type="button" class="chip" data-size="${s}">${s}</button>`).join('');
     chips.hidden = sizes.length < 2;
@@ -350,6 +374,15 @@ const closeLayer = async (layer) => {
   layer.hidden = true;
 };
 const initLayers = () => {
+  // data-open="모달 id" 버튼으로 열기 (예: 전체 보기의 [프레임 등록] → 종류 고르기)
+  for (const b of $$('[data-open]')) {
+    b.addEventListener('click', () => {
+      const m = document.getElementById(b.dataset.open);
+      if (!m) return;
+      m.hidden = false;
+      $('a, button:not([data-close])', m)?.focus();
+    });
+  }
   for (const b of $$('[data-close]')) b.addEventListener('click', () => closeLayer(b.closest('.modal, .drawer')));
   for (const m of $$('.modal')) m.addEventListener('click', (ev) => { if (ev.target === m) closeLayer(m); });
   document.addEventListener('keydown', (ev) => {

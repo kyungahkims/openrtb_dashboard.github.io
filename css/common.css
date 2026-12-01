@@ -470,3 +470,48 @@ input[type="search"]::-ms-clear { display: none; }
 .pg-nav { padding: 0 12px; border: 1px solid #D3D9E1; background: #FFFFFF; }   /* ‹ 이전 · 다음 › */
 .pg-nav:first-child { margin-right: 6px; }
 .pg-nav:last-child { margin-left: 6px; }
+
+/* ---------- 프레임 등록: 종류 고르기 모달 ---------- */
+.pick-box {
+  width: 460px; max-width: 100%;
+  border-radius: 16px; background: #FFFFFF; box-shadow: 0 20px 60px rgba(20, 24, 31, .25); overflow: hidden;
+}
+.pick-head { display: flex; align-items: center; gap: 12px; padding: 16px 18px 6px 22px; }
+.pick-head .modal-close { width: 36px; height: 36px; border: 0; color: var(--c-text-3); }
+.pick-head .modal-close:hover { background: var(--c-line-2); }
+.pick-list { display: flex; flex-direction: column; gap: 10px; padding: 12px 22px 24px; }
+.pick-item {
+  display: flex; align-items: center; gap: 14px; padding: 14px 16px;
+  border: 1px solid var(--c-line); border-radius: 12px; background: #FFFFFF; color: var(--c-text);
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.pick-item:hover, .pick-item:focus-visible { border-color: var(--c-primary); background: #FAFDF6; box-shadow: 0 6px 16px rgba(121, 189, 47, .15); outline: none; }
+.pick-ic { flex: none; width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: #EEF1F5; color: #4A5568; }
+.pick-item--auto .pick-ic { background: #EEF7E3; color: #4E8A12; }
+.pick-item--np .pick-ic { background: #F1ECFF; color: #6B4FC8; }
+.pick-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.pick-text b { font-size: 15px; font-weight: 700; }
+.pick-text small { font-size: 13px; color: var(--c-text-3); }
+.pick-arrow { margin-left: auto; flex: none; color: #9AA3AF; transition: transform .15s, color .15s; }
+.pick-item:hover .pick-arrow { transform: translateX(3px); color: var(--c-primary-dark); }
+
+/* 미리보기 · 전체 보기: 정방형 → 세로형 → 가로형 → 모바일형 묶음 */
+.pv-group { flex-basis: 100%; display: flex; flex-direction: column; gap: 14px; }
+.pv-group + .pv-group { padding-top: 10px; }
+.pv-group-title { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--c-text); }
+.pv-group-title small { min-width: 22px; padding: 1px 7px; border-radius: 999px; background: #EEF1F5; font-size: 11px; font-weight: 700; color: #4A525D; text-align: center; }
+.pv-group-items { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 28px; }
+
+/* 수정 화면 머리: 제목 옆에 송출 버전 배지를 한 줄로 */
+.page-head-text:has(.edit-now) { flex-direction: row; align-items: center; gap: 10px; }
+/* 수정 화면: 송출 중 버전 배지 (파란 정보 배지) */
+.live-badge { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; background: #EAF1FD; color: #2F5FD0; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.live-badge b { font-weight: 800; }
+.live-dot { width: 6px; height: 6px; border-radius: 50%; background: #2F7BEA; }
+/* 수정 화면: 프레임 코드 (# + 연한 글자) */
+.edit-now .mono { font-size: 13px; font-weight: 600; color: #6A7482; }
+.edit-now .mono::before { content: "#"; margin-right: 2px; color: #B7BEC8; }
+/* 종류 고르기 모달 제목: 매체 아이콘 (구글 · 카카오) — 이름은 화면 읽기용으로만 */
+.pick-title { display: flex; align-items: center; gap: 10px; }
+.pick-media { display: inline-flex; flex: none; }
+.pick-media img { width: 30px; height: 30px; border-radius: 9px; box-shadow: 0 1px 3px rgba(20, 32, 58, .18); }
