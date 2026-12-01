@@ -272,7 +272,7 @@ const initPreview = () => {
     return `<div class="pv-item"><div class="pv-frame" style="width:${w}px;height:${h}px"></div><span>${size}</span></div>`;
   };
   /* 사이즈 모양 나누기: 모바일(가로 320) · 정방형(가로세로 비 1.2 이하) · 세로형 · 가로형 */
-  const SHAPES = [['square', '정방형'], ['tall', '세로형'], ['wide', '가로형'], ['mobile', '모바일형']];
+  const SHAPES = [['square'], ['tall'], ['wide'], ['mobile']];   // 정방형 · 세로형 · 가로형 · 모바일형
   const shapeOf = (size) => {
     const [w, h] = size.split('x').map(Number);
     if (w === 320) return 'mobile';
@@ -283,12 +283,8 @@ const initPreview = () => {
   const show = (sizes, size) => {
     title.textContent = `프레임 미리보기 · ${size === 'all' ? '전체 사이즈' : size}`;
     for (const c of $$('.chip', chips)) c.setAttribute('aria-pressed', String(c.dataset.size === size));
-    if (size !== 'all') { stage.innerHTML = frameBox(size); return; }
-    // 전체 보기: 정방형 → 세로형 → 가로형 → 모바일형 순서로 묶어서
-    stage.innerHTML = SHAPES.map(([k, label]) => {
-      const list = sizes.filter((s) => shapeOf(s) === k);
-      return list.length ? `<section class="pv-group"><h3 class="pv-group-title">${label} <small>${list.length}</small></h3><div class="pv-group-items">${list.map(frameBox).join('')}</div></section>` : '';
-    }).join('');
+    // 전체 보기: 정방형 → 세로형 → 가로형 → 모바일형 순서로 나열만 (묶음 제목 없음 · sizes 는 이미 그 순서)
+    stage.innerHTML = (size === 'all' ? sizes : [size]).map(frameBox).join('');
   };
   document.addEventListener('click', (ev) => {
     const b = ev.target.closest('[data-preview], [data-preview-sizes]');
@@ -305,11 +301,35 @@ const initPreview = () => {
     const sizes = byShape((all || b.dataset.preview).split(','));
     // 프레임 줄 → 전체 보기로 열기 / 사이즈 줄 → 그 사이즈 칩이 선택된 채로
     const size = b.dataset.preview ?? (sizes.length > 1 ? 'all' : sizes[0]);
-    chips.innerHTML = (sizes.length > 1 ? '<button type="button" class="chip" data-size="all">전체 보기</button>' : '')
-      + sizes.map((s) => `<button type="button" class="chip" data-size="${s}">${s}</button>`).join('');
-    chips.hidden = sizes.length < 2;
-    for (const c of $$('.chip', chips)) c.addEventListener('click', () => show(sizes, c.dataset.size));
-    show(sizes, size);
+    // 상품 오토 · 비상품 (data-preview-custom): 원하는 사이즈를 넣어서 볼 수 있음
+    //   넣은 사이즈는 화면에만 보여 주고 칩으로는 추가하지 않음
+    const custom = 'previewCustom' in b.dataset;
+    const render = (sel) => {
+      chips.innerHTML = (sizes.length > 1 ? '<button type="button" class="chip" data-size="all">전체 보기</button>' : '')
+        + sizes.map((s) => `<button type="button" class="chip" data-size="${s}">${s}</button>`).join('')
+        + (custom ? `<form class="pv-custom" data-pv-custom novalidate>
+            <input type="text" class="pv-custom-input" placeholder="예: 300x300" aria-label="보고 싶은 사이즈 (가로x세로)" autocomplete="off">
+            <button type="submit" class="btn btn-gray btn-xs">사이즈 보기</button>
+            <span class="pv-custom-msg" data-pv-msg role="status"></span>
+          </form>` : '');
+      chips.hidden = sizes.length < 2 && !custom;
+      for (const c of $$('.chip', chips)) c.addEventListener('click', () => show(sizes, c.dataset.size));
+      const form = $('[data-pv-custom]', chips);
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = $('input', form);
+        const m = input.value.replace(/\s+/g, '').toLowerCase().replace(/[×*]/g, 'x').match(/^(\d{2,4})x(\d{2,4})$/);
+        if (!m) {
+          $('[data-pv-msg]', form).textContent = '가로x세로 숫자로 넣어 주세요. (예: 300x300)';
+          input.focus();
+          return;
+        }
+        $('[data-pv-msg]', form).textContent = '';
+        show(sizes, `${Number(m[1])}x${Number(m[2])}`);   // 목록에 없으면 칩은 아무것도 선택 안 된 채로
+      });
+      show(sizes, sel);
+    };
+    render(size);
     pv.hidden = false;
     $('.modal-close', pv).focus();
   });

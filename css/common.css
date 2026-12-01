@@ -495,12 +495,6 @@ input[type="search"]::-ms-clear { display: none; }
 .pick-arrow { margin-left: auto; flex: none; color: #9AA3AF; transition: transform .15s, color .15s; }
 .pick-item:hover .pick-arrow { transform: translateX(3px); color: var(--c-primary-dark); }
 
-/* 미리보기 · 전체 보기: 정방형 → 세로형 → 가로형 → 모바일형 묶음 */
-.pv-group { flex-basis: 100%; display: flex; flex-direction: column; gap: 14px; }
-.pv-group + .pv-group { padding-top: 10px; }
-.pv-group-title { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--c-text); }
-.pv-group-title small { min-width: 22px; padding: 1px 7px; border-radius: 999px; background: #EEF1F5; font-size: 11px; font-weight: 700; color: #4A525D; text-align: center; }
-.pv-group-items { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 28px; }
 
 /* 수정 화면 머리: 제목 옆에 송출 버전 배지를 한 줄로 */
 .page-head-text:has(.edit-now) { flex-direction: row; align-items: center; gap: 10px; }
@@ -518,3 +512,11 @@ input[type="search"]::-ms-clear { display: none; }
 /* 목록 · 프레임 줄 사이즈 요약: 사용 (파랑) · 끔 (빨강) */
 .sum-on { color: #2F5FD0; font-weight: 600; }
 .sum-off { color: var(--c-red); font-weight: 600; }
+/* 미리보기: 원하는 사이즈 넣어 보기 (상품 오토 · 비상품) */
+.pv-custom { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px; margin-left: auto; }
+.pv-custom-input { width: 120px; min-height: 32px; padding: 0 10px; border: 1px solid var(--c-line-3); border-radius: 999px; font-family: var(--mono); font-size: 12px; }
+.pv-custom-input:focus { outline: none; border-color: var(--c-primary); box-shadow: 0 0 0 3px #DDF0C6; }
+.pv-custom .btn-xs { min-height: 32px; border-radius: 999px; }
+.pv-custom-msg { flex-basis: 100%; text-align: right; font-size: 12px; color: var(--c-red); }
+.pv-custom-msg:empty { display: none; }
+.modal-chips:has(.pv-custom) { align-items: center; }
