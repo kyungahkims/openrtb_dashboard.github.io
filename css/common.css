@@ -460,16 +460,16 @@ input[type="search"]::-ms-clear { display: none; }
 /* 목록 표 · 페이지네이션 */
 .pager { display: flex; justify-content: center; align-items: center; gap: 4px; padding: 2px 0 0; }   /* 표 박스 밖, 바로 아래 */
 .pg-btn {
-  min-width: 32px; height: 32px; padding: 0 8px; border-radius: 8px;
+  min-width: 28px; height: 28px; padding: 0 6px; border-radius: 7px;
   display: inline-flex; align-items: center; justify-content: center;
-  font-size: 13px; color: var(--c-text-2); font-variant-numeric: tabular-nums;
+  font-size: 12px; color: var(--c-text-2); font-variant-numeric: tabular-nums;
 }
 .pg-btn:hover:not(:disabled):not([aria-current]) { background: var(--c-line-2); }
 .pg-btn[aria-current="page"] { background: #4A5568; color: #FFFFFF; font-weight: 700; }
 .pg-btn:disabled { color: var(--c-text-4); cursor: default; }
-.pg-nav { padding: 0 12px; border: 1px solid #D3D9E1; background: #FFFFFF; }   /* ‹ 이전 · 다음 › */
-.pg-nav:first-child { margin-right: 6px; }
-.pg-nav:last-child { margin-left: 6px; }
+.pg-nav { padding: 0 10px; border: 1px solid #D3D9E1; background: #FFFFFF; }   /* ‹ 이전 · 다음 › */
+.pg-nav:first-child { margin-right: 4px; }
+.pg-nav:last-child { margin-left: 4px; }
 
 /* ---------- 프레임 등록: 종류 고르기 모달 ---------- */
 .pick-box {
@@ -520,3 +520,11 @@ input[type="search"]::-ms-clear { display: none; }
 .pv-custom-msg { flex-basis: 100%; text-align: right; font-size: 12px; color: var(--c-red); }
 .pv-custom-msg:empty { display: none; }
 .modal-chips:has(.pv-custom) { align-items: center; }
+
+/* 왼쪽 메뉴: 프레임 전체 보기 아래 세부 페이지 — 꺾은 선 (트리) */
+.sb-sub li:not(:first-child) { position: relative; margin-left: 24px; }
+.sb-sub li:not(:first-child)::before {
+  content: ""; position: absolute; left: -12px; top: -6px; width: 10px; height: calc(50% + 6px);
+  border-left: 1.5px solid #CBD2DC; border-bottom: 1.5px solid #CBD2DC; border-bottom-left-radius: 6px;
+}
+.sb-sub li:not(:first-child):not(:last-child)::after { content: ""; position: absolute; left: -12px; top: 50%; bottom: -6px; border-left: 1.5px solid #CBD2DC; }
