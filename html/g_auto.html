@@ -79,67 +79,77 @@
 					<a href="k_all.html">Kakao RTB 전체 보기</a>
 				</div>
 			</section>
-			<section class="panel" aria-label="웹 · 모바일">
-				<div class="panel-head"><h2 class="panel-title">웹 · 모바일</h2><span class="panel-sub" data-group-sum="web"></span></div>
-				<table class="list-tbl">
-					<colgroup><col><col class="col-file"><col class="col-code"><col class="col-manage"><col class="col-use"></colgroup>
-					<thead><tr><th scope="col">프레임</th><th scope="col">파일 · 상품 수</th><th scope="col">프레임 코드</th><th scope="col">관리</th><th scope="col">사용</th></tr></thead>
-					<tbody>
-					<tr data-frame-row data-id="ga-web-red" data-state="live" data-group="web" data-search="레드오토 RED GAW0050000">
-						<td><div class="frame-cell"><span class="frame-name">레드오토</span></div></td>
-						<td><div class="frame-meta"><span>1개 · 모든 사이즈</span><small>상품 1~4개</small></div></td>
-						<td><span class="code code--strong">GAW0050000</span></td>
-						<td><div class="manage"><button type="button" class="btn btn-gray btn-sm" data-preview-sizes="300x250,728x90,160x600,320x50,336x280,300x600">미리보기</button><a href="g_auto_edit.html" class="btn btn-gray btn-sm">수정</a></div></td>
-						<td><label class="switch"><input type="checkbox" data-frame-switch checked aria-label="레드오토 사용"><span></span></label></td>
-					</tr>
-					<tr data-frame-row data-id="ga-web-mag" data-state="live" data-group="web" data-search="매거진오토 MAGAZINE GAW0040000">
-						<td><div class="frame-cell"><span class="frame-name">매거진오토</span></div></td>
-						<td><div class="frame-meta"><span>1개 · 모든 사이즈</span><small>상품 2~4개</small></div></td>
-						<td><span class="code code--strong">GAW0040000</span></td>
-						<td><div class="manage"><button type="button" class="btn btn-gray btn-sm" data-preview-sizes="300x250,728x90,160x600,320x50,336x280,300x600">미리보기</button><a href="g_auto_edit.html" class="btn btn-gray btn-sm">수정</a></div></td>
-						<td><label class="switch"><input type="checkbox" data-frame-switch checked aria-label="매거진오토 사용"><span></span></label></td>
-					</tr>
-					<tr data-frame-row data-id="ga-web-magno" data-state="paused" data-group="web" data-search="매거진오토 (가격 숨김) MAGAZINENO GAW0030000">
-						<td><div class="frame-cell"><span class="frame-name">매거진오토 (가격 숨김)</span></div></td>
-						<td><div class="frame-meta"><span>1개 · 모든 사이즈</span><small>상품 2~4개</small></div></td>
-						<td><span class="code code--strong">GAW0030000</span></td>
-						<td><div class="manage"><button type="button" class="btn btn-gray btn-sm" data-preview-sizes="300x250,728x90,160x600,320x50,336x280,300x600">미리보기</button><a href="g_auto_edit.html" class="btn btn-gray btn-sm">수정</a></div></td>
-						<td><label class="switch"><input type="checkbox" data-frame-switch aria-label="매거진오토 (가격 숨김) 사용"><span></span></label></td>
-					</tr>
-					<tr class="empty-row" data-empty-row hidden><td colspan="5" data-empty-text></td></tr>
-					</tbody>
-				</table>
+			<section class="grp" aria-label="웹 · 모바일">
+				<div class="grp-head"><h2 class="grp-title">웹 · 모바일</h2><div class="grp-stat" data-group-sum="web"><span>전체<b data-n="all"></b></span><i aria-hidden="true"></i><span class="is-on">사용 중<b data-n="live"></b></span><i aria-hidden="true"></i><span>중지<b data-n="paused"></b></span></div></div>
+				<div class="panel">
+					<table class="list-tbl">
+						<colgroup><col class="col-frame"><col class="col-file"><col class="col-prod"><col class="col-code"><col class="col-manage"><col class="col-use"></colgroup>
+						<thead><tr><th scope="col">프레임</th><th scope="col">파일</th><th scope="col">상품 수</th><th scope="col">프레임 코드</th><th scope="col">관리</th><th scope="col">사용</th></tr></thead>
+						<tbody>
+						<tr data-frame-row data-id="ga-web-red" data-state="live" data-group="web" data-search="레드오토 RED GAW0050000">
+							<td><div class="frame-cell"><span class="frame-name">레드오토</span></div></td>
+							<td><div class="frame-meta"><span>RED.html</span></div></td>
+							<td><span class="prod-count">1~4개</span></td>
+							<td><span class="code code--strong">GAW0050000</span></td>
+							<td><div class="manage"><button type="button" class="btn btn-gray btn-sm" data-preview-sizes="300x250,728x90,160x600,320x50,336x280,300x600">미리보기</button><a href="g_auto_edit.html" class="btn btn-gray btn-sm">수정</a></div></td>
+							<td><label class="switch"><input type="checkbox" data-frame-switch checked aria-label="레드오토 사용"><span></span></label></td>
+						</tr>
+						<tr data-frame-row data-id="ga-web-mag" data-state="live" data-group="web" data-search="매거진오토 MAGAZINE GAW0040000">
+							<td><div class="frame-cell"><span class="frame-name">매거진오토</span></div></td>
+							<td><div class="frame-meta"><span>MAGAZINE.html</span></div></td>
+							<td><span class="prod-count">2~4개</span></td>
+							<td><span class="code code--strong">GAW0040000</span></td>
+							<td><div class="manage"><button type="button" class="btn btn-gray btn-sm" data-preview-sizes="300x250,728x90,160x600,320x50,336x280,300x600">미리보기</button><a href="g_auto_edit.html" class="btn btn-gray btn-sm">수정</a></div></td>
+							<td><label class="switch"><input type="checkbox" data-frame-switch checked aria-label="매거진오토 사용"><span></span></label></td>
+						</tr>
+						<tr data-frame-row data-id="ga-web-magno" data-state="paused" data-group="web" data-search="매거진오토 (가격 숨김) MAGAZINENO GAW0030000">
+							<td><div class="frame-cell"><span class="frame-name">매거진오토 (가격 숨김)</span></div></td>
+							<td><div class="frame-meta"><span>MAGAZINENO.html</span></div></td>
+							<td><span class="prod-count">2~4개</span></td>
+							<td><span class="code code--strong">GAW0030000</span></td>
+							<td><div class="manage"><button type="button" class="btn btn-gray btn-sm" data-preview-sizes="300x250,728x90,160x600,320x50,336x280,300x600">미리보기</button><a href="g_auto_edit.html" class="btn btn-gray btn-sm">수정</a></div></td>
+							<td><label class="switch"><input type="checkbox" data-frame-switch aria-label="매거진오토 (가격 숨김) 사용"><span></span></label></td>
+						</tr>
+						<tr class="empty-row" data-empty-row hidden><td colspan="6" data-empty-text></td></tr>
+						</tbody>
+					</table>
+				</div>
 			</section>
-			<section class="panel" aria-label="앱">
-				<div class="panel-head"><h2 class="panel-title">앱</h2><span class="panel-sub" data-group-sum="app"></span></div>
-				<table class="list-tbl">
-					<colgroup><col><col class="col-file"><col class="col-code"><col class="col-manage"><col class="col-use"></colgroup>
-					<thead><tr><th scope="col">프레임</th><th scope="col">파일 · 상품 수</th><th scope="col">프레임 코드</th><th scope="col">관리</th><th scope="col">사용</th></tr></thead>
-					<tbody>
-					<tr data-frame-row data-id="ga-app-red" data-state="live" data-group="app" data-search="레드오토 RED GAA0050000">
-						<td><div class="frame-cell"><span class="frame-name">레드오토</span></div></td>
-						<td><div class="frame-meta"><span>1개 · 모든 사이즈</span><small>상품 1~4개</small></div></td>
-						<td><span class="code code--strong">GAA0050000</span></td>
-						<td><div class="manage"><button type="button" class="btn btn-gray btn-sm" data-preview-sizes="320x50,320x100,300x250,320x480,250x250,200x200">미리보기</button><a href="g_auto_edit.html" class="btn btn-gray btn-sm">수정</a></div></td>
-						<td><label class="switch"><input type="checkbox" data-frame-switch checked aria-label="레드오토 사용"><span></span></label></td>
-					</tr>
-					<tr data-frame-row data-id="ga-app-mag" data-state="live" data-group="app" data-search="매거진오토 MAGAZINE GAA0040000">
-						<td><div class="frame-cell"><span class="frame-name">매거진오토</span></div></td>
-						<td><div class="frame-meta"><span>1개 · 모든 사이즈</span><small>상품 2~4개</small></div></td>
-						<td><span class="code code--strong">GAA0040000</span></td>
-						<td><div class="manage"><button type="button" class="btn btn-gray btn-sm" data-preview-sizes="320x50,320x100,300x250,320x480,250x250,200x200">미리보기</button><a href="g_auto_edit.html" class="btn btn-gray btn-sm">수정</a></div></td>
-						<td><label class="switch"><input type="checkbox" data-frame-switch checked aria-label="매거진오토 사용"><span></span></label></td>
-					</tr>
-					<tr data-frame-row data-id="ga-app-magno" data-state="live" data-group="app" data-search="매거진오토 (가격 숨김) MAGAZINENO GAA0030000">
-						<td><div class="frame-cell"><span class="frame-name">매거진오토 (가격 숨김)</span></div></td>
-						<td><div class="frame-meta"><span>1개 · 모든 사이즈</span><small>상품 2~4개</small></div></td>
-						<td><span class="code code--strong">GAA0030000</span></td>
-						<td><div class="manage"><button type="button" class="btn btn-gray btn-sm" data-preview-sizes="320x50,320x100,300x250,320x480,250x250,200x200">미리보기</button><a href="g_auto_edit.html" class="btn btn-gray btn-sm">수정</a></div></td>
-						<td><label class="switch"><input type="checkbox" data-frame-switch checked aria-label="매거진오토 (가격 숨김) 사용"><span></span></label></td>
-					</tr>
-					<tr class="empty-row" data-empty-row hidden><td colspan="5" data-empty-text></td></tr>
-					</tbody>
-				</table>
+			<section class="grp" aria-label="앱">
+				<div class="grp-head"><h2 class="grp-title">앱</h2><div class="grp-stat" data-group-sum="app"><span>전체<b data-n="all"></b></span><i aria-hidden="true"></i><span class="is-on">사용 중<b data-n="live"></b></span><i aria-hidden="true"></i><span>중지<b data-n="paused"></b></span></div></div>
+				<div class="panel">
+					<table class="list-tbl">
+						<colgroup><col class="col-frame"><col class="col-file"><col class="col-prod"><col class="col-code"><col class="col-manage"><col class="col-use"></colgroup>
+						<thead><tr><th scope="col">프레임</th><th scope="col">파일</th><th scope="col">상품 수</th><th scope="col">프레임 코드</th><th scope="col">관리</th><th scope="col">사용</th></tr></thead>
+						<tbody>
+						<tr data-frame-row data-id="ga-app-red" data-state="live" data-group="app" data-search="레드오토 RED GAA0050000">
+							<td><div class="frame-cell"><span class="frame-name">레드오토</span></div></td>
+							<td><div class="frame-meta"><span>RED.html</span></div></td>
+							<td><span class="prod-count">1~4개</span></td>
+							<td><span class="code code--strong">GAA0050000</span></td>
+							<td><div class="manage"><button type="button" class="btn btn-gray btn-sm" data-preview-sizes="320x50,320x100,300x250,320x480,250x250,200x200">미리보기</button><a href="g_auto_edit.html" class="btn btn-gray btn-sm">수정</a></div></td>
+							<td><label class="switch"><input type="checkbox" data-frame-switch checked aria-label="레드오토 사용"><span></span></label></td>
+						</tr>
+						<tr data-frame-row data-id="ga-app-mag" data-state="live" data-group="app" data-search="매거진오토 MAGAZINE GAA0040000">
+							<td><div class="frame-cell"><span class="frame-name">매거진오토</span></div></td>
+							<td><div class="frame-meta"><span>MAGAZINE.html</span></div></td>
+							<td><span class="prod-count">2~4개</span></td>
+							<td><span class="code code--strong">GAA0040000</span></td>
+							<td><div class="manage"><button type="button" class="btn btn-gray btn-sm" data-preview-sizes="320x50,320x100,300x250,320x480,250x250,200x200">미리보기</button><a href="g_auto_edit.html" class="btn btn-gray btn-sm">수정</a></div></td>
+							<td><label class="switch"><input type="checkbox" data-frame-switch checked aria-label="매거진오토 사용"><span></span></label></td>
+						</tr>
+						<tr data-frame-row data-id="ga-app-magno" data-state="live" data-group="app" data-search="매거진오토 (가격 숨김) MAGAZINENO GAA0030000">
+							<td><div class="frame-cell"><span class="frame-name">매거진오토 (가격 숨김)</span></div></td>
+							<td><div class="frame-meta"><span>MAGAZINENO.html</span></div></td>
+							<td><span class="prod-count">2~4개</span></td>
+							<td><span class="code code--strong">GAA0030000</span></td>
+							<td><div class="manage"><button type="button" class="btn btn-gray btn-sm" data-preview-sizes="320x50,320x100,300x250,320x480,250x250,200x200">미리보기</button><a href="g_auto_edit.html" class="btn btn-gray btn-sm">수정</a></div></td>
+							<td><label class="switch"><input type="checkbox" data-frame-switch checked aria-label="매거진오토 (가격 숨김) 사용"><span></span></label></td>
+						</tr>
+						<tr class="empty-row" data-empty-row hidden><td colspan="6" data-empty-text></td></tr>
+						</tbody>
+					</table>
+				</div>
 			</section>
 			</main>
 		</div>

@@ -18,6 +18,13 @@
         tr.hidden = !open || tr.classList.contains('is-filtered');
       }
     });
+    // 상품 고정: 프레임 줄 아무 곳이나 눌러도 펼치기 / 접기 (버튼 · 링크 · 토글은 제외)
+    const row = btn.closest('tr[data-frame-row]');
+    row?.classList.add('is-toggle-row');
+    row?.addEventListener('click', (ev) => {
+      if (ev.target.closest('button, a, input, label, select')) return;
+      btn.click();
+    });
   }
 
   /* ---------- 상태 개수 ---------- */
@@ -29,7 +36,10 @@
     for (const el of $$('[data-group-sum]')) {
       const rs = $$(`tr[data-frame-row][data-group="${el.dataset.groupSum}"]`);
       const live = rs.filter((r) => r.dataset.state === 'live').length;
-      el.textContent = `${rs.length}개 · 사용 중 ${live} · 중지 ${rs.length - live}`;
+      const nums = { all: rs.length, live, paused: rs.length - live };
+      const slots = $$('[data-n]', el);
+      if (slots.length) for (const b of slots) b.textContent = nums[b.dataset.n];   // 그룹 제목: 전체 | 사용 중 | 중지
+      else el.textContent = `${nums.all}개 · 사용 중 ${nums.live} · 중지 ${nums.paused}`;
     }
   };
 
@@ -80,7 +90,6 @@
       const id = row.dataset.id;
       const kids = sizeRows(id);
       const more = $(`tr[data-more-row][data-frame="${id}"]`);
-      const head = $(`tr[data-size-head][data-frame="${id}"]`);
       const btn = $(`[data-expand="${id}"]`, row);
       const frameHit = !q || norm(row.dataset.search).includes(q);
       const hits = q && !frameHit ? kids.filter((k) => norm(k.dataset.search).includes(q)) : [];
@@ -97,7 +106,6 @@
       if (!kids.length) continue;
       if (hits.length) btn?.setAttribute('aria-expanded', 'true');
       const open = btn ? btn.getAttribute('aria-expanded') === 'true' : true;
-      if (head) head.hidden = !visible || !open;
       for (const k of kids) k.hidden = !visible || !open || k.classList.contains('is-filtered');
       if (more) {
         const rest = kids.length - hits.length;
