@@ -281,8 +281,8 @@ const initPreview = () => {
     if (!b) return;
     const sizes = (b.dataset.previewSizes ?? b.dataset.preview).split(',');
     const size = b.dataset.preview ?? sizes[0];
-    chips.innerHTML = sizes.map((s) => `<button type="button" class="chip" data-size="${s}">${s}</button>`).join('')
-      + (sizes.length > 1 ? '<button type="button" class="chip" data-size="all">전체 보기</button>' : '');
+    chips.innerHTML = (sizes.length > 1 ? '<button type="button" class="chip" data-size="all">전체 보기</button>' : '')
+      + sizes.map((s) => `<button type="button" class="chip" data-size="${s}">${s}</button>`).join('');
     chips.hidden = sizes.length < 2;
     for (const c of $$('.chip', chips)) c.addEventListener('click', () => show(sizes, c.dataset.size));
     show(sizes, size);

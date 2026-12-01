@@ -14,19 +14,20 @@
 /* ---------- 목록 표 ---------- */
 .panel { border: 1px solid var(--c-line); border-radius: var(--radius); background: #FFFFFF; overflow-x: auto; }
 /* 그룹 제목: 표 박스 밖 (큰 제목 + 숫자 요약) */
-.grp { display: flex; flex-direction: column; gap: 16px; padding: 22px 22px 24px; border-radius: 16px; background: #E9ECF1; }   /* 그룹 묶음: 살짝 회색 */
+.grp { display: flex; flex-direction: column; gap: 16px; padding: 22px 22px 24px; border-radius: 16px; background: #FFFFFF; }   /* 그룹 묶음 */
 .grp + .grp { margin-top: 10px; }
 .grp-head { display: flex; align-items: center; gap: 16px; padding: 4px 4px 0; }
 .grp-title { font-size: 17px; font-weight: 700; }
-.grp-stat { display: flex; align-items: center; gap: 14px; font-size: 13px; color: var(--c-text-3); }
-.grp-stat b { margin-left: 4px; font-size: 15px; font-weight: 700; color: #111111; font-variant-numeric: tabular-nums; }
-.grp-stat .is-on b { color: #2B560A; }
-.grp-stat i { width: 1px; height: 14px; background: #D6DAE0; }
+.grp-stat { display: flex; align-items: center; gap: 6px; }   /* 알약 배지: 전체 · 사용 중 · 중지 */
+.grp-stat > span { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px; background: #F1F3F6; color: #4A525D; font-size: 12px; font-weight: 600; }
+.grp-stat > span.is-on { background: #EAF5DE; color: #3F7A0E; }
+.grp-stat > span.is-off { background: #F4F4F5; color: #8A929E; }
+.grp-stat b { margin-left: 6px; font-size: 13px; font-weight: 700; color: inherit; font-variant-numeric: tabular-nums; }
 .grp-head .panel-link { margin-left: auto; font-size: 13px; font-weight: 700; color: var(--c-primary-dark); }
 .panel + .panel { margin-top: 0; }
 .list-tbl { width: 100%; min-width: 1040px; table-layout: fixed; }
 .list-tbl th {
-  padding: 18px 12px; background: #FAFBFC; border-bottom: 1px solid var(--c-line);
+  padding: 12px 12px; background: #FAFBFC; border-bottom: 1px solid var(--c-line);
   font-size: 15px; font-weight: 700; color: #111111; text-align: left;
 }
 .list-tbl th:first-child, .list-tbl td:first-child { padding-left: 20px; }
@@ -49,9 +50,9 @@
 .list-tbl th:nth-child(5), .list-tbl td:nth-child(5) { text-align: center; }
 .list-tbl .manage { justify-content: center; }
 
-/* ---------- 표 꾸밈 (시안 T-16: 펼친 프레임 강조 + 사이즈 알약) ---------- */
-.list-tbl th { background: #2F3A4A; color: #FFFFFF; }
-.list-tbl tr[data-frame-row] td { padding-top: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--c-line); }
+/* ---------- 표 꾸밈 (펼친 프레임 강조 + 사이즈 알약) ---------- */
+.list-tbl th { background: #4A5568; color: #FFFFFF; }
+.list-tbl tr[data-frame-row] td { padding-top: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--c-line); }
 .list-tbl tr[data-frame-row]:has([aria-expanded="true"]) td { background: #F3F9EC; }
 .list-tbl tr[data-frame-row]:has([aria-expanded="true"]) td:first-child { box-shadow: inset 4px 0 0 var(--c-primary); }
 .list-tbl tr[data-frame-row]:has([aria-expanded="true"]) .frame-name { color: #2B560A; }
@@ -59,7 +60,6 @@
 .size-row td:first-child { box-shadow: inset 4px 0 0 #DDF0C6; }
 .size-row .size-name { display: inline-block; min-width: 76px; padding: 3px 10px; border-radius: 999px; background: #EEF7E3; color: #2B560A; text-align: center; }
 .size-row.is-off .size-name { background: #F1F2F4; color: #8A929E; }
-.size-row:hover td { background: #F8FBF4; }
 
 /* 파일 칸: "14개 사이즈 (사용 11 · 끔 3)" 한 줄 */
 .frame-meta { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 6px; }

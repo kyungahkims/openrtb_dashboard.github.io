@@ -83,9 +83,49 @@
   const searchResult = $('[data-search-result]');
   const otherHint = $('[data-other-hint]');
 
-  const applyFilter = () => {
+  /* ---------- 페이지네이션 (표마다 PAGE_SIZE개씩) ----------
+     검색 · 상태 필터에 걸린 프레임만 세어서 나눔. 필터가 바뀌면 1페이지로.
+     [개발] 서버에서 나눠 받으면 page · total 만 넘겨 renderPager 로 그리면 됩니다 */
+  const PAGE_SIZE = 10;
+  const pageOf = new Map();   // tbody → 지금 페이지
+  const renderPager = (nav, page, pages) => {
+    const btn = (to, label, off) => `<button type="button" class="pg-btn pg-nav" data-page="${to}"${off ? ' disabled' : ''}>${label}</button>`;
+    let nums = '';
+    for (let i = 1; i <= pages; i += 1) {
+      nums += `<button type="button" class="pg-btn pg-num" data-page="${i}"${i === page ? ' aria-current="page"' : ''}>${i}</button>`;
+    }
+    nav.innerHTML = btn(page - 1, '‹ 이전', page === 1) + nums + btn(page + 1, '다음 ›', page === pages);
+  };
+  const paginate = (tbody) => {
+    const next = tbody.closest('.panel').nextElementSibling;   // 표 박스 바로 아래
+    const nav = next?.matches('[data-pager]') ? next : null;
+    const matched = $$('tr[data-frame-row]', tbody).filter((r) => r.dataset.match === '1');
+    const pages = Math.max(1, Math.ceil(matched.length / PAGE_SIZE));
+    const page = Math.min(pageOf.get(tbody) || 1, pages);
+    pageOf.set(tbody, page);
+    matched.forEach((r, i) => {
+      if (Math.floor(i / PAGE_SIZE) + 1 === page) return;
+      r.hidden = true;   // 다른 페이지: 프레임 줄과 사이즈 줄 모두 숨김
+      for (const k of $$(`tr[data-frame="${r.dataset.id}"]`, tbody)) k.hidden = true;
+    });
+    if (nav) {
+      nav.hidden = matched.length === 0;
+      renderPager(nav, page, pages);
+    }
+  };
+  for (const nav of $$('[data-pager]')) {
+    nav.addEventListener('click', (ev) => {
+      const b = ev.target.closest('[data-page]');
+      if (!b || b.disabled) return;
+      pageOf.set($('tbody', nav.previousElementSibling), Number(b.dataset.page));
+      applyFilter(false);
+    });
+  }
+
+  const applyFilter = (resetPage = true) => {
     const q = norm(searchInput?.value);
     let shown = 0;
+    if (resetPage) pageOf.clear();
     for (const row of $$('tr[data-frame-row]')) {
       const id = row.dataset.id;
       const kids = sizeRows(id);
@@ -96,6 +136,7 @@
       const stateOk = q ? true : (filterState === 'all' || row.dataset.state === filterState); // 검색은 상태 탭과 상관없이
       const visible = stateOk && (frameHit || hits.length > 0);
       row.hidden = !visible;
+      row.dataset.match = visible ? '1' : '0';
       if (visible) shown += 1;
 
       for (const k of kids) {
@@ -120,6 +161,7 @@
       const msg = $('[data-empty-text]', tr);
       if (msg) msg.textContent = q ? '검색 결과가 없습니다.' : '프레임이 없습니다.';
     }
+    for (const tbody of $$('.list-tbl tbody')) paginate(tbody);
     if (searchClear) searchClear.hidden = !q;
     if (searchResult) {
       searchResult.hidden = !q;
