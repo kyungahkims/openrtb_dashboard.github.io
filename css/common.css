@@ -221,7 +221,7 @@ body {
 .stat-card {
   position: relative; overflow: hidden;
   display: flex; align-items: center; gap: 14px;
-  min-height: 104px; padding: 18px 150px 18px 20px;
+  min-height: 120px; padding: 18px 150px 18px 20px;
   border: 1px solid rgba(255, 255, 255, .9); border-radius: 16px; text-align: left;
   background: rgba(255, 255, 255, .62); backdrop-filter: blur(8px);
   transition: transform .15s, box-shadow .15s, background .15s;
