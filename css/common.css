@@ -213,29 +213,33 @@ body {
 .code--strong { font-weight: 700; }
 .size-name { font-family: var(--mono); font-variant-numeric: tabular-nums; font-weight: 700; }
 
-/* ---------- 상태 카드 (전체 · 사용 중 · 중지) — 오른쪽 배너 그림 ---------- */
-.stat-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+/* ---------- 상태 카드 (전체 · 사용 중 · 중지) — 유리 느낌 + 오른쪽 그림 ---------- */
+.stat-cards {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+  padding: 14px; border-radius: 20px; background: linear-gradient(120deg, #E8EEF7, #EAF5DE 55%, #EFF1F4);
+}
 .stat-card {
   position: relative; overflow: hidden;
   display: flex; align-items: center; gap: 14px;
   min-height: 104px; padding: 18px 150px 18px 20px;
-  border: 1px solid var(--c-line); border-radius: 16px; text-align: left;
-  transition: transform .15s, box-shadow .15s;
+  border: 1px solid rgba(255, 255, 255, .9); border-radius: 16px; text-align: left;
+  background: rgba(255, 255, 255, .62); backdrop-filter: blur(8px);
+  transition: transform .15s, box-shadow .15s, background .15s;
 }
 .stat-card:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(20, 32, 58, .08); }
-.stat-card.is-active { border-color: var(--c-primary); box-shadow: inset 0 0 0 1px var(--c-primary), 0 6px 18px rgba(121, 189, 47, .15); }
-.stat-card--all { background: #FBFCFD; }
-.stat-card--live { background: #FAFDF6; }
-.stat-card--paused { background: #FBFBFC; }
+.stat-card.is-active { background: rgba(255, 255, 255, .95); box-shadow: 0 10px 24px rgba(20, 32, 58, .12); }
+/* 선택: 종류별 색 테두리 */
+.stat-card--all.is-active { border-color: #4A5568; box-shadow: 0 0 0 1px #4A5568, 0 10px 24px rgba(20, 32, 58, .12); }
+.stat-card--live.is-active { border-color: #79BD2F; box-shadow: 0 0 0 1px #79BD2F, 0 10px 24px rgba(20, 32, 58, .12); }
+.stat-card--paused.is-active { border-color: #8A929E; box-shadow: 0 0 0 1px #8A929E, 0 10px 24px rgba(20, 32, 58, .12); }
 .stat-ic { position: relative; z-index: 1; flex: none; width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; }
 .stat-card--all .stat-ic { background: #EEF1F5; color: var(--c-navy); }
 .stat-card--live .stat-ic { background: #EEF7E3; color: #4E8A12; }
 .stat-card--paused .stat-ic { background: #F1F2F4; color: #6A7482; }
-.stat-text { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 8px; }
-.stat-label { font-size: 13px; color: var(--c-text-3); }
+.stat-text { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 4px; }
+.stat-label { font-size: 14px; font-weight: 600; color: #4A525D; }
 .stat-num { font-size: 28px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; color: var(--c-text); font-variant-numeric: tabular-nums; }
 .stat-card--live .stat-num { color: var(--c-primary-dark); }
-.stat-sub { font-size: 12px; color: var(--c-text-4); }
 .stat-ill { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 140px; height: 92px; }
 @media (max-width: 1320px) {      /* 좁으면 그림 숨김 */
   .stat-card { padding-right: 20px; }
