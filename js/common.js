@@ -361,10 +361,11 @@ const initSource = () => {
     if (source.dirty && row) {
       row.classList.add('is-changed');
       const chk = row.querySelector('[data-check]');
-      if (chk) {   // 새 파일을 올린 뒤 소스까지 고치면 둘 다 표시
-        const hadNew = chk.textContent.includes('새 파일');
-        chk.textContent = hadNew ? '새 파일, 소스 고침' : '소스 고침';
-        chk.className = 'check-text';
+      if (chk) {   // 앞선 점검(새 파일 · 파일 사이즈 다름)은 남기고 '소스 고침'을 덧붙임
+        const keep = ['파일 사이즈 다름', '새 파일'].filter((t) => chk.textContent.includes(t));
+        chk.textContent = [...keep, '소스 고침'].join(', ');
+        const warn = keep.includes('파일 사이즈 다름');
+        chk.className = `check-text${warn ? ' check-text--warn' : ''}`;
       }
       row.querySelector('.file-name')?.classList.add('is-new');
       const mt = row.querySelector('.file-meta');
@@ -373,13 +374,6 @@ const initSource = () => {
     }
     source.dirty = false;
     sm.hidden = true;
-  });
-  $('[data-src-download]', sm).addEventListener('click', () => {
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([code.value], { type: 'text/html' }));
-    a.download = $('[data-src-file]', sm).textContent || 'frame.html';
-    a.click();
-    URL.revokeObjectURL(a.href);
   });
 };
 

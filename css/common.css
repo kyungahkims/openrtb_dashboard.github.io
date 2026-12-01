@@ -322,7 +322,7 @@ body {
   padding: 12px 14px; border-radius: 10px; background: var(--c-bg); font-size: 13px;
 }
 .bulk-bar strong { color: var(--c-text-2); }
-.bulk-bar .btn { margin-left: auto; }
+.bulk-bar .btn { margin-left: 4px; }
 .bulk-msg { flex-basis: 100%; font-size: 12px; color: var(--c-primary-dark); }
 
 /* 상품 수 (고정 · 범위 · 이상) */
