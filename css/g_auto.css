@@ -14,7 +14,7 @@
 /* ---------- 목록 표 ---------- */
 .panel { border: 1px solid var(--c-line); border-radius: var(--radius); background: #FFFFFF; overflow-x: auto; }
 /* 그룹 제목: 표 박스 밖 (큰 제목 + 숫자 요약) */
-.grp { display: flex; flex-direction: column; gap: 16px; padding: 22px 22px 24px; border-radius: 16px; background: #FFFFFF; }   /* 그룹 묶음 */
+.grp { display: flex; flex-direction: column; gap: 16px; padding: 22px 22px 24px; border-radius: 12px; background: #FFFFFF; }   /* 그룹 묶음 */
 .grp + .grp { margin-top: 10px; }
 .grp-head { display: flex; align-items: center; gap: 16px; padding: 4px 4px 0; }
 .grp-title { font-size: 17px; font-weight: 700; }

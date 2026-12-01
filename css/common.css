@@ -83,7 +83,7 @@ body {
   --c-side: #14203A;
   --c-google: #4C8DF6;
   --c-kakao: #F7D046;
-  --radius: 14px;
+  --radius: 8px;
   --mono: 'Pretendard', system-ui, sans-serif;
 }
 body {
@@ -132,7 +132,7 @@ body {
 }
 .sb-logo { display: block; height: 22px; width: auto; }
 
-.sb-group { padding: 6px; border-radius: 16px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(20, 32, 58, .06); }
+.sb-group { padding: 6px; border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(20, 32, 58, .06); }
 .sb-group-head {
   width: 100%; display: flex; align-items: center; gap: 10px;
   min-height: 56px; padding: 0 8px; border-radius: 12px;
@@ -216,7 +216,7 @@ body {
 /* ---------- 상태 카드 (전체 · 사용 중 · 중지) — 유리 느낌 + 오른쪽 그림 ---------- */
 .stat-cards {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
-  padding: 14px; border-radius: 20px; background: linear-gradient(120deg, #E8EEF7, #EAF5DE 55%, #EFF1F4);
+  padding: 14px; border-radius: 12px; background: linear-gradient(120deg, #E8EEF7, #EAF5DE 55%, #EFF1F4);
 }
 .stat-card {
   position: relative; overflow: hidden;
@@ -251,7 +251,7 @@ body {
 .search-field {
   flex: 1 1 320px; display: flex; align-items: center; gap: 12px;
   min-height: 60px; padding: 0 8px 0 10px;
-  border: 1px solid var(--c-line); border-radius: 16px; background: #FFFFFF;
+  border: 1px solid var(--c-line); border-radius: 12px; background: #FFFFFF;
   transition: border-color .15s, box-shadow .15s;
 }
 .search-ic { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: #EEF7E3; color: #4E8A12; }
@@ -319,7 +319,7 @@ body {
 .dropzone-text span { font-size: 12px; color: var(--c-text-2); }
 .bulk-bar {
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-  padding: 12px 14px; border-radius: 10px; background: var(--c-bg); font-size: 13px;
+  padding: 12px 14px; border-radius: 8px; background: var(--c-bg); font-size: 13px;
 }
 .bulk-bar strong { color: var(--c-text-2); }
 .bulk-bar .btn { margin-left: 4px; }
@@ -334,7 +334,7 @@ body {
 .prod:not(.is-range) .prod-b { display: none; }
 
 /* 등록 · 수정 표 */
-.form-tbl-wrap { border: 1px solid var(--c-line); border-radius: 10px; overflow-x: auto; }
+.form-tbl-wrap { border: 1px solid var(--c-line); border-radius: 6px; overflow-x: auto; }
 .form-tbl { width: 100%; min-width: 960px; table-layout: fixed; }
 .form-tbl th {
   padding: 10px 12px; background: #F9FAFB; border-bottom: 1px solid var(--c-line);
@@ -393,7 +393,7 @@ body {
 }
 .modal-box {
   width: calc(100% - 200px); height: calc(100vh - 116px); display: flex; flex-direction: column;   /* 화면보다 가로 200px · 세로 100px 작게 */
-  border-radius: 14px; background: #FFFFFF; box-shadow: 0 20px 60px rgba(20, 24, 31, .25); overflow: hidden;
+  border-radius: 10px; background: #FFFFFF; box-shadow: 0 20px 60px rgba(20, 24, 31, .25); overflow: hidden;
 }
 .modal-head { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--c-line); }
 .modal-title { font-size: 16px; font-weight: 700; }
@@ -434,7 +434,7 @@ body {
 .alert-box {
   width: 400px; max-width: 100%;
   display: flex; flex-direction: column; gap: 10px;
-  padding: 24px; border-radius: 14px; background: #FFFFFF; box-shadow: 0 20px 60px rgba(20, 24, 31, .25);
+  padding: 24px; border-radius: 10px; background: #FFFFFF; box-shadow: 0 20px 60px rgba(20, 24, 31, .25);
 }
 .alert-title { font-size: 17px; font-weight: 700; }
 .alert-msg { font-size: 14px; color: var(--c-text-2); white-space: pre-line; }
@@ -474,7 +474,7 @@ input[type="search"]::-ms-clear { display: none; }
 /* ---------- 프레임 등록: 종류 고르기 모달 ---------- */
 .pick-box {
   width: 460px; max-width: 100%;
-  border-radius: 16px; background: #FFFFFF; box-shadow: 0 20px 60px rgba(20, 24, 31, .25); overflow: hidden;
+  border-radius: 12px; background: #FFFFFF; box-shadow: 0 20px 60px rgba(20, 24, 31, .25); overflow: hidden;
 }
 .pick-head { display: flex; align-items: center; gap: 12px; padding: 16px 18px 6px 22px; }
 .pick-head .modal-close { width: 36px; height: 36px; border: 0; color: var(--c-text-3); }
@@ -521,10 +521,3 @@ input[type="search"]::-ms-clear { display: none; }
 .pv-custom-msg:empty { display: none; }
 .modal-chips:has(.pv-custom) { align-items: center; }
 
-/* 왼쪽 메뉴: 프레임 전체 보기 아래 세부 페이지 — 꺾은 선 (트리) */
-.sb-sub li:not(:first-child) { position: relative; margin-left: 24px; }
-.sb-sub li:not(:first-child)::before {
-  content: ""; position: absolute; left: -12px; top: -6px; width: 10px; height: calc(50% + 6px);
-  border-left: 1.5px solid #CBD2DC; border-bottom: 1.5px solid #CBD2DC; border-bottom-left-radius: 6px;
-}
-.sb-sub li:not(:first-child):not(:last-child)::after { content: ""; position: absolute; left: -12px; top: 50%; bottom: -6px; border-left: 1.5px solid #CBD2DC; }
