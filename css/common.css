@@ -515,3 +515,6 @@ input[type="search"]::-ms-clear { display: none; }
 .pick-title { display: flex; align-items: center; gap: 10px; }
 .pick-media { display: inline-flex; flex: none; }
 .pick-media img { width: 30px; height: 30px; border-radius: 9px; box-shadow: 0 1px 3px rgba(20, 32, 58, .18); }
+/* 목록 · 프레임 줄 사이즈 요약: 사용 (파랑) · 끔 (빨강) */
+.sum-on { color: #2F5FD0; font-weight: 600; }
+.sum-off { color: var(--c-red); font-weight: 600; }

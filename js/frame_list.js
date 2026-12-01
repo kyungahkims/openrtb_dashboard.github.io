@@ -55,7 +55,8 @@
       const on = sw.filter((i) => i.checked).length;
       main.checked = on > 0;
       const sum = $('[data-size-sum]', row);
-      if (sum) sum.textContent = on > 0 ? `사용 ${on} · 끔 ${sw.length - on}` : '전체 중지';
+      // 사용 (파랑) · 끔 (빨강)
+      if (sum) sum.innerHTML = on > 0 ? `<span class="sum-on">사용 ${on}</span> · <span class="sum-off">끔 ${sw.length - on}</span>` : '<span class="sum-off">전체 중지</span>';
       for (const i of sw) i.closest('tr').classList.toggle('is-off', !i.checked);
     }
     row.dataset.state = main.checked ? 'live' : 'paused';
