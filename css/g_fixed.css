@@ -59,7 +59,7 @@
 .list-tbl .manage { justify-content: center; }
 
 /* ---------- 표 꾸밈 (펼친 프레임 강조 + 사이즈 알약) ---------- */
-.list-tbl th { background: var(--c-navy-3); color: #FFFFFF; border-bottom-color: var(--c-navy-3); font-size: 13px; font-weight: 600; }   /* 표 머리: 한 톤 밝은 남색 */
+.list-tbl th { background: #EEF4FE; color: #1C3A6B; border-bottom-color: #DCE8FB; font-size: 13px; font-weight: 600; }   /* 표 머리: 연한 하늘 */
 .list-tbl tr[data-frame-row] td { padding-top: 5px; padding-bottom: 5px; font-size: 13px; border-bottom: 1px solid var(--c-line); }
 .list-tbl tr[data-frame-row]:has([aria-expanded="true"]) td { background: var(--c-navy-soft); }   /* 펼친 줄: 연한 남색 */
 .list-tbl tr[data-frame-row]:has([aria-expanded="true"]) td:first-child { box-shadow: inset 4px 0 0 var(--c-navy); }

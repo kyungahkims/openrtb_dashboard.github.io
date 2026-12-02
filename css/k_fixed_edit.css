@@ -10,7 +10,7 @@
   display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 8px 14px;
   border-bottom: 1px solid var(--c-line-2); cursor: pointer;
 }
-.size-pick-all { min-height: 44px; background: var(--c-bg-2); border-bottom-color: var(--c-line); font-size: 13px; font-weight: 700; }
+.size-pick-all { min-height: 44px; background: #EEF4FE; border-bottom-color: #DCE8FB; color: #1C3A6B; font-size: 13px; font-weight: 700; }
 .size-pick-all em { margin-left: auto; font-style: normal; font-weight: 400; color: var(--c-text-3); }
 .size-pick-item.is-on { background: var(--c-navy-soft); }
 .size-pick-item input, .size-pick-all input { width: 18px; height: 18px; accent-color: var(--c-navy); }

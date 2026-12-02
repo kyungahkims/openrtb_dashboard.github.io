@@ -35,7 +35,7 @@
 .pf-tbl .c-state { width: 110px; }
 .pf-tbl .c-num { width: 130px; }
 .pf-tbl .c-ctr { width: 190px; }
-.pf-tbl th { padding: 9px 12px; background: var(--c-navy-3); color: #FFFFFF; font-size: 13px; font-weight: 600; text-align: left; }
+.pf-tbl th { padding: 9px 12px; background: #EEF4FE; color: #1C3A6B; border-bottom: 1px solid #DCE8FB; font-size: 13px; font-weight: 600; text-align: left; }
 .pf-tbl td { padding: 8px 12px; border-bottom: 1px solid var(--c-line); font-size: 13px; vertical-align: middle; }
 .pf-tbl th:first-child, .pf-tbl td:first-child { padding-left: 16px; }
 .pf-tbl th:last-child, .pf-tbl td:last-child { padding-right: 20px; }
@@ -138,11 +138,11 @@
 /* ---------- 프레임별 표: 기간 나눠 보기 ---------- */
 .pf-tbl--periods { min-width: 1320px; table-layout: auto; }
 .pf-tbl--periods th { white-space: nowrap; }
-.pf-tbl--periods th.pf-pg { text-align: center; border-left: 1px solid rgba(255, 255, 255, .18); padding-bottom: 4px; }
+.pf-tbl--periods th.pf-pg { text-align: center; border-left: 1px solid #DCE8FB; padding-bottom: 4px; }
 .pf-tbl--periods th.pf-pg small { display: block; font-size: 10px; font-weight: 400; opacity: .7; font-variant-numeric: tabular-nums; }
-.pf-tbl--periods th.pf-pg-sub { padding-top: 4px; font-size: 12px; background: var(--c-navy-2, var(--c-navy-3)); }
-.pf-tbl--periods th.pf-pg-sub:nth-child(odd) { border-left: 1px solid rgba(255, 255, 255, .18); }
-.pf-tbl--periods th.is-range { background: var(--c-navy); }
+.pf-tbl--periods th.pf-pg-sub { padding-top: 4px; font-size: 12px; }
+.pf-tbl--periods th.pf-pg-sub:nth-child(odd) { border-left: 1px solid #DCE8FB; }
+.pf-tbl--periods th.is-range { background: linear-gradient(120deg, #E1ECFE, #ECE6FF); color: #4B62D6; }
 .pf-tbl--periods td.num { white-space: nowrap; }
 .pf-tbl--periods td.num:nth-child(even) { border-left: 1px solid var(--c-line-2); }
 .pf-tbl--periods td.is-range { background: var(--c-navy-soft); }
@@ -189,7 +189,7 @@
 .pf-hh { font-size: 11px; }
 .pf-hn { font-size: 13px; }
 /* 유형별 · 프레임별: 남색 띠 + 흰 글씨 / 상품 고정 · 오토 · 비상품: 연한 하늘 띠 (줄 전체) */
-.pf-hsection { grid-column: 1 / -1; margin-top: 24px; padding: 8px 12px; border: 0; border-radius: 8px; background: #1B2A4A; color: #FFFFFF; font-size: 13px; font-weight: 700; }
+.pf-hsection { grid-column: 1 / -1; margin-top: 24px; padding: 8px 12px; border: 0; border-radius: 8px; background: var(--c-grad); color: #FFFFFF; font-size: 13px; font-weight: 700; }
 .pf-hsection:first-child { margin-top: 0; }
 .pf-hgroup { grid-column: 1 / -1; margin-top: 12px; padding: 7px 12px; border: 0; border-radius: 8px; background: #F1F6FE; color: #1C3A6B; font-size: 12px; font-weight: 700; }
 .pf-hgroup::before, .pf-hsection::before { content: none; }
