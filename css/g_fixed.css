@@ -8,7 +8,7 @@
 /* ---------- 검색 ---------- */
 .other-hint {
   flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-  padding: 10px 12px; border-radius: 8px; background: #FFF8E6; border: 1px solid #F3DDA8; font-size: 13px; color: #6B4A00;
+  padding: 10px 12px; border-radius: 8px; background: var(--c-warn-soft); border: 1px solid var(--c-warn-line); font-size: 13px; color: var(--c-warn-text);
 }
 
 /* ---------- 목록 표 ---------- */
@@ -16,8 +16,8 @@
 .panel + .panel { margin-top: 0; }
 .list-tbl { width: 100%; min-width: 1040px; table-layout: fixed; }
 .list-tbl th {
-  padding: 12px 12px; background: #FAFBFC; border-bottom: 1px solid var(--c-line);
-  font-size: 15px; font-weight: 700; color: #111111; text-align: left;
+  padding: 9px 12px; background: var(--c-bg-2); border-bottom: 1px solid var(--c-line);
+  font-size: 15px; font-weight: 700; color: var(--c-text); text-align: left;
 }
 .list-tbl th:first-child, .list-tbl td:first-child { padding-left: 20px; }
 .list-tbl th:last-child, .list-tbl td:last-child { padding-right: 20px; }
@@ -33,22 +33,22 @@
 .frame-meta small { font-size: 12px; color: var(--c-text-3); }
 .manage { display: flex; gap: 2px; }
 .expand-btn {
-  width: 32px; height: 32px; flex: none; border: 1px solid #D3D9E1; border-radius: 8px; background: #FFFFFF;
+  width: 26px; height: 26px; flex: none; border: 1px solid var(--c-line-3); border-radius: 8px; background: #FFFFFF;
   display: inline-flex; align-items: center; justify-content: center; color: var(--c-text-2);
 }
 .expand-btn svg { transition: transform .15s; }
 .expand-btn[aria-expanded="true"] svg { transform: rotate(90deg); }
 
 /* 사이즈 줄 (펼침) */
-.size-row td { background: #FAFBF8; padding-top: 9px; padding-bottom: 9px; font-size: 13px; }
+.size-row td { background: var(--c-bg-2); padding-top: 5px; padding-bottom: 5px; font-size: 13px; }
 .size-row .btn-xs { min-height: 26px; }   /* 사이즈 줄 높이 줄임 */
 .size-row.is-off td { color: var(--c-text-4); }
 .size-row.is-hit td { background: var(--c-hit); }
-.size-row.is-hit td:first-child { box-shadow: inset 3px 0 0 #E5A800; }
+.size-row.is-hit td:first-child { box-shadow: inset 3px 0 0 var(--c-warn); }
 .size-label { display: flex; align-items: center; gap: 8px; padding-left: 42px; }   /* 프레임 이름(펼치기 버튼 32px + 간격 10px 뒤)과 같은 선 */
 .size-prod { font-size: 12px; color: var(--c-text-3); }
 .more-row td { background: #FFFFFF; padding-left: 62px !important; }
-.link-btn { min-height: 32px; padding: 0 10px; color: var(--c-primary-dark); font-size: 13px; font-weight: 700; }
+.link-btn { min-height: 32px; padding: 0 10px; color: var(--c-navy-3); font-size: 13px; font-weight: 700; }
 .empty-row td { padding: 32px 20px; text-align: center; color: var(--c-text-3); }
 
 /* 관리 열 가운데 정렬 */
@@ -57,15 +57,15 @@
 .list-tbl .manage { justify-content: center; }
 
 /* ---------- 표 꾸밈 (펼친 프레임 강조 + 사이즈 알약) ---------- */
-.list-tbl th { background: #4A5568; color: #FFFFFF; }
-.list-tbl tr[data-frame-row] td { padding-top: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--c-line); }
-.list-tbl tr[data-frame-row]:has([aria-expanded="true"]) td { background: #F3F9EC; }
-.list-tbl tr[data-frame-row]:has([aria-expanded="true"]) td:first-child { box-shadow: inset 4px 0 0 var(--c-primary); }
-.list-tbl tr[data-frame-row]:has([aria-expanded="true"]) .frame-name { color: #2B560A; }
+.list-tbl th { background: var(--c-navy-3); color: #FFFFFF; border-bottom-color: var(--c-navy-3); font-size: 13px; font-weight: 600; }   /* 표 머리: 한 톤 밝은 남색 */
+.list-tbl tr[data-frame-row] td { padding-top: 5px; padding-bottom: 5px; font-size: 13px; border-bottom: 1px solid var(--c-line); }
+.list-tbl tr[data-frame-row]:has([aria-expanded="true"]) td { background: var(--c-navy-soft); }   /* 펼친 줄: 연한 남색 */
+.list-tbl tr[data-frame-row]:has([aria-expanded="true"]) td:first-child { box-shadow: inset 4px 0 0 var(--c-navy); }
+.list-tbl tr[data-frame-row]:has([aria-expanded="true"]) .frame-name { color: var(--c-navy); }
 .size-row td { background: #FFFFFF; }
-.size-row td:first-child { box-shadow: inset 4px 0 0 #DDF0C6; }
-.size-row .size-name { display: inline-block; min-width: 76px; padding: 3px 10px; border-radius: 999px; background: #EEF7E3; color: #2B560A; text-align: center; }
-.size-row.is-off .size-name { background: #F1F2F4; color: #8A929E; }
+.size-row td:first-child { box-shadow: inset 4px 0 0 var(--c-navy-line); }
+.size-row .size-name { display: inline-block; min-width: 76px; padding: 3px 10px; border-radius: 999px; background: var(--c-navy-soft); color: var(--c-navy); text-align: center; }
+.size-row.is-off .size-name { background: var(--c-fill); color: var(--c-text-4); }
 
 /* 파일 칸: "14개 사이즈 (사용 11 · 끔 3)" 한 줄 */
 .frame-meta { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 6px; }
