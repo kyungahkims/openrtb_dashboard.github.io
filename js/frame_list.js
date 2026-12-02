@@ -1,6 +1,6 @@
 /* =========================================================
    목록 페이지 (전체 프레임 리스트 · 상품 고정 · 상품 오토 · 비상품)
-   - 사이즈 펼치기 · 사용 토글 · 상태 카드 · 검색
+   - 사이즈 펼치기 · 송출 토글 · 상태 카드 · 검색
    - common.js 다음에 불러옵니다
    ========================================================= */
 {
@@ -38,14 +38,14 @@
       const live = rs.filter((r) => r.dataset.state === 'live').length;
       const nums = { all: rs.length, live, paused: rs.length - live };
       const slots = $$('[data-n]', el);
-      if (slots.length) for (const b of slots) b.textContent = nums[b.dataset.n];   // 그룹 제목: 전체 | 사용 중 | 중지
-      else el.textContent = `${nums.all}개 · 사용 중 ${nums.live} · 중지 ${nums.paused}`;
+      if (slots.length) for (const b of slots) b.textContent = nums[b.dataset.n];   // 그룹 제목: 전체 | 송출 중 | 송출 중지
+      else el.textContent = `${nums.all}개 · 송출 중 ${nums.live} · 송출 중지 ${nums.paused}`;
     }
   };
 
-  /* ---------- 사용 토글 ----------
+  /* ---------- 송출 토글 ----------
      프레임 토글: 모든 사이즈 같이 켜고 끔
-     사이즈 토글: 프레임이 중지여도 하나씩 켤 수 있음, 하나라도 켜져 있으면 프레임은 사용 중 */
+     사이즈 토글: 프레임이 송출 중지여도 하나씩 켤 수 있음, 하나라도 켜져 있으면 프레임은 송출 중 */
   const syncFrame = (id) => {
     const row = $(`tr[data-frame-row][data-id="${id}"]`);
     if (!row) return;
@@ -55,25 +55,66 @@
       const on = sw.filter((i) => i.checked).length;
       main.checked = on > 0;
       const sum = $('[data-size-sum]', row);
-      // 사용 (파랑) · 중지 (빨강)
-      if (sum) sum.innerHTML = on > 0 ? `<span class="sum-on">사용 ${on}</span> · <span class="sum-off">중지 ${sw.length - on}</span>` : '<span class="sum-off">전체 중지</span>';
+      // 송출 중 (파랑) · 송출 중지 (빨강)
+      if (sum) sum.innerHTML = on > 0 ? `<span class="sum-on">송출 중 ${on}</span> · <span class="sum-off">송출 중지 ${sw.length - on}</span>` : '<span class="sum-off">전체 송출 중지</span>';
       for (const i of sw) i.closest('tr').classList.toggle('is-off', !i.checked);
     }
     row.dataset.state = main.checked ? 'live' : 'paused';
     updateCounts();
   };
+
+  /* ---------- 정렬: 송출 중인 줄이 위로 ----------
+     프레임은 송출 중 → 송출 중지 순, 펼친 사이즈도 송출 중 → 송출 중지 순 (같은 상태끼리는 원래 순서 그대로)
+     프레임을 옮길 때 딸린 사이즈 줄 · "나머지 보기" 줄도 같이 옮김. 빈 표 안내 줄은 맨 아래 */
+  const origin = new Map();   // 줄 → 처음 순서
+  $$('.list-tbl tbody tr').forEach((tr, i) => origin.set(tr, i));
+  const byLive = (isLive) => (a, b) => (isLive(b) - isLive(a)) || (origin.get(a) - origin.get(b));
+  const sortRows = () => {
+    for (const tbody of $$('.list-tbl tbody')) {
+      const frames = $$('tr[data-frame-row]', tbody).sort(byLive((r) => r.dataset.state === 'live'));
+      for (const f of frames) {
+        const kids = $$(`tr[data-size-row][data-frame="${f.dataset.id}"]`, tbody).sort(byLive((r) => !r.classList.contains('is-off')));
+        tbody.append(f, ...kids, ...$$(`tr[data-more-row][data-frame="${f.dataset.id}"]`, tbody));
+      }
+      for (const e of $$('tr[data-empty-row]', tbody)) tbody.append(e);
+    }
+  };
+  const resort = () => { sortRows(); applyFilter(false); };
+  // 켜고 끌 때마다 확인 모달: 취소하면 토글을 원래대로 되돌림
+  //   what: 제목 앞말 (프레임 전체 / 사이즈), target: 본문 대상 (매거진 프레임 전체를 / 매거진 300x250 사이즈만)
+  const confirmSwitch = (input, what, target, extra = '') => {
+    const on = input.checked;
+    input.checked = !on;   // 확인 전까지는 그대로
+    return openAlert({
+      title: `${what} ${on ? '송출' : '송출 중지'}`,
+      message: `${target} ${on ? '송출합니다' : '송출 중지합니다'}.${extra ? `\n${extra}` : ''}`,
+      cancel: '취소',
+      ok: on ? '송출' : '송출 중지',
+      danger: !on,
+    }).then((ok) => { if (ok) input.checked = on; return ok; });
+  };
   for (const input of $$('input[data-frame-switch]')) {
-    input.addEventListener('change', () => {
-      const id = input.closest('tr').dataset.id;
-      for (const i of $$(`input[data-size-switch][data-frame="${id}"]`)) i.checked = input.checked;
+    input.addEventListener('change', async () => {
+      const row = input.closest('tr');
+      const id = row.dataset.id;
+      const sizes = $$(`input[data-size-switch][data-frame="${id}"]`);
+      const name = $('.frame-name', row)?.textContent.trim() ?? '';
+      const extra = sizes.length ? `사이즈 ${sizes.length}개가 모두 ${input.checked ? '송출됩니다' : '송출 중지됩니다'}.` : '';
+      if (!(await confirmSwitch(input, '프레임 전체', `${name} 프레임 전체를`, extra))) return;
+      for (const i of sizes) i.checked = input.checked;
       syncFrame(id);
-      // [개발] 프레임 사용 / 중지 저장
+      resort();
+      // [개발] 프레임 송출 / 송출 중지 저장
     });
   }
   for (const input of $$('input[data-size-switch]')) {
-    input.addEventListener('change', () => {
+    input.addEventListener('change', async () => {
+      const frame = $(`tr[data-frame-row][data-id="${input.dataset.frame}"] .frame-name`)?.textContent.trim() ?? '';
+      const size = $('.size-name', input.closest('tr'))?.textContent.trim() ?? '';
+      if (!(await confirmSwitch(input, '사이즈', `${frame} ${size} 사이즈만`))) return;
       syncFrame(input.dataset.frame);
-      // [개발] 사이즈 사용 / 중지 저장
+      resort();
+      // [개발] 사이즈 송출 / 송출 중지 저장
     });
   }
 
@@ -197,6 +238,7 @@
     });
   }
 
-  $$('tr[data-frame-row]').forEach((r) => syncFrame(r.dataset.id));
+  $('tr[data-frame-row]').forEach((r) => syncFrame(r.dataset.id));
+  sortRows();
   applyFilter();
 }

@@ -92,7 +92,7 @@ body {
   --c-navy-3: #24345A;
   --c-navy-soft: #EDF0F6;
   --c-navy-line: #D5DCEA;
-  --c-blue: #2F5FD0;              /* 사용 표시 */
+  --c-blue: #2F5FD0;              /* 송출 표시 */
   --c-blue-soft: #EAF1FD;
   --c-purple: #7E22CE;            /* 앱 배지 */
   --c-purple-soft: #F5EDFE;
@@ -233,8 +233,8 @@ body {
 /* 표 안 버튼 (미리보기 · 수정): 글자 링크처럼 */
 .list-tbl .manage .btn { border: 0; background: none; color: var(--c-navy-3); font-weight: 600; padding: 0 8px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--c-navy-line); }
 .list-tbl .manage .btn:hover { text-decoration-color: var(--c-navy-3); }
-/* 사용 끈 줄: 토글 칸만 빼고 흐리게 (프레임 줄 · 사이즈 줄) */
-.list-tbl :is(tr[data-frame-row][data-state="paused"], .size-row.is-off) td:not(:last-child) { opacity: .45; }
+/* 송출 끈 줄: 토글 칸만 빼고 흐리게 (프레임 줄 · 사이즈 줄) */
+.list-tbl :is(tr[data-frame-row][data-state="paused"], .size-row.is-off) td:not(:nth-child(2)) { opacity: .45; }
 .icon-btn {
   width: 36px; height: 36px; flex: none; border: 1px solid var(--c-line-3); border-radius: 8px; background: #FFFFFF;
   display: inline-flex; align-items: center; justify-content: center; color: var(--c-text-2);
@@ -248,7 +248,7 @@ body {
 .code--strong { font-weight: 700; }
 .size-name { font-family: var(--mono); font-variant-numeric: tabular-nums; font-weight: 700; }
 
-/* ---------- 상태 카드 (전체 · 사용 중 · 중지) — 흰 카드 + 오른쪽 그림, 선택은 진하게 채움 ---------- */
+/* ---------- 상태 카드 (전체 · 송출 중 · 송출 중지) — 흰 카드 + 오른쪽 그림, 선택은 진하게 채움 ---------- */
 .stat-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 6px; }   /* 페이지 제목과 24px */
 .stat-card {
   position: relative; overflow: hidden;
@@ -296,7 +296,7 @@ body {
 .search-bar .search-add { height: 40px; min-height: 40px; padding: 0 18px; margin-left: auto; }
 .search-bar .search-result { flex-basis: 100%; }   /* 검색 결과 글자는 검색창 아래 왼쪽 */
 
-/* ---------- 사용 토글 ---------- */
+/* ---------- 송출 토글 ---------- */
 .switch { position: relative; display: inline-block; width: 44px; height: 26px; cursor: pointer; }
 .switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
 .switch span {
@@ -551,7 +551,7 @@ input[type="search"]::-ms-clear { display: none; }
 .pick-title { display: flex; align-items: center; gap: 10px; }
 .pick-media { display: inline-flex; flex: none; }
 .pick-media img { width: 30px; height: 30px; border-radius: 9px; box-shadow: 0 1px 3px rgba(20, 32, 58, .18); }
-/* 목록 · 프레임 줄 사이즈 요약: 사용 (파랑) · 끔 (빨강) */
+/* 목록 · 프레임 줄 사이즈 요약: 송출 중 (파랑) · 송출 중지 (빨강) */
 .sum-on { color: var(--c-blue); font-weight: 600; }
 .sum-off { color: var(--c-red); font-weight: 600; }
 /* 미리보기: 원하는 사이즈 넣어 보기 (상품 오토 · 비상품) */
