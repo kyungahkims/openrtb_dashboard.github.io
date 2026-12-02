@@ -233,6 +233,8 @@ body {
 /* 표 안 버튼 (미리보기 · 수정): 글자 링크처럼 */
 .list-tbl .manage .btn { border: 0; background: none; color: var(--c-navy-3); font-weight: 600; padding: 0 8px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--c-navy-line); }
 .list-tbl .manage .btn:hover { text-decoration-color: var(--c-navy-3); }
+/* 사용 끈 줄: 토글 칸만 빼고 흐리게 (프레임 줄 · 사이즈 줄) */
+.list-tbl :is(tr[data-frame-row][data-state="paused"], .size-row.is-off) td:not(:last-child) { opacity: .45; }
 .icon-btn {
   width: 36px; height: 36px; flex: none; border: 1px solid var(--c-line-3); border-radius: 8px; background: #FFFFFF;
   display: inline-flex; align-items: center; justify-content: center; color: var(--c-text-2);
@@ -302,7 +304,7 @@ body {
 }
 .switch span::after {
   content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%;
-  background: #FFFFFF; transition: left .15s;
+  background: #FFFFFF; box-shadow: 0 1px 3px rgba(20, 32, 58, .35); transition: left .15s;   /* 원 그림자 */
 }
 .switch input:checked + span { background: var(--c-primary); }
 .switch input:checked + span::after { left: 21px; }
@@ -340,12 +342,16 @@ body {
   font-size: 14px; color: var(--c-text);
 }
 .textarea { padding: 10px 12px; resize: vertical; }
+/* 파일 끌어 놓기: 가운데 정렬 · 흰 칸 · 1.5px 남색 점선 · 남색 동그라미 아이콘 */
 .dropzone {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 16px;
-  padding: 16px 18px; border: 2px dashed var(--c-line-4); border-radius: var(--radius); background: var(--c-bg-2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  min-height: 170px; padding: 28px 18px; text-align: center;
+  border: 1.5px dashed var(--c-navy-line); border-radius: var(--radius); background: #FFFFFF;
 }
+.dropzone > svg { flex: none; box-sizing: content-box; padding: 10px; border-radius: 50%; background: var(--c-navy-soft); stroke: var(--c-navy); }
 .dropzone.is-over { border-color: var(--c-navy); background: var(--c-navy-soft); }
-.dropzone-text { flex: 1 1 320px; display: flex; flex-direction: column; gap: 4px; }
+.dropzone.is-over > svg { background: #FFFFFF; }
+.dropzone-text { flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .dropzone-text strong { font-size: 14px; }
 .dropzone-text span { font-size: 12px; color: var(--c-text-2); }
 .bulk-bar {
@@ -353,6 +359,8 @@ body {
   padding: 12px 14px; border-radius: 8px; background: var(--c-bg); font-size: 13px;
 }
 .bulk-bar strong { color: var(--c-text-2); }
+.bulk-bar [data-bulk-apply] { background: var(--c-navy); color: #FFFFFF; box-shadow: none; }   /* 전체에 적용: 남색 채움 */
+.bulk-bar [data-bulk-apply]:hover { background: var(--c-navy-3); }
 .bulk-bar .btn { margin-left: 4px; }
 .bulk-msg { flex-basis: 100%; font-size: 12px; color: var(--c-primary-dark); }
 
