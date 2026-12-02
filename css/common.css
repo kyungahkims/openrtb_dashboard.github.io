@@ -170,6 +170,7 @@ body {
 }
 .sb-tile--g { background: rgba(76, 141, 246, .25); color: #A9C8FF; }
 .sb-tile--k { background: rgba(247, 208, 70, .2); color: var(--c-kakao); }
+.sb-tile--r { background: rgba(121, 189, 47, .22); color: var(--c-primary); }   /* 성과 분석: 막대 아이콘 */
 .sb-arrow { margin-left: auto; display: flex; color: var(--c-on-dark-3); transition: transform .15s; }
 .sb-group:not(.is-open) .sb-arrow { transform: rotate(-90deg); }
 .sb-group:not(.is-open) .sb-sub { display: none; }

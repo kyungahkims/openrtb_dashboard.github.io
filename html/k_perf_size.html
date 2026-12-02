@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Kakao RTB 사이즈별 성과 | 프레임 어드민</title>
+	<!-- 기간 달력: flatpickr (CDN) -->
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
+	<link rel="stylesheet" href="../css/common.css">
+	<link rel="stylesheet" href="../css/perf.css">
+</head>
+<body data-media="k" data-view="size">
+	<div class="layout">
+		<!-- ===== 왼쪽 메뉴 (공통) ===== -->
+		<nav class="sidebar" aria-label="어드민 메뉴">
+			<div class="sb-brand"><img src="../img/mobion_log.jpg" alt="MOBON" class="sb-logo"></div>
+			<div class="sb-group is-open" data-group="g">
+				<button type="button" class="sb-group-head" aria-expanded="true"><span class="sb-tile sb-tile--g" aria-hidden="true">G</span>Google RTB 프레임 관리<span class="sb-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
+				<ul class="sb-sub">
+						<li><a href="g_all.html"><span>프레임 전체 보기</span><span class="sb-count">10</span></a></li>
+						<li class="sb-sublabel" aria-hidden="true">유형별로 보기</li>
+						<li><a href="g_fixed.html"><span>상품 고정 프레임</span><span class="sb-count">3</span></a></li>
+						<li><a href="g_auto.html"><span>상품 오토 프레임</span><span class="sb-count">6</span></a></li>
+						<li><a href="g_nonprod.html"><span>비상품 프레임</span><span class="sb-count">1</span></a></li>
+				</ul>
+			</div>
+			<div class="sb-group is-open" data-group="k">
+				<button type="button" class="sb-group-head" aria-expanded="true"><span class="sb-tile sb-tile--k" aria-hidden="true">K</span>Kakao RTB 프레임 관리<span class="sb-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
+				<ul class="sb-sub">
+						<li><a href="k_all.html"><span>프레임 전체 보기</span><span class="sb-count">5</span></a></li>
+						<li class="sb-sublabel" aria-hidden="true">유형별로 보기</li>
+						<li><a href="k_fixed.html"><span>상품 고정 프레임</span><span class="sb-count">4</span></a></li>
+						<li><a href="k_nonprod.html"><span>비상품 프레임</span><span class="sb-count">1</span></a></li>
+				</ul>
+			</div>
+			<div class="sb-group is-open" data-group="r">
+				<button type="button" class="sb-group-head" aria-expanded="true"><span class="sb-tile sb-tile--r" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20v-9"/></svg></span>성과 분석<span class="sb-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
+				<ul class="sb-sub">
+						<li class="sb-sublabel" aria-hidden="true">Google RTB</li>
+						<li><a href="g_perf.html"><span>한눈에 보기</span></a></li>
+						<li><a href="g_perf_frame.html"><span>프레임별 성과</span></a></li>
+						<li><a href="g_perf_size.html"><span>사이즈별 성과</span></a></li>
+						<li class="sb-sublabel" aria-hidden="true">Kakao RTB</li>
+						<li><a href="k_perf.html"><span>한눈에 보기</span></a></li>
+						<li><a href="k_perf_frame.html"><span>프레임별 성과</span></a></li>
+						<li><a href="k_perf_size.html" class="is-active" aria-current="page"><span>사이즈별 성과</span></a></li>
+				</ul>
+			</div>
+		</nav>
+		<div class="content">
+			<!-- ===== 위 막대 (위치 · 담당자) ===== -->
+			<header class="topbar">
+				<nav class="crumb" aria-label="위치"><span>성과 분석</span><span aria-hidden="true">›</span><b>Kakao 사이즈별 성과</b></nav>
+				<span class="topbar-user"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>개발지원본부 김경아</span>
+			</header>
+			<!-- ===== 본문 ===== -->
+			<main class="main">
+			<header class="list-head"><span class="list-cate">성과 분석</span><h1 class="list-title">Kakao 사이즈별 성과 <small class="list-title-sub">상품 고정</small></h1></header>
+
+
+			<!-- 거르기: 기간. 바꾸면 사이즈 순위 · 사이즈 × 프레임 표가 같이 바뀜 -->
+			<section class="pf-filters" aria-label="거르기">
+				<div class="pf-seg" role="group" aria-label="기간" data-f="days">
+					<button type="button" data-v="today" aria-pressed="false">오늘</button>
+					<button type="button" data-v="yesterday" aria-pressed="false">어제</button>
+					<button type="button" data-v="7" aria-pressed="true">최근 7일</button>
+					<button type="button" data-v="14" aria-pressed="false">최근 14일</button>
+					<button type="button" data-v="30" aria-pressed="false">최근 30일</button>
+					<button type="button" data-v="month" aria-pressed="false">이번 달</button>
+				</div>
+				<!-- 기간 직접 고르기 (시작일 ~ 끝일) -->
+				<label class="pf-date">
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+					<span class="sr-only">기간 직접 고르기</span>
+					<input type="text" readonly data-date placeholder="기간 선택">
+				</label>
+			</section>
+
+
+			<!-- 사이즈 순위: 상품 고정 프레임을 모두 더해 사이즈별 CTR (높은 순) · 그 사이즈 1위 프레임 -->
+			<section class="pf-panel" aria-labelledby="pfSizeRankTitle">
+				<div class="pf-panel-head">
+					<h2 class="pf-panel-title" id="pfSizeRankTitle">사이즈별 CTR 순위 <small data-size-sub></small></h2>
+					<span class="pf-note">상품 고정 프레임을 모두 더한 값 · 오른쪽은 그 사이즈에서 CTR 이 가장 높은 프레임</span>
+				</div>
+				<div class="pf-tbl-wrap">
+					<table class="pf-tbl pf-tbl--size">
+						<colgroup><col class="c-rank"><col class="c-size"><col class="c-num"><col class="c-ctr"><col></colgroup>
+						<thead><tr><th scope="col" class="ta-c">순위</th><th scope="col">사이즈</th><th scope="col" class="ta-r">송출 수</th><th scope="col" class="ta-r">CTR</th><th scope="col">CTR 1위 프레임</th></tr></thead>
+						<tbody data-size-rank></tbody>
+					</table>
+				</div>
+			</section>
+
+			<!-- 사이즈 × 프레임: 같은 사이즈에서 프레임끼리 CTR 비교 (줄마다 1위 굵게) -->
+			<section class="pf-panel" aria-labelledby="pfSizeGridTitle">
+				<div class="pf-panel-head">
+					<h2 class="pf-panel-title" id="pfSizeGridTitle">사이즈 × 프레임 비교</h2>
+					<span class="pf-note">같은 사이즈 안에서 CTR 1위 프레임 굵게</span>
+				</div>
+				<div class="pf-tbl-wrap">
+					<table class="pf-tbl pf-tbl--periods pf-tbl--sizegrid">
+						<thead data-size-head></thead>
+						<tbody data-size-grid></tbody>
+					</table>
+				</div>
+				<p class="pf-foot-note">기간 = 위 기간 탭 · 달력에서 고른 기간 · CTR = 클릭 수 ÷ 송출 수 · [개발] 사이즈별 숫자는 예시</p>
+			</section>
+			</main>
+		</div>
+	</div>
+	<script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/ko.js"></script>
+	<script src="../js/common.js"></script>
+	<script src="../js/perf.js"></script>
+</body>
+</html>

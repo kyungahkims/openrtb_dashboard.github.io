@@ -1,0 +1,274 @@
+/* =========================================================
+   성과 분석 · 프레임 성과 (perf.html) 전용
+   - 공통은 common.css
+   ========================================================= */
+/* ---------- 거르기 줄 ---------- */
+.pf-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 22px; }
+.pf-seg { display: flex; padding: 3px; border-radius: 10px; background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--c-line); }
+.pf-seg button { min-height: 34px; padding: 0 14px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--c-text-2); white-space: nowrap; }
+.pf-seg button:hover { color: var(--c-navy); }
+.pf-seg button[aria-pressed="true"] { background: var(--c-navy); color: #FFFFFF; }
+.pf-search { flex: 0 1 300px; height: 40px; margin-left: auto; padding-right: 12px; }
+
+/* ---------- 요약 카드 ---------- */
+/* 요약 카드: 흰 카드 5개 + 위 지표 색 띠 (송출 하늘 · 클릭 민트 · CTR 보라 · ROAS 분홍 · 소진 빨강) */
+.pf-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.pf-kpi { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-top: 4px solid var(--kpi, #4F93F2); border-radius: 16px; background: #FFFFFF; box-shadow: 0 4px 16px rgba(20, 32, 58, .05), inset 0 0 0 1px #EEF1F6; }
+.pf-kpi:nth-child(1) { --kpi: #4F93F2; }
+.pf-kpi:nth-child(2) { --kpi: #3DBE9C; }
+.pf-kpi:nth-child(3) { --kpi: #A994F2; }
+.pf-kpi:nth-child(4) { --kpi: #EC86B2; }
+.pf-kpi:nth-child(5) { --kpi: #E5484D; }
+.pf-kpi-label { font-size: 12px; font-weight: 600; color: var(--c-text-2); }
+.pf-kpi-num { font-size: 24px; font-weight: 700; line-height: 1.3; letter-spacing: -.02em; color: var(--c-text); }
+.pf-kpi-num small { margin-left: 2px; font-size: 12px; font-weight: 600; color: var(--c-text-3); }
+
+/* ---------- 판 (그래프 · 표) ---------- */
+.pf-panel { margin-top: 16px; padding: 18px 20px 20px; border: 1px solid var(--c-line); border-radius: var(--radius); background: #FFFFFF; }
+.pf-panel-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.pf-panel-title { font-size: 16px; font-weight: 700; padding-left: 10px; border-left: 3px solid var(--c-navy); line-height: 1.1; }
+.pf-panel-title small { margin-left: 6px; font-size: 13px; font-weight: 500; color: var(--c-text-3); }
+.pf-note { margin-left: auto; font-size: 12px; color: var(--c-text-3); }
+/* ---------- 표 ---------- */
+.pf-tbl-wrap { margin-top: 12px; overflow-x: auto; border: 1px solid var(--c-line); border-radius: var(--radius); }
+.pf-tbl { width: 100%; min-width: 900px; table-layout: fixed; }
+.pf-tbl .c-state { width: 110px; }
+.pf-tbl .c-num { width: 130px; }
+.pf-tbl .c-ctr { width: 190px; }
+.pf-tbl th { padding: 9px 12px; background: var(--c-navy-3); color: #FFFFFF; font-size: 13px; font-weight: 600; text-align: left; }
+.pf-tbl td { padding: 8px 12px; border-bottom: 1px solid var(--c-line); font-size: 13px; vertical-align: middle; }
+.pf-tbl th:first-child, .pf-tbl td:first-child { padding-left: 16px; }
+.pf-tbl th:last-child, .pf-tbl td:last-child { padding-right: 20px; }
+.pf-tbl .ta-r { text-align: right; }
+.pf-tbl td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.pf-sort { display: inline-flex; align-items: center; gap: 4px; color: inherit; font: inherit; }
+.pf-sort::after { content: "↕"; font-size: 11px; opacity: .45; }
+.pf-sort[data-dir="desc"]::after { content: "↓"; opacity: 1; }
+.pf-sort[data-dir="asc"]::after { content: "↑"; opacity: 1; }
+.pf-name { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.pf-name b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-type { flex: none; padding: 1px 7px; border-radius: 999px; background: var(--c-fill); font-size: 11px; font-weight: 600; color: var(--c-text-2); }
+/* 송출 상태: 송출 중 = 연한 민트 알약, 송출 중지 = 회색 알약 */
+.pf-state { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px; background: #F1F3F6; font-size: 12px; font-weight: 700; color: #8A929E; white-space: nowrap; }
+.pf-state i { width: 7px; height: 7px; border-radius: 50%; background: #B5BCC7; }
+.pf-state.is-live { background: #E3F6EF; color: #0E8A64; }
+.pf-state.is-live i { background: #2DBE8C; }
+/* CTR: 숫자 + 가는 막대 (표 안에서 크기 비교) */
+.pf-ctr { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+.pf-ctr-bar { flex: 1; max-width: 90px; height: 6px; border-radius: 3px; background: var(--c-fill); overflow: hidden; }
+.pf-ctr-bar i { display: block; height: 100%; border-radius: 3px; background: var(--c-navy-3); }
+.pf-ctr em { font-style: normal; min-width: 48px; text-align: right; }
+.pf-tbl tfoot td { background: var(--c-bg-2); font-weight: 700; border-bottom: 0; }
+.pf-tbl .empty td { padding: 32px; text-align: center; color: var(--c-text-3); }
+.pf-foot-note { margin-top: 10px; font-size: 12px; color: var(--c-text-3); }
+
+@media (max-width: 1200px) {
+  .pf-search { margin-left: 0; }
+}
+
+/* ---------- 기간 직접 고르기 (flatpickr) ---------- */
+.pf-date { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border: 1px solid var(--c-line); border-radius: 8px; background: #FFFFFF; color: var(--c-navy-3); cursor: pointer; }
+.pf-date:focus-within { border-color: var(--c-navy-3); }
+.pf-date input { width: 190px; border: 0; background: none; font-size: 13px; font-weight: 600; color: var(--c-text); font-variant-numeric: tabular-nums; cursor: pointer; }
+.pf-date input:disabled { color: var(--c-text-3); cursor: default; }
+/* 달력 색: 고른 날 남색, 사이 날 연한 남색 */
+.flatpickr-calendar { box-shadow: 0 12px 32px rgba(20, 32, 58, .18), 0 0 0 1px var(--c-line); border-radius: 10px; font-family: inherit; }
+.flatpickr-day.selected, .flatpickr-day.startRange, .flatpickr-day.endRange,
+.flatpickr-day.selected:hover, .flatpickr-day.startRange:hover, .flatpickr-day.endRange:hover { background: var(--c-navy); border-color: var(--c-navy); color: #FFFFFF; }
+.flatpickr-day.inRange { background: var(--c-navy-soft); border-color: var(--c-navy-soft); box-shadow: -5px 0 0 var(--c-navy-soft), 5px 0 0 var(--c-navy-soft); }
+.flatpickr-day.today { border-color: var(--c-primary); }
+.flatpickr-day.flatpickr-disabled { color: var(--c-line-4); }
+
+/* ---------- 작은 탭 (한눈에 보기 시간대 머리) ---------- */
+.pf-seg--sm { margin-left: 0; }
+.pf-seg--sm button { min-height: 28px; padding: 0 10px; font-size: 12px; }
+
+/* ---------- 유형 탭 · 유형별 묶음 ---------- */
+.pf-seg-n { margin-left: 5px; font-size: 11px; font-weight: 500; opacity: .7; }
+/* 유형 행: 연한 하늘 띠 + 위아래 얇은 선 (유형 구간이 잘 보이게) */
+.pf-tbl tr.pf-group td { height: 40px; background: #E8F1FE; border-bottom: 1px solid #BCD6FA; box-shadow: inset 0 1px 0 #BCD6FA; font-size: 14px; font-weight: 700; color: #1C3A6B; }
+.pf-tbl tr.pf-group td small { margin-left: 4px; font-size: 12px; font-weight: 500; color: var(--c-text-3); }
+
+
+
+/* ---------- 유형 안 프레임별 CTR 비교 (한눈에 보기) ---------- */
+.pf-rank { margin-top: 22px; }
+.pf-rank-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.pf-rank-tabs button { min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--c-line-3); background: #FFFFFF; font-size: 12px; font-weight: 600; color: var(--c-text-2); }
+.pf-rank-tabs button small { margin-left: 5px; opacity: .7; }
+.pf-rank-tabs button[aria-pressed="true"] { background: var(--c-navy); border-color: var(--c-navy); color: #FFFFFF; }
+.pf-rank-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.pf-rank-card { padding: 12px 14px; border: 1px solid var(--c-line); border-radius: 12px; background: var(--c-bg-2); }
+.pf-rank-top { display: flex; align-items: baseline; gap: 8px; }
+.pf-rank-top b { font-size: 14px; }
+.pf-rank-top span { font-size: 11px; color: var(--c-text-3); font-variant-numeric: tabular-nums; }
+.pf-rank-card ol { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.pf-rank-card li { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr) 46px 40px; align-items: center; gap: 8px; font-size: 12px; color: var(--c-text-2); }
+.pf-rank-card li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-rank-card li i { height: 8px; border-radius: 4px; background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--c-line); overflow: hidden; }
+.pf-rank-card li u { display: block; height: 100%; border-radius: 4px; background: var(--c-line-4); }
+.pf-rank-card li.is-top { font-weight: 700; color: var(--c-text); }
+.pf-rank-card li.is-top u { background: var(--c-navy); }
+.pf-rank-card li em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; }
+.pf-rank-card li.is-none { display: block; color: var(--c-text-4); }
+@media (max-width: 1200px) { .pf-rank-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pf-rank-card li small { text-align: right; font-size: 11px; color: var(--c-text-3); font-variant-numeric: tabular-nums; }
+
+/* 시간대별 CTR · 송출 수 (한눈에 보기) */
+.pf-hours { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--c-line); }
+.pf-hours-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; }
+.pf-hours-sub { font-size: 12px; color: var(--c-text-3); font-variant-numeric: tabular-nums; }
+.pf-hours-head .pf-hour-days { margin-left: auto; }
+.pf-hour-grid { display: grid; gap: 2px; margin-top: 10px; }
+.pf-hh { font-size: 10px; color: var(--c-text-3); text-align: center; }
+.pf-hn { display: flex; align-items: center; padding-right: 8px; font-size: 12px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-hc { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; height: 42px; border-radius: 4px; background: var(--c-bg-2); color: var(--c-text-2); font-variant-numeric: tabular-nums; }
+.pf-hc b { font-size: 11px; font-weight: 700; color: var(--c-text); }
+.pf-hc small { font-size: 9px; color: var(--c-text-3); }
+.pf-hc.is-future { background: transparent; box-shadow: inset 0 0 0 1px var(--c-line-2); }
+.pf-hours-note { margin-top: 10px; font-size: 11px; color: var(--c-text-3); }   /* 범례: 표 위 */
+.pf-hgroup { grid-column: 1 / -1; margin-top: 8px; padding: 4px 0 2px 8px; border-left: 3px solid var(--c-navy); font-size: 12px; font-weight: 700; color: var(--c-navy); }
+.pf-hn.is-sub { padding-left: 11px; font-weight: 500; color: var(--c-text-2); }
+.pf-hsection { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 8px; margin-top: 14px; padding-bottom: 4px; border-bottom: 1px solid var(--c-line); font-size: 13px; font-weight: 800; color: var(--c-text); }
+.pf-hsection:first-of-type { margin-top: 4px; }
+.pf-hsection small { font-size: 11px; font-weight: 400; color: var(--c-text-3); }
+.pf-date--sm { height: 34px; padding: 0 10px; }
+.pf-date--sm input { width: 92px; font-size: 12px; }
+
+/* ---------- 프레임별 표: 기간 나눠 보기 ---------- */
+.pf-tbl--periods { min-width: 1320px; table-layout: auto; }
+.pf-tbl--periods th { white-space: nowrap; }
+.pf-tbl--periods th.pf-pg { text-align: center; border-left: 1px solid rgba(255, 255, 255, .18); padding-bottom: 4px; }
+.pf-tbl--periods th.pf-pg small { display: block; font-size: 10px; font-weight: 400; opacity: .7; font-variant-numeric: tabular-nums; }
+.pf-tbl--periods th.pf-pg-sub { padding-top: 4px; font-size: 12px; background: var(--c-navy-2, var(--c-navy-3)); }
+.pf-tbl--periods th.pf-pg-sub:nth-child(odd) { border-left: 1px solid rgba(255, 255, 255, .18); }
+.pf-tbl--periods th.is-range { background: var(--c-navy); }
+.pf-tbl--periods td.num { white-space: nowrap; }
+.pf-tbl--periods td.num:nth-child(even) { border-left: 1px solid var(--c-line-2); }
+.pf-tbl--periods td.is-range { background: var(--c-navy-soft); }
+.pf-tbl--periods td.is-best { font-weight: 800; color: var(--c-navy); }
+.pf-tbl--periods td.is-sum { font-weight: 700; }
+
+/* ---------- 사이즈별 성과 (상품 고정) ---------- */
+.list-title-sub { margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--c-navy-soft); font-size: 12px; font-weight: 700; color: var(--c-navy); vertical-align: 4px; letter-spacing: 0; }
+.pf-tbl--size { min-width: 720px; }
+.pf-tbl--size .c-rank { width: 64px; }
+.pf-tbl--size .c-size { width: 130px; }
+.pf-tbl--size .c-num { width: 140px; }
+.pf-tbl--size .c-ctr { width: 220px; }
+.pf-tbl--size tr.is-top td { font-weight: 700; background: var(--c-navy-soft); }
+.pf-tbl--size tr.is-top .pf-ctr-bar i { background: var(--c-navy); }
+.pf-tbl--size td small { margin-left: 4px; color: var(--c-text-3); font-variant-numeric: tabular-nums; }
+.pf-size { display: inline-block; min-width: 76px; padding: 3px 10px; border-radius: 6px; background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--c-navy-line); color: var(--c-navy); font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+.pf-tbl--sizegrid { min-width: 980px; }
+
+/* 시간대 표 색: 하늘 4단계 — 시간마다 1위(가장 진하게 + 테두리) → 2위 → 3위 → 나머지 */
+:root { --rank-1: #4F93F2; --rank-1-ring: #2463C9; --rank-2: #8DBBF8; --rank-3: #C2DBFB; --rank-etc: #E8F1FE; }
+.pf-hc:not(.is-future) { background: var(--rank-etc); }
+.pf-hc.is-r1 { background: var(--rank-1); box-shadow: inset 0 0 0 2px var(--rank-1-ring); }
+.pf-hc.is-r2 { background: var(--rank-2); }
+.pf-hc.is-r3 { background: var(--rank-3); }
+.pf-hc.is-r1 b { font-weight: 800; }
+.pf-hc { border-radius: 6px; }
+.pf-hh { padding: 4px 0; font-size: 10px; font-weight: 600; color: var(--c-text-2); }
+.pf-rank-key { display: inline-flex; align-items: center; gap: 4px; }
+.pf-rank-key i { width: 12px; height: 12px; margin-left: 6px; border-radius: 3px; background: var(--rank-etc); }
+.pf-rank-key i:first-child { margin-left: 0; }
+.pf-rank-key i.is-r1 { background: var(--rank-1); box-shadow: inset 0 0 0 2px var(--rank-1-ring); }
+.pf-rank-key i.is-r2 { background: var(--rank-2); }
+.pf-rank-key i.is-r3 { background: var(--rank-3); }
+/* 위 순위 막대도 같은 하늘색 */
+.pf-rank-card li.is-top u { background: var(--rank-1); }
+
+/* ---------- 시간대 표: 칸 · 글씨 크게 + 제목 띠 (확정) ---------- */
+.pf-rank-card li { font-size: 13px; }
+.pf-rank-top b { font-size: 16px; }
+.pf-hc { height: 50px; }
+.pf-hc b { font-size: 13px; }
+.pf-hc small { font-size: 10px; }
+.pf-hh { font-size: 11px; }
+.pf-hn { font-size: 13px; }
+/* 유형별 · 프레임별: 남색 띠 + 흰 글씨 / 상품 고정 · 오토 · 비상품: 연한 하늘 띠 (줄 전체) */
+.pf-hsection { grid-column: 1 / -1; margin-top: 24px; padding: 8px 12px; border: 0; border-radius: 8px; background: #1B2A4A; color: #FFFFFF; font-size: 13px; font-weight: 700; }
+.pf-hsection:first-child { margin-top: 0; }
+.pf-hgroup { grid-column: 1 / -1; margin-top: 12px; padding: 7px 12px; border: 0; border-radius: 8px; background: #F1F6FE; color: #1C3A6B; font-size: 12px; font-weight: 700; }
+.pf-hgroup::before, .pf-hsection::before { content: none; }
+
+/* ---------- 시간대별 표: [오늘] [어제] + 달력 (큰 버튼 · 회색 바탕에 흰 선택) ---------- */
+.pf-hours-head .pf-hour-days { padding: 4px; border-radius: 12px; background: #F1F4F9; box-shadow: none; }
+.pf-hours-head .pf-hour-days button { min-height: 32px; padding: 0 18px; font-size: 13px; }
+.pf-hours-head .pf-hour-days button[aria-pressed="true"] { background: #FFFFFF; color: #1B1F24; box-shadow: 0 1px 4px rgba(20, 32, 58, .15); }
+.pf-hours-head .pf-date { height: 40px; border-radius: 12px; }
+.pf-hours-head .pf-date input { font-size: 13px; }
+
+/* ---------- 유형 안 프레임별 CTR 비교: 가로 막대 그래프 카드 (확정) ---------- */
+.pf-rank-card { padding: 16px 18px; border: 0; border-radius: 16px; background: linear-gradient(160deg, #F5F9FF, #FFFFFF 60%); box-shadow: 0 6px 22px rgba(20, 32, 58, .06), inset 0 0 0 1px #E6EEFB; }
+.pf-rank-top b { color: #1C3A6B; }
+.pf-rank-chart { position: relative; margin-top: 10px; }
+
+/* 시간대별 제목 옆 범례 (1위 · 2위 · 3위 · 나머지) */
+.pf-hours-head .pf-rank-key { margin-left: 6px; font-size: 12px; color: var(--c-text-3); }
+
+/* ---------- 유형별 프레임 CTR 비교: 유형 탭 (숫자 배지 강조 · 확정) ---------- */
+.pf-rank-tabs button { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 8px 0 14px; font-size: 13px; }
+.pf-rank-tabs button small { margin-left: 0; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #EEF1F6; display: inline-grid; place-items: center; font-size: 11px; font-weight: 700; opacity: 1; }
+.pf-rank-tabs button[aria-pressed="true"] { background: #FFFFFF; border-color: #A994F2; color: #4B62D6; }
+.pf-rank-tabs button[aria-pressed="true"] small { background: linear-gradient(120deg, #4F93F2, #A994F2); color: #FFFFFF; }
+
+/* 프레임별 성과 표 머리: 지정 구간 달력 (오른쪽) */
+.pf-panel-head .pf-tbl-date { margin-left: auto; border-radius: 12px; }
+.pf-tbl-date-label { padding-right: 10px; border-right: 1px solid var(--c-line); font-size: 12px; font-weight: 700; color: var(--c-text-2); white-space: nowrap; }
+
+/* ---------- 일별 성과 달력 (한눈에 보기) ---------- */
+.pf-cal-nav { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
+.pf-cal-nav b { min-width: 96px; text-align: center; font-size: 15px; font-weight: 800; color: #1C3A6B; }
+.pf-cal-nav button { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: #F1F4F9; color: #1C3A6B; }
+.pf-cal-nav button:disabled { color: #C9CFD8; cursor: default; }
+.pf-cal-key { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--c-text-3); }
+.pf-cal-key i { width: 12px; height: 12px; border-radius: 4px; background: linear-gradient(120deg, #4F93F2, #A994F2); }
+.pf-cal-week, .pf-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.pf-cal-week { margin-top: 16px; }
+.pf-cal-week span { padding: 6px 0; text-align: center; font-size: 12px; font-weight: 700; color: var(--c-text-2); }
+.pf-cal-week span:first-child { color: #E5484D; }
+.pf-cal-week span:last-child { color: #2463C9; }
+.pf-cal-grid { margin-top: 4px; }
+.pf-cal-day { display: flex; flex-direction: column; gap: 3px; min-height: 124px; padding: 10px 12px; border-radius: 12px; background: #FFFFFF; box-shadow: inset 0 0 0 1px #E6EBF2; text-align: left; font-variant-numeric: tabular-nums; }
+.pf-cal-day.is-blank { background: none; box-shadow: none; }
+.pf-cal-day.is-off { background: #F7F8FA; box-shadow: none; }
+.pf-cal-day.is-off .pf-cal-d { color: #C9CFD8; }
+.pf-cal-day.is-best { background: #F1F6FE; box-shadow: inset 0 0 0 1px #BCD6FA; }   /* 그달 CTR 1위 */
+.pf-cal-day.is-best .pf-cal-d { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 999px; background: linear-gradient(120deg, #4F93F2, #A994F2); color: #FFFFFF; }
+.pf-cal-top { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+.pf-cal-d { font-size: 13px; font-weight: 800; color: #1B1F24; }
+.pf-cal-day.is-sun .pf-cal-d { color: #E5484D; }
+.pf-cal-day.is-sat .pf-cal-d { color: #2463C9; }
+.pf-cal-day.is-best .pf-cal-d { color: #FFFFFF; }
+.pf-cal-top small { font-size: 10px; font-weight: 600; color: #0E8A64; }
+.pf-cal-day.is-today .pf-cal-top small { padding: 1px 6px; border-radius: 999px; background: #E3F6EF; }
+.pf-cal-cost { font-size: 15px; font-weight: 800; color: #1C3A6B; white-space: nowrap; }
+.pf-cal-row { display: flex; justify-content: space-between; gap: 6px; font-size: 12px; white-space: nowrap; }
+.pf-cal-row em { font-style: normal; color: var(--c-text-3); }
+.pf-cal-row b { font-weight: 700; color: var(--c-text); }
+
+/* 프레임 이름 옆 미리보기 (눈 아이콘) */
+.pf-pv { flex: none; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; color: #6B7A99; }
+.pf-pv:hover { background: #E8F1FE; color: #2463C9; }
+.pf-pv:focus-visible { outline: 2px solid #4F93F2; outline-offset: 1px; }
+.pf-rank-chart { display: flex; align-items: flex-start; gap: 6px; }
+.pf-rank-names { flex: none; max-width: 48%; }
+.pf-rank-names li { display: flex; align-items: center; justify-content: flex-end; gap: 2px; height: 40px; font-size: 12px; font-weight: 600; color: #1B1F24; }
+.pf-rank-names span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-rank-bars { position: relative; flex: 1; min-width: 0; }
+.pf-hn > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-hn .pf-pv { width: 22px; height: 22px; margin-left: 2px; }
+.pf-cal-cost small { margin-left: 1px; font-size: 11px; font-weight: 600; color: var(--c-text-3); }
+/* 지표 꼬리표 색: CTR 하늘 · 송출 민트 · ROAS 라벤더 */
+.pf-cal-row { align-items: center; }
+.pf-cal-row em { padding: 0 6px; border-radius: 999px; font-size: 10px; font-weight: 700; line-height: 16px; }
+.pf-cal-row.is-ctr em { background: #E8F1FE; color: #2463C9; }
+.pf-cal-row.is-imp em { background: #E3F6EF; color: #0E8A64; }
+.pf-cal-row.is-roas em { background: #F1EEFF; color: #6A4CE2; }
+.pf-cal-cost { margin-bottom: 8px; }   /* 금액 아래 여백 */
+/* 소진 금액은 빨간색 (요약 카드 맨 오른쪽 · 달력 금액) */
+.pf-kpi:last-child .pf-kpi-num { color: #E5484D; }
+.pf-cal-cost { color: #E5484D; }
