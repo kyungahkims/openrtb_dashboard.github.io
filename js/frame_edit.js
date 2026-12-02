@@ -51,8 +51,6 @@
     const fileBody = $('tr[data-file-key]', form)?.closest('tbody');
     const pickList = $('.size-pick', form);
     const svgX = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-    const svgPv = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';
-    const svgSrc = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg>';
     const addRow = (v) => {
       // 왼쪽 목록: 맨 아래(추가 칸 위)에 체크된 채로
       const item = document.createElement('label');
@@ -68,8 +66,8 @@
           <td><div class="prod-line"><span class="prod"><select aria-label="${v} 상품 수 방식"><option value="fixed" selected>고정</option><option value="range">범위</option><option value="min">이상</option></select><input type="number" min="1" class="prod-a" value="2" aria-label="${v} 상품 수"><span class="prod-sep" aria-hidden="true">~</span><input type="number" min="1" class="prod-b" value="3" aria-label="${v} 최대 상품 수"><span class="prod-unit">개</span></span></div><span class="opt">새 사이즈</span></td>
           <td><div class="file-cell"><div class="file-line"><label class="file-add"><input type="file" accept=".html,.htm,.zip">＋ 파일 등록<span class="sr-only"> (${v})</span></label><span class="file-name" hidden></span><button type="button" class="icon-x" aria-label="${v} 파일 삭제" hidden>${svgX}</button></div><span class="file-meta"></span></div></td>
           <td><span class="check-text" data-check></span></td>
-          <td class="ta-c"><button type="button" class="icon-btn icon-btn--preview" data-preview="${v}" aria-label="${v} 미리보기" title="미리보기">${svgPv}</button></td>
-          <td class="ta-c"><button type="button" class="icon-btn" data-source="${v}" data-file="" aria-label="${v} 소스보기" title="소스보기">${svgSrc}</button></td>
+          <td class="ta-c"><button type="button" class="icon-btn icon-btn--preview" data-preview="${v}" aria-label="${v} 미리보기">미리보기</button></td>
+          <td class="ta-c"><button type="button" class="icon-btn" data-source="${v}" data-file="" aria-label="${v} 소스보기">소스</button></td>
         </tr>`);
       const fileRow = $(`tr[data-file-key="${v}"]`, fileBody);
       $$('.file-cell', fileRow).forEach(bindFileCell);

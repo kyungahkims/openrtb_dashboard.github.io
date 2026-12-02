@@ -18,9 +18,6 @@
 .work { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 1px solid var(--c-line); border-radius: 8px; }
 .work-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .work-head strong { font-size: 15px; }
-.seg { margin-left: auto; display: flex; border: 1px solid var(--c-line-3); border-radius: 8px; overflow: hidden; }
-.seg button { min-height: 36px; padding: 0 14px; font-size: 13px; color: var(--c-text-2); background: #FFFFFF; }
-.seg button[aria-selected="true"] { background: var(--c-text); color: #FFFFFF; font-weight: 700; }
 .work-empty {
   min-height: 240px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
   color: var(--c-text-4); font-size: 14px; text-align: center;

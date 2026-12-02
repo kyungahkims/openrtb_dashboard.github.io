@@ -190,22 +190,11 @@ body {
 /* 전체 보기는 굵게, 그 아래 부분 메뉴 위에 작은 제목 */
 .sb-sub li:first-child a { font-weight: 700; color: #FFFFFF; }
 .sb-sublabel { padding: 8px 14px 2px; font-size: 11px; font-weight: 700; color: var(--c-on-dark-4); }
-.sb-dot { width: 8px; height: 8px; border-radius: 50%; }
-.sb-dot--google { background: var(--c-google); }
-.sb-dot--kakao { background: var(--c-kakao); }
 
 /* ---------- 페이지 머리 ---------- */
 .page-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
-.page-head-main { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.page-tile {                    /* 매체 아이콘 (구글 G · 카카오톡) */
-  flex: none; width: 36px; height: 36px; border-radius: 10px; overflow: hidden;
-  background: #FFFFFF; box-shadow: 0 4px 12px rgba(20, 32, 58, .14);
-}
-.page-tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .page-head-text { display: flex; flex-direction: column; gap: 2px; }
-.page-cate { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--c-text-3); }
 .page-title { font-size: 19px; font-weight: 700; }
-.page-desc { font-size: 13px; color: var(--c-text-3); }
 /* 목록 페이지 머리: 왼쪽 남색 막대 + 위 작은 매체 줄 + 제목 */
 .list-head { padding-left: 14px; border-left: 4px solid var(--c-navy); }
 .list-cate { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 600; color: var(--c-text-4); }
@@ -235,13 +224,13 @@ body {
 .list-tbl .manage .btn:hover { text-decoration-color: var(--c-navy-3); }
 /* 송출 끈 줄: 토글 칸만 빼고 흐리게 (프레임 줄 · 사이즈 줄) */
 .list-tbl :is(tr[data-frame-row][data-state="paused"], .size-row.is-off) td:not(:nth-child(2)) { opacity: .45; }
-/* 미리보기 · 소스 버튼: 작은 연한 회색 네모, 테두리 없음 */
+/* 등록 · 수정 표의 미리보기 · 소스: 목록 표 [미리보기][수정] 과 같은 밑줄 글자 */
 .icon-btn {
-  width: 32px; height: 32px; flex: none; border: 0; border-radius: 8px; background: var(--c-fill);
-  display: inline-flex; align-items: center; justify-content: center; color: var(--c-text-2);
+  min-height: 30px; padding: 0 4px; flex: none; border: 0; background: none; white-space: nowrap;
+  font-size: 12px; font-weight: 600; color: var(--c-navy-3);
+  text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--c-navy-line);
 }
-.icon-btn:hover { background: var(--c-line-2); }
-.icon-btn--preview { color: var(--c-navy); }
+.icon-btn:hover { text-decoration-color: var(--c-navy-3); }
 .icon-x {
   width: 24px; height: 24px; flex: none; border-radius: 50%; background: var(--c-line-2);
   display: inline-flex; align-items: center; justify-content: center; color: var(--c-text-2);
@@ -364,7 +353,6 @@ body {
 .bulk-bar [data-bulk-apply] { background: var(--c-navy); color: #FFFFFF; box-shadow: none; }   /* 전체에 적용: 남색 채움 */
 .bulk-bar [data-bulk-apply]:hover { background: var(--c-navy-3); }
 .bulk-bar .btn { margin-left: 4px; }
-.bulk-msg { flex-basis: 100%; font-size: 12px; color: var(--c-primary-dark); }
 
 /* 상품 수 (고정 · 범위 · 이상) */
 .prod { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; font-size: 13px; }
@@ -554,10 +542,8 @@ input[type="search"]::-ms-clear { display: none; }
 /* 수정 화면: 프레임 코드 (# + 연한 글자) */
 .edit-now .mono { font-size: 13px; font-weight: 600; color: var(--c-text-3); }
 .edit-now .mono::before { content: "#"; margin-right: 2px; color: var(--c-line-4); }
-/* 종류 고르기 모달 제목: 매체 아이콘 (구글 · 카카오) — 이름은 화면 읽기용으로만 */
+/* 종류 고르기 모달 제목 */
 .pick-title { display: flex; align-items: center; gap: 10px; }
-.pick-media { display: inline-flex; flex: none; }
-.pick-media img { width: 30px; height: 30px; border-radius: 9px; box-shadow: 0 1px 3px rgba(20, 32, 58, .18); }
 /* 목록 · 프레임 줄 사이즈 요약: 송출 중 (파랑) · 송출 중지 (빨강) */
 .sum-on { color: var(--c-blue); font-weight: 600; }
 .sum-off { color: var(--c-red); font-weight: 600; }

@@ -10,4 +10,3 @@
 .add-size .btn-add { min-height: 36px; padding: 0 12px; border: 1px solid var(--c-navy); border-radius: 8px; background: #FFFFFF; color: var(--c-navy); font-size: 13px; font-weight: 700; }
 .add-msg { font-size: 12px; color: var(--c-text-3); }
 .add-msg.is-err { color: var(--c-red); font-weight: 700; }
-.add-msg.is-ok { color: var(--c-green); font-weight: 700; }
