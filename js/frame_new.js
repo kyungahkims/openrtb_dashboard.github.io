@@ -79,8 +79,16 @@
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     if ($('[data-reg-submit]', form).disabled) return;
+    // 등록 전에 한 번 묻기 (상품 고정: 파일을 올린 사이즈만 등록된다는 것도 알려 줌)
+    const name = $('[data-reg-name]', form).value.trim();
+    const rows = $$('tr[data-file-key][data-size]', form).filter((tr) => !tr.hidden);
+    const withFile = rows.filter((tr) => !!$('.file-name', tr)?.textContent).length;
+    const sizeNote = rows.length
+      ? `\n파일을 올린 사이즈 ${withFile}개가 등록됩니다.${rows.length > withFile ? `\n파일이 없는 사이즈 ${rows.length - withFile}개는 등록되지 않습니다.` : ''}`
+      : '';
+    const ok = await openAlert({ title: '프레임 등록', message: `${name} 프레임을 등록하시겠습니까?${sizeNote}`, cancel: '취소', ok: '등록' });
+    if (!ok) return;
     // [개발] 등록 저장 (프레임 코드는 이때 생성)
-    await openAlert({ title: '등록 완료', message: '프레임을 등록했습니다.' });
     const back = $('.form-foot a.btn-ghost', form)?.href;   // [취소] 와 같은 목록으로
     if (back) location.href = back;
   });

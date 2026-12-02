@@ -28,3 +28,6 @@
 .ver-scope { font-size: 12px; color: var(--c-text-3); }
 .ver-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .drawer-danger { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--c-line); display: flex; flex-direction: column; gap: 8px; }
+
+/* 상품 수 칸: [수정됨] 까지 한 줄로 들어가게 */
+.form-tbl .col-prod { width: 300px; }

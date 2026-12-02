@@ -64,14 +64,14 @@
 						</div>
 					<div class="form-tbl-wrap">
 						<table class="form-tbl">
-							<colgroup><col class="col-size"><col class="col-code"><col><col class="col-prod"><col class="col-check"><col class="col-icon"><col class="col-icon2"></colgroup>
-							<thead><tr><th scope="col">사이즈</th><th scope="col">프레임 코드</th><th scope="col">파일</th><th scope="col">상품 수 (고정 · 범위 · 이상)</th><th scope="col">점검</th><th scope="col" class="ta-c">미리보기</th><th scope="col" class="ta-c">소스</th></tr></thead>
+							<colgroup><col class="col-size"><col class="col-code"><col class="col-prod"><col class="col-file"><col class="col-check"><col class="col-icon"><col class="col-icon2"></colgroup>
+							<thead><tr><th scope="col">사이즈</th><th scope="col">프레임 코드</th><th scope="col">상품 수 (고정 · 범위 · 이상)</th><th scope="col">파일</th><th scope="col" class="ta-c">파일 점검</th><th scope="col" class="ta-c">미리보기</th><th scope="col" class="ta-c">소스</th></tr></thead>
 							<tbody>
 								<tr data-file-key="web">
 									<td><b>모든 사이즈</b></td>
 									<td><span class="code">GAW0050000</span></td>
-									<td><div class="file-cell" data-current="RED.html" data-current-meta="현재 v6"><div class="file-line"><span class="file-name">RED.html</span><label class="file-up"><input type="file" accept=".html,.htm,.zip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>파일 올리기<span class="sr-only"> (모든 사이즈)</span></label><button type="button" class="icon-x" aria-label="모든 사이즈 새 파일 취소 (지금 파일로)" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><span class="file-meta">현재 v6</span></div></td>
 									<td><span class="prod is-range"><select aria-label="모든 사이즈 상품 수 방식"><option value="fixed">고정</option><option value="range" selected>범위</option><option value="min">이상</option></select><input type="number" min="1" class="prod-a" value="1" aria-label="모든 사이즈 상품 수"><span class="prod-sep" aria-hidden="true">~</span><input type="number" min="1" class="prod-b" value="4" aria-label="모든 사이즈 최대 상품 수"><span class="prod-unit">개</span></span> <span class="tag tag--edited" data-prod-tag hidden>수정됨</span></td>
+									<td><div class="file-cell" data-current="RED.html" data-current-meta="현재 v6"><div class="file-line"><span class="file-name">RED.html</span><label class="file-up"><input type="file" accept=".html,.htm,.zip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>파일 올리기<span class="sr-only"> (모든 사이즈)</span></label><button type="button" class="icon-x" aria-label="모든 사이즈 새 파일 취소 (지금 파일로)" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><span class="file-meta">현재 v6</span></div></td>
 									<td><span class="check-text check-text--same" data-check>그대로</span></td>
 									<td class="ta-c"><button type="button" class="icon-btn icon-btn--preview" data-preview-custom data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100" aria-label="미리보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button></td>
 									<td class="ta-c"><button type="button" class="icon-btn" data-source="300x250" data-file="RED.html" aria-label="모든 사이즈 소스보기" title="소스보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></button></td>
@@ -87,7 +87,7 @@
 				<div class="form-foot">
 					<span class="form-foot-note" data-save-note></span>
 					<a href="g_auto.html" class="btn btn-ghost">취소</a>
-					<button type="submit" class="btn btn-primary" data-save disabled>저장하고 반영 (v7)</button>
+					<button type="submit" class="btn btn-primary" data-save data-next-ver="v7" disabled>수정 완료</button>
 				</div>
 			</form>
 			</main>

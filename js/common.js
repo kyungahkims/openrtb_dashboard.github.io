@@ -194,40 +194,109 @@ const putFile = (row, f) => {
   } catch { /* files 를 바꿀 수 없는 브라우저 */ }
   setFile(cell, f);
 };
-const routeFiles = (files) => {
+/* ---------- 넣을 파일 고르기 (같은 사이즈 파일 · 칸보다 많은 파일) ----------
+   groups: [[칸 이름, [File, ...]], ...] → Map(칸 이름 → 고른 File) / 취소하면 null
+   text: { title, message } 를 주면 제목 · 안내 바꿈 */
+const openPickFiles = (groups, text = {}) => new Promise((resolve) => {
+  let box = $('#pickFileModal');
+  if (!box) {
+    document.body.insertAdjacentHTML('beforeend', `
+      <div class="modal modal--alert" id="pickFileModal" role="dialog" aria-modal="true" aria-labelledby="pickFileTitle" hidden>
+        <div class="alert-box pick-file-box">
+          <h2 class="alert-title pick-file-title" id="pickFileTitle">같은 사이즈 파일이 있습니다</h2>
+          <p class="alert-msg">사이즈마다 넣을 파일을 하나 선택하세요.</p>
+          <div class="pick-file-list" data-pick-list></div>
+          <div class="alert-actions">
+            <button type="button" class="btn btn-gray" data-pick-cancel>취소</button>
+            <button type="button" class="btn btn-primary" data-pick-ok>선택 완료</button>
+          </div>
+        </div>
+      </div>`);
+    box = $('#pickFileModal');
+  }
+  $('#pickFileTitle', box).textContent = text.title ?? '같은 사이즈 파일이 있습니다';
+  $('.alert-msg', box).textContent = text.message ?? '사이즈마다 넣을 파일을 하나 선택하세요.';
+  const list = $('[data-pick-list]', box);
+  list.innerHTML = '';
+  groups.forEach(([size, files], gi) => {
+    const row = document.createElement('label');
+    row.className = 'pick-file-row';
+    const name = document.createElement('span');
+    name.className = 'pick-file-size';
+    name.textContent = size;
+    const sel = document.createElement('select');
+    sel.dataset.g = String(gi);
+    sel.setAttribute('aria-label', `${size}에 넣을 파일`);
+    files.forEach((f, i) => sel.add(new Option(f.name, String(i))));
+    // 처음 선택: 칸이 여러 개고 같은 파일 목록이면 차례로(1번 칸 → 1번 파일 …), 아니면 첫 파일
+    sel.value = String(groups.length > 1 && files === groups[0][1] ? Math.min(gi, files.length - 1) : 0);
+    row.append(name, sel);
+    list.append(row);
+  });
+  const back = document.activeElement;
+  const done = (ok) => {
+    box.hidden = true;
+    box.onkeydown = null;
+    back?.focus?.();
+    if (!ok) return resolve(null);
+    resolve(new Map(groups.map(([size, files], gi) => [size, files[Number($(`select[data-g="${gi}"]`, box).value)]])));
+  };
+  $('[data-pick-ok]', box).onclick = () => done(true);
+  $('[data-pick-cancel]', box).onclick = () => done(false);
+  box.onkeydown = (ev) => { if (ev.key === 'Escape') { ev.stopPropagation(); done(false); } };
+  box.hidden = false;
+  $('select', box)?.focus();
+});
+const routeFiles = async (files) => {
   if (!$('tr[data-file-key][data-size]')) {
+    // 상품 오토 · 비상품: 칸마다 파일 1개. 칸보다 파일이 많으면 칸마다 넣을 파일을 고르게 함
     const rows = $$('tr[data-file-key]:not([hidden])');
     const list = [...files];
-    list.slice(0, rows.length).forEach((f, i) => putFile(rows[i], f));
-    const extra = list.slice(rows.length);
-    if (extra.length) {
-      openAlert({
-        title: '파일은 1개만',
-        message: `${rows.length > 1 ? '사용처마다 ' : ''}파일은 1개만 등록할 수 있습니다.\n넣지 않은 파일:\n${extra.map((f) => f.name).join('\n')}`,
-      });
+    if (list.length <= rows.length) {
+      list.forEach((f, i) => putFile(rows[i], f));
+      return;
     }
+    const label = (tr, i) => {
+      const t = tr.querySelector('td')?.textContent.trim() || `${i + 1}번째 칸`;
+      return rows.filter((r) => r.querySelector('td')?.textContent.trim() === t).length > 1 ? `${t} ${i + 1}` : t;
+    };
+    const groups = rows.map((tr, i) => [label(tr, i), list]);
+    const picked = await openPickFiles(groups, {
+      title: '파일이 여러 개입니다',
+      message: rows.length > 1 ? `파일은 칸마다 1개만 등록할 수 있습니다.\n칸마다 넣을 파일을 하나 선택하세요.` : '파일은 1개만 등록할 수 있습니다.\n넣을 파일을 하나 선택하세요.',
+    });
+    if (!picked) return;
+    groups.forEach(([name], i) => putFile(rows[i], picked.get(name)));
     return;
   }
   const missed = [];
   const wrong = [];
   // 사이즈 하나만 고치는 수정 화면(?size=) 이면 그 사이즈 파일만 받음
   const onlySize = document.body.classList.contains('is-single') ? $('input[data-pick]:checked')?.dataset.pick : null;
+  // 사이즈별로 묶기 (끌어 놓은 순서 그대로)
+  const bySize = new Map();
   for (const f of files) {
     const size = sizeFromName(f.name);
-    let row = null;
     if (onlySize && size !== onlySize) { wrong.push(f.name); continue; }
-    if (size) {
-      row = $(`tr[data-file-key="${size}"]`);
-      // 수정 화면: 체크 안 된 사이즈면 체크해서 보이게
-      if (row?.hidden && row.dataset.pickRow) {
-        const pick = $(`input[data-pick="${size}"]`);
-        if (pick) { pick.checked = true; pick.dispatchEvent(new Event('change', { bubbles: true })); }
-      }
-      // 등록 화면: 목록에 없는 사이즈면 표 맨 위에 줄을 새로 추가
-      if (!row && typeof window.addSizeRow === 'function') row = window.addSizeRow(size);
+    if (!size) { missed.push(f.name); continue; }   // 사이즈가 없는 이름은 사이즈 칸에 넣지 않음
+    if (!bySize.has(size)) bySize.set(size, []);
+    bySize.get(size).push(f);
+  }
+  // 같은 사이즈 파일이 2개 이상이면 넣을 파일을 고르게 함 (취소하면 그 사이즈들은 넣지 않음)
+  const dups = [...bySize].filter(([, list]) => list.length > 1);
+  const chosen = dups.length ? await openPickFiles(dups) : new Map();
+  for (const [size, list] of bySize) {
+    const f = list.length > 1 ? chosen?.get(size) : list[0];
+    if (!f) continue;
+    let row = $(`tr[data-file-key="${size}"]`);
+    // 수정 화면: 체크 안 된 사이즈면 체크해서 보이게
+    if (row?.hidden && row.dataset.pickRow) {
+      const pick = $(`input[data-pick="${size}"]`);
+      if (pick) { pick.checked = true; pick.dispatchEvent(new Event('change', { bubbles: true })); }
     }
-    // 사이즈가 없는 이름은 사이즈 칸에 넣지 않음
-    if (!row || row.hidden) { missed.push(f.name); continue; }
+    // 등록 화면: 목록에 없는 사이즈면 표 맨 위에 줄을 새로 추가
+    if (!row && typeof window.addSizeRow === 'function') row = window.addSizeRow(size);
+    if (!row || row.hidden) { missed.push(...list.map((x) => x.name)); continue; }
     putFile(row, f);
   }
   if (wrong.length) alertWrongSize(onlySize, wrong);

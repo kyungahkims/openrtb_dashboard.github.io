@@ -235,10 +235,12 @@ body {
 .list-tbl .manage .btn:hover { text-decoration-color: var(--c-navy-3); }
 /* 송출 끈 줄: 토글 칸만 빼고 흐리게 (프레임 줄 · 사이즈 줄) */
 .list-tbl :is(tr[data-frame-row][data-state="paused"], .size-row.is-off) td:not(:nth-child(2)) { opacity: .45; }
+/* 미리보기 · 소스 버튼: 작은 연한 회색 네모, 테두리 없음 */
 .icon-btn {
-  width: 36px; height: 36px; flex: none; border: 1px solid var(--c-line-3); border-radius: 8px; background: #FFFFFF;
+  width: 32px; height: 32px; flex: none; border: 0; border-radius: 8px; background: var(--c-fill);
   display: inline-flex; align-items: center; justify-content: center; color: var(--c-text-2);
 }
+.icon-btn:hover { background: var(--c-line-2); }
 .icon-btn--preview { color: var(--c-navy); }
 .icon-x {
   width: 24px; height: 24px; flex: none; border-radius: 50%; background: var(--c-line-2);
@@ -331,7 +333,7 @@ body {
 .box-title { font-size: 16px; font-weight: 700; }
 .box-count { font-size: 13px; color: var(--c-text-3); }
 .box-count b { font-size: 15px; color: var(--c-navy); }
-.box-title small { font-size: 13px; font-weight: 400; color: var(--c-text-3); }
+.box-title small { display: inline-block; margin-left: 10px; padding-left: 10px; border-left: 1px solid var(--c-line-3); line-height: 1.1; font-size: 13px; font-weight: 400; color: var(--c-text-3); vertical-align: 1px; }   /* 제목 | 작은 설명 */
 .field-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; }
 .field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--c-text-2); }
 .field--grow { flex: 1 1 220px; }
@@ -369,6 +371,8 @@ body {
 .prod select { min-height: 32px; padding: 0 4px; border: 1px solid var(--c-line-3); border-radius: 6px; font-size: 12px; background: #FFFFFF; }
 .prod input { width: 44px; min-height: 32px; padding: 0 4px; border: 1px solid var(--c-line-3); border-radius: 6px; font-size: 13px; text-align: center; }
 .prod-unit { color: var(--c-text-2); white-space: nowrap; }
+.form-tbl td:has(> .prod), .form-tbl td:has(> .prod-line) { white-space: nowrap; }   /* 상품 수 칸: [수정됨] 까지 한 줄 */
+.form-tbl .prod { flex-wrap: nowrap; }
 .prod:not(.is-range) .prod-sep,
 .prod:not(.is-range) .prod-b { display: none; }
 
@@ -382,11 +386,13 @@ body {
 .form-tbl td { padding: 8px 12px; border-bottom: 1px solid var(--c-line-2); vertical-align: middle; }
 .form-tbl th:first-child, .form-tbl td:first-child { padding-left: 16px; }
 .form-tbl tr.is-changed td { background: var(--c-navy-soft); }
-.form-tbl tr.is-missing td { background: var(--c-warn-soft); }
+/* 파일이 없는 필수 줄(.is-missing)은 색을 칠하지 않음 — 버튼 옆 안내 문구로 알림 */
 .form-tbl .col-size { width: 110px; }
+.form-tbl:has(.col-no) .col-size { width: 150px; }   /* 등록 표: 사이즈 이름 옆 "추가" 표시가 한 줄에 들어가게 */
 .form-tbl .col-code { width: 140px; }
 .form-tbl .col-prod { width: 230px; }
-.form-tbl .col-check { width: 110px; }
+.form-tbl .col-check { width: 200px; }   /* 점검: 파일 사이즈 다름 · 소스 고침 두 개 들어가는 폭 */
+/* 순서 (모든 등록 · 수정 표): 번호 · 사이즈 · (프레임 코드) · (상품 수) · 파일 · 점검 · 미리보기 · 소스 — 남는 폭은 파일 칸이 씀 */
 .form-tbl .col-icon { width: 76px; }
 .form-tbl .col-icon2 { width: 60px; }
 .form-tbl .ta-c, .ta-c { text-align: center; }
@@ -396,7 +402,7 @@ body {
 .form-tbl tbody tr { counter-increment: rowno; }
 .form-tbl td.no { font-size: 13px; font-weight: 600; color: var(--c-text-3); font-variant-numeric: tabular-nums; }
 .form-tbl td.no::before { content: counter(rowno) "."; }
-.cell-size { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.cell-size { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }   /* 300x300 [추가] 한 줄 */
 .file-cell { display: flex; flex-direction: column; min-width: 0; }
 .file-line { display: flex; align-items: center; gap: 4px; min-width: 0; }
 .file-name { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
@@ -416,6 +422,7 @@ body {
 .check-text { font-size: 12px; font-weight: 700; color: var(--c-primary-dark); }
 .check-text--warn { color: var(--c-warn-text); }
 .check-text--same { font-weight: 500; color: var(--c-text-4); }
+.form-tbl td:has(> [data-check]) { text-align: center; }   /* 점검 칸 가운데 */
 .form-foot {
   position: sticky; bottom: 0; z-index: 5;
   display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
@@ -540,10 +547,10 @@ input[type="search"]::-ms-clear { display: none; }
 
 /* 수정 화면 머리: 제목 옆에 송출 버전 배지를 한 줄로 */
 .page-head-text:has(.edit-now) { flex-direction: row; align-items: center; gap: 10px; }
-/* 수정 화면: 송출 중 버전 배지 (파란 정보 배지) */
-.live-badge { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; background: var(--c-blue-soft); color: var(--c-blue); font-size: 12px; font-weight: 700; white-space: nowrap; }
+/* 수정 화면: 송출 중 버전 배지 (남색 채움 + 연두 점) */
+.live-badge { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; background: var(--c-navy); color: #FFFFFF; font-size: 12px; font-weight: 700; white-space: nowrap; }
 .live-badge b { font-weight: 800; }
-.live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--c-blue); }
+.live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--c-primary); }
 /* 수정 화면: 프레임 코드 (# + 연한 글자) */
 .edit-now .mono { font-size: 13px; font-weight: 600; color: var(--c-text-3); }
 .edit-now .mono::before { content: "#"; margin-right: 2px; color: var(--c-line-4); }
@@ -563,3 +570,21 @@ input[type="search"]::-ms-clear { display: none; }
 .pv-custom-msg:empty { display: none; }
 .modal-chips:has(.pv-custom) { align-items: center; }
 
+
+/* ---------- 같은 사이즈 파일 고르기 (openPickFiles) ---------- */
+.pick-file-box { width: 480px; }
+.pick-file-title { display: flex; align-items: center; gap: 8px; }
+.pick-file-title::before {   /* 경고 표시 */
+  content: "!"; flex: none; width: 22px; height: 22px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--c-warn-soft); color: var(--c-warn-text); box-shadow: inset 0 0 0 1px var(--c-warn-line); font-size: 13px; font-weight: 800;
+}
+.pick-file-list { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.pick-file-row { display: grid; grid-template-columns: minmax(80px, max-content) 1fr; align-items: center; gap: 10px; }
+.pick-file-size { font-size: 13px; font-weight: 700; color: var(--c-navy); }
+.pick-file-row select {
+  height: 36px; min-width: 0; padding: 0 36px 0 10px; border: 1px solid var(--c-line-3); border-radius: 8px; font-family: var(--mono); font-size: 13px;
+  -webkit-appearance: none; appearance: none; text-overflow: ellipsis;
+  /* 화살표: 오른쪽에서 12px 안쪽 */
+  background: #FFFFFF url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%2712%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%235B6470%27 stroke-width=%272.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M6 9l6 6 6-6%27/%3E%3C/svg%3E") no-repeat right 12px center;
+}

@@ -238,7 +238,7 @@
     });
   }
 
-  $('tr[data-frame-row]').forEach((r) => syncFrame(r.dataset.id));
+  $$('tr[data-frame-row]').forEach((r) => syncFrame(r.dataset.id));
   sortRows();
   applyFilter();
 }
