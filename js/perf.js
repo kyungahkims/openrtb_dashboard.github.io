@@ -57,7 +57,7 @@
   const FULL = {};   // id → 하루 전체 숫자 (DATES 순서)
   for (const f of FRAMES) {
     const r = seeded(f.id);
-    const baseImp = { fixed: 60000, auto: 120000, np: 30000 }[f.type] * (0.6 + r() * 0.9);
+    const baseImp = { fixed: 300000, auto: 600000, np: 150000 }[f.type] * (f.media === 'k' ? 2.5 : 1) * (0.6 + r() * 0.9);   // 하루 송출 7자리 (Kakao 는 프레임이 적어 더 크게)
     const baseCtr = 0.004 + r() * 0.011;
     const baseRoas = 1.6 + r() * 4.2;
     const cpm = 700 + r() * 700;
@@ -99,10 +99,10 @@
   /* ---------- 계산 · 글자 ---------- */
   const add = (a, x) => (x ? { imp: a.imp + x.imp, clk: a.clk + x.clk, cost: a.cost + x.cost, rev: a.rev + x.rev } : a);
   const sum = (rows) => rows.reduce(add, { ...ZERO });
-  const rate = (t) => ({ ...t, ctr: t.imp ? (t.clk / t.imp) * 100 : null, roas: t.cost ? (t.rev / t.cost) * 100 : null });
+  const rate = (t) => ({ ...t, ctr: t.imp ? (t.clk / t.imp) * 100 : null, roas: t.cost ? (t.rev / t.cost) * 100 : null, roi: t.rev ? ((t.rev - t.cost) / t.rev) * 100 : null });   // roi 수익률 = (세션 매출 − 광고비) ÷ 세션 매출 (최대 100%) [개발] 예시 계산식, 기준 정해지면 바꾸기
   const dayTotal = (id, i, upToHour = 23) => sum(hourly(id, i).slice(0, upToHour + 1));   // 하루 합 = 시간별 합 (일별 · 시간별 숫자가 맞게)
   const n0 = (v) => Math.round(v).toLocaleString('ko-KR');
-  const fmt = { imp: n0, clk: n0, ctr: (v) => (v == null ? '-' : `${v.toFixed(2)}%`), roas: (v) => (v == null ? '-' : `${n0(v)}%`) };
+  const fmt = { imp: n0, clk: n0, ctr: (v) => (v == null ? '-' : `${v.toFixed(2)}%`), roas: (v) => (v == null ? '-' : `${n0(v)}%`), roi: (v) => (v == null ? '-' : `${n0(v)}%`) };
   const md = (d) => `${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -136,6 +136,7 @@
       + card('클릭 수', n0(cur.clk), '회')
       + card('CTR', cur.ctr == null ? '-' : cur.ctr.toFixed(2), '%')
       + card('세션 ROAS', cur.roas == null ? '-' : n0(cur.roas), '%')
+      + card('수익률', cur.roi == null ? '-' : n0(cur.roi), '%')
       + card('소진 금액', n0(cur.cost), '원', korWon(cur.cost));
   };
 
@@ -243,11 +244,6 @@
   const sizeGrid = $('[data-size-grid]');
   const SC_COLORS = ['#4F93F2', '#A994F2', '#3DBE9C', '#EC86B2', '#F2A93B', '#6B7A99'];   // 일별 추이와 같은 색
   const sizeCmp = { picked: null, paused: false };
-  let sizeTab = 'size';   // 사이즈 순위 탭: size 사이즈별 · all 전체 프레임 (사이즈 × 프레임 조합 모두)
-  $('[data-size-tabs]')?.addEventListener('click', (ev) => {
-    const b = ev.target.closest('[data-size-tab]');
-    if (b) { sizeTab = b.dataset.sizeTab; render(); }
-  });
   // 머리 정렬 (위아래): rank 사이즈 순위 표 (기본 순위 = CTR 높은 순) · grid 사이즈 × 프레임 표 (기본 사이즈 목록 순)
   const sizeSort = { rank: { key: 'rank', dir: 'asc' }, grid: { key: null, dir: 'asc' } };
   const TEXT_KEYS = ['rank', 'size', 'frame'];   // 처음 누르면 오름차순 (나머지 숫자는 큰 순부터)
@@ -292,28 +288,19 @@
     const nameOf = (f) => label(f);
     const per = SIZES.map((s) => {
       const byFrame = fixed.map((f) => ({ f, ...sizeStat(f.id, s, state.start, state.end) }));
-      const all = rate(sum(byFrame));
-      const best = byFrame.filter((x) => x.ctr != null).sort((x, y) => y.ctr - x.ctr)[0];
-      return { s, all, byFrame, best };
+      return { s, all: rate(sum(byFrame)), byFrame };
     });
-    // 1) 사이즈 순위 (CTR 높은 순). 탭: 사이즈별 (사이즈 합계 · 그 사이즈 1위 프레임) / 전체 (사이즈 × 프레임 조합 모두)
-    const ranked = per.filter((p) => p.all.ctr != null).sort((x, y) => y.all.ctr - x.all.ctr);
-    const combos = per.flatMap((p) => p.byFrame.filter((x) => x.imp > 0 && x.ctr != null).map((x) => ({ s: p.s, ...x }))).sort((x, y) => y.ctr - x.ctr);
-    $('[data-size-tabs]').innerHTML = [['size', '사이즈별', ranked.length], ['all', '전체 프레임', combos.length]].map(([k, n, c]) => `<button type="button" data-size-tab="${k}" aria-pressed="${k === sizeTab}">${n}<small>${c}</small></button>`).join('');
-    // 두 탭 같은 칸 구성: 순위 · 사이즈 · 프레임 · 송출 수 · 클릭 수 · CTR
-    // 사이즈별 탭의 프레임 칸 = 그 사이즈 CTR 1위 프레임 (숫자는 사이즈 합계), 전체 프레임 탭 = 사이즈 × 프레임 조합 하나하나
-    const isAll = sizeTab === 'all';
-    const base = isAll
-      ? combos.map((x, i) => ({ rank: i + 1, s: x.s, f: x.f, imp: x.imp, clk: x.clk, ctr: x.ctr }))
-      : ranked.map((p, i) => ({ rank: i + 1, s: p.s, f: p.best?.f, bestCtr: p.best?.ctr, imp: p.all.imp, clk: p.all.clk, ctr: p.all.ctr }));
+    // 1) 사이즈 × 프레임 CTR 순위: 상품 고정 프레임 · 사이즈 조합 하나하나 CTR 높은 순 (사이즈 합계는 아래 비교 표 전체 칸)
+    const base = per.flatMap((p) => p.byFrame.filter((x) => x.imp > 0 && x.ctr != null).map((x) => ({ s: p.s, ...x })))
+      .sort((x, y) => y.ctr - x.ctr).map((x, i) => ({ ...x, rank: i + 1 }));
     const max = Math.max(...base.map((r) => r.ctr), 0.0001);
     $('[data-size-rank-cols]').innerHTML = '<col class="c-rank"><col class="c-size"><col><col class="c-num"><col class="c-num"><col class="c-ctr">';
-    $('[data-size-rank-head]').innerHTML = `<tr><th scope="col" class="ta-c">${sBtn('rank', 'rank', '순위')}</th><th scope="col">${sBtn('rank', 'size', '사이즈')}</th><th scope="col">${sBtn('rank', 'frame', isAll ? '프레임' : 'CTR 1위 프레임')}</th><th scope="col" class="ta-r">${sBtn('rank', 'imp', '송출 수')}</th><th scope="col" class="ta-r">${sBtn('rank', 'clk', '클릭 수')}</th><th scope="col" class="ta-r">${sBtn('rank', 'ctr', 'CTR')}</th></tr>`;
+    $('[data-size-rank-head]').innerHTML = `<tr><th scope="col" class="ta-c">${sBtn('rank', 'rank', '순위')}</th><th scope="col">${sBtn('rank', 'size', '사이즈')}</th><th scope="col">${sBtn('rank', 'frame', '프레임')}</th><th scope="col" class="ta-r">${sBtn('rank', 'imp', '송출 수')}</th><th scope="col" class="ta-r">${sBtn('rank', 'clk', '클릭 수')}</th><th scope="col" class="ta-r">${sBtn('rank', 'ctr', 'CTR')}</th></tr>`;
     const rows = sortBy(base, sizeSort.rank, (r, k) => (k === 'size' ? r.s : k === 'frame' ? (r.f ? nameOf(r.f) : '') : r[k]));
     sizeRankBox.innerHTML = rows.map((r) => `<tr>
         <td class="ta-c">${r.rank}</td>
         <td><span class="pf-size">${r.s}</span></td>
-        <td>${r.f ? `<div class="pf-name"><span>${esc(nameOf(r.f))}</span>${pvBtn(r.f)}${isAll ? '' : `<small>${fmt.ctr(r.bestCtr)}</small>`}${r.f.state === 'live' ? '' : '<small>송출 중지</small>'}</div>` : '-'}</td>
+        <td>${r.f ? `<div class="pf-name"><span>${esc(nameOf(r.f))}</span>${pvBtn(r.f)}${r.f.state === 'live' ? '' : '<small>송출 중지</small>'}</div>` : '-'}</td>
         <td class="num">${fmt.imp(r.imp)}</td>
         <td class="num">${fmt.clk(r.clk)}</td>
         <td class="num"><div class="pf-ctr"><span class="pf-ctr-bar" aria-hidden="true"><i style="width:${(r.ctr / max) * 100}%"></i></span><em>${fmt.ctr(r.ctr)}</em></div></td>
@@ -329,8 +316,8 @@
     const frames = fixed.filter((f) => pk.has(f.id));
     // 고른 프레임을 빼서 그 칸으로 정렬할 수 없으면 기본 순서로
     if (sizeSort.grid.key && !/^(size|on|all:)/.test(sizeSort.grid.key) && !pk.has(sizeSort.grid.key.split(':')[0])) sizeSort.grid = { key: null, dir: 'asc' };
-    const sub = (id) => `<th scope="col" class="ta-r pf-pg-sub">${sBtn('grid', `${id}:imp`, '송출 수')}</th><th scope="col" class="ta-r pf-pg-sub">${sBtn('grid', `${id}:clk`, '클릭 수')}</th><th scope="col" class="ta-r pf-pg-sub">${sBtn('grid', `${id}:ctr`, 'CTR')}</th>`;
-    $('[data-size-head]').innerHTML = `<tr><th scope="col" rowspan="2">${sBtn('grid', 'size', '사이즈')}</th><th scope="col" rowspan="2" class="pf-trend-on-col">${sBtn('grid', 'on', '송출 프레임')}</th><th scope="colgroup" colspan="3" class="pf-pg">전체 (상품 고정 합계)</th>${frames.map((f) => `<th scope="colgroup" colspan="3" class="pf-pg"><span class="pf-trend-th"><i style="background:${pk.get(f.id)}"></i>${esc(nameOf(f))}</span></th>`).join('')}</tr>
+    const sub = (id) => { const c = `ta-r pf-pg-sub${id === 'all' ? ' is-range' : ''}`; return `<th scope="col" class="${c}">${sBtn('grid', `${id}:imp`, '송출 수')}</th><th scope="col" class="${c}">${sBtn('grid', `${id}:clk`, '클릭 수')}</th><th scope="col" class="${c}">${sBtn('grid', `${id}:ctr`, 'CTR')}</th>`; };   // 전체 칸은 하늘 바탕 (is-range)
+    $('[data-size-head]').innerHTML = `<tr><th scope="col" rowspan="2">${sBtn('grid', 'size', '사이즈')}</th><th scope="col" rowspan="2" class="pf-trend-on-col">${sBtn('grid', 'on', '송출 프레임')}</th><th scope="colgroup" colspan="3" class="pf-pg is-range">전체 (상품 고정 합계)</th>${frames.map((f) => `<th scope="colgroup" colspan="3" class="pf-pg"><span class="pf-trend-th"><i style="background:${pk.get(f.id)}"></i>${esc(nameOf(f))}</span></th>`).join('')}</tr>
       <tr>${sub('all')}${frames.map((f) => sub(f.id)).join('')}</tr>`;
     const gridRows = sortBy(per, sizeSort.grid, (p, k) => {
       if (k === 'size') return p.s;
@@ -343,7 +330,7 @@
       const best = Math.max(...xs.map((x) => x.ctr ?? -1));
       const bestK = best < 0 ? -1 : xs.findIndex((x) => x.ctr === best);   // 그 사이즈 CTR 1위 한 칸만 (고른 프레임 중)
       const on = p.byFrame.filter((x) => x.imp > 0).length;
-      return `<tr><td><span class="pf-size">${p.s}</span></td><td class="pf-trend-on-col"><span class="pf-trend-on">${on}개</span></td><td class="num pf-trend-imp">${fmt.imp(p.all.imp)}</td><td class="num">${fmt.clk(p.all.clk)}</td><td class="num is-sum">${fmt.ctr(p.all.ctr)}</td>${xs.map((x, k) => `<td class="num pf-trend-imp">${fmt.imp(x.imp)}</td><td class="num">${fmt.clk(x.clk)}</td><td class="num${frames.length > 1 && k === bestK ? ' is-best' : ''}">${fmt.ctr(x.ctr)}</td>`).join('')}</tr>`;
+      return `<tr><td><span class="pf-size">${p.s}</span></td><td class="pf-trend-on-col"><span class="pf-trend-on">${on}개</span></td><td class="num pf-trend-imp is-range">${fmt.imp(p.all.imp)}</td><td class="num is-range">${fmt.clk(p.all.clk)}</td><td class="num is-range is-sum">${fmt.ctr(p.all.ctr)}</td>${xs.map((x, k) => `<td class="num pf-trend-imp">${fmt.imp(x.imp)}</td><td class="num">${fmt.clk(x.clk)}</td><td class="num${frames.length > 1 && k === bestK ? ' is-best' : ''}">${fmt.ctr(x.ctr)}</td>`).join('')}</tr>`;
     }).join('');
     $('[data-size-sub]').textContent = state.start === state.end ? md(DATES[state.start]) : `${md(DATES[state.start])} ~ ${md(DATES[state.end])}`;
   };
@@ -378,13 +365,13 @@
       if (!s) { html += `<div class="${cls.join(' ')} is-off"><b class="pf-cal-d">${n + 1}</b></div>`; return; }
       if (s.i === T) cls.push('is-today');
       if (s.ctr != null && s.ctr === best) cls.push('is-best');
-      const tip = `${md(DATES[s.i])}${s.i === T ? ` (${NOW_H}시까지)` : ''} · 소진 ${n0(s.cost)}원 · CTR ${fmt.ctr(s.ctr)} · 송출 ${n0(s.imp)}회 · 세션 ROAS ${fmt.roas(s.roas)}`;
+      const tip = `${md(DATES[s.i])}${s.i === T ? ` (${NOW_H}시까지)` : ''} · 소진 ${n0(s.cost)}원 · CTR ${fmt.ctr(s.ctr)} · 송출 ${n0(s.imp)}회 · 세션 ROAS ${fmt.roas(s.roas)} · 수익률 ${fmt.roi(s.roi)}`;
       html += `<div class="${cls.filter(Boolean).join(' ')}" data-cal-day="${s.i}" style="--h:${heat(s.ctr).toFixed(3)}" title="${tip}">
-        <span class="pf-cal-top"><b class="pf-cal-d">${n + 1}</b>${s.i === T ? `<small>${NOW_H}시까지</small>` : ''}</span>
-        <span class="pf-cal-cost">${n0(s.cost)}<small>원</small></span>
+        <span class="pf-cal-top"><b class="pf-cal-d">${n + 1}</b>${s.i === T ? `<small>${NOW_H}시까지</small>` : ''}<span class="pf-cal-cost">${n0(s.cost)}<small>원</small></span></span>
         <span class="pf-cal-row is-imp"><em>송출</em><b>${n0(s.imp)}</b></span>
         <span class="pf-cal-row is-ctr"><em>CTR</em><b>${fmt.ctr(s.ctr)}</b></span>
         <span class="pf-cal-row is-roas"><em>ROAS</em><b>${fmt.roas(s.roas)}</b></span>
+        <span class="pf-cal-row is-roi"><em>수익률</em><b>${fmt.roi(s.roi)}</b></span>
       </div>`;
     });
     html += '<div class="pf-cal-day is-blank"></div>'.repeat((7 - ((lead + days) % 7)) % 7);
