@@ -7,7 +7,7 @@
 	<link rel="stylesheet" href="css/common.css">
 	<style>
 		body { background: #F4F7FB; color: #1B1F24; }
-		.doc { max-width: 1040px; margin: 0 auto; padding: 0 32px 64px; }
+		.doc { max-width: 1320px; margin: 0 auto; padding: 0 32px 64px; }
 
 		.d-head { display: flex; align-items: flex-end; gap: 24px; margin: 0 0 20px; padding: 36px 0 24px; border-bottom: 1px solid #E2E6EC; }
 		.d-head h1 { margin: 8px 0 0; font-size: 30px; font-weight: 800; color: #1C3A6B; letter-spacing: -.6px; }
@@ -18,7 +18,6 @@
 		.d-back:hover { background: #E8F1FE; }
 		.d-lead { margin: 0 0 20px; font-size: 15px; line-height: 1.65; color: #3D4550; }
 
-		/* 차례 */
 		.toc { margin: 0 0 24px; padding: 14px 20px; border: 1px solid #E2E6EC; border-radius: 14px; background: #FFFFFF; list-style: none; }
 		.toc-media { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 0; }
 		.toc-media + .toc-media { border-top: 1px solid #EEF0F3; }
@@ -36,21 +35,38 @@
 		.p-grp { margin: 22px 0 10px; padding-top: 18px; border-top: 1px solid #EEF0F3; font-size: 13px; font-weight: 800; color: #5B6470; scroll-margin-top: 16px; }
 		.p-grp:first-of-type { border-top: 0; padding-top: 6px; }
 
-		/* 페이지 카드 */
-		.p-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 8px; }
-		.p-card { display: flex; flex-direction: column; padding: 16px 18px 14px; border: 1px solid #E2E6EC; border-radius: 12px; }
-		.p-card:hover { border-color: #BCD6FA; }
-		.p-head { display: flex; align-items: center; gap: 10px; }
+		/* 페이지 카드: 머리 + (화면 | 설명) */
+		.p-card { margin-bottom: 14px; border: 1px solid #E2E6EC; border-radius: 12px; overflow: hidden; scroll-margin-top: 16px; }
+		.p-head { display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-bottom: 1px solid #EEF0F3; background: #FAFBFC; }
 		.p-no { display: inline-grid; place-items: center; min-width: 28px; height: 24px; padding: 0 6px; border-radius: 7px; background: #E8F1FE; color: #2463C9; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
 		.d-sec--k .p-no { background: #FFF1C2; color: #7A5C00; }
-		.p-name { font-size: 15px; font-weight: 800; color: #1B1F24; text-decoration: none; }
+		.p-name { font-size: 15px; font-weight: 800; color: #1B1F24; text-decoration: none; white-space: nowrap; }
 		.p-name:hover { color: #2463C9; }
-		.p-open { margin-left: auto; font-size: 12px; font-weight: 700; color: #2463C9; text-decoration: none; white-space: nowrap; }
+		.p-desc { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: #8A929E; }
+		.p-open { font-size: 12px; font-weight: 700; color: #2463C9; text-decoration: none; white-space: nowrap; }
 		.p-open:hover { text-decoration: underline; }
-		.p-desc { margin: 8px 0 10px; font-size: 13px; line-height: 1.55; color: #3D4550; }
-		.p-items { margin: 0; padding: 10px 0 0; border-top: 1px dashed #EEF0F3; list-style: none; font-size: 12.5px; line-height: 1.6; color: #5B6470; }
-		.p-items li { position: relative; padding-left: 12px; }
-		.p-items li::before { content: ''; position: absolute; left: 0; top: 8px; width: 4px; height: 4px; border-radius: 50%; background: #B7BEC8; }
+		.p-body { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 0; align-items: start; }
+		.p-side { position: sticky; top: 12px; padding: 14px 16px; border-left: 1px solid #EEF0F3; }
+		.p-note { margin: 10px 2px 0; font-size: 12px; color: #8A929E; }
+
+		/* 축소 화면 + 빨간 영역 */
+		.shot { position: relative; padding: 14px; background: #EEF0F3; }
+		.shot-stage { position: relative; overflow: hidden; border-radius: 6px; background: #FFFFFF; box-shadow: 0 1px 4px rgba(28,58,107,.12); min-height: 240px; }
+		.shot-loading { position: absolute; inset: 0; display: grid; place-items: center; font-size: 13px; color: #8A929E; }
+		.shot iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; pointer-events: none; background: #F4F7FB; }
+		.mark { position: absolute; box-sizing: border-box; border: 2px solid #E5484D; border-radius: 3px; background: rgba(229,72,77,.05); pointer-events: none; transition: background-color .12s; }
+		.mark i { position: absolute; left: -2px; top: -2px; display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 3px 0 6px 0; background: #E5484D; color: #FFFFFF; font-size: 12px; font-weight: 800; font-style: normal; font-variant-numeric: tabular-nums; line-height: 1; }
+		.mark.is-on { background: rgba(229,72,77,.16); border-width: 3px; }
+
+		/* 설명 표 */
+		.a-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+		.a-tbl th { padding: 6px 8px; border-bottom: 1px solid #DCE8FB; background: #EEF4FE; color: #1C3A6B; font-size: 12px; font-weight: 700; text-align: left; white-space: nowrap; }
+		.a-tbl td { padding: 8px; border-bottom: 1px solid #EEF0F3; vertical-align: top; line-height: 1.55; color: #3D4550; }
+		.a-tbl td:nth-child(2) { font-weight: 700; color: #1B1F24; white-space: nowrap; }
+		.a-tbl tr:last-child td { border-bottom: 0; }
+		.a-tbl tbody tr { cursor: default; }
+		.a-tbl tbody tr:hover td, .a-tbl tbody tr.is-on td { background: #FFF1F1; }
+		.a-no { display: inline-grid; place-items: center; min-width: 22px; height: 20px; padding: 0 5px; border-radius: 4px; background: #E5484D; color: #FFFFFF; font-size: 12px; font-weight: 800; font-style: normal; }
 
 		/* 공통 표 */
 		.d-sec--plain { padding-bottom: 24px; }
@@ -66,12 +82,17 @@
 		.d-sec--plain ul { margin: 6px 0 0; padding-left: 20px; font-size: 14px; line-height: 1.8; color: #3D4550; }
 		.d-sec--plain li b { color: #1B1F24; }
 
+		@media (max-width: 1100px) {
+			.p-body { grid-template-columns: minmax(0, 1fr); }
+			.p-side { position: static; border-left: 0; border-top: 1px solid #EEF0F3; }
+		}
 		@media (max-width: 860px) {
 			.doc { padding: 0 16px 40px; }
 			.d-head { flex-wrap: wrap; }
 			.d-meta { align-items: flex-start; margin-left: 0; }
 			.d-sec { padding: 20px 16px 8px; }
-			.p-list { grid-template-columns: 1fr; }
+			.p-head { flex-wrap: wrap; }
+			.p-desc { white-space: normal; flex-basis: 100%; }
 			.d-tbl-wrap { overflow-x: auto; }
 		}
 	</style>
@@ -83,214 +104,258 @@
 			<div class="d-meta"><a class="d-back" href="dashboard.html">‹ 화면 목록</a><span>담당 <b>UI/UX개발팀 김경아</b></span></div>
 		</header>
 
-		<p class="d-lead">Google RTB · Kakao RTB에 송출하는 광고 프레임을 등록 · 수정 · 송출 관리하고 성과를 확인하는 운영 도구예요. 전체 33페이지이고, 페이지 이름을 누르면 해당 화면이 열려요. 화면 속 숫자 · 프레임 · 광고주는 모두 예시예요.</p>
+		<p class="d-lead">Google RTB · Kakao RTB에 송출하는 광고 프레임을 등록 · 수정 · 송출 관리하고 성과를 확인하는 운영 도구예요. 전체 33페이지예요. 왼쪽은 실제 화면을 줄인 것이고, 빨간 번호가 오른쪽 설명의 번호예요. 설명 줄에 마우스를 올리면 그 영역이 진해져요. 화면 속 숫자 · 프레임 · 광고주는 모두 예시예요.</p>
 
 		<ul class="toc"><li class="toc-media toc-media--g"><b>Google</b><a href="#g-all">프레임 전체 보기</a><a href="#g-fixed">상품 고정</a><a href="#g-auto">상품 오토</a><a href="#g-nonprod">비상품</a><a href="#g-adv">광고주 맞춤 상품 고정</a><a href="#g-perf">성과 리포트</a></li><li class="toc-media toc-media--k"><b>Kakao</b><a href="#k-all">프레임 전체 보기</a><a href="#k-fixed">상품 고정</a><a href="#k-nonprod">비상품</a><a href="#k-adv">광고주 맞춤 상품 고정</a><a href="#k-perf">성과 리포트</a></li></ul>
 
 		<section class="d-sec d-sec--g" id="g">
 			<h2 class="p-media"><i>G</i>Google RTB<span>(1~18번 · 18페이지)</span></h2>
 			<h3 class="p-grp" id="g-all">프레임 전체 보기</h3>
-			<div class="p-list">
-				<article class="p-card">
-					<div class="p-head"><span class="p-no">1</span><a class="p-name" href="html/g_all.html">프레임 전체 보기</a><a class="p-open" href="html/g_all.html">화면 열기 ›</a></div>
-					<p class="p-desc">모든 유형 프레임을 한눈에 보고 송출 관리</p>
-					<ul class="p-items"><li>유형별 묶음(상품 고정 · 상품 오토 · 비상품 · 광고주 맞춤 상품 고정)마다 표, 바로가기 ›</li><li>상태 요약: 전체 · 송출 중 · 송출 중지 개수, 누르면 그 상태만 보기</li><li>검색: 프레임 이름 · 프레임 코드 · 사이즈</li><li>줄마다 송출 켜기 · 끄기 스위치, 프레임을 누르면 미리보기 팝업</li><li>표: 프레임 · 송출 · 프레임 코드 · 상품 수 · 파일 · 관리 (광고주 맞춤은 광고주ID)</li><li>구글 프레임 등록: 유형을 고르는 팝업 → 그 유형의 등록 화면</li></ul>
-				</article>
-			</div>
+			<article class="p-card" id="p1">
+				<div class="p-head"><span class="p-no">1</span><a class="p-name" href="html/g_all.html">프레임 전체 보기</a><span class="p-desc">모든 유형 프레임을 한눈에 보고 송출 관리</span><a class="p-open" href="html/g_all.html">화면 열기 ›</a></div>
+				<div class="p-body">
+					<div class="shot" data-page="p1"><div class="shot-stage"><div class="shot-loading">화면 불러오는 중…</div></div></div>
+					<div class="p-side"><table class="a-tbl"><thead><tr><th>번호</th><th>영역</th><th>설명</th></tr></thead><tbody><tr data-n="1"><td><i class="a-no">1</i></td><td>어드민 메뉴</td><td>왼쪽 고정 메뉴. Google RTB · Kakao RTB마다 프레임 관리(전체 보기 · 유형별)와 성과 리포트가 펼쳐져요. 모든 화면에 같아요.</td></tr><tr data-n="2"><td><i class="a-no">2</i></td><td>위치 · 사용자</td><td>지금 있는 메뉴 위치(예: Google RTB 프레임 관리 › 상품 고정 프레임)와 로그인한 사용자 이름.</td></tr><tr data-n="3"><td><i class="a-no">3</i></td><td>화면 제목</td><td>매체 · 메뉴 이름과 화면 제목(프레임 전체 보기).</td></tr><tr data-n="4"><td><i class="a-no">4</i></td><td>상태 요약</td><td>전체 · 송출 중 · 송출 중지 개수. 누르면 그 상태의 프레임만 표에 보여요.</td></tr><tr data-n="5"><td><i class="a-no">5</i></td><td>검색</td><td>프레임 이름 · 프레임 코드 · 사이즈로 검색해요. × 로 검색어를 지워요.</td></tr><tr data-n="6"><td><i class="a-no">6</i></td><td>구글 프레임 등록</td><td>누르면 어떤 유형을 등록할지 고르는 팝업이 열리고, 고른 유형의 등록 화면으로 가요.</td></tr><tr data-n="7"><td><i class="a-no">7</i></td><td>상품 고정 표</td><td>유형별 묶음 표. 묶음 제목 옆 상태 개수와 바로가기 › (그 유형 목록으로). 열: 프레임(이름 · 코드 · 사이즈) · 송출 스위치 · 프레임 코드 · 상품 수 · 파일 · 관리(수정). 프레임 이름을 누르면 미리보기 팝업.</td></tr><tr data-n="8"><td><i class="a-no">8</i></td><td>상품 오토 표</td><td>웹 · 모바일 / 앱 오토 프레임.</td></tr><tr data-n="9"><td><i class="a-no">9</i></td><td>비상품 표</td><td>상품이 없는 프레임. 상품 수 열은 비어 있어요.</td></tr><tr data-n="10"><td><i class="a-no">10</i></td><td>광고주 맞춤 상품 고정 표</td><td>광고주ID 열이 더 있어요.</td></tr></tbody></table></div>
+				</div>
+			</article>
 			<h3 class="p-grp" id="g-fixed">상품 고정</h3>
-			<div class="p-list">
-				<article class="p-card">
-					<div class="p-head"><span class="p-no">2</span><a class="p-name" href="html/g_fixed.html">상품 고정 · 목록</a><a class="p-open" href="html/g_fixed.html">화면 열기 ›</a></div>
-					<p class="p-desc">사이즈별 상품 고정 프레임 목록 · 송출 관리 · 미리보기</p>
-					<ul class="p-items"><li>프레임 하나가 사이즈별 줄로 펼쳐지고, 사이즈마다 송출을 따로 켜고 끔</li><li>상태 요약: 전체 · 송출 중 · 송출 중지 개수, 누르면 그 상태만 보기</li><li>검색: 프레임 이름 · 프레임 코드 · 사이즈</li><li>줄마다 송출 켜기 · 끄기 스위치, 프레임을 누르면 미리보기 팝업</li><li>관리: 프레임 수정, 사이즈 하나만 수정</li></ul>
-				</article>
-				<article class="p-card">
-					<div class="p-head"><span class="p-no">3</span><a class="p-name" href="html/g_fixed_new.html">상품 고정 · 등록</a><a class="p-open" href="html/g_fixed_new.html">화면 열기 ›</a></div>
-					<p class="p-desc">기본 정보 입력 후 사이즈별 파일을 올려 새 프레임 등록</p>
-					<ul class="p-items"><li>1. 기본 정보: 프레임 이름(필수) · 메모</li><li>2. 사이즈별 파일: 14개 사이즈 (120x600 ~ 970x250), 파일 고르기 → 전체에 적용, 목록에 없는 사이즈 추가</li><li>상품 수는 고정 · 범위 · 이상 중 하나로 사이즈마다 지정</li><li>파일을 올리면 파일 점검 결과 · 미리보기 · 소스보기(라이브)</li><li>등록하기</li></ul>
-				</article>
-				<article class="p-card">
-					<div class="p-head"><span class="p-no">4</span><a class="p-name" href="html/g_fixed_edit.html">상품 고정 · 수정</a><a class="p-open" href="html/g_fixed_edit.html">화면 열기 ›</a></div>
-					<p class="p-desc">정보 · 사이즈별 파일 수정, 변경 메모 · 버전 관리</p>
-					<ul class="p-items"><li>상단 버전 관리 / 삭제: 이전 버전 되돌리기 · 전체 소스 파일 받기 · 프레임 삭제</li><li>2. 사이즈별 파일: 사이즈를 골라 파일 올리기, 사이즈 추가</li><li>3. 변경 메모(필수) → 수정 완료</li><li>사이즈 하나만 수정: 목록에서 들어오면 그 사이즈만 보임 (?size=)</li></ul>
-				</article>
-			</div>
+			<article class="p-card" id="p2">
+				<div class="p-head"><span class="p-no">2</span><a class="p-name" href="html/g_fixed.html">상품 고정 · 목록</a><span class="p-desc">사이즈별 상품 고정 프레임 목록 · 송출 관리 · 미리보기</span><a class="p-open" href="html/g_fixed.html">화면 열기 ›</a></div>
+				<div class="p-body">
+					<div class="shot" data-page="p2"><div class="shot-stage"><div class="shot-loading">화면 불러오는 중…</div></div></div>
+					<div class="p-side"><table class="a-tbl"><thead><tr><th>번호</th><th>영역</th><th>설명</th></tr></thead><tbody><tr data-n="1"><td><i class="a-no">1</i></td><td>화면 제목</td><td>매체 · 메뉴 이름과 화면 제목(상품 고정 프레임).</td></tr><tr data-n="2"><td><i class="a-no">2</i></td><td>상태 요약</td><td>전체 · 송출 중 · 송출 중지 개수. 누르면 그 상태의 프레임만 표에 보여요.</td></tr><tr data-n="3"><td><i class="a-no">3</i></td><td>검색</td><td>프레임 이름 · 프레임 코드 · 사이즈로 검색해요. × 로 검색어를 지워요.</td></tr><tr data-n="4"><td><i class="a-no">4</i></td><td>구글 프레임 등록</td><td>누르면 어떤 유형을 등록할지 고르는 팝업이 열리고, 고른 유형의 등록 화면으로 가요.</td></tr><tr data-n="5"><td><i class="a-no">5</i></td><td>프레임 표</td><td>프레임 하나가 사이즈별 줄로 펼쳐지고, 사이즈마다 송출을 따로 켜고 꺼요. 열: 프레임(이름 · 코드 · 사이즈) · 송출 스위치 · 프레임 코드 · 상품 수 · 파일 · 관리(수정). 프레임 이름을 누르면 미리보기 팝업. 관리: 프레임 수정 · 사이즈 하나만 수정.</td></tr><tr data-n="6"><td><i class="a-no">6</i></td><td>페이지 이동</td><td>표가 길면 페이지로 나눠 보여요.</td></tr></tbody></table><p class="p-note">왼쪽 메뉴 · 위치 표시는 모든 화면 공통이에요 (1번 참고).</p></div>
+				</div>
+			</article>
+			<article class="p-card" id="p3">
+				<div class="p-head"><span class="p-no">3</span><a class="p-name" href="html/g_fixed_new.html">상품 고정 · 등록</a><span class="p-desc">기본 정보 입력 후 사이즈별 파일을 올려 새 프레임 등록</span><a class="p-open" href="html/g_fixed_new.html">화면 열기 ›</a></div>
+				<div class="p-body">
+					<div class="shot" data-page="p3"><div class="shot-stage"><div class="shot-loading">화면 불러오는 중…</div></div></div>
+					<div class="p-side"><table class="a-tbl"><thead><tr><th>번호</th><th>영역</th><th>설명</th></tr></thead><tbody><tr data-n="1"><td><i class="a-no">1</i></td><td>화면 제목</td><td>새 프레임 등록 (상품 고정).</td></tr><tr data-n="2"><td><i class="a-no">2</i></td><td>1. 기본 정보</td><td>프레임 이름(필수) · 메모(선택).</td></tr><tr data-n="3"><td><i class="a-no">3</i></td><td>파일 올리기</td><td>파일을 끌어다 놓거나 파일 고르기로 올려요.</td></tr><tr data-n="4"><td><i class="a-no">4</i></td><td>전체에 적용</td><td>상품 수 방식(고정 · 범위 · 이상)을 모든 사이즈에 한 번에 적용해요.</td></tr><tr data-n="5"><td><i class="a-no">5</i></td><td>목록에 없는 사이즈</td><td>기본 사이즈 목록에 없는 사이즈(예: 300x300)를 직접 추가해요.</td></tr><tr data-n="6"><td><i class="a-no">6</i></td><td>사이즈별 파일 표</td><td>14개 사이즈(120x600 ~ 970x250). 사이즈마다 상품 수(고정 · 범위 · 이상) · 파일 등록 · 파일 점검 결과 · 미리보기 · 소스보기.</td></tr><tr data-n="7"><td><i class="a-no">7</i></td><td>등록</td><td>취소 · 등록하기.</td></tr></tbody></table><p class="p-note">왼쪽 메뉴 · 위치 표시는 모든 화면 공통이에요 (1번 참고).</p></div>
+				</div>
+			</article>
+			<article class="p-card" id="p4">
+				<div class="p-head"><span class="p-no">4</span><a class="p-name" href="html/g_fixed_edit.html">상품 고정 · 수정</a><span class="p-desc">정보 · 사이즈별 파일 수정, 변경 메모 · 버전 관리</span><a class="p-open" href="html/g_fixed_edit.html">화면 열기 ›</a></div>
+				<div class="p-body">
+					<div class="shot" data-page="p4"><div class="shot-stage"><div class="shot-loading">화면 불러오는 중…</div></div></div>
+					<div class="p-side"><table class="a-tbl"><thead><tr><th>번호</th><th>영역</th><th>설명</th></tr></thead><tbody><tr data-n="1"><td><i class="a-no">1</i></td><td>화면 제목</td><td>수정 중인 프레임 이름(매거진)과 송출 상태 · 현재 버전(예: 송출 중 v6).</td></tr><tr data-n="2"><td><i class="a-no">2</i></td><td>버전 관리 / 삭제</td><td>오른쪽 서랍이 열려요: 버전 목록(변경 메모 · 범위 · 시각), 이전 버전 되돌리기, 전체 소스 파일 받기, 프레임 삭제.</td></tr><tr data-n="3"><td><i class="a-no">3</i></td><td>1. 기본 정보</td><td>프레임 이름(필수) · 메모(선택).</td></tr><tr data-n="4"><td><i class="a-no">4</i></td><td>사이즈 고르기</td><td>수정할 사이즈를 골라요. 사이즈마다 지금 상품 수가 보이고, 사이즈 추가도 여기서 해요.</td></tr><tr data-n="5"><td><i class="a-no">5</i></td><td>고른 사이즈 작업</td><td>고른 사이즈의 파일 올리기 · 상품 수 · 파일 점검 · 미리보기 · 소스보기. 새 파일은 취소해서 지금 파일로 되돌릴 수 있어요.</td></tr><tr data-n="6"><td><i class="a-no">6</i></td><td>3. 변경 메모</td><td>무엇을 바꿨는지 필수로 적어요. 버전 기록에 남아요.</td></tr><tr data-n="7"><td><i class="a-no">7</i></td><td>수정 완료</td><td>취소 · 수정 완료(다음 버전 번호 표시). 바뀐 게 있어야 버튼이 켜져요.</td></tr></tbody></table><p class="p-note">왼쪽 메뉴 · 위치 표시는 모든 화면 공통이에요 (1번 참고).</p></div>
+				</div>
+			</article>
 			<h3 class="p-grp" id="g-auto">상품 오토</h3>
-			<div class="p-list">
-				<article class="p-card">
-					<div class="p-head"><span class="p-no">5</span><a class="p-name" href="html/g_auto.html">상품 오토 · 목록</a><a class="p-open" href="html/g_auto.html">화면 열기 ›</a></div>
-					<p class="p-desc">웹 · 모바일과 앱으로 나눠 상품 오토 프레임 관리</p>
-					<ul class="p-items"><li>웹 · 모바일 / 앱 두 묶음, 묶음마다 상태 요약</li><li>상태 요약: 전체 · 송출 중 · 송출 중지 개수, 누르면 그 상태만 보기</li><li>검색: 프레임 이름 · 프레임 코드 · 사이즈</li><li>줄마다 송출 켜기 · 끄기 스위치, 프레임을 누르면 미리보기 팝업</li></ul>
-				</article>
-				<article class="p-card">
-					<div class="p-head"><span class="p-no">6</span><a class="p-name" href="html/g_auto_new.html">상품 오토 · 등록</a><a class="p-open" href="html/g_auto_new.html">화면 열기 ›</a></div>
-					<p class="p-desc">파일 하나로 웹 · 모바일 / 앱 오토 프레임 등록</p>
-					<ul class="p-items"><li>1. 기본 정보: 프레임 이름(필수) · 사용처(웹 · 모바일, 앱) · 메모</li><li>둘 다 고르면 같은 파일로 각각 등록</li><li>2. 파일 1개로 모든 사이즈 대응, 상품 수는 고정 · 범위 · 이상 중 하나로</li><li>파일을 올리면 파일 점검 결과 · 미리보기 · 소스보기(라이브)</li></ul>
-				</article>
-				<article class="p-card">
-					<div class="p-head"><span class="p-no">7</span><a class="p-name" href="html/g_auto_edit.html">상품 오토 · 수정</a><a class="p-open" href="html/g_auto_edit.html">화면 열기 ›</a></div>
-					<p class="p-desc">파일 교체, 변경 메모 · 버전 관리 · 삭제</p>
-					<ul class="p-items"><li>상단 버전 관리 / 삭제: 이전 버전 되돌리기 · 전체 소스 파일 받기 · 프레임 삭제</li><li>2. 파일 교체 · 상품 수</li><li>3. 변경 메모(필수) → 수정 완료</li></ul>
-				</article>
-			</div>
+			<article class="p-card" id="p5">
+				<div class="p-head"><span class="p-no">5</span><a class="p-name" href="html/g_auto.html">상품 오토 · 목록</a><span class="p-desc">웹 · 모바일과 앱으로 나눠 상품 오토 프레임 관리</span><a class="p-open" href="html/g_auto.html">화면 열기 ›</a></div>
+				<div class="p-body">
+					<div class="shot" data-page="p5"><div class="shot-stage"><div class="shot-loading">화면 불러오는 중…</div></div></div>
+					<div class="p-side"><table class="a-tbl"><thead><tr><th>번호</th><th>영역</th><th>설명</th></tr></thead><tbody><tr data-n="1"><td><i class="a-no">1</i></td><td>화면 제목</td><td>매체 · 메뉴 이름과 화면 제목(상품 오토 프레임).</td></tr><tr data-n="2"><td><i class="a-no">2</i></td><td>상태 요약</td><td>전체 · 송출 중 · 송출 중지 개수. 누르면 그 상태의 프레임만 표에 보여요.</td></tr><tr data-n="3"><td><i class="a-no">3</i></td><td>검색</td><td>프레임 이름 · 프레임 코드 · 사이즈로 검색해요. × 로 검색어를 지워요.</td></tr><tr data-n="4"><td><i class="a-no">4</i></td><td>구글 프레임 등록</td><td>누르면 어떤 유형을 등록할지 고르는 팝업이 열리고, 고른 유형의 등록 화면으로 가요.</td></tr><tr data-n="5"><td><i class="a-no">5</i></td><td>웹 · 모바일 표</td><td>웹 · 모바일용 오토 프레임. 묶음마다 상태 개수. 열: 프레임(이름 · 코드 · 사이즈) · 송출 스위치 · 프레임 코드 · 상품 수 · 파일 · 관리(수정). 프레임 이름을 누르면 미리보기 팝업.</td></tr><tr data-n="6"><td><i class="a-no">6</i></td><td>앱 표</td><td>앱용 오토 프레임.</td></tr></tbody></table><p class="p-note">왼쪽 메뉴 · 위치 표시는 모든 화면 공통이에요 (1번 참고).</p></div>
+				</div>
+			</article>
+			<article class="p-card" id="p6">
+				<div class="p-head"><span class="p-no">6</span><a class="p-name" href="html/g_auto_new.html">상품 오토 · 등록</a><span class="p-desc">파일 하나로 웹 · 모바일 / 앱 오토 프레임 등록</span><a class="p-open" href="html/g_auto_new.html">화면 열기 ›</a></div>
+				<div class="p-body">
+					<div class="shot" data-page="p6"><div class="shot-stage"><div class="shot-loading">화면 불러오는 중…</div></div></div>
+					<div class="p-side"><table class="a-tbl"><thead><tr><th>번호</th><th>영역</th><th>설명</th></tr></thead><tbody><tr data-n="1"><td><i class="a-no">1</i></td><td>화면 제목</td><td>새 프레임 등록 (상품 오토).</td></tr><tr data-n="2"><td><i class="a-no">2</i></td><td>1. 기본 정보</td><td>프레임 이름(필수) · 사용처(웹 · 모바일, 앱 체크) · 메모. 둘 다 고르면 같은 파일로 각각 등록돼요.</td></tr><tr data-n="3"><td><i class="a-no">3</i></td><td>파일 올리기</td><td>파일을 끌어다 놓거나 파일 고르기로 올려요.</td></tr><tr data-n="4"><td><i class="a-no">4</i></td><td>파일 표</td><td>파일 1개가 모든 사이즈에 대응해요. 상품 수(고정 · 범위 · 이상) · 파일 점검 결과 · 미리보기 · 소스보기.</td></tr><tr data-n="5"><td><i class="a-no">5</i></td><td>등록</td><td>취소 · 등록하기.</td></tr></tbody></table><p class="p-note">왼쪽 메뉴 · 위치 표시는 모든 화면 공통이에요 (1번 참고).</p></div>
+				</div>
+			</article>
+			<article class="p-card" id="p7">
+				<div class="p-head"><span class="p-no">7</span><a class="p-name" href="html/g_auto_edit.html">상품 오토 · 수정</a><span class="p-desc">파일 교체, 변경 메모 · 버전 관리 · 삭제</span><a class="p-open" href="html/g_auto_edit.html">화면 열기 ›</a></div>
+				<div class="p-body">
+					<div class="shot" data-page="p7"><div class="shot-stage"><div class="shot-loading">화면 불러오는 중…</div></div></div>
+					<div class="p-side"><table class="a-tbl"><thead><tr><th>번호</th><th>영역</th><th>설명</th></tr></thead><tbody><tr data-n="1"><td><i class="a-no">1</i></td><td>화면 제목</td><td>수정 중인 프레임 이름(레드오토)과 송출 상태 · 현재 버전(예: 송출 중 v6).</td></tr><tr data-n="2"><td><i class="a-no">2</i></td><td>버전 관리 / 삭제</td><td>오른쪽 서랍이 열려요: 버전 목록(변경 메모 · 범위 · 시각), 이전 버전 되돌리기, 전체 소스 파일 받기, 프레임 삭제.</td></tr><tr data-n="3"><td><i class="a-no">3</i></td><td>1. 기본 정보</td><td>프레임 이름(필수) · 메모(선택).</td></tr><tr data-n="4"><td><i class="a-no">4</i></td><td>파일 올리기</td><td>파일을 끌어다 놓거나 파일 고르기로 올려요.</td></tr><tr data-n="5"><td><i class="a-no">5</i></td><td>파일 표</td><td>파일 1개가 모든 사이즈에 대응해요. 상품 수(고정 · 범위 · 이상) · 파일 점검 결과 · 미리보기 · 소스보기.</td></tr><tr data-n="6"><td><i class="a-no">6</i></td><td>3. 변경 메모</td><td>무엇을 바꿨는지 필수로 적어요. 버전 기록에 남아요.</td></tr><tr data-n="7"><td><i class="a-no">7</i></td><td>수정 완료</td><td>취소 · 수정 완료(다음 버전 번호 표시). 바뀐 게 있어야 버튼이 켜져요.</td></tr></tbody></table><p class="p-note">왼쪽 메뉴 · 위치 표시는 모든 화면 공통이에요 (1번 참고).</p></div>
+				</div>
+			</article>
 			<h3 class="p-grp" id="g-nonprod">비상품</h3>
-			<div class="p-list">
-				<article class="p-card">
-					<div class="p-head"><span class="p-no">8</span><a class="p-name" href="html/g_nonprod.html">비상품 · 목록</a><a class="p-open" href="html/g_nonprod.html">화면 열기 ›</a></div>
-					<p class="p-desc">상품이 없는 프레임 목록 · 송출 관리 · 미리보기</p>
-					<ul class="p-items"><li>상태 요약: 전체 · 송출 중 · 송출 중지 개수, 누르면 그 상태만 보기</li><li>검색: 프레임 이름 · 프레임 코드 · 사이즈</li><li>줄마다 송출 켜기 · 끄기 스위치, 프레임을 누르면 미리보기 팝업</li><li>상품 수 열은 비어 있음</li></ul>
-				</article>
-				<article class="p-card">
-					<div class="p-head"><span class="p-no">9</span><a class="p-name" href="html/g_nonprod_new.html">비상품 · 등록</a><a class="p-open" href="html/g_nonprod_new.html">화면 열기 ›</a></div>
-					<p class="p-desc">파일 하나로 새 비상품 프레임 등록</p>
-					<ul class="p-items"><li>1. 기본 정보: 프레임 이름(필수) · 메모</li><li>2. 파일 1개로 모든 사이즈 대응, 상품 수 없음</li><li>파일을 올리면 파일 점검 결과 · 미리보기 · 소스보기(라이브)</li></ul>
-				</article>
-				<article class="p-card">
-					<div class="p-head"><span class="p-no">10</span><a class="p-name" href="html/g_nonprod_edit.html">비상품 · 수정</a><a class="p-open" href="html/g_nonprod_edit.html">화면 열기 ›</a></div>
-					<p class="p-desc">파일 교체, 변경 메모 · 버전 관리</p>
-					<ul class="p-items"><li>상단 버전 관리 / 삭제: 이전 버전 되돌리기 · 전체 소스 파일 받기 · 프레임 삭제</li><li>2. 파일 교체</li><li>3. 변경 메모(필수) → 수정 완료</li></ul>
-				</article>
-			</div>
+			<article class="p-card" id="p8">
+				<div class="p-head"><span class="p-no">8</span><a class="p-name" href="html/g_nonprod.html">비상품 · 목록</a><span class="p-desc">상품이 없는 프레임 목록 · 송출 관리 · 미리보기</span><a class="p-open" href="html/g_nonprod.html">화면 열기 ›</a></div>
+				<div class="p-body">
+					<div class="shot" data-page="p8"><div class="shot-stage"><div class="shot-loading">화면 불러오는 중…</div></div></div>
+					<div class="p-side"><table class="a-tbl"><thead><tr><th>번호</th><th>영역</th><th>설명</th></tr></thead><tbody><tr data-n="1"><td><i class="a-no">1</i></td><td>화면 제목</td><td>매체 · 메뉴 이름과 화면 제목(비상품 프레임).</td></tr><tr data-n="2"><td><i class="a-no">2</i></td><td>상태 요약</td><td>전체 · 송출 중 · 송출 중지 개수. 누르면 그 상태의 프레임만 표에 보여요.</td></tr><tr data-n="3"><td><i class="a-no">3</i></td><td>검색</td><td>프레임 이름 · 프레임 코드 · 사이즈로 검색해요. × 로 검색어를 지워요.</td></tr><tr data-n="4"><td><i class="a-no">4</i></td><td>구글 프레임 등록</td><td>누르면 어떤 유형을 등록할지 고르는 팝업이 열리고, 고른 유형의 등록 화면으로 가요.</td></tr><tr data-n="5"><td><i class="a-no">5</i></td><td>프레임 표</td><td>열: 프레임(이름 · 코드 · 사이즈) · 송출 스위치 · 프레임 코드 · 상품 수 · 파일 · 관리(수정). 프레임 이름을 누르면 미리보기 팝업. 상품 수 열은 비어 있어요.</td></tr><tr data-n="6"><td><i class="a-no">6</i></td><td>페이지 이동</td><td>표가 길면 페이지로 나눠 보여요.</td></tr></tbody></table><p class="p-note">왼쪽 메뉴 · 위치 표시는 모든 화면 공통이에요 (1번 참고).</p></div>
+				</div>
+			</article>
+			<article class="p-card" id="p9">
+				<div class="p-head"><span class="p-no">9</span><a class="p-name" href="html/g_nonprod_new.html">비상품 · 등록</a><span class="p-desc">파일 하나로 새 비상품 프레임 등록</span><a class="p-open" href="html/g_nonprod_new.html">화면 열기 ›</a></div>
+				<div class="p-body">
+					<div class="shot" data-page="p9"><div class="shot-stage"><div class="shot-loading">화면 불러오는 중…</div></div></div>
+					<div class="p-side"><table class="a-tbl"><thead><tr><th>번호</th><th>영역</th><th>설명</th></tr></thead><tbody><tr data-n="1"><td><i class="a-no">1</i></td><td>화면 제목</td><td>새 프레임 등록 (비상품).</td></tr><tr data-n="2"><td><i class="a-no">2</i></td><td>1. 기본 정보</td><td>프레임 이름(필수) · 메모(선택).</td></tr><tr data-n="3"><td><i class="a-no">3</i></td><td>파일 올리기</td><td>파일을 끌어다 놓거나 파일 고르기로 올려요.</td></tr><tr data-n="4"><td><i class="a-no">4</i></td><td>파일 표</td><td>파일 1개가 모든 사이즈에 대응해요. 파일 점검 결과 · 미리보기 · 소스보기.</td></tr><tr data-n="5"><td><i class="a-no">5</i></td><td>등록</td><td>취소 · 등록하기.</td></tr></tbody></table><p class="p-note">왼쪽 메뉴 · 위치 표시는 모든 화면 공통이에요 (1번 참고).</p></div>
+				</div>
+			</article>
+			<article class="p-card" id="p10">
+				<div class="p-head"><span class="p-no">10</span><a class="p-name" href="html/g_nonprod_edit.html">비상품 · 수정</a><span class="p-desc">파일 교체, 변경 메모 · 버전 관리</span><a class="p-open" href="html/g_nonprod_edit.html">화면 열기 ›</a></div>
+				<div class="p-body">
+					<div class="shot" data-page="p10"><div class="shot-stage"><div class="shot-loading">화면 불러오는 중…</div></div></div>
+					<div class="p-side"><table class="a-tbl"><thead><tr><th>번호</th><th>영역</th><th>설명</th></tr></thead><tbody><tr data-n="1"><td><i class="a-no">1</i></td><td>화면 제목</td><td>수정 중인 프레임 이름(블랙골드)과 송출 상태 · 현재 버전(예: 송출 중 v6).</td></tr><tr data-n="2"><td><i class="a-no">2</i></td><td>버전 관리 / 삭제</td><td>오른쪽 서랍이 열려요: 버전 목록(변경 메모 · 범위 · 시각), 이전 버전 되돌리기, 전체 소스 파일 받기, 프레임 삭제.</td></tr><tr data-n="3"><td><i class="a-no">3</i></td><td>1. 기본 정보</td><td>프레임 이름(필수) · 메모(선택).</td></tr><tr data-n="4"><td><i class="a-no">4</i></td><td>파일 올리기</td><td>파일을 끌어다 놓거나 파일 고르기로 올려요.</td></tr><tr data-n="5"><td><i class="a-no">5</i></td><td>파일 표</td><td>파일 1개가 모든 사이즈에 대응해요. 파일 점검 결과 · 미리보기 · 소스보기.</td></tr><tr data-n="6"><td><i class="a-no">6</i></td><td>3. 변경 메모</td><td>무엇을 바꿨는지 필수로 적어요. 버전 기록에 남아요.</td></tr><tr data-n="7"><td><i class="a-no">7</i></td><td>수정 완료</td><td>취소 · 수정 완료(다음 버전 번호 표시). 바뀐 게 있어야 버튼이 켜져요.</td></tr></tbody></table><p class="p-note">왼쪽 메뉴 · 위치 표시는 모든 화면 공통이에요 (1번 참고).</p></div>
+				</div>
+			</article>
 			<h3 class="p-grp" id="g-adv">광고주 맞춤 상품 고정</h3>
-			<div class="p-list">
-				<article class="p-card">
-					<div class="p-head"><span class="p-no">11</span><a class="p-name" href="html/g_adv.html">광고주 맞춤 상품 고정 · 목록</a><a class="p-open" href="html/g_adv.html">화면 열기 ›</a></div>
-					<p class="p-desc">광고주 전용 커스텀 프레임 목록 · 송출 관리</p>
-					<ul class="p-items"><li>표 맨 앞에 광고주ID 열, 검색에 광고주ID 추가</li><li>상태 요약: 전체 · 송출 중 · 송출 중지 개수, 누르면 그 상태만 보기</li><li>검색: 프레임 이름 · 프레임 코드 · 사이즈</li><li>줄마다 송출 켜기 · 끄기 스위치, 프레임을 누르면 미리보기 팝업</li></ul>
-				</article>
-				<article class="p-card">
-					<div class="p-head"><span class="p-no">12</span><a class="p-name" href="html/g_adv_new.html">광고주 맞춤 상품 고정 · 등록</a><a class="p-open" href="html/g_adv_new.html">화면 열기 ›</a></div>
-					<p class="p-desc">광고주를 고르고 사이즈별 파일로 커스텀 프레임 등록</p>
-					<ul class="p-items"><li>1. 기본 정보: 광고주 검색(광고주ID · 광고주 이름) · 프레임 이름(필수) · 메모</li><li>2. 사이즈별 파일: 14개 사이즈 (120x600 ~ 970x250)</li><li>상품 수는 고정 · 범위 · 이상 중 하나로</li><li>파일을 올리면 파일 점검 결과 · 미리보기 · 소스보기(라이브)</li></ul>
-				</article>
-				<article class="p-card">
-					<div class="p-head"><span class="p-no">13</span><a class="p-name" href="html/g_adv_edit.html">광고주 맞춤 상품 고정 · 수정</a><a class="p-open" href="html/g_adv_edit.html">화면 열기 ›</a></div>
-					<p class="p-desc">사이즈별 파일 수정, 변경 메모 · 버전 관리</p>
-					<ul class="p-items"><li>상단 버전 관리 / 삭제: 이전 버전 되돌리기 · 전체 소스 파일 받기 · 프레임 삭제</li><li>2. 사이즈별 파일 수정</li><li>3. 변경 메모(필수) → 수정 완료</li></ul>
-				</article>
-			</div>
+			<article class="p-card" id="p11">
+				<div class="p-head"><span class="p-no">11</span><a class="p-name" href="html/g_adv.html">광고주 맞춤 상품 고정 · 목록</a><span class="p-desc">광고주 전용 커스텀 프레임 목록 · 송출 관리</span><a class="p-open" href="html/g_adv.html">화면 열기 ›</a></div>
+				<div class="p-body">
+					<div class="shot" data-page="p11"><div class="shot-stage"><div class="shot-loading">화면 불러오는 중…</div></div></div>
+					<div class="p-side"><table class="a-tbl"><thead><tr><th>번호</th><th>영역</th><th>설명</th></tr></thead><tbody><tr data-n="1"><td><i class="a-no">1</i></td><td>화면 제목</td><td>매체 · 메뉴 이름과 화면 제목(광고주 맞춤 상품 고정 프레임).</td></tr><tr data-n="2"><td><i class="a-no">2</i></td><td>상태 요약</td><td>전체 · 송출 중 · 송출 중지 개수. 누르면 그 상태의 프레임만 표에 보여요.</td></tr><tr data-n="3"><td><i class="a-no">3</i></td><td>검색</td><td>프레임 이름 · 프레임 코드 · 광고주ID · 사이즈로 검색해요. × 로 검색어를 지워요.</td></tr><tr data-n="4"><td><i class="a-no">4</i></td><td>구글 프레임 등록</td><td>누르면 어떤 유형을 등록할지 고르는 팝업이 열리고, 고른 유형의 등록 화면으로 가요.</td></tr><tr data-n="5"><td><i class="a-no">5</i></td><td>프레임 표</td><td>맨 앞에 광고주ID 열. 프레임마다 사이즈 펼치기 / 접기. 열: 프레임(이름 · 코드 · 사이즈) · 송출 스위치 · 프레임 코드 · 상품 수 · 파일 · 관리(수정). 프레임 이름을 누르면 미리보기 팝업.</td></tr><tr data-n="6"><td><i class="a-no">6</i></td><td>페이지 이동</td><td>표가 길면 페이지로 나눠 보여요.</td></tr></tbody></table><p class="p-note">왼쪽 메뉴 · 위치 표시는 모든 화면 공통이에요 (1번 참고).</p></div>
+				</div>
+			</article>
+			<article class="p-card" id="p12">
+				<div class="p-head"><span class="p-no">12</span><a class="p-name" href="html/g_adv_new.html">광고주 맞춤 상품 고정 · 등록</a><span class="p-desc">광고주를 고르고 사이즈별 파일로 커스텀 프레임 등록</span><a class="p-open" href="html/g_adv_new.html">화면 열기 ›</a></div>
+				<div class="p-body">
+					<div class="shot" data-page="p12"><div class="shot-stage"><div class="shot-loading">화면 불러오는 중…</div></div></div>
+					<div class="p-side"><table class="a-tbl"><thead><tr><th>번호</th><th>영역</th><th>설명</th></tr></thead><tbody><tr data-n="1"><td><i class="a-no">1</i></td><td>화면 제목</td><td>새 프레임 등록 (광고주 맞춤 상품 고정).</td></tr><tr data-n="2"><td><i class="a-no">2</i></td><td>광고주 선택</td><td>광고주ID · 광고주 이름으로 검색해서 한 광고주를 골라요. 이 프레임은 그 광고주 전용이에요.</td></tr><tr data-n="3"><td><i class="a-no">3</i></td><td>1. 기본 정보</td><td>광고주 선택 · 프레임 이름(필수) · 메모(선택).</td></tr><tr data-n="4"><td><i class="a-no">4</i></td><td>파일 올리기</td><td>파일을 끌어다 놓거나 파일 고르기로 올려요.</td></tr><tr data-n="5"><td><i class="a-no">5</i></td><td>전체에 적용</td><td>상품 수 방식(고정 · 범위 · 이상)을 모든 사이즈에 한 번에 적용해요.</td></tr><tr data-n="6"><td><i class="a-no">6</i></td><td>목록에 없는 사이즈</td><td>기본 사이즈 목록에 없는 사이즈(예: 300x300)를 직접 추가해요.</td></tr><tr data-n="7"><td><i class="a-no">7</i></td><td>사이즈별 파일 표</td><td>14개 사이즈(120x600 ~ 970x250). 사이즈마다 상품 수(고정 · 범위 · 이상) · 파일 등록 · 파일 점검 결과 · 미리보기 · 소스보기.</td></tr><tr data-n="8"><td><i class="a-no">8</i></td><td>등록</td><td>취소 · 등록하기.</td></tr></tbody></table><p class="p-note">왼쪽 메뉴 · 위치 표시는 모든 화면 공통이에요 (1번 참고).</p></div>
+				</div>
+			</article>
+			<article class="p-card" id="p13">
+				<div class="p-head"><span class="p-no">13</span><a class="p-name" href="html/g_adv_edit.html">광고주 맞춤 상품 고정 · 수정</a><span class="p-desc">사이즈별 파일 수정, 변경 메모 · 버전 관리</span><a class="p-open" href="html/g_adv_edit.html">화면 열기 ›</a></div>
+				<div class="p-body">
+					<div class="shot" data-page="p13"><div class="shot-stage"><div class="shot-loading">화면 불러오는 중…</div></div></div>
+					<div class="p-side"><table class="a-tbl"><thead><tr><th>번호</th><th>영역</th><th>설명</th></tr></thead><tbody><tr data-n="1"><td><i class="a-no">1</i></td><td>화면 제목</td><td>수정 중인 프레임 이름(블랙골드 커스텀)과 송출 상태 · 현재 버전(예: 송출 중 v6).</td></tr><tr data-n="2"><td><i class="a-no">2</i></td><td>버전 관리 / 삭제</td><td>오른쪽 서랍이 열려요: 버전 목록(변경 메모 · 범위 · 시각), 이전 버전 되돌리기, 전체 소스 파일 받기, 프레임 삭제.</td></tr><tr data-n="3"><td><i class="a-no">3</i></td><td>1. 기본 정보</td><td>프레임 이름(필수) · 메모(선택).</td></tr><tr data-n="4"><td><i class="a-no">4</i></td><td>사이즈 고르기</td><td>수정할 사이즈를 골라요. 사이즈마다 지금 상품 수가 보이고, 사이즈 추가도 여기서 해요.</td></tr><tr data-n="5"><td><i class="a-no">5</i></td><td>고른 사이즈 작업</td><td>고른 사이즈의 파일 올리기 · 상품 수 · 파일 점검 · 미리보기 · 소스보기. 새 파일은 취소해서 지금 파일로 되돌릴 수 있어요.</td></tr><tr data-n="6"><td><i class="a-no">6</i></td><td>3. 변경 메모</td><td>무엇을 바꿨는지 필수로 적어요. 버전 기록에 남아요.</td></tr><tr data-n="7"><td><i class="a-no">7</i></td><td>수정 완료</td><td>취소 · 수정 완료(다음 버전 번호 표시). 바뀐 게 있어야 버튼이 켜져요.</td></tr></tbody></table><p class="p-note">왼쪽 메뉴 · 위치 표시는 모든 화면 공통이에요 (1번 참고).</p></div>
+				</div>
+			</article>
 			<h3 class="p-grp" id="g-perf">성과 리포트</h3>
-			<div class="p-list">
-				<article class="p-card">
-					<div class="p-head"><span class="p-no">14</span><a class="p-name" href="html/g_perf.html">성과 리포트 · 일별 성과</a><a class="p-open" href="html/g_perf.html">화면 열기 ›</a></div>
-					<p class="p-desc">달력으로 날짜별 송출 · 클릭 · CTR 요약</p>
-					<ul class="p-items"><li>기간: 당일 · 전일 · 최근 7일 · 14일 · 30일 · 이번 달 · 지정 구간</li><li>요약 숫자: 송출 수 · 클릭 수 · CTR · 세션 ROAS</li><li>일별 성과 달력: 이전 달 · 다음 달, 날짜마다 숫자</li></ul>
-				</article>
-				<article class="p-card">
-					<div class="p-head"><span class="p-no">15</span><a class="p-name" href="html/g_perf_frame.html">성과 리포트 · 프레임별 성과</a><a class="p-open" href="html/g_perf_frame.html">화면 열기 ›</a></div>
-					<p class="p-desc">CTR TOP 3 · 시간대별 · 기간 비교 · 일별 추이</p>
-					<ul class="p-items"><li>프레임 CTR 순위 TOP 3: 유형별 / 프레임별 탭</li><li>시간대별 CTR · 송출 수: 당일 · 전일 · 지정일</li><li>프레임별 성과 표: 당일 · 전일 · 최근 7일 · 지정 구간을 나란히 비교, 구간마다 1위 표시</li><li>일별 추이: 지표(CTR · 송출 수 · 클릭 수 · 세션 ROAS) 고르고 프레임 최대 6개 꺾은선 + 일별 표</li></ul>
-				</article>
-				<article class="p-card">
-					<div class="p-head"><span class="p-no">16</span><a class="p-name" href="html/g_perf_size.html">성과 리포트 · 사이즈별 성과</a><a class="p-open" href="html/g_perf_size.html">화면 열기 ›</a></div>
-					<p class="p-desc">상품 고정 프레임의 사이즈별 성과 비교</p>
-					<ul class="p-items"><li>상품 고정 프레임 전체 사이즈별 CTR 순위</li><li>사이즈별 비교: 프레임을 골라 사이즈별 성과 나란히</li></ul>
-				</article>
-				<article class="p-card">
-					<div class="p-head"><span class="p-no">17</span><a class="p-name" href="html/g_perf_place.html">성과 리포트 · 지면별 성과</a><a class="p-open" href="html/g_perf_place.html">화면 열기 ›</a></div>
-					<p class="p-desc">지면별 CTR 순위와 성과</p>
-					<ul class="p-items"><li>전체 지면별 CTR 순위, 기간 거르기</li></ul>
-				</article>
-				<article class="p-card">
-					<div class="p-head"><span class="p-no">18</span><a class="p-name" href="html/g_perf_adv.html">성과 리포트 · 광고주별 성과</a><a class="p-open" href="html/g_perf_adv.html">화면 열기 ›</a></div>
-					<p class="p-desc">광고주별 세션 ROAS 순위 · 광고주 검색</p>
-					<ul class="p-items"><li>전체 광고주별 세션 ROAS 순위, 광고주ID 검색</li></ul>
-				</article>
-			</div>
+			<article class="p-card" id="p14">
+				<div class="p-head"><span class="p-no">14</span><a class="p-name" href="html/g_perf.html">성과 리포트 · 일별 성과</a><span class="p-desc">달력으로 날짜별 송출 · 클릭 · CTR 요약</span><a class="p-open" href="html/g_perf.html">화면 열기 ›</a></div>
+				<div class="p-body">
+					<div class="shot" data-page="p14"><div class="shot-stage"><div class="shot-loading">화면 불러오는 중…</div></div></div>
+					<div class="p-side"><table class="a-tbl"><thead><tr><th>번호</th><th>영역</th><th>설명</th></tr></thead><tbody><tr data-n="1"><td><i class="a-no">1</i></td><td>화면 제목</td><td>매체 · 메뉴 이름과 화면 제목(일별 성과).</td></tr><tr data-n="2"><td><i class="a-no">2</i></td><td>기간</td><td>당일 · 전일 · 최근 7일 · 14일 · 30일 · 이번 달 · 지정 구간. 바꾸면 아래 숫자가 모두 바뀌어요.</td></tr><tr data-n="3"><td><i class="a-no">3</i></td><td>요약 숫자</td><td>고른 기간의 송출 수 · 클릭 수 · CTR · 세션 ROAS 합계.</td></tr><tr data-n="4"><td><i class="a-no">4</i></td><td>일별 성과 달력</td><td>날짜마다 숫자를 보여요. 이전 달 · 다음 달로 이동하고, 그달 CTR 1위 날짜를 표시해요.</td></tr></tbody></table><p class="p-note">왼쪽 메뉴 · 위치 표시는 모든 화면 공통이에요 (1번 참고).</p></div>
+				</div>
+			</article>
+			<article class="p-card" id="p15">
+				<div class="p-head"><span class="p-no">15</span><a class="p-name" href="html/g_perf_frame.html">성과 리포트 · 프레임별 성과</a><span class="p-desc">CTR TOP 3 · 시간대별 · 기간 비교 · 일별 추이</span><a class="p-open" href="html/g_perf_frame.html">화면 열기 ›</a></div>
+				<div class="p-body">
+					<div class="shot" data-page="p15"><div class="shot-stage"><div class="shot-loading">화면 불러오는 중…</div></div></div>
+					<div class="p-side"><table class="a-tbl"><thead><tr><th>번호</th><th>영역</th><th>설명</th></tr></thead><tbody><tr data-n="1"><td><i class="a-no">1</i></td><td>화면 제목</td><td>매체 · 메뉴 이름과 화면 제목(프레임별 성과).</td></tr><tr data-n="2"><td><i class="a-no">2</i></td><td>유형 탭</td><td>상품 고정 · 상품 오토(웹 · 모바일 / 앱) · 비상품 중 고르면 아래 순위가 바뀌어요.</td></tr><tr data-n="3"><td><i class="a-no">3</i></td><td>프레임 CTR 순위 TOP 3</td><td>기간(당일 · 전일 · 7일 · 30일)마다 CTR 상위 3개 프레임 막대.</td></tr><tr data-n="4"><td><i class="a-no">4</i></td><td>시간대별 CTR · 송출 수</td><td>유형별 / 프레임별 보기, 당일 · 전일 · 지정일. 칸마다 CTR · 송출 수, 시간마다 1 · 2 · 3위 색으로 표시.</td></tr><tr data-n="5"><td><i class="a-no">5</i></td><td>일별 추이</td><td>지표(CTR · 송출 수 · 클릭 수 · 세션 ROAS)와 기간을 고르고, 프레임을 최대 6개 골라 꺾은선 + 일별 표로 비교.</td></tr><tr data-n="6"><td><i class="a-no">6</i></td><td>프레임별 성과 표</td><td>유형별로 묶어 프레임마다 당일 · 전일 · 최근 7일 · 지정 구간을 나란히 비교. 구간마다 1위 표시, 합계 줄.</td></tr></tbody></table><p class="p-note">왼쪽 메뉴 · 위치 표시는 모든 화면 공통이에요 (1번 참고).</p></div>
+				</div>
+			</article>
+			<article class="p-card" id="p16">
+				<div class="p-head"><span class="p-no">16</span><a class="p-name" href="html/g_perf_size.html">성과 리포트 · 사이즈별 성과</a><span class="p-desc">상품 고정 프레임의 사이즈별 성과 비교</span><a class="p-open" href="html/g_perf_size.html">화면 열기 ›</a></div>
+				<div class="p-body">
+					<div class="shot" data-page="p16"><div class="shot-stage"><div class="shot-loading">화면 불러오는 중…</div></div></div>
+					<div class="p-side"><table class="a-tbl"><thead><tr><th>번호</th><th>영역</th><th>설명</th></tr></thead><tbody><tr data-n="1"><td><i class="a-no">1</i></td><td>화면 제목</td><td>매체 · 메뉴 이름과 화면 제목(사이즈별 성과).</td></tr><tr data-n="2"><td><i class="a-no">2</i></td><td>기간</td><td>당일 · 전일 · 최근 7일 · 14일 · 30일 · 이번 달 · 지정 구간. 바꾸면 아래 숫자가 모두 바뀌어요.</td></tr><tr data-n="3"><td><i class="a-no">3</i></td><td>사이즈별 CTR 순위</td><td>상품 고정 프레임 전체를 사이즈별로 묶어 CTR 순위. 사이즈 · 송출 수 · 클릭 수 · CTR 막대.</td></tr><tr data-n="4"><td><i class="a-no">4</i></td><td>사이즈별 비교</td><td>프레임을 최대 6개 골라 사이즈별 성과를 나란히 비교.</td></tr></tbody></table><p class="p-note">왼쪽 메뉴 · 위치 표시는 모든 화면 공통이에요 (1번 참고).</p></div>
+				</div>
+			</article>
+			<article class="p-card" id="p17">
+				<div class="p-head"><span class="p-no">17</span><a class="p-name" href="html/g_perf_place.html">성과 리포트 · 지면별 성과</a><span class="p-desc">지면별 CTR 순위와 성과</span><a class="p-open" href="html/g_perf_place.html">화면 열기 ›</a></div>
+				<div class="p-body">
+					<div class="shot" data-page="p17"><div class="shot-stage"><div class="shot-loading">화면 불러오는 중…</div></div></div>
+					<div class="p-side"><table class="a-tbl"><thead><tr><th>번호</th><th>영역</th><th>설명</th></tr></thead><tbody><tr data-n="1"><td><i class="a-no">1</i></td><td>화면 제목</td><td>매체 · 메뉴 이름과 화면 제목(지면별 성과).</td></tr><tr data-n="2"><td><i class="a-no">2</i></td><td>기간</td><td>당일 · 전일 · 최근 7일 · 14일 · 30일 · 이번 달 · 지정 구간. 바꾸면 아래 숫자가 모두 바뀌어요.</td></tr><tr data-n="3"><td><i class="a-no">3</i></td><td>지면별 CTR 순위</td><td>전체 지면을 CTR 순으로. 지면 · 송출 수 · 클릭 수 · CTR 막대. 프레임 이름을 누르면 미리보기.</td></tr></tbody></table><p class="p-note">왼쪽 메뉴 · 위치 표시는 모든 화면 공통이에요 (1번 참고).</p></div>
+				</div>
+			</article>
+			<article class="p-card" id="p18">
+				<div class="p-head"><span class="p-no">18</span><a class="p-name" href="html/g_perf_adv.html">성과 리포트 · 광고주별 성과</a><span class="p-desc">광고주별 세션 ROAS 순위 · 광고주 검색</span><a class="p-open" href="html/g_perf_adv.html">화면 열기 ›</a></div>
+				<div class="p-body">
+					<div class="shot" data-page="p18"><div class="shot-stage"><div class="shot-loading">화면 불러오는 중…</div></div></div>
+					<div class="p-side"><table class="a-tbl"><thead><tr><th>번호</th><th>영역</th><th>설명</th></tr></thead><tbody><tr data-n="1"><td><i class="a-no">1</i></td><td>화면 제목</td><td>매체 · 메뉴 이름과 화면 제목(광고주별 성과).</td></tr><tr data-n="2"><td><i class="a-no">2</i></td><td>기간</td><td>당일 · 전일 · 최근 7일 · 14일 · 30일 · 이번 달 · 지정 구간. 바꾸면 아래 숫자가 모두 바뀌어요.</td></tr><tr data-n="3"><td><i class="a-no">3</i></td><td>광고주 검색</td><td>광고주ID로 찾아요.</td></tr><tr data-n="4"><td><i class="a-no">4</i></td><td>광고주별 세션 ROAS 순위</td><td>전체 광고주를 세션 ROAS 순으로. 광고주 · 송출 수 · 클릭 수 · CTR · 세션 ROAS 막대.</td></tr></tbody></table><p class="p-note">왼쪽 메뉴 · 위치 표시는 모든 화면 공통이에요 (1번 참고).</p></div>
+				</div>
+			</article>
 		</section>
 
 		<section class="d-sec d-sec--k" id="k">
 			<h2 class="p-media"><i>K</i>Kakao RTB<span>(19~33번 · 15페이지)</span></h2>
 			<h3 class="p-grp" id="k-all">프레임 전체 보기</h3>
-			<div class="p-list">
-				<article class="p-card">
-					<div class="p-head"><span class="p-no">19</span><a class="p-name" href="html/k_all.html">프레임 전체 보기</a><a class="p-open" href="html/k_all.html">화면 열기 ›</a></div>
-					<p class="p-desc">모든 유형 프레임을 한눈에 보고 송출 관리</p>
-					<ul class="p-items"><li>유형별 묶음(상품 고정 · 비상품 · 광고주 맞춤 상품 고정)마다 표, 바로가기 ›</li><li>상태 요약: 전체 · 송출 중 · 송출 중지 개수, 누르면 그 상태만 보기</li><li>검색: 프레임 이름 · 프레임 코드 · 사이즈</li><li>줄마다 송출 켜기 · 끄기 스위치, 프레임을 누르면 미리보기 팝업</li><li>표: 프레임 · 송출 · 프레임 코드 · 상품 수 · 파일 · 관리 (광고주 맞춤은 광고주ID)</li><li>카카오 프레임 등록: 유형을 고르는 팝업 → 그 유형의 등록 화면</li></ul>
-				</article>
-			</div>
+			<article class="p-card" id="p19">
+				<div class="p-head"><span class="p-no">19</span><a class="p-name" href="html/k_all.html">프레임 전체 보기</a><span class="p-desc">모든 유형 프레임을 한눈에 보고 송출 관리</span><a class="p-open" href="html/k_all.html">화면 열기 ›</a></div>
+				<div class="p-body">
+					<div class="shot" data-page="p19"><div class="shot-stage"><div class="shot-loading">화면 불러오는 중…</div></div></div>
+					<div class="p-side"><table class="a-tbl"><thead><tr><th>번호</th><th>영역</th><th>설명</th></tr></thead><tbody><tr data-n="1"><td><i class="a-no">1</i></td><td>어드민 메뉴</td><td>왼쪽 고정 메뉴. Google RTB · Kakao RTB마다 프레임 관리(전체 보기 · 유형별)와 성과 리포트가 펼쳐져요. 모든 화면에 같아요.</td></tr><tr data-n="2"><td><i class="a-no">2</i></td><td>위치 · 사용자</td><td>지금 있는 메뉴 위치(예: Google RTB 프레임 관리 › 상품 고정 프레임)와 로그인한 사용자 이름.</td></tr><tr data-n="3"><td><i class="a-no">3</i></td><td>화면 제목</td><td>매체 · 메뉴 이름과 화면 제목(프레임 전체 보기).</td></tr><tr data-n="4"><td><i class="a-no">4</i></td><td>상태 요약</td><td>전체 · 송출 중 · 송출 중지 개수. 누르면 그 상태의 프레임만 표에 보여요.</td></tr><tr data-n="5"><td><i class="a-no">5</i></td><td>검색</td><td>프레임 이름 · 프레임 코드 · 사이즈로 검색해요. × 로 검색어를 지워요.</td></tr><tr data-n="6"><td><i class="a-no">6</i></td><td>카카오 프레임 등록</td><td>누르면 어떤 유형을 등록할지 고르는 팝업이 열리고, 고른 유형의 등록 화면으로 가요.</td></tr><tr data-n="7"><td><i class="a-no">7</i></td><td>상품 고정 표</td><td>유형별 묶음 표. 묶음 제목 옆 상태 개수와 바로가기 › (그 유형 목록으로). 열: 프레임(이름 · 코드 · 사이즈) · 송출 스위치 · 프레임 코드 · 상품 수 · 파일 · 관리(수정). 프레임 이름을 누르면 미리보기 팝업.</td></tr><tr data-n="8"><td><i class="a-no">8</i></td><td>비상품 표</td><td>상품이 없는 프레임. 상품 수 열은 비어 있어요.</td></tr><tr data-n="9"><td><i class="a-no">9</i></td><td>광고주 맞춤 상품 고정 표</td><td>광고주ID 열이 더 있어요.</td></tr></tbody></table></div>
+				</div>
+			</article>
 			<h3 class="p-grp" id="k-fixed">상품 고정</h3>
-			<div class="p-list">
-				<article class="p-card">
-					<div class="p-head"><span class="p-no">20</span><a class="p-name" href="html/k_fixed.html">상품 고정 · 목록</a><a class="p-open" href="html/k_fixed.html">화면 열기 ›</a></div>
-					<p class="p-desc">사이즈별 상품 고정 프레임 목록 · 송출 관리 · 미리보기</p>
-					<ul class="p-items"><li>프레임 하나가 사이즈별 줄로 펼쳐지고, 사이즈마다 송출을 따로 켜고 끔</li><li>상태 요약: 전체 · 송출 중 · 송출 중지 개수, 누르면 그 상태만 보기</li><li>검색: 프레임 이름 · 프레임 코드 · 사이즈</li><li>줄마다 송출 켜기 · 끄기 스위치, 프레임을 누르면 미리보기 팝업</li><li>관리: 프레임 수정, 사이즈 하나만 수정</li></ul>
-				</article>
-				<article class="p-card">
-					<div class="p-head"><span class="p-no">21</span><a class="p-name" href="html/k_fixed_new.html">상품 고정 · 등록</a><a class="p-open" href="html/k_fixed_new.html">화면 열기 ›</a></div>
-					<p class="p-desc">기본 정보 입력 후 사이즈별 파일을 올려 새 프레임 등록</p>
-					<ul class="p-items"><li>1. 기본 정보: 프레임 이름(필수) · 메모</li><li>2. 사이즈별 파일: 3개 사이즈 (250x250 · 300x250 · 728x90), 파일 고르기 → 전체에 적용, 목록에 없는 사이즈 추가</li><li>상품 수는 고정 · 범위 · 이상 중 하나로 사이즈마다 지정</li><li>파일을 올리면 파일 점검 결과 · 미리보기 · 소스보기(라이브)</li><li>등록하기</li></ul>
-				</article>
-				<article class="p-card">
-					<div class="p-head"><span class="p-no">22</span><a class="p-name" href="html/k_fixed_edit.html">상품 고정 · 수정</a><a class="p-open" href="html/k_fixed_edit.html">화면 열기 ›</a></div>
-					<p class="p-desc">정보 · 사이즈별 파일 수정, 변경 메모 · 버전 관리</p>
-					<ul class="p-items"><li>상단 버전 관리 / 삭제: 이전 버전 되돌리기 · 전체 소스 파일 받기 · 프레임 삭제</li><li>2. 사이즈별 파일: 사이즈를 골라 파일 올리기, 사이즈 추가</li><li>3. 변경 메모(필수) → 수정 완료</li><li>사이즈 하나만 수정: 목록에서 들어오면 그 사이즈만 보임 (?size=)</li></ul>
-				</article>
-			</div>
+			<article class="p-card" id="p20">
+				<div class="p-head"><span class="p-no">20</span><a class="p-name" href="html/k_fixed.html">상품 고정 · 목록</a><span class="p-desc">사이즈별 상품 고정 프레임 목록 · 송출 관리 · 미리보기</span><a class="p-open" href="html/k_fixed.html">화면 열기 ›</a></div>
+				<div class="p-body">
+					<div class="shot" data-page="p20"><div class="shot-stage"><div class="shot-loading">화면 불러오는 중…</div></div></div>
+					<div class="p-side"><table class="a-tbl"><thead><tr><th>번호</th><th>영역</th><th>설명</th></tr></thead><tbody><tr data-n="1"><td><i class="a-no">1</i></td><td>화면 제목</td><td>매체 · 메뉴 이름과 화면 제목(상품 고정 프레임).</td></tr><tr data-n="2"><td><i class="a-no">2</i></td><td>상태 요약</td><td>전체 · 송출 중 · 송출 중지 개수. 누르면 그 상태의 프레임만 표에 보여요.</td></tr><tr data-n="3"><td><i class="a-no">3</i></td><td>검색</td><td>프레임 이름 · 프레임 코드 · 사이즈로 검색해요. × 로 검색어를 지워요.</td></tr><tr data-n="4"><td><i class="a-no">4</i></td><td>카카오 프레임 등록</td><td>누르면 어떤 유형을 등록할지 고르는 팝업이 열리고, 고른 유형의 등록 화면으로 가요.</td></tr><tr data-n="5"><td><i class="a-no">5</i></td><td>프레임 표</td><td>프레임 하나가 사이즈별 줄로 펼쳐지고, 사이즈마다 송출을 따로 켜고 꺼요. 열: 프레임(이름 · 코드 · 사이즈) · 송출 스위치 · 프레임 코드 · 상품 수 · 파일 · 관리(수정). 프레임 이름을 누르면 미리보기 팝업. 관리: 프레임 수정 · 사이즈 하나만 수정.</td></tr><tr data-n="6"><td><i class="a-no">6</i></td><td>페이지 이동</td><td>표가 길면 페이지로 나눠 보여요.</td></tr></tbody></table><p class="p-note">왼쪽 메뉴 · 위치 표시는 모든 화면 공통이에요 (19번 참고).</p></div>
+				</div>
+			</article>
+			<article class="p-card" id="p21">
+				<div class="p-head"><span class="p-no">21</span><a class="p-name" href="html/k_fixed_new.html">상품 고정 · 등록</a><span class="p-desc">기본 정보 입력 후 사이즈별 파일을 올려 새 프레임 등록</span><a class="p-open" href="html/k_fixed_new.html">화면 열기 ›</a></div>
+				<div class="p-body">
+					<div class="shot" data-page="p21"><div class="shot-stage"><div class="shot-loading">화면 불러오는 중…</div></div></div>
+					<div class="p-side"><table class="a-tbl"><thead><tr><th>번호</th><th>영역</th><th>설명</th></tr></thead><tbody><tr data-n="1"><td><i class="a-no">1</i></td><td>화면 제목</td><td>새 프레임 등록 (상품 고정).</td></tr><tr data-n="2"><td><i class="a-no">2</i></td><td>1. 기본 정보</td><td>프레임 이름(필수) · 메모(선택).</td></tr><tr data-n="3"><td><i class="a-no">3</i></td><td>파일 올리기</td><td>파일을 끌어다 놓거나 파일 고르기로 올려요.</td></tr><tr data-n="4"><td><i class="a-no">4</i></td><td>전체에 적용</td><td>상품 수 방식(고정 · 범위 · 이상)을 모든 사이즈에 한 번에 적용해요.</td></tr><tr data-n="5"><td><i class="a-no">5</i></td><td>목록에 없는 사이즈</td><td>기본 사이즈 목록에 없는 사이즈(예: 300x300)를 직접 추가해요.</td></tr><tr data-n="6"><td><i class="a-no">6</i></td><td>사이즈별 파일 표</td><td>3개 사이즈(250x250 · 300x250 · 728x90). 사이즈마다 상품 수(고정 · 범위 · 이상) · 파일 등록 · 파일 점검 결과 · 미리보기 · 소스보기.</td></tr><tr data-n="7"><td><i class="a-no">7</i></td><td>등록</td><td>취소 · 등록하기.</td></tr></tbody></table><p class="p-note">왼쪽 메뉴 · 위치 표시는 모든 화면 공통이에요 (19번 참고).</p></div>
+				</div>
+			</article>
+			<article class="p-card" id="p22">
+				<div class="p-head"><span class="p-no">22</span><a class="p-name" href="html/k_fixed_edit.html">상품 고정 · 수정</a><span class="p-desc">정보 · 사이즈별 파일 수정, 변경 메모 · 버전 관리</span><a class="p-open" href="html/k_fixed_edit.html">화면 열기 ›</a></div>
+				<div class="p-body">
+					<div class="shot" data-page="p22"><div class="shot-stage"><div class="shot-loading">화면 불러오는 중…</div></div></div>
+					<div class="p-side"><table class="a-tbl"><thead><tr><th>번호</th><th>영역</th><th>설명</th></tr></thead><tbody><tr data-n="1"><td><i class="a-no">1</i></td><td>화면 제목</td><td>수정 중인 프레임 이름(매거진)과 송출 상태 · 현재 버전(예: 송출 중 v6).</td></tr><tr data-n="2"><td><i class="a-no">2</i></td><td>버전 관리 / 삭제</td><td>오른쪽 서랍이 열려요: 버전 목록(변경 메모 · 범위 · 시각), 이전 버전 되돌리기, 전체 소스 파일 받기, 프레임 삭제.</td></tr><tr data-n="3"><td><i class="a-no">3</i></td><td>1. 기본 정보</td><td>프레임 이름(필수) · 메모(선택).</td></tr><tr data-n="4"><td><i class="a-no">4</i></td><td>사이즈 고르기</td><td>수정할 사이즈를 골라요. 사이즈마다 지금 상품 수가 보이고, 사이즈 추가도 여기서 해요.</td></tr><tr data-n="5"><td><i class="a-no">5</i></td><td>고른 사이즈 작업</td><td>고른 사이즈의 파일 올리기 · 상품 수 · 파일 점검 · 미리보기 · 소스보기. 새 파일은 취소해서 지금 파일로 되돌릴 수 있어요.</td></tr><tr data-n="6"><td><i class="a-no">6</i></td><td>3. 변경 메모</td><td>무엇을 바꿨는지 필수로 적어요. 버전 기록에 남아요.</td></tr><tr data-n="7"><td><i class="a-no">7</i></td><td>수정 완료</td><td>취소 · 수정 완료(다음 버전 번호 표시). 바뀐 게 있어야 버튼이 켜져요.</td></tr></tbody></table><p class="p-note">왼쪽 메뉴 · 위치 표시는 모든 화면 공통이에요 (19번 참고).</p></div>
+				</div>
+			</article>
 			<h3 class="p-grp" id="k-nonprod">비상품</h3>
-			<div class="p-list">
-				<article class="p-card">
-					<div class="p-head"><span class="p-no">23</span><a class="p-name" href="html/k_nonprod.html">비상품 · 목록</a><a class="p-open" href="html/k_nonprod.html">화면 열기 ›</a></div>
-					<p class="p-desc">상품이 없는 프레임 목록 · 송출 관리 · 미리보기</p>
-					<ul class="p-items"><li>상태 요약: 전체 · 송출 중 · 송출 중지 개수, 누르면 그 상태만 보기</li><li>검색: 프레임 이름 · 프레임 코드 · 사이즈</li><li>줄마다 송출 켜기 · 끄기 스위치, 프레임을 누르면 미리보기 팝업</li><li>상품 수 열은 비어 있음</li></ul>
-				</article>
-				<article class="p-card">
-					<div class="p-head"><span class="p-no">24</span><a class="p-name" href="html/k_nonprod_new.html">비상품 · 등록</a><a class="p-open" href="html/k_nonprod_new.html">화면 열기 ›</a></div>
-					<p class="p-desc">파일 하나로 새 비상품 프레임 등록</p>
-					<ul class="p-items"><li>1. 기본 정보: 프레임 이름(필수) · 메모</li><li>2. 파일 1개로 모든 사이즈 대응, 상품 수 없음</li><li>파일을 올리면 파일 점검 결과 · 미리보기 · 소스보기(라이브)</li></ul>
-				</article>
-				<article class="p-card">
-					<div class="p-head"><span class="p-no">25</span><a class="p-name" href="html/k_nonprod_edit.html">비상품 · 수정</a><a class="p-open" href="html/k_nonprod_edit.html">화면 열기 ›</a></div>
-					<p class="p-desc">파일 교체, 변경 메모 · 버전 관리</p>
-					<ul class="p-items"><li>상단 버전 관리 / 삭제: 이전 버전 되돌리기 · 전체 소스 파일 받기 · 프레임 삭제</li><li>2. 파일 교체</li><li>3. 변경 메모(필수) → 수정 완료</li></ul>
-				</article>
-			</div>
+			<article class="p-card" id="p23">
+				<div class="p-head"><span class="p-no">23</span><a class="p-name" href="html/k_nonprod.html">비상품 · 목록</a><span class="p-desc">상품이 없는 프레임 목록 · 송출 관리 · 미리보기</span><a class="p-open" href="html/k_nonprod.html">화면 열기 ›</a></div>
+				<div class="p-body">
+					<div class="shot" data-page="p23"><div class="shot-stage"><div class="shot-loading">화면 불러오는 중…</div></div></div>
+					<div class="p-side"><table class="a-tbl"><thead><tr><th>번호</th><th>영역</th><th>설명</th></tr></thead><tbody><tr data-n="1"><td><i class="a-no">1</i></td><td>화면 제목</td><td>매체 · 메뉴 이름과 화면 제목(비상품 프레임).</td></tr><tr data-n="2"><td><i class="a-no">2</i></td><td>상태 요약</td><td>전체 · 송출 중 · 송출 중지 개수. 누르면 그 상태의 프레임만 표에 보여요.</td></tr><tr data-n="3"><td><i class="a-no">3</i></td><td>검색</td><td>프레임 이름 · 프레임 코드 · 사이즈로 검색해요. × 로 검색어를 지워요.</td></tr><tr data-n="4"><td><i class="a-no">4</i></td><td>카카오 프레임 등록</td><td>누르면 어떤 유형을 등록할지 고르는 팝업이 열리고, 고른 유형의 등록 화면으로 가요.</td></tr><tr data-n="5"><td><i class="a-no">5</i></td><td>프레임 표</td><td>열: 프레임(이름 · 코드 · 사이즈) · 송출 스위치 · 프레임 코드 · 상품 수 · 파일 · 관리(수정). 프레임 이름을 누르면 미리보기 팝업. 상품 수 열은 비어 있어요.</td></tr><tr data-n="6"><td><i class="a-no">6</i></td><td>페이지 이동</td><td>표가 길면 페이지로 나눠 보여요.</td></tr></tbody></table><p class="p-note">왼쪽 메뉴 · 위치 표시는 모든 화면 공통이에요 (19번 참고).</p></div>
+				</div>
+			</article>
+			<article class="p-card" id="p24">
+				<div class="p-head"><span class="p-no">24</span><a class="p-name" href="html/k_nonprod_new.html">비상품 · 등록</a><span class="p-desc">파일 하나로 새 비상품 프레임 등록</span><a class="p-open" href="html/k_nonprod_new.html">화면 열기 ›</a></div>
+				<div class="p-body">
+					<div class="shot" data-page="p24"><div class="shot-stage"><div class="shot-loading">화면 불러오는 중…</div></div></div>
+					<div class="p-side"><table class="a-tbl"><thead><tr><th>번호</th><th>영역</th><th>설명</th></tr></thead><tbody><tr data-n="1"><td><i class="a-no">1</i></td><td>화면 제목</td><td>새 프레임 등록 (비상품).</td></tr><tr data-n="2"><td><i class="a-no">2</i></td><td>1. 기본 정보</td><td>프레임 이름(필수) · 메모(선택).</td></tr><tr data-n="3"><td><i class="a-no">3</i></td><td>파일 올리기</td><td>파일을 끌어다 놓거나 파일 고르기로 올려요.</td></tr><tr data-n="4"><td><i class="a-no">4</i></td><td>파일 표</td><td>파일 1개가 모든 사이즈에 대응해요. 파일 점검 결과 · 미리보기 · 소스보기.</td></tr><tr data-n="5"><td><i class="a-no">5</i></td><td>등록</td><td>취소 · 등록하기.</td></tr></tbody></table><p class="p-note">왼쪽 메뉴 · 위치 표시는 모든 화면 공통이에요 (19번 참고).</p></div>
+				</div>
+			</article>
+			<article class="p-card" id="p25">
+				<div class="p-head"><span class="p-no">25</span><a class="p-name" href="html/k_nonprod_edit.html">비상품 · 수정</a><span class="p-desc">파일 교체, 변경 메모 · 버전 관리</span><a class="p-open" href="html/k_nonprod_edit.html">화면 열기 ›</a></div>
+				<div class="p-body">
+					<div class="shot" data-page="p25"><div class="shot-stage"><div class="shot-loading">화면 불러오는 중…</div></div></div>
+					<div class="p-side"><table class="a-tbl"><thead><tr><th>번호</th><th>영역</th><th>설명</th></tr></thead><tbody><tr data-n="1"><td><i class="a-no">1</i></td><td>화면 제목</td><td>수정 중인 프레임 이름(블랙골드)과 송출 상태 · 현재 버전(예: 송출 중 v6).</td></tr><tr data-n="2"><td><i class="a-no">2</i></td><td>버전 관리 / 삭제</td><td>오른쪽 서랍이 열려요: 버전 목록(변경 메모 · 범위 · 시각), 이전 버전 되돌리기, 전체 소스 파일 받기, 프레임 삭제.</td></tr><tr data-n="3"><td><i class="a-no">3</i></td><td>1. 기본 정보</td><td>프레임 이름(필수) · 메모(선택).</td></tr><tr data-n="4"><td><i class="a-no">4</i></td><td>파일 올리기</td><td>파일을 끌어다 놓거나 파일 고르기로 올려요.</td></tr><tr data-n="5"><td><i class="a-no">5</i></td><td>파일 표</td><td>파일 1개가 모든 사이즈에 대응해요. 파일 점검 결과 · 미리보기 · 소스보기.</td></tr><tr data-n="6"><td><i class="a-no">6</i></td><td>3. 변경 메모</td><td>무엇을 바꿨는지 필수로 적어요. 버전 기록에 남아요.</td></tr><tr data-n="7"><td><i class="a-no">7</i></td><td>수정 완료</td><td>취소 · 수정 완료(다음 버전 번호 표시). 바뀐 게 있어야 버튼이 켜져요.</td></tr></tbody></table><p class="p-note">왼쪽 메뉴 · 위치 표시는 모든 화면 공통이에요 (19번 참고).</p></div>
+				</div>
+			</article>
 			<h3 class="p-grp" id="k-adv">광고주 맞춤 상품 고정</h3>
-			<div class="p-list">
-				<article class="p-card">
-					<div class="p-head"><span class="p-no">26</span><a class="p-name" href="html/k_adv.html">광고주 맞춤 상품 고정 · 목록</a><a class="p-open" href="html/k_adv.html">화면 열기 ›</a></div>
-					<p class="p-desc">광고주 전용 커스텀 프레임 목록 · 송출 관리</p>
-					<ul class="p-items"><li>표 맨 앞에 광고주ID 열, 검색에 광고주ID 추가</li><li>상태 요약: 전체 · 송출 중 · 송출 중지 개수, 누르면 그 상태만 보기</li><li>검색: 프레임 이름 · 프레임 코드 · 사이즈</li><li>줄마다 송출 켜기 · 끄기 스위치, 프레임을 누르면 미리보기 팝업</li></ul>
-				</article>
-				<article class="p-card">
-					<div class="p-head"><span class="p-no">27</span><a class="p-name" href="html/k_adv_new.html">광고주 맞춤 상품 고정 · 등록</a><a class="p-open" href="html/k_adv_new.html">화면 열기 ›</a></div>
-					<p class="p-desc">광고주를 고르고 사이즈별 파일로 커스텀 프레임 등록</p>
-					<ul class="p-items"><li>1. 기본 정보: 광고주 검색(광고주ID · 광고주 이름) · 프레임 이름(필수) · 메모</li><li>2. 사이즈별 파일: 3개 사이즈 (250x250 · 300x250 · 728x90)</li><li>상품 수는 고정 · 범위 · 이상 중 하나로</li><li>파일을 올리면 파일 점검 결과 · 미리보기 · 소스보기(라이브)</li></ul>
-				</article>
-				<article class="p-card">
-					<div class="p-head"><span class="p-no">28</span><a class="p-name" href="html/k_adv_edit.html">광고주 맞춤 상품 고정 · 수정</a><a class="p-open" href="html/k_adv_edit.html">화면 열기 ›</a></div>
-					<p class="p-desc">사이즈별 파일 수정, 변경 메모 · 버전 관리</p>
-					<ul class="p-items"><li>상단 버전 관리 / 삭제: 이전 버전 되돌리기 · 전체 소스 파일 받기 · 프레임 삭제</li><li>2. 사이즈별 파일 수정</li><li>3. 변경 메모(필수) → 수정 완료</li></ul>
-				</article>
-			</div>
+			<article class="p-card" id="p26">
+				<div class="p-head"><span class="p-no">26</span><a class="p-name" href="html/k_adv.html">광고주 맞춤 상품 고정 · 목록</a><span class="p-desc">광고주 전용 커스텀 프레임 목록 · 송출 관리</span><a class="p-open" href="html/k_adv.html">화면 열기 ›</a></div>
+				<div class="p-body">
+					<div class="shot" data-page="p26"><div class="shot-stage"><div class="shot-loading">화면 불러오는 중…</div></div></div>
+					<div class="p-side"><table class="a-tbl"><thead><tr><th>번호</th><th>영역</th><th>설명</th></tr></thead><tbody><tr data-n="1"><td><i class="a-no">1</i></td><td>화면 제목</td><td>매체 · 메뉴 이름과 화면 제목(광고주 맞춤 상품 고정 프레임).</td></tr><tr data-n="2"><td><i class="a-no">2</i></td><td>상태 요약</td><td>전체 · 송출 중 · 송출 중지 개수. 누르면 그 상태의 프레임만 표에 보여요.</td></tr><tr data-n="3"><td><i class="a-no">3</i></td><td>검색</td><td>프레임 이름 · 프레임 코드 · 광고주ID · 사이즈로 검색해요. × 로 검색어를 지워요.</td></tr><tr data-n="4"><td><i class="a-no">4</i></td><td>카카오 프레임 등록</td><td>누르면 어떤 유형을 등록할지 고르는 팝업이 열리고, 고른 유형의 등록 화면으로 가요.</td></tr><tr data-n="5"><td><i class="a-no">5</i></td><td>프레임 표</td><td>맨 앞에 광고주ID 열. 프레임마다 사이즈 펼치기 / 접기. 열: 프레임(이름 · 코드 · 사이즈) · 송출 스위치 · 프레임 코드 · 상품 수 · 파일 · 관리(수정). 프레임 이름을 누르면 미리보기 팝업.</td></tr><tr data-n="6"><td><i class="a-no">6</i></td><td>페이지 이동</td><td>표가 길면 페이지로 나눠 보여요.</td></tr></tbody></table><p class="p-note">왼쪽 메뉴 · 위치 표시는 모든 화면 공통이에요 (19번 참고).</p></div>
+				</div>
+			</article>
+			<article class="p-card" id="p27">
+				<div class="p-head"><span class="p-no">27</span><a class="p-name" href="html/k_adv_new.html">광고주 맞춤 상품 고정 · 등록</a><span class="p-desc">광고주를 고르고 사이즈별 파일로 커스텀 프레임 등록</span><a class="p-open" href="html/k_adv_new.html">화면 열기 ›</a></div>
+				<div class="p-body">
+					<div class="shot" data-page="p27"><div class="shot-stage"><div class="shot-loading">화면 불러오는 중…</div></div></div>
+					<div class="p-side"><table class="a-tbl"><thead><tr><th>번호</th><th>영역</th><th>설명</th></tr></thead><tbody><tr data-n="1"><td><i class="a-no">1</i></td><td>화면 제목</td><td>새 프레임 등록 (광고주 맞춤 상품 고정).</td></tr><tr data-n="2"><td><i class="a-no">2</i></td><td>광고주 선택</td><td>광고주ID · 광고주 이름으로 검색해서 한 광고주를 골라요. 이 프레임은 그 광고주 전용이에요.</td></tr><tr data-n="3"><td><i class="a-no">3</i></td><td>1. 기본 정보</td><td>광고주 선택 · 프레임 이름(필수) · 메모(선택).</td></tr><tr data-n="4"><td><i class="a-no">4</i></td><td>파일 올리기</td><td>파일을 끌어다 놓거나 파일 고르기로 올려요.</td></tr><tr data-n="5"><td><i class="a-no">5</i></td><td>전체에 적용</td><td>상품 수 방식(고정 · 범위 · 이상)을 모든 사이즈에 한 번에 적용해요.</td></tr><tr data-n="6"><td><i class="a-no">6</i></td><td>목록에 없는 사이즈</td><td>기본 사이즈 목록에 없는 사이즈(예: 300x300)를 직접 추가해요.</td></tr><tr data-n="7"><td><i class="a-no">7</i></td><td>사이즈별 파일 표</td><td>3개 사이즈(250x250 · 300x250 · 728x90). 사이즈마다 상품 수(고정 · 범위 · 이상) · 파일 등록 · 파일 점검 결과 · 미리보기 · 소스보기.</td></tr><tr data-n="8"><td><i class="a-no">8</i></td><td>등록</td><td>취소 · 등록하기.</td></tr></tbody></table><p class="p-note">왼쪽 메뉴 · 위치 표시는 모든 화면 공통이에요 (19번 참고).</p></div>
+				</div>
+			</article>
+			<article class="p-card" id="p28">
+				<div class="p-head"><span class="p-no">28</span><a class="p-name" href="html/k_adv_edit.html">광고주 맞춤 상품 고정 · 수정</a><span class="p-desc">사이즈별 파일 수정, 변경 메모 · 버전 관리</span><a class="p-open" href="html/k_adv_edit.html">화면 열기 ›</a></div>
+				<div class="p-body">
+					<div class="shot" data-page="p28"><div class="shot-stage"><div class="shot-loading">화면 불러오는 중…</div></div></div>
+					<div class="p-side"><table class="a-tbl"><thead><tr><th>번호</th><th>영역</th><th>설명</th></tr></thead><tbody><tr data-n="1"><td><i class="a-no">1</i></td><td>화면 제목</td><td>수정 중인 프레임 이름(블랙골드 커스텀)과 송출 상태 · 현재 버전(예: 송출 중 v6).</td></tr><tr data-n="2"><td><i class="a-no">2</i></td><td>버전 관리 / 삭제</td><td>오른쪽 서랍이 열려요: 버전 목록(변경 메모 · 범위 · 시각), 이전 버전 되돌리기, 전체 소스 파일 받기, 프레임 삭제.</td></tr><tr data-n="3"><td><i class="a-no">3</i></td><td>1. 기본 정보</td><td>프레임 이름(필수) · 메모(선택).</td></tr><tr data-n="4"><td><i class="a-no">4</i></td><td>사이즈 고르기</td><td>수정할 사이즈를 골라요. 사이즈마다 지금 상품 수가 보이고, 사이즈 추가도 여기서 해요.</td></tr><tr data-n="5"><td><i class="a-no">5</i></td><td>고른 사이즈 작업</td><td>고른 사이즈의 파일 올리기 · 상품 수 · 파일 점검 · 미리보기 · 소스보기. 새 파일은 취소해서 지금 파일로 되돌릴 수 있어요.</td></tr><tr data-n="6"><td><i class="a-no">6</i></td><td>3. 변경 메모</td><td>무엇을 바꿨는지 필수로 적어요. 버전 기록에 남아요.</td></tr><tr data-n="7"><td><i class="a-no">7</i></td><td>수정 완료</td><td>취소 · 수정 완료(다음 버전 번호 표시). 바뀐 게 있어야 버튼이 켜져요.</td></tr></tbody></table><p class="p-note">왼쪽 메뉴 · 위치 표시는 모든 화면 공통이에요 (19번 참고).</p></div>
+				</div>
+			</article>
 			<h3 class="p-grp" id="k-perf">성과 리포트</h3>
-			<div class="p-list">
-				<article class="p-card">
-					<div class="p-head"><span class="p-no">29</span><a class="p-name" href="html/k_perf.html">성과 리포트 · 일별 성과</a><a class="p-open" href="html/k_perf.html">화면 열기 ›</a></div>
-					<p class="p-desc">달력으로 날짜별 송출 · 클릭 · CTR 요약</p>
-					<ul class="p-items"><li>기간: 당일 · 전일 · 최근 7일 · 14일 · 30일 · 이번 달 · 지정 구간</li><li>요약 숫자: 송출 수 · 클릭 수 · CTR · 세션 ROAS</li><li>일별 성과 달력: 이전 달 · 다음 달, 날짜마다 숫자</li></ul>
-				</article>
-				<article class="p-card">
-					<div class="p-head"><span class="p-no">30</span><a class="p-name" href="html/k_perf_frame.html">성과 리포트 · 프레임별 성과</a><a class="p-open" href="html/k_perf_frame.html">화면 열기 ›</a></div>
-					<p class="p-desc">CTR TOP 3 · 시간대별 · 기간 비교 · 일별 추이</p>
-					<ul class="p-items"><li>프레임 CTR 순위 TOP 3: 유형별 / 프레임별 탭</li><li>시간대별 CTR · 송출 수: 당일 · 전일 · 지정일</li><li>프레임별 성과 표: 당일 · 전일 · 최근 7일 · 지정 구간을 나란히 비교, 구간마다 1위 표시</li><li>일별 추이: 지표(CTR · 송출 수 · 클릭 수 · 세션 ROAS) 고르고 프레임 최대 6개 꺾은선 + 일별 표</li></ul>
-				</article>
-				<article class="p-card">
-					<div class="p-head"><span class="p-no">31</span><a class="p-name" href="html/k_perf_size.html">성과 리포트 · 사이즈별 성과</a><a class="p-open" href="html/k_perf_size.html">화면 열기 ›</a></div>
-					<p class="p-desc">상품 고정 프레임의 사이즈별 성과 비교</p>
-					<ul class="p-items"><li>상품 고정 프레임 전체 사이즈별 CTR 순위</li><li>사이즈별 비교: 프레임을 골라 사이즈별 성과 나란히</li></ul>
-				</article>
-				<article class="p-card">
-					<div class="p-head"><span class="p-no">32</span><a class="p-name" href="html/k_perf_place.html">성과 리포트 · 지면별 성과</a><a class="p-open" href="html/k_perf_place.html">화면 열기 ›</a></div>
-					<p class="p-desc">지면별 CTR 순위와 성과</p>
-					<ul class="p-items"><li>전체 지면별 CTR 순위, 기간 거르기</li></ul>
-				</article>
-				<article class="p-card">
-					<div class="p-head"><span class="p-no">33</span><a class="p-name" href="html/k_perf_adv.html">성과 리포트 · 광고주별 성과</a><a class="p-open" href="html/k_perf_adv.html">화면 열기 ›</a></div>
-					<p class="p-desc">광고주별 세션 ROAS 순위 · 광고주 검색</p>
-					<ul class="p-items"><li>전체 광고주별 세션 ROAS 순위, 광고주ID 검색</li></ul>
-				</article>
-			</div>
+			<article class="p-card" id="p29">
+				<div class="p-head"><span class="p-no">29</span><a class="p-name" href="html/k_perf.html">성과 리포트 · 일별 성과</a><span class="p-desc">달력으로 날짜별 송출 · 클릭 · CTR 요약</span><a class="p-open" href="html/k_perf.html">화면 열기 ›</a></div>
+				<div class="p-body">
+					<div class="shot" data-page="p29"><div class="shot-stage"><div class="shot-loading">화면 불러오는 중…</div></div></div>
+					<div class="p-side"><table class="a-tbl"><thead><tr><th>번호</th><th>영역</th><th>설명</th></tr></thead><tbody><tr data-n="1"><td><i class="a-no">1</i></td><td>화면 제목</td><td>매체 · 메뉴 이름과 화면 제목(일별 성과).</td></tr><tr data-n="2"><td><i class="a-no">2</i></td><td>기간</td><td>당일 · 전일 · 최근 7일 · 14일 · 30일 · 이번 달 · 지정 구간. 바꾸면 아래 숫자가 모두 바뀌어요.</td></tr><tr data-n="3"><td><i class="a-no">3</i></td><td>요약 숫자</td><td>고른 기간의 송출 수 · 클릭 수 · CTR · 세션 ROAS 합계.</td></tr><tr data-n="4"><td><i class="a-no">4</i></td><td>일별 성과 달력</td><td>날짜마다 숫자를 보여요. 이전 달 · 다음 달로 이동하고, 그달 CTR 1위 날짜를 표시해요.</td></tr></tbody></table><p class="p-note">왼쪽 메뉴 · 위치 표시는 모든 화면 공통이에요 (19번 참고).</p></div>
+				</div>
+			</article>
+			<article class="p-card" id="p30">
+				<div class="p-head"><span class="p-no">30</span><a class="p-name" href="html/k_perf_frame.html">성과 리포트 · 프레임별 성과</a><span class="p-desc">CTR TOP 3 · 시간대별 · 기간 비교 · 일별 추이</span><a class="p-open" href="html/k_perf_frame.html">화면 열기 ›</a></div>
+				<div class="p-body">
+					<div class="shot" data-page="p30"><div class="shot-stage"><div class="shot-loading">화면 불러오는 중…</div></div></div>
+					<div class="p-side"><table class="a-tbl"><thead><tr><th>번호</th><th>영역</th><th>설명</th></tr></thead><tbody><tr data-n="1"><td><i class="a-no">1</i></td><td>화면 제목</td><td>매체 · 메뉴 이름과 화면 제목(프레임별 성과).</td></tr><tr data-n="2"><td><i class="a-no">2</i></td><td>유형 탭</td><td>상품 고정 · 상품 오토(웹 · 모바일 / 앱) · 비상품 중 고르면 아래 순위가 바뀌어요.</td></tr><tr data-n="3"><td><i class="a-no">3</i></td><td>프레임 CTR 순위 TOP 3</td><td>기간(당일 · 전일 · 7일 · 30일)마다 CTR 상위 3개 프레임 막대.</td></tr><tr data-n="4"><td><i class="a-no">4</i></td><td>시간대별 CTR · 송출 수</td><td>유형별 / 프레임별 보기, 당일 · 전일 · 지정일. 칸마다 CTR · 송출 수, 시간마다 1 · 2 · 3위 색으로 표시.</td></tr><tr data-n="5"><td><i class="a-no">5</i></td><td>일별 추이</td><td>지표(CTR · 송출 수 · 클릭 수 · 세션 ROAS)와 기간을 고르고, 프레임을 최대 6개 골라 꺾은선 + 일별 표로 비교.</td></tr><tr data-n="6"><td><i class="a-no">6</i></td><td>프레임별 성과 표</td><td>유형별로 묶어 프레임마다 당일 · 전일 · 최근 7일 · 지정 구간을 나란히 비교. 구간마다 1위 표시, 합계 줄.</td></tr></tbody></table><p class="p-note">왼쪽 메뉴 · 위치 표시는 모든 화면 공통이에요 (19번 참고).</p></div>
+				</div>
+			</article>
+			<article class="p-card" id="p31">
+				<div class="p-head"><span class="p-no">31</span><a class="p-name" href="html/k_perf_size.html">성과 리포트 · 사이즈별 성과</a><span class="p-desc">상품 고정 프레임의 사이즈별 성과 비교</span><a class="p-open" href="html/k_perf_size.html">화면 열기 ›</a></div>
+				<div class="p-body">
+					<div class="shot" data-page="p31"><div class="shot-stage"><div class="shot-loading">화면 불러오는 중…</div></div></div>
+					<div class="p-side"><table class="a-tbl"><thead><tr><th>번호</th><th>영역</th><th>설명</th></tr></thead><tbody><tr data-n="1"><td><i class="a-no">1</i></td><td>화면 제목</td><td>매체 · 메뉴 이름과 화면 제목(사이즈별 성과).</td></tr><tr data-n="2"><td><i class="a-no">2</i></td><td>기간</td><td>당일 · 전일 · 최근 7일 · 14일 · 30일 · 이번 달 · 지정 구간. 바꾸면 아래 숫자가 모두 바뀌어요.</td></tr><tr data-n="3"><td><i class="a-no">3</i></td><td>사이즈별 CTR 순위</td><td>상품 고정 프레임 전체를 사이즈별로 묶어 CTR 순위. 사이즈 · 송출 수 · 클릭 수 · CTR 막대.</td></tr><tr data-n="4"><td><i class="a-no">4</i></td><td>사이즈별 비교</td><td>프레임을 최대 6개 골라 사이즈별 성과를 나란히 비교.</td></tr></tbody></table><p class="p-note">왼쪽 메뉴 · 위치 표시는 모든 화면 공통이에요 (19번 참고).</p></div>
+				</div>
+			</article>
+			<article class="p-card" id="p32">
+				<div class="p-head"><span class="p-no">32</span><a class="p-name" href="html/k_perf_place.html">성과 리포트 · 지면별 성과</a><span class="p-desc">지면별 CTR 순위와 성과</span><a class="p-open" href="html/k_perf_place.html">화면 열기 ›</a></div>
+				<div class="p-body">
+					<div class="shot" data-page="p32"><div class="shot-stage"><div class="shot-loading">화면 불러오는 중…</div></div></div>
+					<div class="p-side"><table class="a-tbl"><thead><tr><th>번호</th><th>영역</th><th>설명</th></tr></thead><tbody><tr data-n="1"><td><i class="a-no">1</i></td><td>화면 제목</td><td>매체 · 메뉴 이름과 화면 제목(지면별 성과).</td></tr><tr data-n="2"><td><i class="a-no">2</i></td><td>기간</td><td>당일 · 전일 · 최근 7일 · 14일 · 30일 · 이번 달 · 지정 구간. 바꾸면 아래 숫자가 모두 바뀌어요.</td></tr><tr data-n="3"><td><i class="a-no">3</i></td><td>지면별 CTR 순위</td><td>전체 지면을 CTR 순으로. 지면 · 송출 수 · 클릭 수 · CTR 막대. 프레임 이름을 누르면 미리보기.</td></tr></tbody></table><p class="p-note">왼쪽 메뉴 · 위치 표시는 모든 화면 공통이에요 (19번 참고).</p></div>
+				</div>
+			</article>
+			<article class="p-card" id="p33">
+				<div class="p-head"><span class="p-no">33</span><a class="p-name" href="html/k_perf_adv.html">성과 리포트 · 광고주별 성과</a><span class="p-desc">광고주별 세션 ROAS 순위 · 광고주 검색</span><a class="p-open" href="html/k_perf_adv.html">화면 열기 ›</a></div>
+				<div class="p-body">
+					<div class="shot" data-page="p33"><div class="shot-stage"><div class="shot-loading">화면 불러오는 중…</div></div></div>
+					<div class="p-side"><table class="a-tbl"><thead><tr><th>번호</th><th>영역</th><th>설명</th></tr></thead><tbody><tr data-n="1"><td><i class="a-no">1</i></td><td>화면 제목</td><td>매체 · 메뉴 이름과 화면 제목(광고주별 성과).</td></tr><tr data-n="2"><td><i class="a-no">2</i></td><td>기간</td><td>당일 · 전일 · 최근 7일 · 14일 · 30일 · 이번 달 · 지정 구간. 바꾸면 아래 숫자가 모두 바뀌어요.</td></tr><tr data-n="3"><td><i class="a-no">3</i></td><td>광고주 검색</td><td>광고주ID로 찾아요.</td></tr><tr data-n="4"><td><i class="a-no">4</i></td><td>광고주별 세션 ROAS 순위</td><td>전체 광고주를 세션 ROAS 순으로. 광고주 · 송출 수 · 클릭 수 · CTR · 세션 ROAS 막대.</td></tr></tbody></table><p class="p-note">왼쪽 메뉴 · 위치 표시는 모든 화면 공통이에요 (19번 참고).</p></div>
+				</div>
+			</article>
 		</section>
 
 		<section class="d-sec d-sec--plain" id="common">
@@ -329,5 +394,65 @@
 			</ul>
 		</section>
 	</main>
+
+	<script>
+	/* 축소 화면에 빨간 번호 영역 그리기: 실제 화면을 iframe으로 불러와 영역 위치를 재서 그 위에 박스를 올려요 */
+	(function () {
+		const PAGES = [{"id":"p1","src":"html/g_all.html","areas":[".sidebar",".topbar",".list-head",".stat-cards",".search-bar",".search-add","section.grp[aria-label=\"상품 고정\"]","section.grp[aria-label=\"상품 오토\"]","section.grp[aria-label=\"비상품\"]","section.grp[aria-label=\"광고주 맞춤 상품 고정\"]"]},{"id":"p2","src":"html/g_fixed.html","areas":[".list-head",".stat-cards",".search-bar",".search-add","section.panel",".pager"]},{"id":"p3","src":"html/g_fixed_new.html","areas":[".page-head","form.form-wrap > section.box:nth-of-type(1)",".dropzone",".bulk-bar",".add-size",".form-tbl-wrap",".form-foot"]},{"id":"p4","src":"html/g_fixed_edit.html","areas":[".page-head","[data-open-drawer]","form.form-wrap > section.box:nth-of-type(1)",".size-pick",".work","form.form-wrap > section.box:nth-of-type(3)",".form-foot"]},{"id":"p5","src":"html/g_auto.html","areas":[".list-head",".stat-cards",".search-bar",".search-add","section.grp[aria-label=\"웹 · 모바일\"]","section.grp[aria-label=\"앱\"]"]},{"id":"p6","src":"html/g_auto_new.html","areas":[".page-head","form.form-wrap > section.box:nth-of-type(1)",".dropzone",".form-tbl-wrap",".form-foot"]},{"id":"p7","src":"html/g_auto_edit.html","areas":[".page-head","[data-open-drawer]","form.form-wrap > section.box:nth-of-type(1)",".dropzone",".form-tbl-wrap","form.form-wrap > section.box:nth-of-type(3)",".form-foot"]},{"id":"p8","src":"html/g_nonprod.html","areas":[".list-head",".stat-cards",".search-bar",".search-add","section.panel",".pager"]},{"id":"p9","src":"html/g_nonprod_new.html","areas":[".page-head","form.form-wrap > section.box:nth-of-type(1)",".dropzone",".form-tbl-wrap",".form-foot"]},{"id":"p10","src":"html/g_nonprod_edit.html","areas":[".page-head","[data-open-drawer]","form.form-wrap > section.box:nth-of-type(1)",".dropzone",".form-tbl-wrap","form.form-wrap > section.box:nth-of-type(3)",".form-foot"]},{"id":"p11","src":"html/g_adv.html","areas":[".list-head",".stat-cards",".search-bar",".search-add","section.panel",".pager"]},{"id":"p12","src":"html/g_adv_new.html","areas":[".page-head",".adv-pick-field","form.form-wrap > section.box:nth-of-type(1)",".dropzone",".bulk-bar",".add-size",".form-tbl-wrap",".form-foot"]},{"id":"p13","src":"html/g_adv_edit.html","areas":[".page-head","[data-open-drawer]","form.form-wrap > section.box:nth-of-type(1)",".size-pick",".work","form.form-wrap > section.box:nth-of-type(3)",".form-foot"]},{"id":"p14","src":"html/g_perf.html","areas":[".list-head",".pf-filters",".pf-kpis",".pf-cal"]},{"id":"p15","src":"html/g_perf_frame.html","areas":[".list-head",".pf-rank-tabs",".pf-rank-grid",".pf-hours",".pf-trend",".pf-tbl-wrap:not(.pf-trend-tbl)"]},{"id":"p16","src":"html/g_perf_size.html","areas":[".list-head",".pf-filters",".pf-sizerank",".pf-sizecmp"]},{"id":"p17","src":"html/g_perf_place.html","areas":[".list-head",".pf-filters",".pf-sizerank"]},{"id":"p18","src":"html/g_perf_adv.html","areas":[".list-head",".pf-filters",".pf-search",".pf-sizerank"]},{"id":"p19","src":"html/k_all.html","areas":[".sidebar",".topbar",".list-head",".stat-cards",".search-bar",".search-add","section.grp[aria-label=\"상품 고정\"]","section.grp[aria-label=\"비상품\"]","section.grp[aria-label=\"광고주 맞춤 상품 고정\"]"]},{"id":"p20","src":"html/k_fixed.html","areas":[".list-head",".stat-cards",".search-bar",".search-add","section.panel",".pager"]},{"id":"p21","src":"html/k_fixed_new.html","areas":[".page-head","form.form-wrap > section.box:nth-of-type(1)",".dropzone",".bulk-bar",".add-size",".form-tbl-wrap",".form-foot"]},{"id":"p22","src":"html/k_fixed_edit.html","areas":[".page-head","[data-open-drawer]","form.form-wrap > section.box:nth-of-type(1)",".size-pick",".work","form.form-wrap > section.box:nth-of-type(3)",".form-foot"]},{"id":"p23","src":"html/k_nonprod.html","areas":[".list-head",".stat-cards",".search-bar",".search-add","section.panel",".pager"]},{"id":"p24","src":"html/k_nonprod_new.html","areas":[".page-head","form.form-wrap > section.box:nth-of-type(1)",".dropzone",".form-tbl-wrap",".form-foot"]},{"id":"p25","src":"html/k_nonprod_edit.html","areas":[".page-head","[data-open-drawer]","form.form-wrap > section.box:nth-of-type(1)",".dropzone",".form-tbl-wrap","form.form-wrap > section.box:nth-of-type(3)",".form-foot"]},{"id":"p26","src":"html/k_adv.html","areas":[".list-head",".stat-cards",".search-bar",".search-add","section.panel",".pager"]},{"id":"p27","src":"html/k_adv_new.html","areas":[".page-head",".adv-pick-field","form.form-wrap > section.box:nth-of-type(1)",".dropzone",".bulk-bar",".add-size",".form-tbl-wrap",".form-foot"]},{"id":"p28","src":"html/k_adv_edit.html","areas":[".page-head","[data-open-drawer]","form.form-wrap > section.box:nth-of-type(1)",".size-pick",".work","form.form-wrap > section.box:nth-of-type(3)",".form-foot"]},{"id":"p29","src":"html/k_perf.html","areas":[".list-head",".pf-filters",".pf-kpis",".pf-cal"]},{"id":"p30","src":"html/k_perf_frame.html","areas":[".list-head",".pf-rank-tabs",".pf-rank-grid",".pf-hours",".pf-trend",".pf-tbl-wrap:not(.pf-trend-tbl)"]},{"id":"p31","src":"html/k_perf_size.html","areas":[".list-head",".pf-filters",".pf-sizerank",".pf-sizecmp"]},{"id":"p32","src":"html/k_perf_place.html","areas":[".list-head",".pf-filters",".pf-sizerank"]},{"id":"p33","src":"html/k_perf_adv.html","areas":[".list-head",".pf-filters",".pf-search",".pf-sizerank"]}];
+		const W = 1440;                                   // 화면을 재는 기준 폭
+		const byId = Object.fromEntries(PAGES.map((p) => [p.id, p]));
+		window.__specMissing = [];
+
+		function draw(shot, stage, fr, page) {
+			const doc = fr.contentDocument; if (!doc || !doc.body) return;
+			const scale = stage.clientWidth / W;
+			const h = Math.max(doc.documentElement.scrollHeight, doc.body.scrollHeight, 600);
+			fr.style.height = h + 'px';
+			fr.style.transform = 'scale(' + scale + ')';
+			stage.style.height = Math.round(h * scale) + 'px';
+			stage.querySelectorAll('.mark').forEach((m) => m.remove());
+			page.areas.forEach((sel, i) => {
+				const el = doc.querySelector(sel);
+				if (!el) { window.__specMissing.push(page.src + ' ' + sel); return; }
+				const r = el.getBoundingClientRect();
+				const x = r.left + doc.documentElement.scrollLeft, y = r.top + doc.documentElement.scrollTop;
+				if (!r.width || !r.height) { window.__specMissing.push(page.src + ' ' + sel + ' (hidden)'); return; }
+				const m = document.createElement('div');
+				m.className = 'mark'; m.dataset.n = i + 1;
+				m.style.left = (x * scale - 2) + 'px'; m.style.top = (y * scale - 2) + 'px';
+				m.style.width = (r.width * scale + 4) + 'px'; m.style.height = (r.height * scale + 4) + 'px';
+				m.innerHTML = '<i>' + (i + 1) + '</i>';
+				stage.appendChild(m);
+			});
+			shot.querySelector('.shot-loading')?.remove();
+		}
+
+		function load(shot) {
+			const page = byId[shot.dataset.page]; const stage = shot.querySelector('.shot-stage');
+			const fr = document.createElement('iframe'); fr.title = page.src; fr.setAttribute('aria-hidden', 'true');
+			fr.addEventListener('load', async () => {
+				const d = fr.contentDocument;
+				try { await d.fonts.ready; } catch (e) {}
+				const st = d.createElement('style'); st.textContent = '*{transition:none!important;animation:none!important} html{overflow:hidden}'; d.head.appendChild(st);
+				setTimeout(() => draw(shot, stage, fr, page), 300);
+				setTimeout(() => draw(shot, stage, fr, page), 1500);   // 늦게 그려지는 표 대비
+				shot._redraw = () => draw(shot, stage, fr, page);
+			});
+			fr.src = page.src; stage.appendChild(fr);
+		}
+
+		const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); load(e.target); } }), { rootMargin: '800px 0px' });
+		document.querySelectorAll('.shot').forEach((s) => io.observe(s));
+		let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => document.querySelectorAll('.shot').forEach((s) => s._redraw && s._redraw()), 150); });
+
+		/* 설명 줄에 올리면 그 영역 진하게 */
+		document.querySelectorAll('.p-card').forEach((card) => {
+			card.querySelectorAll('.a-tbl tbody tr').forEach((tr) => {
+				const on = (v) => { tr.classList.toggle('is-on', v); card.querySelector('.mark[data-n="' + tr.dataset.n + '"]')?.classList.toggle('is-on', v); };
+				tr.addEventListener('mouseenter', () => on(true)); tr.addEventListener('mouseleave', () => on(false));
+			});
+		});
+	})();
+	</script>
 </body>
 </html>
