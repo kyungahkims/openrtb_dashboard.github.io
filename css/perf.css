@@ -132,9 +132,6 @@
 .pf-hours-note { margin-top: 10px; font-size: 11px; color: var(--c-text-3); }   /* 범례: 표 위 */
 .pf-hgroup { grid-column: 1 / -1; margin-top: 8px; padding: 4px 0 2px; font-size: 12px; font-weight: 700; color: var(--c-navy); }
 .pf-hn.is-sub { padding-left: 11px; font-weight: 500; color: var(--c-text-2); }
-.pf-hsection { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 8px; margin-top: 14px; padding-bottom: 4px; border-bottom: 1px solid var(--c-line); font-size: 13px; font-weight: 800; color: var(--c-text); }
-.pf-hsection:first-of-type { margin-top: 4px; }
-.pf-hsection small { font-size: 11px; font-weight: 400; color: var(--c-text-3); }
 .pf-date--sm { height: 34px; padding: 0 10px; }
 .pf-date--sm input { width: 92px; font-size: 12px; }
 
@@ -192,10 +189,9 @@
 .pf-hh { font-size: 11px; }
 .pf-hn { font-size: 13px; }
 /* 유형별 · 프레임별: 남색 띠 + 흰 글씨 / 상품 고정 · 오토 · 비상품: 연한 하늘 띠 (줄 전체) */
-.pf-hsection { grid-column: 1 / -1; margin-top: 24px; padding: 8px 12px; border: 0; border-radius: 8px; background: var(--c-primary); color: #FFFFFF; font-size: 13px; font-weight: 700; }
-.pf-hsection:first-child { margin-top: 0; }
 .pf-hgroup { grid-column: 1 / -1; margin-top: 12px; padding: 7px 12px; border: 0; border-radius: 8px; background: #F1F6FE; color: var(--c-navy); font-size: 12px; font-weight: 700; }
-.pf-hgroup::before, .pf-hsection::before { content: none; }
+.pf-hgroup::before { content: none; }
+.pf-hgroup:first-child { margin-top: 0; }
 
 /* ---------- 시간대별 표: [오늘] [어제] + 달력 (큰 버튼 · 회색 바탕에 흰 선택) ---------- */
 

@@ -605,9 +605,10 @@
   };
   // 시간대별 표: 고른 유형의 프레임(줄) × 시간(칸) CTR, 시간마다 1위 칸 남색. 오늘(지금 시간까지) · 어제
   let hourDay = T;   // 시간대별 표 날짜 (DATES 칸 번호). 오늘 · 어제 탭 또는 달력
+  let hourView = 'frame';   // 시간대별 표 탭: type 유형별 · frame 프레임별 (한 번에 하나만)
   // 시간대별 표 (오늘 지금 시간까지 · 어제). 칸마다 CTR · 송출 수
-  //   위: 유형별 (유형 × 시간, 시간마다 CTR 1위 유형 남색)
-  //   아래: 프레임별 (유형마다 묶은 프레임 × 시간, 같은 유형 안 CTR 1위 남색)
+  //   유형별 탭: 유형 × 시간 (시간마다 CTR 1위 유형)
+  //   프레임별 탭: 유형마다 묶은 프레임 × 시간 (같은 유형 안 CTR 1위)
   const renderHours = (nameOf) => {
     const day = hourDay;
     const n = day === T ? NOW_H + 1 : 24;
@@ -632,15 +633,16 @@
     // 1) 유형별 (유형끼리 시간마다 순위)
     const typeRows = cats.map(([k, name]) => ({ k, name, vals: hoursOf(FRAMES.filter((f) => catOf(f) === k).map((f) => f.id)) }));
     const typeRanks = ranksOf(typeRows.map((r) => r.vals));
-    let html = '<div class="pf-hsection">유형별</div>' + hourHead + typeRows.map((r, i) => row(r.name, r.name, r.vals, typeRanks[i])).join('');
-    // 2) 프레임별 (유형마다 묶어서, 같은 유형 안에서 시간마다 순위)
-    html += '<div class="pf-hsection">프레임별</div>';
-    html += cats.map(([k, name]) => {
+    const html = hourView === 'type'
+      ? hourHead + typeRows.map((r, i) => row(r.name, r.name, r.vals, typeRanks[i])).join('')
+      // 2) 프레임별 (유형마다 묶어서, 같은 유형 안에서 시간마다 순위)
+      : cats.map(([k, name]) => {
       const fs = FRAMES.filter((f) => catOf(f) === k);
       const rows = fs.map((f) => ({ f, vals: hoursOf([f.id]) }));
       const ranks = ranksOf(rows.map((r) => r.vals));
       return `<div class="pf-hgroup">${name}</div>${hourHead}` + rows.map((r, i) => row(`<span>${esc(nameOf(r.f))}</span>${pvBtn(r.f)}`, label(r.f), r.vals, ranks[i], ' is-sub')).join('');
     }).join('');
+    for (const b of $$('[data-hour-view] button')) b.setAttribute('aria-pressed', String(b.dataset.v === hourView));
     for (const b of $$('[data-hour-day] button')) b.setAttribute('aria-pressed', String((b.dataset.v === 'today' ? T : Y) === day));
     hourPicker?.setDate(DATES[day], false);
     const wd = '일월화수목금토'[DATES[day].getDay()];
@@ -672,6 +674,12 @@
     hourDate.disabled = true;
     hourDate.title = '달력 도구(flatpickr)를 불러오지 못했습니다';
   }
+  $('[data-hour-view]')?.addEventListener('click', (ev) => {   // 유형별 · 프레임별 탭
+    const b = ev.target.closest('button[data-v]');
+    if (!b) return;
+    hourView = b.dataset.v;
+    renderRank();
+  });
   $('[data-hour-day]')?.addEventListener('click', (ev) => {
     const b = ev.target.closest('button[data-v]');
     if (!b) return;
