@@ -28,7 +28,7 @@
 /* ---------- 판 (그래프 · 표) ---------- */
 .pf-panel { margin-top: 16px; padding: 18px 20px 20px; border: 1px solid var(--c-line); border-radius: var(--radius); background: #FFFFFF; }
 .pf-panel-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.pf-panel-title { font-size: 16px; font-weight: 700; padding-left: 10px; border-left: 3px solid var(--c-navy); line-height: 1.1; }
+.pf-panel-title { font-size: 16px; font-weight: 700; line-height: 1.1; }
 .pf-panel-title small { margin-left: 6px; font-size: 13px; font-weight: 500; color: var(--c-text-3); }
 .pf-note { margin-left: auto; font-size: 12px; color: var(--c-text-3); }
 /* ---------- 표 ---------- */
@@ -130,7 +130,7 @@
 .pf-hc small { font-size: 9px; color: var(--c-text-3); }
 .pf-hc.is-future { background: transparent; box-shadow: inset 0 0 0 1px var(--c-line-2); }
 .pf-hours-note { margin-top: 10px; font-size: 11px; color: var(--c-text-3); }   /* 범례: 표 위 */
-.pf-hgroup { grid-column: 1 / -1; margin-top: 8px; padding: 4px 0 2px 8px; border-left: 3px solid var(--c-navy); font-size: 12px; font-weight: 700; color: var(--c-navy); }
+.pf-hgroup { grid-column: 1 / -1; margin-top: 8px; padding: 4px 0 2px; font-size: 12px; font-weight: 700; color: var(--c-navy); }
 .pf-hn.is-sub { padding-left: 11px; font-weight: 500; color: var(--c-text-2); }
 .pf-hsection { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 8px; margin-top: 14px; padding-bottom: 4px; border-bottom: 1px solid var(--c-line); font-size: 13px; font-weight: 800; color: var(--c-text); }
 .pf-hsection:first-of-type { margin-top: 4px; }
@@ -450,7 +450,7 @@
 
 /* 사이즈 순위 탭 (사이즈별 · 전체 프레임): 전체는 줄이 많아 표 안에서 스크롤 · 머리줄 고정 */
 .pf-sizerank-wrap { margin-top: 14px; max-height: 463px; overflow: auto; }   /* 10위까지 (10위 아래 2px 살짝 가림 → 스크롤 있는 줄 표시): 머리 38 + 줄 42.5 × 10 + 테두리 2 − 2 */
-.pf-sizerank-wrap thead th { position: sticky; top: 0; z-index: 1; }
+.pf-sizerank-wrap thead th { position: sticky; top: 0; z-index: 1; border-bottom: 0; box-shadow: inset 0 -1px 0 #DCE8FB; }   /* 고정 머리 아래 선: 테두리 대신 그림자 (스크롤해도 보이고 겹쳐 두꺼워지지 않게) */
 .pf-sizerank .pf-name small { margin-left: 6px; }
 .pf-sort { white-space: nowrap; }
 .pf-tbl--size .c-rank { width: 80px; }
@@ -478,15 +478,17 @@
 .pf-tbl--dim .c-dim { width: 240px; }
 .pf-tbl--dim tbody td { height: 42.5px; box-sizing: border-box; }   /* 줄 높이 = 사이즈별 순위 표 (10위까지 보이는 높이 맞춤) */
 .pf-tbl--dim .pf-name { gap: 6px; }
-.pf-tbl--dim .pf-name b, .pf-dimcmp .pf-name b { font-weight: 700; white-space: nowrap; }
+.pf-tbl--dim .pf-name b { font-weight: 700; white-space: nowrap; }
 td.pf-cost { color: #E5484D; font-weight: 700; }   /* 소진 금액은 빨강 */
 .pf-trend-type { margin-left: 2px; padding: 0 5px; border-radius: 999px; background: #EEF1F6; font-size: 10px; font-style: normal; font-weight: 600; color: #6B7A99; }
-/* 프레임 비교 표: 첫 칸(이름 + 구분)이 넓어 고정 칸 너비 늘림 */
-.pf-dimcmp .pf-tbl--trend tr > :nth-child(1) { width: 190px; min-width: 190px; }
-.pf-dimcmp .pf-tbl--trend tr > .pf-trend-on-col { left: 190px; }
-.pf-dimcmp .pf-name { display: flex; align-items: center; gap: 6px; }
 /* 소진 증감 (이전 같은 기간 대비): 늘면 빨강 ▲ · 줄면 파랑 ▼ */
 .pf-delta { font-weight: 700; color: var(--c-text-3); white-space: nowrap; }
 .pf-delta.is-up { color: #E5484D; }
 .pf-delta.is-down { color: #2463C9; }
-body[data-view="adv"] .pf-tbl--dim { min-width: 1180px; }
+body[data-view="adv"] .pf-tbl--dim { min-width: 1480px; }
+body[data-view="adv"] .pf-tbl--dim th:last-child { width: 160px; }   /* ROAS 막대 칸 넓게 */
+.pf-tbl--dim tr.pf-total td { position: sticky; top: 37px; z-index: 1; background: #F1F6FE; font-weight: 700; box-shadow: inset 0 -1px 0 #D6E3F8; }   /* 아래 선: 스크롤 때 뒤로 지나가는 줄과 붙어 보이게 */   /* 전체 합계 줄: 머리 아래 고정 */
+.pf-sizerank-wrap:has(tr.pf-total) { scroll-snap-type: y mandatory; scroll-padding-top: 79px; }   /* 합계 줄 있을 때 스크롤은 줄 단위로 멈춤 (머리 37 + 합계 42.5, 0.5px 겹침): 반쯤 걸린 줄이 빈칸처럼 안 보이게 */
+.pf-sizerank-wrap:has(tr.pf-total) tbody tr { scroll-snap-align: start; }
+.pf-sizerank-wrap:has(tr.pf-total) thead th { z-index: 2; }   /* 합계 줄을 머리에 1px 겹쳐 틈 없앰 (머리가 위) */
+.pf-sizerank-wrap:has(tr.pf-total) { max-height: 505.5px; }   /* 합계 줄 한 줄만큼 더 높게 → 10위까지 보임 */

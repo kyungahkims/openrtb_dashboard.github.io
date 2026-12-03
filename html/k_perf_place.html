@@ -62,14 +62,14 @@
 			<header class="list-head"><span class="list-cate">Kakao RTB 성과 분석</span><h1 class="list-title">지면별 성과</h1></header>
 
 
-			<!-- 거르기: 기간. 바꾸면 순위 · 프레임 비교 표가 같이 바뀜 -->
+			<!-- 거르기: 기간. 바꾸면 순위 표가 바뀜 -->
 			<section class="pf-filters" aria-label="거르기">
 				<div class="pf-seg" role="group" aria-label="기간" data-f="days">
 					<button type="button" data-v="today" aria-pressed="false">당일</button>
 					<button type="button" data-v="yesterday" aria-pressed="false">전일</button>
-					<button type="button" data-v="7" aria-pressed="true">최근 7일</button>
+					<button type="button" data-v="7" aria-pressed="false">최근 7일</button>
 					<button type="button" data-v="14" aria-pressed="false">최근 14일</button>
-					<button type="button" data-v="30" aria-pressed="false">최근 30일</button>
+					<button type="button" data-v="30" aria-pressed="true">최근 30일</button>
 					<button type="button" data-v="month" aria-pressed="false">이번 달</button>
 				</div>
 				<!-- 기간 직접 고르기 (시작일 ~ 끝일) -->
@@ -84,27 +84,13 @@
 			<!-- 순위: 지면별 전체 프레임 합계 (머리 눌러 정렬) -->
 			<section class="pf-panel pf-sizerank" aria-labelledby="pfDimRankTitle">
 				<div class="pf-panel-head">
-					<h2 class="pf-panel-title" id="pfDimRankTitle">전체 지면별 CTR 순위 <small data-dim-sub></small></h2>
+					<h2 class="pf-panel-title" id="pfDimRankTitle">전체 지면별 CTR 순위</h2>
 				</div>
 				<div class="pf-tbl-wrap pf-sizerank-wrap">
 					<table class="pf-tbl pf-tbl--size pf-tbl--dim">
 						<colgroup><col class="c-rank"><col class="c-dim"><col span="6"></colgroup>
 						<thead data-dim-rank-head></thead>
 						<tbody data-dim-rank></tbody>
-					</table>
-				</div>
-			</section>
-
-			<!-- 프레임 비교: 프레임 칩에서 골라(최대 6개) 지면마다 비교 (줄마다 1위) -->
-			<section class="pf-panel pf-sizecmp pf-dimcmp" aria-labelledby="pfDimGridTitle">
-				<div class="pf-panel-head">
-					<h2 class="pf-panel-title" id="pfDimGridTitle">지면별 프레임 비교</h2>
-				</div>
-				<div class="pf-trend-pick" role="group" aria-label="비교할 프레임 (최대 6개)" data-dc-pick></div>
-				<div class="pf-tbl-wrap pf-trend-tbl">
-					<table class="pf-tbl pf-tbl--periods pf-tbl--trend">
-						<thead data-dim-head></thead>
-						<tbody data-dim-grid></tbody>
 					</table>
 				</div>
 			</section>

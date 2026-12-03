@@ -17,7 +17,7 @@
 .grp { display: flex; flex-direction: column; gap: 16px; padding: 16px 20px 16px; border-radius: 12px; background: #FFFFFF; }   /* 그룹 묶음 */
 .grp + .grp { margin-top: 10px; }
 .grp-head { display: flex; align-items: center; gap: 16px; padding: 4px 4px 0; }
-.grp-title { padding-left: 10px; border-left: 4px solid var(--c-navy); font-size: 17px; font-weight: 700; line-height: 1.2; }   /* 왼쪽 남색 막대 */
+.grp-title { font-size: 17px; font-weight: 700; line-height: 1.2; }
 .grp-stat { display: flex; align-items: center; }   /* 숫자 요약: 전체 4 · 송출 중 3 · 송출 중지 1 (글자) */
 .grp-stat > span { display: inline-flex; align-items: center; font-size: 12px; font-weight: 500; color: var(--c-text-3); }
 .grp-stat > span + span::before { content: "·"; margin: 0 8px; color: var(--c-line-3); }

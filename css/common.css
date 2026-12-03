@@ -191,14 +191,17 @@ body {
 .sb-sub a.is-active .sb-count { color: #FFFFFF; font-weight: 700; }
 /* 전체 보기는 굵게, 그 아래 부분 메뉴 위에 작은 제목 */
 .sb-sub li:first-child a { font-weight: 700; color: var(--c-text); }
-.sb-sublabel { padding: 8px 14px 2px; font-size: 11px; font-weight: 700; color: #A3AAB5; }
+.sb-sublabel { display: flex; align-items: center; gap: 6px; padding: 12px 14px 4px; font-size: 11px; font-weight: 700; color: #A3AAB5; }
+.sb-sublabel::before { content: ""; width: 3px; height: 10px; border-radius: 2px; background: #C9D3E0; }   /* 작은 제목 앞 작은 막대 */
+/* 작은 제목 아래 메뉴: 들여쓰기 + 왼쪽 세로선 (누르는 메뉴와 제목 구분) */
+.sb-sublabel ~ li > a { margin-left: 20px; border-radius: 0 10px 10px 0; }
+.sb-sublabel ~ li > a::before { content: ""; position: absolute; left: -7px; top: -3px; bottom: -3px; border-left: 1px solid #E3E7ED; }   /* 메뉴 사이 6px 틈까지 이어지게 */
 
 /* ---------- 페이지 머리 ---------- */
 .page-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 .page-head-text { display: flex; flex-direction: column; gap: 2px; }
 .page-title { font-size: 19px; font-weight: 700; }
-/* 목록 페이지 머리: 왼쪽 남색 막대 + 위 작은 매체 줄 + 제목 */
-.list-head { padding-left: 14px; border-left: 4px solid var(--c-navy); }
+/* 목록 페이지 머리: 위 작은 매체 줄 + 제목 */
 .list-cate { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 600; color: var(--c-text-4); }
 .list-title { font-size: 22px; font-weight: 800; letter-spacing: -.02em; color: var(--c-text); }
 .crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; }
