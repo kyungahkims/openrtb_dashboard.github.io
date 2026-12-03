@@ -124,12 +124,19 @@
   const renderKpis = (list) => {
     const days = Array.from({ length: len() }, (_, n) => state.start + n);
     const cur = rate(sum(list.flatMap((f) => days.map((i) => dayTotal(f.id, i)))));
-    const card = (name, value, unit) => `<div class="pf-kpi"><div class="pf-kpi-label">${name}</div><div class="pf-kpi-num">${value}<small>${unit}</small></div></div>`;
+    // 금액 한글: 12345678 → 1,234만 5,678원 (억 · 만 단위)
+    const korWon = (v) => {
+      const w = Math.round(v);
+      if (!w) return '0원';
+      const parts = [[Math.floor(w / 1e8), '억'], [Math.floor((w % 1e8) / 1e4), '만'], [w % 1e4, '']].filter(([n]) => n);
+      return `${parts.map(([n, u]) => n.toLocaleString('ko-KR') + u).join(' ')}원`;
+    };
+    const card = (name, value, unit, sub = '') => `<div class="pf-kpi"><div class="pf-kpi-label">${name}${sub ? `<span class="pf-kpi-sub">${sub}</span>` : ''}</div><div class="pf-kpi-num">${value}<small>${unit}</small></div></div>`;
     kpiBox.innerHTML = card('총 송출 수', n0(cur.imp), '회')
       + card('클릭 수', n0(cur.clk), '회')
       + card('CTR', cur.ctr == null ? '-' : cur.ctr.toFixed(2), '%')
       + card('세션 ROAS', cur.roas == null ? '-' : n0(cur.roas), '%')
-      + card('소진 금액', n0(cur.cost), '원');
+      + card('소진 금액', n0(cur.cost), '원', korWon(cur.cost));
   };
 
   /* ---------- 프레임별 표: 기간을 나눠 한 줄에 ----------
@@ -279,6 +286,10 @@
       return i < 0 || i > T ? null : { i, ...rate(sum(list.map((f) => dayTotal(f.id, i)))) };
     });
     const best = Math.max(...stats.map((s) => s?.ctr ?? -1));
+    // 칸 색 진하기: 그달 CTR 최저 0 ~ 최고 1
+    const ctrs = stats.filter((s) => s?.ctr != null).map((s) => s.ctr);
+    const lo = Math.min(...ctrs);
+    const heat = (c) => (c == null ? 0 : best > lo ? (c - lo) / (best - lo) : 1);
     let html = '<div class="pf-cal-day is-blank"></div>'.repeat(lead);
     stats.forEach((s, n) => {
       const wd = (lead + n) % 7;
@@ -287,7 +298,7 @@
       if (s.i === T) cls.push('is-today');
       if (s.ctr != null && s.ctr === best) cls.push('is-best');
       const tip = `${md(DATES[s.i])}${s.i === T ? ` (${NOW_H}시까지)` : ''} · 소진 ${n0(s.cost)}원 · CTR ${fmt.ctr(s.ctr)} · 송출 ${n0(s.imp)}회 · 세션 ROAS ${fmt.roas(s.roas)}`;
-      html += `<div class="${cls.filter(Boolean).join(' ')}" data-cal-day="${s.i}" title="${tip}">
+      html += `<div class="${cls.filter(Boolean).join(' ')}" data-cal-day="${s.i}" style="--h:${heat(s.ctr).toFixed(3)}" title="${tip}">
         <span class="pf-cal-top"><b class="pf-cal-d">${n + 1}</b>${s.i === T ? `<small>${NOW_H}시까지</small>` : ''}</span>
         <span class="pf-cal-cost">${n0(s.cost)}<small>원</small></span>
         <span class="pf-cal-row is-ctr"><em>CTR</em><b>${fmt.ctr(s.ctr)}</b></span>
@@ -468,7 +479,7 @@
       if (c >= n) return '<div class="pf-hc is-future"></div>';   // 아직 안 온 시간
       const v = vals[c];
       const rk = ranks[c];
-      return `<div class="pf-hc${rk ? ` is-r${rk}` : ''}" title="${esc(title)} · ${c}시 · CTR ${fmt.ctr(v.ctr)} · 송출 ${n0(v.imp)}회${rk ? ` · ${rk}위` : ''}"><b>${v.ctr == null ? '-' : v.ctr.toFixed(2)}</b><small>${short(v.imp)}</small></div>`;
+      return `<div class="pf-hc${rk ? ` is-r${rk}` : ''}" title="${esc(title)} · ${c}시 · CTR ${fmt.ctr(v.ctr)} · 송출 ${n0(v.imp)}회${rk ? ` · ${rk}위` : ''}"><b>${v.ctr == null ? '-' : v.ctr.toFixed(2)}</b><small>${n0(v.imp)}</small></div>`;
     }).join('')}`;
     const hourHead = `<div class="pf-hh-blank"></div>${Array.from({ length: 24 }, (_, h) => `<div class="pf-hh">${h}시</div>`).join('')}`;   // 섹션마다 시간 머리
     // 1) 유형별 (유형끼리 시간마다 순위)
