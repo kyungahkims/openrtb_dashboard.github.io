@@ -299,3 +299,147 @@
   .pf-cal-day[data-cal-day] { grid-template-columns: minmax(0, 1fr); gap: 3px; }
   .pf-cal-day[data-cal-day] .pf-cal-row { flex-direction: row; justify-content: space-between; padding: 3px 8px; border-radius: 6px; }
 }
+/* 사이즈별 성과: 공통 하늘 색 맞춤 · 미리보기 아이콘 · 줄 호버 */
+.pf-tbl--size .pf-ctr-bar { background: #EEF2F8; }
+.pf-tbl--size .pf-ctr-bar i { background: #8DB8F7; }
+.pf-tbl--size tr.is-top td { background: #E8F1FE; }
+.pf-tbl--size tr.is-top .pf-ctr-bar i { background: linear-gradient(120deg, #4F93F2, #A994F2); }
+.pf-tbl--size .pf-name { gap: 2px; }
+.pf-tbl--size .pf-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-tbl--size .pf-name small { margin-left: 6px; }
+.pf-tbl--size .pf-pv, .pf-pg-name .pf-pv { width: 24px; height: 24px; }
+.pf-pg-name { display: inline-flex; align-items: center; gap: 2px; }
+.pf-size { box-shadow: inset 0 0 0 1px #BCD6FA; color: #2463C9; }
+.pf-tbl--periods td.is-best { color: #2463C9; }
+.pf-tbl--size tbody td, .pf-tbl--sizegrid tbody td { transition: background-color .12s; }
+.pf-tbl--size tbody tr:not(.empty):hover td, .pf-tbl--sizegrid tbody tr:hover td { background: #F5F9FF; }
+.pf-tbl--size tbody tr.is-top:hover td { background: #DCEAFD; }
+.pf-tbl--sizegrid tbody tr:hover td.is-range { background: #E6EEFC; }
+/* 일별 추이 (프레임별 성과) */
+.pf-trend .pf-trend-metric { margin-left: auto; }
+.pf-trend-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 14px; }
+.pf-trend-legend li { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--c-text-2); }
+.pf-trend-legend li i { width: 14px; height: 3px; border-radius: 2px; }
+.pf-trend-legend .pf-pv { width: 22px; height: 22px; margin-left: -4px; }
+.pf-trend-chart { position: relative; height: 280px; margin-top: 8px; }
+/* 일별 추이: 비교할 프레임 칩 (유형마다 한 줄) · 일별 숫자 표 */
+.pf-trend-pick { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.pf-trend-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pf-trend-group > b { width: 150px; flex: none; font-size: 12px; font-weight: 700; color: var(--c-text-3); }
+.pf-trend-chip { display: inline-flex; align-items: center; padding-right: 2px; border-radius: 999px; border: 1px solid var(--c-line-3); background: #FFFFFF; }
+.pf-trend-chip button { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 4px 0 12px; font-size: 12px; font-weight: 600; color: var(--c-text-2); }
+.pf-trend-chip button i { width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #C9CFD8; }
+.pf-trend-chip .pf-pv { width: 24px; height: 24px; }
+.pf-trend-chip:hover { border-color: #BCD6FA; }
+.pf-trend-chip.is-on { border-color: var(--c); background: color-mix(in srgb, var(--c) 10%, #FFFFFF); }
+.pf-trend-chip.is-on button { color: var(--c-text); }
+.pf-trend-chip.is-on button i { background: var(--c); box-shadow: none; }
+.pf-trend-chart { margin-top: 18px; }
+.pf-trend-tbl { margin-top: 18px; max-height: 420px; overflow: auto; }
+.pf-tbl--trend thead th { position: sticky; top: 0; z-index: 1; }
+.pf-tbl--trend thead tr:nth-child(2) th { top: 33px; }
+.pf-trend-th { display: inline-flex; align-items: center; gap: 6px; }
+.pf-trend-th i { width: 10px; height: 3px; border-radius: 2px; }
+.pf-trend-day { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; }
+.pf-trend-day small { color: var(--c-text-3); font-weight: 500; }
+.pf-trend-day.is-sun small { color: #E5484D; }
+.pf-trend-day.is-sat small { color: #2463C9; }
+.pf-tbl--trend tbody td { transition: background-color .12s; }
+.pf-tbl--trend tbody tr:hover td { background: #F5F9FF; }
+/* 일별 숫자 표: 프레임마다 3칸 (송출 수 · 클릭 수 · CTR) 묶음 선 */
+.pf-tbl--trend th.pf-pg-sub:nth-child(odd) { border-left: 0; }
+.pf-tbl--trend th.pf-pg-sub:nth-child(3n+1) { border-left: 1px solid #DCE8FB; }
+.pf-tbl--trend td.num:nth-child(even) { border-left: 0; }
+.pf-tbl--trend td.pf-trend-imp { border-left: 1px solid var(--c-line-2); }
+/* 일별 추이: 송출 중지 포함 토글 · 중지 표시 */
+.pf-trend-toggle { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; margin-bottom: 2px; font-size: 12px; font-weight: 600; color: var(--c-text-2); cursor: pointer; }
+.pf-trend-toggle input { position: absolute; opacity: 0; pointer-events: none; }
+.pf-trend-toggle span { position: relative; width: 32px; height: 18px; border-radius: 999px; background: #D5DAE2; transition: background-color .15s; }
+.pf-trend-toggle span::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #FFFFFF; transition: left .15s; }
+.pf-trend-toggle input:checked + span { background: #4F93F2; }
+.pf-trend-toggle input:checked + span::after { left: 16px; }
+.pf-trend-toggle input:focus-visible + span { box-shadow: 0 0 0 3px #CFE0FB; }
+.pf-trend-toggle small { font-size: 11px; color: var(--c-text-4); }
+.pf-trend-off { margin-left: 2px; padding: 0 5px; border-radius: 999px; background: #F1F3F6; font-size: 10px; font-style: normal; font-weight: 600; color: #8A929E; }
+/* 일별 숫자 표: 그날 송출 프레임 수 (+ 전날 대비) · 마우스 올리면 이름 목록 */
+.pf-tbl--trend .pf-trend-on-col { white-space: nowrap; border-left: 1px solid var(--c-line-2); }
+.pf-trend-on { padding: 2px 8px; border-radius: 999px; background: #E8F1FE; font-size: 12px; font-weight: 700; color: #2463C9; font-variant-numeric: tabular-nums; cursor: default; }
+.pf-trend-on:hover, .pf-trend-on:focus-visible { background: #D6E6FD; }
+.pf-trend-chg { margin-left: 4px; font-size: 11px; font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pf-trend-chg.is-up { color: #0E8A64; }
+.pf-trend-chg.is-down { color: #E5484D; }
+.pf-day-tip { position: fixed; z-index: 50; max-width: 300px; padding: 12px 14px; border-radius: 12px; background: #FFFFFF; box-shadow: 0 12px 32px rgba(20, 32, 58, .16), inset 0 0 0 1px #E6EBF2; font-size: 12px; pointer-events: none; }
+.pf-day-tip > b { display: block; margin-bottom: 6px; font-size: 13px; color: #1C3A6B; }
+.pf-day-tip div { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; }
+.pf-day-tip em { font-style: normal; font-size: 11px; font-weight: 700; color: var(--c-text-4); }
+.pf-day-tip span { color: var(--c-text); }
+.pf-day-tip span.is-new { color: #0E8A64; font-weight: 700; }
+.pf-day-tip span small { font-size: 10px; font-weight: 600; }
+.pf-day-tip .is-stop span { color: #E5484D; text-decoration: line-through; }
+/* 일별 추이: 유형 탭 아래 그 유형 칩 한 줄 */
+.pf-trend .pf-rank-tabs + .pf-trend-pick { margin-top: 10px; }
+.pf-trend-pick { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.pf-trend-pick .pf-trend-toggle { margin: 0 0 0 auto; align-self: center; }
+.pf-trend-none { font-size: 12px; color: var(--c-text-3); }
+/* 일별 숫자 표: 프레임 많으면 가로 스크롤, 날짜 · 송출 프레임 칸은 왼쪽에 고정 */
+.pf-tbl--trend { width: max-content; min-width: 100%; }
+.pf-tbl--trend th.pf-pg { min-width: 300px; }
+.pf-tbl--trend tr > :nth-child(1) { position: sticky; left: 0; z-index: 2; width: 110px; min-width: 110px; }
+.pf-tbl--trend tr > .pf-trend-on-col { position: sticky; left: 110px; z-index: 2; width: 120px; min-width: 120px; box-shadow: 6px 0 8px -6px rgba(20, 32, 58, .15); }
+.pf-tbl--trend thead tr:first-child > :nth-child(1), .pf-tbl--trend thead tr:first-child > .pf-trend-on-col { z-index: 4; }
+.pf-tbl--trend thead tr:nth-child(2) th { z-index: 1; }
+.pf-tbl--trend tbody td:nth-child(1), .pf-tbl--trend tbody td.pf-trend-on-col { background: #FFFFFF; }
+.pf-tbl--trend tbody tr:hover td:nth-child(1), .pf-tbl--trend tbody tr:hover td.pf-trend-on-col { background: #F5F9FF; }
+/* 일별 추이: 유형 탭 = 밑줄 탭, 프레임 칩 = 연한 상자 안 (시안 1) */
+.pf-trend [data-trend-tabs] { gap: 0; margin-top: 14px; border-bottom: 1px solid #E6EBF2; }
+.pf-trend [data-trend-tabs] button { min-height: 40px; padding: 0 16px; border: 0; border-radius: 0; background: none; color: #5B6470; box-shadow: inset 0 -2px 0 transparent; }
+.pf-trend [data-trend-tabs] button:hover { color: #1C3A6B; }
+.pf-trend [data-trend-tabs] button[aria-pressed="true"] { background: none; color: #2463C9; font-weight: 800; box-shadow: inset 0 -3px 0 #4F93F2; }
+.pf-trend [data-trend-tabs] button small { padding: 0 6px; border-radius: 999px; background: #F1F4F9; color: #8A929E; opacity: 1; }
+.pf-trend [data-trend-tabs] button[aria-pressed="true"] small { background: #E8F1FE; color: #2463C9; }
+.pf-trend .pf-rank-tabs + .pf-trend-pick { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: #F7F9FC; }
+/* 일별 숫자 표: 고정 칸 사이 틈 없애기 (collapse 면 선이 고정 칸과 따로 놀아 1px 틈이 보임) · 송출 프레임 칸 좁게 */
+.pf-tbl--trend { border-collapse: separate; border-spacing: 0; }
+.pf-tbl--trend tr > .pf-trend-on-col { width: 84px; min-width: 84px; padding-left: 10px; padding-right: 10px; }
+.pf-tbl--trend tr > .pf-trend-on-col { width: 76px; min-width: 76px; padding-left: 4px; padding-right: 4px; text-align: center; }   /* 송출 프레임 칸: 더 좁게 · 가운데 */
+.pf-tbl--trend tbody td.num.pf-trend-imp { border-left: 1px solid #DCE3EC; }   /* 프레임 묶음 사이 세로줄 (짝수 칸 선 지우기보다 우선) */
+/* 일별 추이: 지표 · 기간 탭을 시간대별 탭과 같은 모양 (회색 판 + 흰 버튼) · 지정 구간 달력 */
+.pf-trend .pf-panel-head .pf-seg { padding: 4px; border-radius: 12px; background: #F1F4F9; box-shadow: none; }
+.pf-trend .pf-panel-head .pf-seg button { min-height: 32px; padding: 0 16px; font-size: 13px; }
+.pf-trend .pf-panel-head .pf-seg button[aria-pressed="true"] { background: #FFFFFF; color: #1B1F24; box-shadow: 0 1px 4px rgba(20, 32, 58, .15); }
+.pf-trend .pf-trend-date { height: 40px; border-radius: 12px; }
+.pf-trend .pf-trend-date input { width: 180px; font-size: 13px; }
+/* 일별 숫자 표: 그날 CTR 1위 = 숫자 앞 1위 알약 + 굵은 파랑 (시안 5) */
+.pf-tbl--trend td.is-best::before, .pf-tbl--periods:not(.pf-tbl--sizegrid):not(.pf-tbl--trend) td.is-best::before { content: '1위'; display: inline-block; margin-right: 5px; padding: 0 5px; border-radius: 999px; background: linear-gradient(120deg, #4F93F2, #A994F2); color: #FFFFFF; font-size: 10px; font-weight: 700; line-height: 16px; vertical-align: 1px; }
+/* 일별 추이 프레임 칩: 눈 버튼이 알약 테두리를 덮지 않게 (동그란 24px) */
+.pf-trend-chip .pf-pv { min-height: 0; padding: 0; margin-right: 2px; border-radius: 50%; }
+/* 프레임별 성과 · 일별 추이 표: 칸마다 연한 세로줄 + 묶음(기간 · 프레임) 사이는 진한 세로줄 */
+.pf-tbl--periods:not(.pf-tbl--sizegrid):not(.pf-tbl--trend) td.num.pf-p-imp { border-left: 1px solid #DCE3EC; }
+.pf-tbl--trend tbody td.num { border-left: 1px solid var(--c-line-2); }
+.pf-tbl--trend tbody td.num.pf-trend-imp { border-left: 1px solid #DCE3EC; }
+.pf-tbl--trend th.pf-pg-sub { border-left: 1px solid #E6EEFB; }
+.pf-tbl--trend th.pf-pg-sub:nth-child(3n+1) { border-left: 1px solid #DCE8FB; }
+/* 프레임별 성과 · 일별 추이 표: 모든 칸 사이 세로줄 (프레임|상태 · 송출 수|CTR · 지정 구간까지), 묶음 사이는 조금 진하게 */
+.pf-tbl.pf-tbl--periods:not(.pf-tbl--sizegrid) tr > :is(th, td) { border-left: 1px solid #E6EBF2; }
+.pf-tbl.pf-tbl--periods:not(.pf-tbl--sizegrid) thead tr > th { border-left-color: #D6E3F8; }
+.pf-tbl.pf-tbl--periods:not(.pf-tbl--sizegrid) tbody tr > :first-child,
+.pf-tbl.pf-tbl--periods:not(.pf-tbl--sizegrid) tfoot tr > :first-child,
+.pf-tbl.pf-tbl--periods:not(.pf-tbl--sizegrid) thead tr:first-child > th:first-child { border-left: 0; }
+.pf-tbl.pf-tbl--periods:not(.pf-tbl--sizegrid) :is(td.pf-p-imp, td.pf-trend-imp) { border-left-color: #D3DCE8; }
+.pf-tbl.pf-tbl--periods:not(.pf-tbl--sizegrid) tr.pf-group > td { border-left-color: #BCD6FA; }
+/* 날짜 고르기 모양 통일 (한눈에 보기 · 프레임별 · 사이즈별 모든 달력): 높이 40 · 둥글기 12 · 아이콘 16 · 라벨 | 날짜 */
+.pf-date, .pf-date.pf-date--sm { height: 40px; padding: 0 14px; gap: 8px; border: 1px solid var(--c-line); border-radius: 12px; background: #FFFFFF; color: var(--c-navy-3); }
+.pf-date:hover { border-color: #BCD6FA; }
+.pf-date:focus-within { border-color: #4F93F2; box-shadow: 0 0 0 3px rgba(79, 147, 242, .15); }
+.pf-date input, .pf-date.pf-date--sm input { width: 176px; font-size: 13px; font-weight: 600; }
+.pf-date input[data-hour-date] { width: 84px; }
+/* 한눈에 보기 · 사이즈별 위 기간 탭도 프레임별 성과 탭과 같은 모양 (회색 판 + 흰 버튼, 높이 40 = 날짜 칸과 같게) */
+.pf-filters .pf-seg { padding: 4px; border-radius: 12px; background: #E9EEF6; box-shadow: none; }
+.pf-filters .pf-seg button { min-height: 32px; padding: 0 16px; font-size: 13px; }
+.pf-filters .pf-seg button[aria-pressed="true"] { background: #FFFFFF; color: #1B1F24; box-shadow: 0 1px 4px rgba(20, 32, 58, .15); }
+/* TOP 3 순위 숫자 (이름 앞, 왼쪽 줄 맞춤): 1위 그라데이션 · 2·3위 연한 하늘 */
+.pf-rank-names .pf-rank-no { flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: auto; padding-right: 0; border-radius: 50%; background: #EEF4FE; color: #2463C9; font-size: 11px; font-weight: 700; }
+.pf-rank-names .pf-rank-no.is-top { background: linear-gradient(120deg, #4F93F2, #A994F2); color: #FFFFFF; }
+.pf-rank-names .pf-rank-no + span { margin-left: 10px; }
+/* TOP 3 순위: 1위 · 2위 · 3위 알약 (표의 1위 알약과 같은 모양) */
+.pf-rank-names .pf-rank-no { width: auto; min-width: 32px; height: 18px; padding: 0 6px; border-radius: 999px; font-size: 10px; line-height: 18px; }

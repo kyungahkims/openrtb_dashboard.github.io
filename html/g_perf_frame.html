@@ -58,10 +58,10 @@
 			<header class="list-head"><span class="list-cate">Google RTB 성과 분석</span><h1 class="list-title">프레임별 성과</h1></header>
 
 
-			<!-- 유형 안 프레임별 CTR 비교: 유형 탭 고르면 기간(오늘 · 어제 · 7일 · 30일)마다 프레임 순위 막대 -->
+			<!-- 프레임 CTR 순위 TOP 3: 유형 탭 고르면 기간(당일 · 전일 · 7일 · 30일)마다 프레임 순위 막대 -->
 			<section class="pf-panel pf-rank" aria-labelledby="pfFrameRankTitle">
 				<div class="pf-panel-head">
-					<h2 class="pf-panel-title" id="pfFrameRankTitle">유형별 프레임 CTR 비교</h2>
+					<h2 class="pf-panel-title" id="pfFrameRankTitle">프레임 CTR 순위 TOP 3</h2>
 				</div>
 				<div class="pf-rank-tabs" role="group" aria-label="유형" data-rank-tabs></div>
 				<div class="pf-rank-grid" data-rank-grid></div>
@@ -74,7 +74,7 @@
 							<button type="button" data-v="yesterday" aria-pressed="false">전일</button>
 						</div>
 						<label class="pf-date pf-date--sm">
-							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
 							<span class="pf-tbl-date-label">지정일</span>
 							<input type="text" readonly data-hour-date placeholder="날짜 선택">
 						</label>
@@ -83,7 +83,38 @@
 				</div>
 			</section>
 
-			<!-- 프레임별 표: 오늘 · 어제 · 최근 7일 · 최근 30일 · 지정 구간 마다 송출 수 · CTR. 머리를 누르면 정렬 -->
+			<!-- 일별 추이: 유형 탭 → 그 유형 프레임 고르기(최대 6개) → 날짜별 CTR · 송출 수 · 클릭 수 꺾은선 + 일별 숫자 표 (전일까지) -->
+			<section class="pf-panel pf-trend" aria-labelledby="pfTrendTitle">
+				<div class="pf-panel-head">
+					<h2 class="pf-panel-title" id="pfTrendTitle">일별 추이</h2>
+					<div class="pf-seg pf-seg--sm pf-trend-metric" role="group" aria-label="지표" data-trend-metric>
+						<button type="button" data-v="ctr" aria-pressed="true">CTR</button>
+						<button type="button" data-v="imp" aria-pressed="false">송출 수</button>
+						<button type="button" data-v="clk" aria-pressed="false">클릭 수</button>
+					</div>
+					<div class="pf-seg pf-seg--sm" role="group" aria-label="기간" data-trend-days>
+						<button type="button" data-v="7" aria-pressed="false">최근 7일</button>
+						<button type="button" data-v="14" aria-pressed="true">최근 14일</button>
+						<button type="button" data-v="30" aria-pressed="false">최근 30일</button>
+					</div>
+					<label class="pf-date pf-date--sm pf-trend-date">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+						<span class="pf-tbl-date-label">지정 구간</span>
+						<input type="text" readonly data-trend-date placeholder="기간 선택">
+					</label>
+				</div>
+				<div class="pf-rank-tabs" role="group" aria-label="유형" data-trend-tabs></div>
+				<div class="pf-trend-pick" role="group" aria-label="비교할 프레임 (최대 6개)" data-trend-pick></div>
+				<div class="pf-trend-chart" data-trend-chart><canvas></canvas></div>
+				<div class="pf-tbl-wrap pf-trend-tbl">
+					<table class="pf-tbl pf-tbl--periods pf-tbl--trend">
+						<thead data-trend-head></thead>
+						<tbody data-trend-rows></tbody>
+					</table>
+				</div>
+			</section>
+
+			<!-- 프레임별 표: 당일 · 전일 · 최근 7일 · 최근 30일 · 지정 구간 마다 송출 수 · CTR. 머리를 누르면 정렬 -->
 			<section class="pf-panel" aria-labelledby="pfTableTitle">
 				<div class="pf-panel-head">
 					<h2 class="pf-panel-title" id="pfTableTitle">프레임별 성과</h2>

@@ -61,8 +61,8 @@
 			<!-- 거르기: 기간. 바꾸면 사이즈 순위 · 사이즈 × 프레임 표가 같이 바뀜 -->
 			<section class="pf-filters" aria-label="거르기">
 				<div class="pf-seg" role="group" aria-label="기간" data-f="days">
-					<button type="button" data-v="today" aria-pressed="false">오늘</button>
-					<button type="button" data-v="yesterday" aria-pressed="false">어제</button>
+					<button type="button" data-v="today" aria-pressed="false">당일</button>
+					<button type="button" data-v="yesterday" aria-pressed="false">전일</button>
 					<button type="button" data-v="7" aria-pressed="true">최근 7일</button>
 					<button type="button" data-v="14" aria-pressed="false">최근 14일</button>
 					<button type="button" data-v="30" aria-pressed="false">최근 30일</button>
@@ -71,7 +71,7 @@
 				<!-- 기간 직접 고르기 (시작일 ~ 끝일) -->
 				<label class="pf-date">
 					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
-					<span class="sr-only">기간 직접 고르기</span>
+					<span class="pf-tbl-date-label">지정 구간</span>
 					<input type="text" readonly data-date placeholder="기간 선택">
 				</label>
 			</section>
@@ -81,7 +81,6 @@
 			<section class="pf-panel" aria-labelledby="pfSizeRankTitle">
 				<div class="pf-panel-head">
 					<h2 class="pf-panel-title" id="pfSizeRankTitle">사이즈별 CTR 순위 <small data-size-sub></small></h2>
-					<span class="pf-note">상품 고정 프레임을 모두 더한 값 · 오른쪽은 그 사이즈에서 CTR 이 가장 높은 프레임</span>
 				</div>
 				<div class="pf-tbl-wrap">
 					<table class="pf-tbl pf-tbl--size">
@@ -96,7 +95,6 @@
 			<section class="pf-panel" aria-labelledby="pfSizeGridTitle">
 				<div class="pf-panel-head">
 					<h2 class="pf-panel-title" id="pfSizeGridTitle">사이즈 × 프레임 비교</h2>
-					<span class="pf-note">같은 사이즈 안에서 CTR 1위 프레임 굵게</span>
 				</div>
 				<div class="pf-tbl-wrap">
 					<table class="pf-tbl pf-tbl--periods pf-tbl--sizegrid">
@@ -104,9 +102,16 @@
 						<tbody data-size-grid></tbody>
 					</table>
 				</div>
-				<p class="pf-foot-note">기간 = 위 기간 탭 · 달력에서 고른 기간 · CTR = 클릭 수 ÷ 송출 수 · [개발] 사이즈별 숫자는 예시</p>
 			</section>
 			</main>
+		</div>
+	</div>
+	<!-- 프레임 미리보기 (목록과 같은 모달 · common.js) -->
+	<div class="modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="pvTitle" hidden>
+		<div class="modal-box">
+			<div class="modal-head"><h2 class="modal-title" id="pvTitle" data-pv-title>프레임 미리보기</h2><button type="button" class="modal-close" aria-label="닫기" data-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+			<div class="modal-chips" data-pv-chips></div>
+			<div class="modal-body checker"><div class="pv-stage" data-pv-stage></div></div>
 		</div>
 	</div>
 	<script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>

@@ -61,8 +61,8 @@
 			<!-- 거르기: 한 줄 (기간). 바꾸면 요약 숫자가 같이 바뀜 -->
 			<section class="pf-filters" aria-label="거르기">
 				<div class="pf-seg" role="group" aria-label="기간" data-f="days">
-					<button type="button" data-v="today" aria-pressed="false">오늘</button>
-					<button type="button" data-v="yesterday" aria-pressed="false">어제</button>
+					<button type="button" data-v="today" aria-pressed="false">당일</button>
+					<button type="button" data-v="yesterday" aria-pressed="false">전일</button>
 					<button type="button" data-v="7" aria-pressed="false">최근 7일</button>
 					<button type="button" data-v="14" aria-pressed="false">최근 14일</button>
 					<button type="button" data-v="30" aria-pressed="false">최근 30일</button>
@@ -71,7 +71,7 @@
 				<!-- 기간 직접 고르기 (시작일 ~ 끝일) -->
 				<label class="pf-date">
 					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
-					<span class="sr-only">기간 직접 고르기</span>
+					<span class="pf-tbl-date-label">지정 구간</span>
 					<input type="text" readonly data-date placeholder="기간 선택">
 				</label>
 			</section>

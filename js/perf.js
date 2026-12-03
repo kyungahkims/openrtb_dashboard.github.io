@@ -1,7 +1,7 @@
 /* =========================================================
    성과 분석 · 프레임 성과 (g_perf.html · k_perf.html)
    - 매체별 페이지 (body data-media="g" | "k") — 구글 · 카카오는 섞지 않음
-   - 기간: 오늘 · 어제 · 최근 7/14/30일 탭 + 달력으로 직접 고르기 (flatpickr)
+   - 기간: 당일 · 전일 · 최근 7/14/30일 탭 + 달력으로 직접 고르기 (flatpickr)
    - 요약 카드 · 프레임별 표 · 한눈에 보기 그래프(Chart.js)
    - common.js 다음에 불러옵니다
    - [개발] 지금은 화면 확인용 예시 숫자. 서버에서 시간별 { 송출 수, 클릭 수, 광고비, 세션 매출 } 을 받아 hourly() 자리에 넣으면 됩니다
@@ -140,7 +140,7 @@
   };
 
   /* ---------- 프레임별 표: 기간을 나눠 한 줄에 ----------
-     오늘 · 어제 · 최근 7일 · 최근 30일 · 지정 구간(위 기간 탭 · 달력) 마다 송출 수 · CTR
+     당일 · 전일 · 최근 7일 · 최근 30일 · 지정 구간(위 기간 탭 · 달력) 마다 송출 수 · CTR
      같은 유형 안에서 기간마다 CTR 1위 굵게. 칸 머리를 누르면 그 기간 · 지표로 정렬 */
   const rowsBox = $('[data-rows]');
   const totalBox = $('[data-total]');
@@ -172,7 +172,7 @@
     const cells = (s, best, bold) => ps.map(([k]) => {
       const x = s[k];
       const top = best && x.ctr != null && x.ctr === best[k];
-      return `<td class="num${k === 'range' ? ' is-range' : ''}">${fmt.imp(x.imp)}</td><td class="num${k === 'range' ? ' is-range' : ''}${top ? ' is-best' : ''}${bold ? ' is-sum' : ''}">${fmt.ctr(x.ctr)}</td>`;
+      return `<td class="num pf-p-imp${k === 'range' ? ' is-range' : ''}">${fmt.imp(x.imp)}</td><td class="num${k === 'range' ? ' is-range' : ''}${top ? ' is-best' : ''}${bold ? ' is-sum' : ''}">${fmt.ctr(x.ctr)}</td>`;
     }).join('');
     const rowHtml = (r, best) => `<tr>
         <td><div class="pf-name"><b>${esc(r.f.name)}</b>${state.type === 'all' ? '' : `<span class="pf-type">${TYPE_NAME[r.f.type]}${r.f.sub ? ` · ${r.f.sub}` : ''}</span>`}${pvBtn(r.f)}</div></td>
@@ -258,10 +258,10 @@
         <td><span class="pf-size">${p.s}</span></td>
         <td class="num">${fmt.imp(p.all.imp)}</td>
         <td class="num"><div class="pf-ctr"><span class="pf-ctr-bar" aria-hidden="true"><i style="width:${(p.all.ctr / max) * 100}%"></i></span><em>${fmt.ctr(p.all.ctr)}</em></div></td>
-        <td>${p.best ? `${esc(nameOf(p.best.f))} <small>${fmt.ctr(p.best.ctr)}</small>` : '-'}</td>
+        <td>${p.best ? `<div class="pf-name"><span>${esc(nameOf(p.best.f))}</span>${pvBtn(p.best.f)}<small>${fmt.ctr(p.best.ctr)}</small></div>` : '-'}</td>
       </tr>`).join('') || '<tr class="empty"><td colspan="5">송출이 없습니다.</td></tr>';
     // 2) 사이즈 × 프레임
-    $('[data-size-head]').innerHTML = `<tr><th scope="col" rowspan="2">사이즈</th><th scope="colgroup" colspan="2" class="pf-pg is-range">전체 (상품 고정 합계)</th>${fixed.map((f) => `<th scope="colgroup" colspan="2" class="pf-pg">${esc(nameOf(f))}${f.state === 'live' ? '' : '<small>송출 중지</small>'}</th>`).join('')}</tr>
+    $('[data-size-head]').innerHTML = `<tr><th scope="col" rowspan="2">사이즈</th><th scope="colgroup" colspan="2" class="pf-pg is-range">전체 (상품 고정 합계)</th>${fixed.map((f) => `<th scope="colgroup" colspan="2" class="pf-pg"><span class="pf-pg-name">${esc(nameOf(f))}${pvBtn(f)}</span>${f.state === 'live' ? '' : '<small>송출 중지</small>'}</th>`).join('')}</tr>
       <tr><th scope="col" class="ta-r pf-pg-sub is-range">송출 수</th><th scope="col" class="ta-r pf-pg-sub is-range">CTR</th>${fixed.map(() => '<th scope="col" class="ta-r pf-pg-sub">송출 수</th><th scope="col" class="ta-r pf-pg-sub">CTR</th>').join('')}</tr>`;
     sizeGrid.innerHTML = per.map((p) => `<tr><td><span class="pf-size">${p.s}</span></td><td class="num is-range">${fmt.imp(p.all.imp)}</td><td class="num is-range is-sum">${fmt.ctr(p.all.ctr)}</td>${p.byFrame.map((x) => `<td class="num">${fmt.imp(x.imp)}</td><td class="num${fixed.length > 1 && p.best && x.f === p.best.f ? ' is-best' : ''}">${fmt.ctr(x.ctr)}</td>`).join('')}</tr>`).join('');
     $('[data-size-sub]').textContent = state.start === state.end ? md(DATES[state.start]) : `${md(DATES[state.start])} ~ ${md(DATES[state.end])}`;
@@ -378,8 +378,8 @@
   const short = (v) => (v >= 10000 ? `${(v / 10000).toFixed(v >= 100000 ? 0 : 1)}만` : n0(v));   // 송출 수 짧게 (1.2만 · 8,350)
 
 
-  /* ---------- 유형 안 프레임별 CTR 비교 (한눈에 보기) ----------
-     유형 탭을 고르면 기간 4칸(오늘 · 어제 · 최근 7일 · 최근 30일)에 그 유형 프레임 순위 가로 막대 (Chart.js · CTR · 송출 수). 1위만 하늘 → 라벤더 그라데이션 */
+  /* ---------- 프레임 CTR 순위 TOP 3 (유형 탭별) ----------
+     유형 탭을 고르면 기간 4칸(당일 · 전일 · 최근 7일 · 최근 30일)에 그 유형 CTR 상위 3개 프레임 가로 막대 (Chart.js · CTR · 송출 수). 1위만 하늘 → 라벤더 그라데이션 */
   // 가로 막대 (Chart.js): 1위 하늘 → 라벤더 그라데이션 + 진한 숫자, 나머지 연한 라벤더
   let rankCharts = [];
   const drawRankCharts = (allRows, nameOf) => {
@@ -438,14 +438,14 @@
       const days = Array.from({ length: b - a + 1 }, (_, n) => a + n);
       return FRAMES.filter((f) => catOf(f) === k)
         .map((f) => { const t = rate(sum(days.map((i) => dayTotal(f.id, i)))); return { f, v: t.ctr, imp: t.imp }; })
-        .filter((x) => x.v != null).sort((x, y) => y.v - x.v);
+        .filter((x) => x.v != null).sort((x, y) => y.v - x.v).slice(0, 3);   // 프레임이 많아도 TOP 3만
     };
     const hasChart = typeof Chart !== 'undefined';
     const cards = (k) => periods.map(([name, a, b, sub]) => {
       const rs = rankRows(k, a, b);
       const max = Math.max(...rs.map((x) => x.v), 0.0001);
       const body = !rs.length ? '<ol><li class="is-none">송출 없음</li></ol>'
-        : hasChart ? `<div class="pf-rank-chart"><ul class="pf-rank-names">${rs.map((x) => `<li><span title="${esc(label(x.f))}">${esc(nameOf(x.f))}</span>${pvBtn(x.f)}</li>`).join('')}</ul><div class="pf-rank-bars" style="height:${rs.length * 40}px"><canvas></canvas></div></div>`
+        : hasChart ? `<div class="pf-rank-chart"><ul class="pf-rank-names">${rs.map((x, i) => `<li><b class="pf-rank-no${i === 0 ? ' is-top' : ''}">${i + 1}위</b><span title="${esc(label(x.f))}">${esc(nameOf(x.f))}</span>${pvBtn(x.f)}</li>`).join('')}</ul><div class="pf-rank-bars" style="height:${rs.length * 40}px"><canvas></canvas></div></div>`
           : `<ol>${rs.map((x, i) => `<li class="${i === 0 ? 'is-top' : ''}"><span>${i + 1}. ${esc(nameOf(x.f))}</span><i><u style="width:${(x.v / max) * 100}%"></u></i><em>${fmt.ctr(x.v)}</em><small>${short(x.imp)}</small></li>`).join('')}</ol>`;
       return `<div class="pf-rank-card"><div class="pf-rank-top"><b>${name}</b><span>${sub}</span></div>${body}</div>`;
     }).join('');
@@ -532,7 +532,194 @@
     renderRank();
   });
 
+  /* ---------- 일별 추이 (프레임별 성과) ----------
+     유형 탭(상품 고정 · 오토 웹·모바일 · 오토 앱 · 비상품)마다 따로. 그 유형 프레임을 골라(최대 6개) 날짜별 CTR · 송출 수 · 클릭 수 꺾은선 + 아래 일별 숫자 표
+     전일까지 (당일은 하루가 안 끝나 뺌). 색은 고른 프레임에 붙어 다님 (빼기 전까지 안 바뀜) */
+  const TREND_COLORS = ['#4F93F2', '#A994F2', '#3DBE9C', '#EC86B2', '#F2A93B', '#6B7A99'];
+  const TREND_MAX = TREND_COLORS.length;
+  // tab: 유형 · pickedBy: 유형마다 고른 프레임 (id → 색, 탭 바꿔도 기억) · paused: 기간 안 송출 없는 프레임도 칩으로 보이기
+  const trend = { tab: cats[0]?.[0], pickedBy: {}, metric: 'ctr', days: 14, paused: false };
+  const picked = () => {   // 처음 여는 유형은 그 유형 송출 중 프레임을 앞에서부터 골라 둠
+    if (!trend.pickedBy[trend.tab]) trend.pickedBy[trend.tab] = new Map(FRAMES.filter((f) => catOf(f) === trend.tab && f.state === 'live').slice(0, TREND_MAX).map((f, i) => [f.id, TREND_COLORS[i]]));
+    return trend.pickedBy[trend.tab];
+  };
+  let trendChart = null;
+  const trendName = (f) => label(f);
+  const onDay = (i) => (i < 0 ? [] : FRAMES.filter((f) => catOf(f) === trend.tab && dayTotal(f.id, i).imp > 0));   // 그날 송출된 프레임 (고른 유형만)
+  // '송출 프레임' 칸에 마우스 올리면: 그날 송출된 그 유형 프레임 이름 · 전날 대비 새로 송출 / 멈춘 프레임
+  const dayTip = document.createElement('div');
+  dayTip.className = 'pf-day-tip';
+  dayTip.hidden = true;
+  document.body.append(dayTip);
+  const showDayTip = (btn) => {
+    const i = Number(btn.dataset.dayFrames);
+    const on = onDay(i);
+    const prev = onDay(i - 1);
+    const name = (f) => esc(f.type === 'auto' ? `${f.name} (${f.sub})` : label(f));
+    const stopped = prev.filter((f) => !on.includes(f));
+    const tabName = cats.find(([k]) => k === trend.tab)?.[1] ?? '';
+    dayTip.innerHTML = `<b>${md(DATES[i])} ${tabName} 송출 프레임 ${on.length}개</b>${on.length ? `<div>${on.map((f) => `<span${prev.includes(f) ? '' : ' class="is-new"'}>${name(f)}${prev.includes(f) ? '' : ' <small>새로 송출</small>'}</span>`).join('')}</div>` : ''}${stopped.length ? `<div class="is-stop"><em>전날까지 송출 · 이날 없음</em>${stopped.map((f) => `<span>${name(f)}</span>`).join('')}</div>` : ''}`;
+    dayTip.hidden = false;
+    const r = btn.getBoundingClientRect();
+    const t = dayTip.getBoundingClientRect();
+    dayTip.style.left = `${Math.min(r.right + 8, innerWidth - t.width - 12)}px`;
+    dayTip.style.top = `${Math.max(12, Math.min(r.top - 8, innerHeight - t.height - 12))}px`;
+  };
+  const tipOn = (ev) => { const b = ev.target.closest?.('[data-day-frames]'); if (b) showDayTip(b); };
+  const tipOff = (ev) => { if (ev.target.closest?.('[data-day-frames]')) dayTip.hidden = true; };
+  $('[data-trend-rows]')?.addEventListener('mouseover', tipOn);
+  $('[data-trend-rows]')?.addEventListener('mouseout', tipOff);
+  $('[data-trend-rows]')?.addEventListener('focusin', tipOn);
+  $('[data-trend-rows]')?.addEventListener('focusout', tipOff);
+  $('.pf-trend-tbl')?.addEventListener('scroll', () => { dayTip.hidden = true; });
+  addEventListener('scroll', () => { dayTip.hidden = true; }, { passive: true });
+  const renderTrend = () => {
+    const box = $('[data-trend-chart]');
+    if (!box) return;
+    const pk = picked();
+    const frames = FRAMES.filter((f) => pk.has(f.id));
+    // 날짜: 지정 구간을 골랐으면 그 기간, 아니면 최근 N일 (전일까지)
+    const [da, db] = trend.range ?? [Y - trend.days + 1, Y];
+    const days = Array.from({ length: db - da + 1 }, (_, n) => da + n);
+    const stats = frames.map((f) => days.map((i) => rate(dayTotal(f.id, i))));
+    const isCtr = trend.metric === 'ctr';
+    const val = (t) => (isCtr ? (t.ctr == null ? null : Number(t.ctr.toFixed(2))) : t[trend.metric]);   // imp 송출 수 · clk 클릭 수
+    // 유형 탭 + 그 유형 프레임 칩, 고른 칩은 선 색 점
+    // 기본은 고른 기간에 송출이 있던 프레임 (지금 중지여도 기간 안에 송출했으면 보임). 중지 프레임은 마지막 송출일 표시
+    const lastDay = (f) => { for (let i = Y; i >= 0; i -= 1) if (dayTotal(f.id, i).imp > 0) return i; return -1; };
+    const last = new Map(FRAMES.map((f) => [f.id, lastDay(f)]));
+    const sent = (f) => last.get(f.id) >= days[0];
+    const mine = FRAMES.filter((f) => catOf(f) === trend.tab);
+    const shown = (f) => trend.paused || sent(f) || pk.has(f.id);
+    const hiddenN = mine.filter((f) => !sent(f)).length;
+    const offTag = (f) => (f.state === 'live' ? '' : `<em class="pf-trend-off">${last.get(f.id) < 0 ? '송출 없음' : `${md(DATES[last.get(f.id)])}까지`}</em>`);
+    $('[data-trend-tabs]').innerHTML = cats.map(([k, n]) => `<button type="button" data-trend-tab="${k}" aria-pressed="${k === trend.tab}">${n}<small>${FRAMES.filter((f) => catOf(f) === k).length}</small></button>`).join('');
+    $('[data-trend-pick]').innerHTML = `<div class="pf-trend-group">${mine.filter(shown).map((f) => {
+      const c = pk.get(f.id);
+      return `<span class="pf-trend-chip${c ? ' is-on' : ''}"${c ? ` style="--c:${c}"` : ''}><button type="button" data-trend-frame="${f.id}" aria-pressed="${!!c}"><i aria-hidden="true"></i>${esc(f.type === 'auto' ? f.name : label(f))}${offTag(f)}</button>${pvBtn(f)}</span>`;
+    }).join('') || '<span class="pf-trend-none">기간 안에 송출된 프레임이 없어요</span>'}</div>${hiddenN ? `<label class="pf-trend-toggle"><input type="checkbox" data-trend-paused${trend.paused ? ' checked' : ''}><span aria-hidden="true"></span>송출 없는 프레임도 보기<small>${hiddenN}</small></label>` : ''}`;
+    for (const b of $$('[data-trend-metric] button')) b.setAttribute('aria-pressed', String(b.dataset.v === trend.metric));
+    for (const b of $$('[data-trend-days] button')) b.setAttribute('aria-pressed', String(!trend.range && Number(b.dataset.v) === trend.days));
+    // 일별 숫자 표: 줄 = 날짜 (최근이 위), 칸 = 그날 송출 프레임 수 + 고른 프레임마다 송출 수 · 클릭 수 · CTR. 날짜마다 CTR 1위 굵게
+    const head = $('[data-trend-head]');
+    const body = $('[data-trend-rows]');
+    if (!frames.length) {
+      head.innerHTML = '';
+      body.innerHTML = '<tr class="empty"><td>위에서 프레임을 고르세요.</td></tr>';
+    } else {
+      head.innerHTML = `<tr><th scope="col" rowspan="2">날짜</th><th scope="col" rowspan="2" class="pf-trend-on-col">송출 프레임</th>${frames.map((f) => `<th scope="colgroup" colspan="3" class="pf-pg"><span class="pf-trend-th"><i style="background:${pk.get(f.id)}"></i>${esc(trendName(f))}</span></th>`).join('')}</tr>
+        <tr>${frames.map(() => '<th scope="col" class="ta-r pf-pg-sub">송출 수</th><th scope="col" class="ta-r pf-pg-sub">클릭 수</th><th scope="col" class="ta-r pf-pg-sub">CTR</th>').join('')}</tr>`;
+      body.innerHTML = days.map((i, d) => ({ i, d })).reverse().map(({ i, d }) => {
+        const best = Math.max(...stats.map((s) => s[d].ctr ?? -1));
+        const bestK = best < 0 ? -1 : stats.findIndex((s) => s[d].ctr === best);   // 그날 CTR 1위 한 칸만 (같으면 앞 프레임)
+        const wd = '일월화수목금토'[DATES[i].getDay()];
+        // 그날 송출된 프레임 수 + 전날보다 늘고 준 것 (마우스 올리면 이름)
+        const on = onDay(i);
+        const prev = onDay(i - 1);
+        const plus = on.filter((f) => !prev.includes(f)).length;
+        const minus = prev.filter((f) => !on.includes(f)).length;
+        return `<tr><td class="pf-trend-day${wd === '일' ? ' is-sun' : wd === '토' ? ' is-sat' : ''}">${md(DATES[i])} <small>(${wd})</small></td><td class="pf-trend-on-col"><button type="button" class="pf-trend-on" data-day-frames="${i}">${on.length}개</button>${plus ? `<em class="pf-trend-chg is-up">+${plus}</em>` : ''}${minus ? `<em class="pf-trend-chg is-down">−${minus}</em>` : ''}</td>${stats.map((s, k) => `<td class="num pf-trend-imp">${n0(s[d].imp)}</td><td class="num">${n0(s[d].clk)}</td><td class="num${frames.length > 1 && k === bestK ? ' is-best' : ''}">${fmt.ctr(s[d].ctr)}</td>`).join('')}</tr>`;
+      }).join('');
+    }
+    if (typeof Chart === 'undefined') return;
+    trendChart?.destroy();
+    trendChart = new Chart($('canvas', box), {
+      type: 'line',
+      data: {
+        labels: days.map((i) => md(DATES[i])),
+        datasets: frames.map((f, k) => ({
+          label: trendName(f),
+          data: stats[k].map(val),
+          borderColor: pk.get(f.id),
+          backgroundColor: pk.get(f.id),
+          borderWidth: 2, tension: .3, spanGaps: true,
+          pointRadius: days.length > 14 ? 0 : 3, pointHoverRadius: 5, pointBorderColor: '#FFFFFF', pointBorderWidth: 2,
+        })),
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false, animation: { duration: 400 },
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { display: false },   // 범례 = 위 고른 칩 색 점
+          tooltip: { itemSort: (a, b) => b.raw - a.raw, callbacks: {
+            label: (c) => ` ${c.dataset.label}  ${isCtr ? fmt.ctr(c.raw) : `${n0(c.raw)}회`}`,
+            footer: (items) => (items.length ? `그날 송출 프레임 ${onDay(days[items[0].dataIndex]).length}개` : ''),
+          } },
+        },
+        scales: {
+          x: { grid: { display: false }, border: { color: '#E6EBF2' }, ticks: { color: '#8A929E', font: { size: 11 }, maxRotation: 0, autoSkip: true, maxTicksLimit: 15 } },
+          y: { beginAtZero: !isCtr, grid: { color: '#F1F4F9' }, border: { display: false }, ticks: { color: '#8A929E', font: { size: 11 }, callback: (v) => (isCtr ? `${v.toFixed(2)}%` : n0(v)) } },
+        },
+      },
+      plugins: [{ id: 'trendHover', afterDatasetsDraw(c) {   // 호버한 날짜에 세로 선
+        const a = c.tooltip?.getActiveElements?.()[0];
+        if (!a) return;
+        const { ctx, chartArea } = c;
+        ctx.save();
+        ctx.strokeStyle = '#BCD6FA';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(a.element.x, chartArea.top); ctx.lineTo(a.element.x, chartArea.bottom); ctx.stroke();
+        ctx.restore();
+      } }],
+    });
+  };
+  $('[data-trend-pick]')?.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-trend-frame]');
+    if (!b) return;
+    const id = b.dataset.trendFrame;
+    const pk = picked();
+    if (pk.has(id)) pk.delete(id);
+    else {
+      if (pk.size >= TREND_MAX) { b.title = `최대 ${TREND_MAX}개까지 비교할 수 있어요`; return; }
+      const used = new Set(pk.values());
+      pk.set(id, TREND_COLORS.find((c) => !used.has(c)));
+    }
+    renderTrend();
+  });
+  $('[data-trend-tabs]')?.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-trend-tab]');
+    if (b) { trend.tab = b.dataset.trendTab; renderTrend(); }
+  });
+  $('[data-trend-pick]')?.addEventListener('change', (ev) => {
+    if (ev.target.matches('[data-trend-paused]')) { trend.paused = ev.target.checked; renderTrend(); }
+  });
+  $('[data-trend-metric]')?.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button[data-v]');
+    if (b) { trend.metric = b.dataset.v; renderTrend(); }
+  });
+  $('[data-trend-days]')?.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button[data-v]');
+    if (!b) return;
+    trend.days = Number(b.dataset.v);
+    trend.range = null;
+    trendPicker?.setDate([DATES[Y - trend.days + 1], DATES[Y]], false);
+    renderTrend();
+  });
+  // 지정 구간 달력 (시작일 ~ 끝일, 전일까지). 고르면 위 기간 탭은 꺼짐
+  const trendDate = $('[data-trend-date]');
+  let trendPicker = null;
+  if (trendDate && typeof flatpickr === 'function') {
+    trendPicker = flatpickr(trendDate, {
+      mode: 'range',
+      locale: flatpickr.l10ns.ko ?? 'default',
+      dateFormat: 'Y.m.d',
+      minDate: DATES[Math.max(0, T - PICK_DAYS + 1)],
+      maxDate: DATES[Y],
+      defaultDate: [DATES[Y - trend.days + 1], DATES[Y]],
+      disableMobile: true,
+      onChange: (sel) => {
+        if (sel.length !== 2) return;
+        trend.range = [dayIndex(sel[0]), dayIndex(sel[1])];
+        renderTrend();
+      },
+    });
+  } else if (trendDate) {
+    trendDate.disabled = true;
+    trendDate.title = '달력 도구(flatpickr)를 불러오지 못했습니다';
+  }
+
   /* ---------- 처음: 최근 7일 ---------- */
   if ($('[data-rank-grid]')) renderRank();
+  renderTrend();
   render();
 }
