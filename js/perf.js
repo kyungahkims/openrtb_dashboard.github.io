@@ -241,6 +241,52 @@
   };
   const sizeRankBox = $('[data-size-rank]');
   const sizeGrid = $('[data-size-grid]');
+  const SC_COLORS = ['#4F93F2', '#A994F2', '#3DBE9C', '#EC86B2', '#F2A93B', '#6B7A99'];   // 일별 추이와 같은 색
+  const sizeCmp = { picked: null, paused: false };
+  let sizeTab = 'size';   // 사이즈 순위 탭: size 사이즈별 · all 전체 프레임 (사이즈 × 프레임 조합 모두)
+  $('[data-size-tabs]')?.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-size-tab]');
+    if (b) { sizeTab = b.dataset.sizeTab; render(); }
+  });
+  // 머리 정렬 (위아래): rank 사이즈 순위 표 (기본 순위 = CTR 높은 순) · grid 사이즈 × 프레임 표 (기본 사이즈 목록 순)
+  const sizeSort = { rank: { key: 'rank', dir: 'asc' }, grid: { key: null, dir: 'asc' } };
+  const TEXT_KEYS = ['rank', 'size', 'frame'];   // 처음 누르면 오름차순 (나머지 숫자는 큰 순부터)
+  const sBtn = (g, key, text) => `<button type="button" class="pf-sort" data-ssort="${g}" data-key="${key}" data-dir="${sizeSort[g].key === key ? sizeSort[g].dir : ''}">${text}</button>`;
+  const sortBy = (rows, { key, dir }, get) => {
+    if (!key) return rows;
+    return [...rows].sort((a, b) => {
+      const x = get(a, key);
+      const y = get(b, key);
+      const c = typeof x === 'string' ? x.localeCompare(y, 'ko', { numeric: true }) : (x ?? -1) - (y ?? -1);
+      return dir === 'asc' ? c : -c;
+    });
+  };
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-ssort]');
+    if (!b) return;
+    const g = sizeSort[b.dataset.ssort];
+    const key = b.dataset.key;
+    g.dir = g.key === key ? (g.dir === 'asc' ? 'desc' : 'asc') : (TEXT_KEYS.includes(key) ? 'asc' : 'desc');
+    g.key = key;
+    render();
+  });
+  // 사이즈 × 프레임: 고른 프레임 (id → 색) · 송출 없는 프레임도 보기
+  $('[data-sc-pick]')?.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-sc-frame]');
+    if (!b) return;
+    const pk = sizeCmp.picked;
+    const id = b.dataset.scFrame;
+    if (pk.has(id)) pk.delete(id);
+    else {
+      if (pk.size >= SC_COLORS.length) { b.title = `최대 ${SC_COLORS.length}개까지 비교할 수 있어요`; return; }
+      const used = new Set(pk.values());
+      pk.set(id, SC_COLORS.find((c) => !used.has(c)));
+    }
+    render();
+  });
+  $('[data-sc-pick]')?.addEventListener('change', (ev) => {
+    if (ev.target.matches('[data-sc-paused]')) { sizeCmp.paused = ev.target.checked; render(); }
+  });
   const renderSizes = (list) => {
     const fixed = list.filter((f) => f.type === 'fixed');
     const nameOf = (f) => label(f);
@@ -250,20 +296,55 @@
       const best = byFrame.filter((x) => x.ctr != null).sort((x, y) => y.ctr - x.ctr)[0];
       return { s, all, byFrame, best };
     });
-    // 1) 사이즈 순위 (CTR 높은 순)
+    // 1) 사이즈 순위 (CTR 높은 순). 탭: 사이즈별 (사이즈 합계 · 그 사이즈 1위 프레임) / 전체 (사이즈 × 프레임 조합 모두)
     const ranked = per.filter((p) => p.all.ctr != null).sort((x, y) => y.all.ctr - x.all.ctr);
-    const max = Math.max(...ranked.map((p) => p.all.ctr), 0.0001);
-    sizeRankBox.innerHTML = ranked.map((p, i) => `<tr class="${i === 0 ? 'is-top' : ''}">
-        <td class="ta-c">${i + 1}</td>
-        <td><span class="pf-size">${p.s}</span></td>
-        <td class="num">${fmt.imp(p.all.imp)}</td>
-        <td class="num"><div class="pf-ctr"><span class="pf-ctr-bar" aria-hidden="true"><i style="width:${(p.all.ctr / max) * 100}%"></i></span><em>${fmt.ctr(p.all.ctr)}</em></div></td>
-        <td>${p.best ? `<div class="pf-name"><span>${esc(nameOf(p.best.f))}</span>${pvBtn(p.best.f)}<small>${fmt.ctr(p.best.ctr)}</small></div>` : '-'}</td>
-      </tr>`).join('') || '<tr class="empty"><td colspan="5">송출이 없습니다.</td></tr>';
-    // 2) 사이즈 × 프레임
-    $('[data-size-head]').innerHTML = `<tr><th scope="col" rowspan="2">사이즈</th><th scope="colgroup" colspan="2" class="pf-pg is-range">전체 (상품 고정 합계)</th>${fixed.map((f) => `<th scope="colgroup" colspan="2" class="pf-pg"><span class="pf-pg-name">${esc(nameOf(f))}${pvBtn(f)}</span>${f.state === 'live' ? '' : '<small>송출 중지</small>'}</th>`).join('')}</tr>
-      <tr><th scope="col" class="ta-r pf-pg-sub is-range">송출 수</th><th scope="col" class="ta-r pf-pg-sub is-range">CTR</th>${fixed.map(() => '<th scope="col" class="ta-r pf-pg-sub">송출 수</th><th scope="col" class="ta-r pf-pg-sub">CTR</th>').join('')}</tr>`;
-    sizeGrid.innerHTML = per.map((p) => `<tr><td><span class="pf-size">${p.s}</span></td><td class="num is-range">${fmt.imp(p.all.imp)}</td><td class="num is-range is-sum">${fmt.ctr(p.all.ctr)}</td>${p.byFrame.map((x) => `<td class="num">${fmt.imp(x.imp)}</td><td class="num${fixed.length > 1 && p.best && x.f === p.best.f ? ' is-best' : ''}">${fmt.ctr(x.ctr)}</td>`).join('')}</tr>`).join('');
+    const combos = per.flatMap((p) => p.byFrame.filter((x) => x.imp > 0 && x.ctr != null).map((x) => ({ s: p.s, ...x }))).sort((x, y) => y.ctr - x.ctr);
+    $('[data-size-tabs]').innerHTML = [['size', '사이즈별', ranked.length], ['all', '전체 프레임', combos.length]].map(([k, n, c]) => `<button type="button" data-size-tab="${k}" aria-pressed="${k === sizeTab}">${n}<small>${c}</small></button>`).join('');
+    // 두 탭 같은 칸 구성: 순위 · 사이즈 · 프레임 · 송출 수 · 클릭 수 · CTR
+    // 사이즈별 탭의 프레임 칸 = 그 사이즈 CTR 1위 프레임 (숫자는 사이즈 합계), 전체 프레임 탭 = 사이즈 × 프레임 조합 하나하나
+    const isAll = sizeTab === 'all';
+    const base = isAll
+      ? combos.map((x, i) => ({ rank: i + 1, s: x.s, f: x.f, imp: x.imp, clk: x.clk, ctr: x.ctr }))
+      : ranked.map((p, i) => ({ rank: i + 1, s: p.s, f: p.best?.f, bestCtr: p.best?.ctr, imp: p.all.imp, clk: p.all.clk, ctr: p.all.ctr }));
+    const max = Math.max(...base.map((r) => r.ctr), 0.0001);
+    $('[data-size-rank-cols]').innerHTML = '<col class="c-rank"><col class="c-size"><col><col class="c-num"><col class="c-num"><col class="c-ctr">';
+    $('[data-size-rank-head]').innerHTML = `<tr><th scope="col" class="ta-c">${sBtn('rank', 'rank', '순위')}</th><th scope="col">${sBtn('rank', 'size', '사이즈')}</th><th scope="col">${sBtn('rank', 'frame', isAll ? '프레임' : 'CTR 1위 프레임')}</th><th scope="col" class="ta-r">${sBtn('rank', 'imp', '송출 수')}</th><th scope="col" class="ta-r">${sBtn('rank', 'clk', '클릭 수')}</th><th scope="col" class="ta-r">${sBtn('rank', 'ctr', 'CTR')}</th></tr>`;
+    const rows = sortBy(base, sizeSort.rank, (r, k) => (k === 'size' ? r.s : k === 'frame' ? (r.f ? nameOf(r.f) : '') : r[k]));
+    sizeRankBox.innerHTML = rows.map((r) => `<tr>
+        <td class="ta-c">${r.rank}</td>
+        <td><span class="pf-size">${r.s}</span></td>
+        <td>${r.f ? `<div class="pf-name"><span>${esc(nameOf(r.f))}</span>${pvBtn(r.f)}${isAll ? '' : `<small>${fmt.ctr(r.bestCtr)}</small>`}${r.f.state === 'live' ? '' : '<small>송출 중지</small>'}</div>` : '-'}</td>
+        <td class="num">${fmt.imp(r.imp)}</td>
+        <td class="num">${fmt.clk(r.clk)}</td>
+        <td class="num"><div class="pf-ctr"><span class="pf-ctr-bar" aria-hidden="true"><i style="width:${(r.ctr / max) * 100}%"></i></span><em>${fmt.ctr(r.ctr)}</em></div></td>
+      </tr>`).join('') || '<tr class="empty"><td colspan="6">송출이 없습니다.</td></tr>';
+    // 2) 사이즈 × 프레임 (일별 추이 표처럼): 프레임 칩에서 골라(최대 6개) 비교. 기본은 기간 안 송출된 프레임만 칩으로
+    const pk = sizeCmp.picked ??= new Map(fixed.filter((f) => f.state === 'live').slice(0, SC_COLORS.length).map((f, i) => [f.id, SC_COLORS[i]]));
+    const sent = (f) => per.some((p) => p.byFrame.some((x) => x.f === f && x.imp > 0));
+    const hiddenN = fixed.filter((f) => !sent(f)).length;
+    $('[data-sc-pick]').innerHTML = `<div class="pf-trend-group">${fixed.filter((f) => sizeCmp.paused || sent(f) || pk.has(f.id)).map((f) => {
+      const c = pk.get(f.id);
+      return `<span class="pf-trend-chip${c ? ' is-on' : ''}"${c ? ` style="--c:${c}"` : ''}><button type="button" data-sc-frame="${f.id}" aria-pressed="${!!c}"><i aria-hidden="true"></i>${esc(nameOf(f))}${f.state === 'live' ? '' : '<em class="pf-trend-off">송출 중지</em>'}</button>${pvBtn(f)}</span>`;
+    }).join('') || '<span class="pf-trend-none">기간 안에 송출된 프레임이 없어요</span>'}</div>${hiddenN ? `<label class="pf-trend-toggle"><input type="checkbox" data-sc-paused${sizeCmp.paused ? ' checked' : ''}><span aria-hidden="true"></span>송출 없는 프레임도 보기<small>${hiddenN}</small></label>` : ''}`;
+    const frames = fixed.filter((f) => pk.has(f.id));
+    // 고른 프레임을 빼서 그 칸으로 정렬할 수 없으면 기본 순서로
+    if (sizeSort.grid.key && !/^(size|on|all:)/.test(sizeSort.grid.key) && !pk.has(sizeSort.grid.key.split(':')[0])) sizeSort.grid = { key: null, dir: 'asc' };
+    const sub = (id) => `<th scope="col" class="ta-r pf-pg-sub">${sBtn('grid', `${id}:imp`, '송출 수')}</th><th scope="col" class="ta-r pf-pg-sub">${sBtn('grid', `${id}:clk`, '클릭 수')}</th><th scope="col" class="ta-r pf-pg-sub">${sBtn('grid', `${id}:ctr`, 'CTR')}</th>`;
+    $('[data-size-head]').innerHTML = `<tr><th scope="col" rowspan="2">${sBtn('grid', 'size', '사이즈')}</th><th scope="col" rowspan="2" class="pf-trend-on-col">${sBtn('grid', 'on', '송출 프레임')}</th><th scope="colgroup" colspan="3" class="pf-pg">전체 (상품 고정 합계)</th>${frames.map((f) => `<th scope="colgroup" colspan="3" class="pf-pg"><span class="pf-trend-th"><i style="background:${pk.get(f.id)}"></i>${esc(nameOf(f))}</span></th>`).join('')}</tr>
+      <tr>${sub('all')}${frames.map((f) => sub(f.id)).join('')}</tr>`;
+    const gridRows = sortBy(per, sizeSort.grid, (p, k) => {
+      if (k === 'size') return p.s;
+      if (k === 'on') return p.byFrame.filter((x) => x.imp > 0).length;
+      const [id, m] = k.split(':');
+      return id === 'all' ? p.all[m] : p.byFrame.find((x) => x.f.id === id)?.[m];
+    });
+    sizeGrid.innerHTML = gridRows.map((p) => {
+      const xs = frames.map((f) => p.byFrame.find((x) => x.f === f));
+      const best = Math.max(...xs.map((x) => x.ctr ?? -1));
+      const bestK = best < 0 ? -1 : xs.findIndex((x) => x.ctr === best);   // 그 사이즈 CTR 1위 한 칸만 (고른 프레임 중)
+      const on = p.byFrame.filter((x) => x.imp > 0).length;
+      return `<tr><td><span class="pf-size">${p.s}</span></td><td class="pf-trend-on-col"><span class="pf-trend-on">${on}개</span></td><td class="num pf-trend-imp">${fmt.imp(p.all.imp)}</td><td class="num">${fmt.clk(p.all.clk)}</td><td class="num is-sum">${fmt.ctr(p.all.ctr)}</td>${xs.map((x, k) => `<td class="num pf-trend-imp">${fmt.imp(x.imp)}</td><td class="num">${fmt.clk(x.clk)}</td><td class="num${frames.length > 1 && k === bestK ? ' is-best' : ''}">${fmt.ctr(x.ctr)}</td>`).join('')}</tr>`;
+    }).join('');
     $('[data-size-sub]').textContent = state.start === state.end ? md(DATES[state.start]) : `${md(DATES[state.start])} ~ ${md(DATES[state.end])}`;
   };
 
@@ -301,8 +382,8 @@
       html += `<div class="${cls.filter(Boolean).join(' ')}" data-cal-day="${s.i}" style="--h:${heat(s.ctr).toFixed(3)}" title="${tip}">
         <span class="pf-cal-top"><b class="pf-cal-d">${n + 1}</b>${s.i === T ? `<small>${NOW_H}시까지</small>` : ''}</span>
         <span class="pf-cal-cost">${n0(s.cost)}<small>원</small></span>
-        <span class="pf-cal-row is-ctr"><em>CTR</em><b>${fmt.ctr(s.ctr)}</b></span>
         <span class="pf-cal-row is-imp"><em>송출</em><b>${n0(s.imp)}</b></span>
+        <span class="pf-cal-row is-ctr"><em>CTR</em><b>${fmt.ctr(s.ctr)}</b></span>
         <span class="pf-cal-row is-roas"><em>ROAS</em><b>${fmt.roas(s.roas)}</b></span>
       </div>`;
     });

@@ -77,27 +77,29 @@
 			</section>
 
 
-			<!-- 사이즈 순위: 상품 고정 프레임을 모두 더해 사이즈별 CTR (높은 순) · 그 사이즈 1위 프레임 -->
-			<section class="pf-panel" aria-labelledby="pfSizeRankTitle">
+			<!-- 사이즈 순위: 탭 사이즈별 (상품 고정 프레임 합계 · 그 사이즈 1위 프레임) / 전체 프레임 (사이즈 × 프레임 조합 모두 CTR 높은 순) -->
+			<section class="pf-panel pf-sizerank" aria-labelledby="pfSizeRankTitle">
 				<div class="pf-panel-head">
 					<h2 class="pf-panel-title" id="pfSizeRankTitle">사이즈별 CTR 순위 <small data-size-sub></small></h2>
 				</div>
-				<div class="pf-tbl-wrap">
+				<div class="pf-rank-tabs" role="group" aria-label="보기" data-size-tabs></div>
+				<div class="pf-tbl-wrap pf-sizerank-wrap">
 					<table class="pf-tbl pf-tbl--size">
-						<colgroup><col class="c-rank"><col class="c-size"><col class="c-num"><col class="c-ctr"><col></colgroup>
-						<thead><tr><th scope="col" class="ta-c">순위</th><th scope="col">사이즈</th><th scope="col" class="ta-r">송출 수</th><th scope="col" class="ta-r">CTR</th><th scope="col">CTR 1위 프레임</th></tr></thead>
+						<colgroup data-size-rank-cols></colgroup>
+						<thead data-size-rank-head></thead>
 						<tbody data-size-rank></tbody>
 					</table>
 				</div>
 			</section>
 
-			<!-- 사이즈 × 프레임: 같은 사이즈에서 프레임끼리 CTR 비교 (줄마다 1위 굵게) -->
-			<section class="pf-panel" aria-labelledby="pfSizeGridTitle">
+			<!-- 사이즈 × 프레임: 프레임 칩에서 골라(최대 6개) 같은 사이즈에서 송출 수 · 클릭 수 · CTR 비교 (줄마다 1위) -->
+			<section class="pf-panel pf-sizecmp" aria-labelledby="pfSizeGridTitle">
 				<div class="pf-panel-head">
 					<h2 class="pf-panel-title" id="pfSizeGridTitle">사이즈 × 프레임 비교</h2>
 				</div>
-				<div class="pf-tbl-wrap">
-					<table class="pf-tbl pf-tbl--periods pf-tbl--sizegrid">
+				<div class="pf-trend-pick" role="group" aria-label="비교할 프레임 (최대 6개)" data-sc-pick></div>
+				<div class="pf-tbl-wrap pf-trend-tbl">
+					<table class="pf-tbl pf-tbl--periods pf-tbl--trend">
 						<thead data-size-head></thead>
 						<tbody data-size-grid></tbody>
 					</table>

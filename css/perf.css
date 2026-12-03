@@ -14,10 +14,10 @@
 /* 요약 카드: 흰 카드 5개 + 위 지표 색 띠 (송출 하늘 · 클릭 민트 · CTR 보라 · ROAS 분홍 · 소진 빨강) */
 .pf-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
 .pf-kpi { display: flex; flex-direction: column; gap: 8px; padding: 24px 22px; border-top: 4px solid var(--kpi, #4F93F2); border-radius: 16px; background: #FFFFFF; box-shadow: 0 4px 16px rgba(20, 32, 58, .05), inset 0 0 0 1px #EEF1F6; }
-.pf-kpi:nth-child(1) { --kpi: #4F93F2; }
-.pf-kpi:nth-child(2) { --kpi: #3DBE9C; }
-.pf-kpi:nth-child(3) { --kpi: #A994F2; }
-.pf-kpi:nth-child(4) { --kpi: #EC86B2; }
+.pf-kpi:nth-child(1) { --kpi: #3DBE9C; }   /* 송출 수 초록 */
+.pf-kpi:nth-child(2) { --kpi: #EC86B2; }   /* 클릭 수 분홍 */
+.pf-kpi:nth-child(3) { --kpi: #4F93F2; }   /* CTR 파랑 */
+.pf-kpi:nth-child(4) { --kpi: #A994F2; }   /* 세션 ROAS 보라 */
 .pf-kpi:nth-child(5) { --kpi: #E5484D; }
 .pf-kpi-label { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 600; color: var(--c-text-2); }
 .pf-kpi-num { font-size: 24px; font-weight: 700; line-height: 1.3; letter-spacing: -.02em; color: var(--c-text); }
@@ -153,7 +153,7 @@
 
 /* ---------- 사이즈별 성과 (상품 고정) ---------- */
 .list-title-sub { margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--c-navy-soft); font-size: 12px; font-weight: 700; color: var(--c-navy); vertical-align: 4px; letter-spacing: 0; }
-.pf-tbl--size { min-width: 720px; }
+.pf-tbl--size { min-width: 860px; }
 .pf-tbl--size .c-rank { width: 64px; }
 .pf-tbl--size .c-size { width: 130px; }
 .pf-tbl--size .c-num { width: 140px; }
@@ -267,8 +267,9 @@
 /* 지표 꼬리표 색: CTR 하늘 · 송출 민트 · ROAS 라벤더 */
 .pf-cal-row { align-items: center; }
 .pf-cal-row em { padding: 0 6px; border-radius: 999px; font-size: 10px; font-weight: 700; line-height: 16px; }
-.pf-cal-row.is-ctr em { background: #E8F1FE; color: #2463C9; }
+/* 지표 색 = 위 카드 윗선 색 (송출 초록 · CTR 파랑 · ROAS 보라 · 소진 빨강) */
 .pf-cal-row.is-imp em { background: #E3F6EF; color: #0E8A64; }
+.pf-cal-row.is-ctr em { background: #E8F1FE; color: #2463C9; }
 .pf-cal-row.is-roas em { background: #F1EEFF; color: #6A4CE2; }
 .pf-cal-cost { margin-bottom: 8px; }   /* 금액 아래 여백 */
 /* 소진 금액은 빨간색 (요약 카드 맨 오른쪽 · 달력 금액) */
@@ -284,7 +285,7 @@
 .pf-cal .pf-cal-key { margin-left: auto; }
 /* 일별 성과 달력 (시안 10): CTR 히트맵 칸 + 지표 3칸 미니 타일 + 1위 하늘 → 라벤더 테두리 */
 .pf-cal-week { margin-top: 26px; }   /* 달력 위 여백 */
-.pf-cal-day[data-cal-day] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); gap: 4px; align-content: start; background: color-mix(in srgb, #4F93F2 calc(var(--h, 0) * 26% + 3%), #FFFFFF); box-shadow: none; }
+.pf-cal-day[data-cal-day] { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); gap: 4px; align-content: start; background: color-mix(in srgb, #4F93F2 calc(var(--h, 0) * 26% + 3%), #FFFFFF); box-shadow: none; }
 .pf-cal-day[data-cal-day] .pf-cal-top, .pf-cal-day[data-cal-day] .pf-cal-cost { grid-column: 1 / -1; }
 .pf-cal-day[data-cal-day] .pf-cal-cost { font-size: 16px; margin-bottom: 4px; }
 .pf-cal-day[data-cal-day] .pf-cal-row { flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px; border-radius: 8px; background: rgba(255, 255, 255, .8); }
@@ -440,3 +441,14 @@
 .pf-rank-names .pf-rank-no + span { margin-left: 10px; }
 /* TOP 3 순위: 1위 · 2위 · 3위 알약 (표의 1위 알약과 같은 모양) */
 .pf-rank-names .pf-rank-no { width: auto; min-width: 32px; height: 18px; padding: 0 6px; border-radius: 999px; font-size: 10px; line-height: 18px; }
+
+/* 사이즈 × 프레임 비교: 일별 추이 표와 같은 꼴 (프레임 칩 고르기 + 가로 스크롤 표) */
+.pf-sizecmp .pf-trend-pick { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: #F7F9FC; }
+.pf-sizecmp .pf-tbl--trend td.is-sum { font-weight: 700; }
+
+/* 사이즈 순위 탭 (사이즈별 · 전체 프레임): 전체는 줄이 많아 표 안에서 스크롤 · 머리줄 고정 */
+.pf-sizerank-wrap { margin-top: 14px; max-height: 560px; overflow: auto; }
+.pf-sizerank-wrap thead th { position: sticky; top: 0; z-index: 1; }
+.pf-sizerank .pf-name small { margin-left: 6px; }
+.pf-sort { white-space: nowrap; }
+.pf-tbl--size .c-rank { width: 80px; }
