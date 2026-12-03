@@ -177,7 +177,7 @@ body {
 }
 .sb-tile--g { background: var(--c-primary-soft); color: var(--c-primary-dark); }
 .sb-tile--k { background: #FFF6D6; color: #9A7400; }
-.sb-tile--r { background: #E3F6EF; color: #0E8A64; }   /* 성과 분석: 막대 아이콘 */
+.sb-tile--r { background: #E3F6EF; color: #0E8A64; }   /* 성과 리포트: 막대 아이콘 */
 .sb-arrow { margin-left: auto; display: flex; color: var(--c-text-4); transition: transform .15s; }
 .sb-group:not(.is-open) .sb-arrow { transform: rotate(-90deg); }
 .sb-group:not(.is-open) .sb-sub { display: none; }

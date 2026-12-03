@@ -1,5 +1,5 @@
 /* =========================================================
-   성과 분석 · 프레임 성과 (perf.html) 전용
+   성과 리포트 · 프레임 성과 (perf.html) 전용
    - 공통은 common.css
    ========================================================= */
 /* ---------- 거르기 줄 ---------- */
@@ -82,7 +82,7 @@
 .flatpickr-day.today { border-color: var(--c-primary); }
 .flatpickr-day.flatpickr-disabled { color: var(--c-line-4); }
 
-/* ---------- 작은 탭 (한눈에 보기 시간대 머리) ---------- */
+/* ---------- 작은 탭 (일별 성과 시간대 머리) ---------- */
 .pf-seg--sm { margin-left: 0; }
 .pf-seg--sm button { min-height: 28px; padding: 0 10px; font-size: 12px; }
 
@@ -94,12 +94,15 @@
 
 
 
-/* ---------- 유형 안 프레임별 CTR 비교 (한눈에 보기) ---------- */
+/* ---------- 유형 안 프레임별 CTR 비교 (일별 성과) ---------- */
 .pf-rank { margin-top: 22px; }
-.pf-rank-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-.pf-rank-tabs button { min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--c-line-3); background: #FFFFFF; font-size: 12px; font-weight: 600; color: var(--c-text-2); }
-.pf-rank-tabs button small { margin-left: 5px; opacity: .7; }
-.pf-rank-tabs button[aria-pressed="true"] { background: var(--c-navy); border-color: var(--c-navy); color: #FFFFFF; }
+/* 유형 탭 (프레임 CTR 순위 TOP 3 · 일별 추이): 밑줄 탭 — 지표 탭(회색 판) · 프레임 칩(알약)과 다른 모양 */
+.pf-rank-tabs { display: flex; flex-wrap: wrap; gap: 26px; margin-top: 12px; border-bottom: 1px solid var(--c-line); }
+.pf-rank-tabs button { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin-bottom: -1px; padding: 0 2px; border: 0; border-radius: 0; background: transparent; box-shadow: inset 0 -2px 0 transparent; font-size: 14px; font-weight: 600; color: var(--c-text-3); }
+.pf-rank-tabs button:hover { color: var(--c-text); }
+.pf-rank-tabs button small { font-size: 12px; font-weight: 700; color: var(--c-text-4); }
+.pf-rank-tabs button[aria-pressed="true"] { color: var(--c-primary-dark); font-weight: 800; box-shadow: inset 0 -2px 0 var(--c-primary); }
+.pf-rank-tabs button[aria-pressed="true"] small { color: var(--c-primary); }
 .pf-rank-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
 .pf-rank-card { padding: 12px 14px; border: 1px solid var(--c-line); border-radius: 12px; background: var(--c-bg-2); }
 .pf-rank-top { display: flex; align-items: baseline; gap: 8px; }
@@ -117,7 +120,7 @@
 @media (max-width: 1200px) { .pf-rank-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .pf-rank-card li small { text-align: right; font-size: 11px; color: var(--c-text-3); font-variant-numeric: tabular-nums; }
 
-/* 시간대별 CTR · 송출 수 (한눈에 보기) */
+/* 시간대별 CTR · 송출 수 (일별 성과) */
 .pf-hours { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--c-line); }
 .pf-hours-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; }
 .pf-hours-sub { font-size: 12px; color: var(--c-text-3); font-variant-numeric: tabular-nums; }
@@ -204,16 +207,12 @@
 .pf-hours-head .pf-rank-key { margin-left: 6px; font-size: 12px; color: var(--c-text-3); }
 
 /* ---------- 유형별 프레임 CTR 비교: 유형 탭 (숫자 배지 강조 · 확정) ---------- */
-.pf-rank-tabs button { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 8px 0 14px; font-size: 13px; }
-.pf-rank-tabs button small { margin-left: 0; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--c-line-2); display: inline-grid; place-items: center; font-size: 11px; font-weight: 700; opacity: 1; }
-.pf-rank-tabs button[aria-pressed="true"] { background: #FFFFFF; border-color: var(--c-primary); color: var(--c-primary-dark); }
-.pf-rank-tabs button[aria-pressed="true"] small { background: var(--c-primary); color: #FFFFFF; }
 
 /* 프레임별 성과 표 머리: 지정 구간 달력 (오른쪽) */
 .pf-panel-head .pf-tbl-date { margin-left: auto; }
 .pf-tbl-date-label { padding-right: 10px; border-right: 1px solid var(--c-line); font-size: 12px; font-weight: 700; color: var(--c-text-2); white-space: nowrap; }
 
-/* ---------- 일별 성과 달력 (한눈에 보기) ---------- */
+/* ---------- 일별 성과 달력 (일별 성과) ---------- */
 .pf-cal-nav { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
 .pf-cal-nav b { min-width: 96px; text-align: center; font-size: 15px; font-weight: 800; color: var(--c-navy); }
 .pf-cal-nav button { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--c-fill); color: var(--c-navy); }
@@ -245,8 +244,8 @@
 .pf-cal-row b { font-weight: 700; color: var(--c-text); }
 
 /* 프레임 이름 옆 미리보기 (눈 아이콘) */
-.pf-pv { flex: none; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; color: #6B7A99; }
-.pf-pv:hover { background: var(--c-primary-soft); color: var(--c-primary-dark); }
+.pf-pv { flex: none; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; color: #8D98AD; }   /* 미리보기 = 새 창 열기 아이콘 */
+.pf-pv:hover { background: #EEF4FE; color: var(--c-primary-dark); }
 .pf-pv:focus-visible { outline: 2px solid var(--c-primary); outline-offset: 1px; }
 .pf-rank-chart { display: flex; align-items: flex-start; gap: 6px; }
 .pf-rank-names { flex: none; max-width: 48%; }
@@ -408,10 +407,10 @@
 .pf-tbl.pf-tbl--periods:not(.pf-tbl--sizegrid) thead tr:first-child > th:first-child { border-left: 0; }
 .pf-tbl.pf-tbl--periods:not(.pf-tbl--sizegrid) :is(td.pf-p-imp, td.pf-trend-imp) { border-left-color: #D3DCE8; }
 .pf-tbl.pf-tbl--periods:not(.pf-tbl--sizegrid) tr.pf-group > td { border-left-color: var(--c-hover-line); }
-/* 날짜 고르기 모양 통일 (한눈에 보기 · 프레임별 · 사이즈별 모든 달력): 높이 40 · 둥글기 12 · 아이콘 16 · 라벨 | 날짜 */
+/* 날짜 고르기 모양 통일 (일별 성과 · 프레임별 · 사이즈별 모든 달력): 높이 40 · 둥글기 12 · 아이콘 16 · 라벨 | 날짜 */
 .pf-date input, .pf-date.pf-date--sm input { width: 176px; font-size: 13px; font-weight: 600; }
 .pf-date input[data-hour-date] { width: 84px; }
-/* 한눈에 보기 · 사이즈별 위 기간 탭도 프레임별 성과 탭과 같은 모양 (회색 판 + 흰 버튼, 높이 40 = 날짜 칸과 같게) */
+/* 일별 성과 · 사이즈별 위 기간 탭도 프레임별 성과 탭과 같은 모양 (회색 판 + 흰 버튼, 높이 40 = 날짜 칸과 같게) */
 /* TOP 3 순위 숫자 (이름 앞, 왼쪽 줄 맞춤): 1위 그라데이션 · 2·3위 연한 하늘 */
 .pf-rank-names .pf-rank-no { flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: auto; padding-right: 0; border-radius: 50%; background: var(--c-head-bg); color: var(--c-primary-dark); font-size: 11px; font-weight: 700; }
 .pf-rank-names .pf-rank-no.is-top { background: var(--c-primary); color: #FFFFFF; }
@@ -481,4 +480,3 @@ body[data-view="adv"] .pf-tbl--dim th:last-child { width: 160px; }   /* ROAS 막
 .pf-date input[data-hour-date] { width: 84px; }
 .pf-trend .pf-trend-date input { width: 180px; }
 /* 유형 탭 (프레임 CTR 순위 TOP 3 · 일별 추이): 같은 알약 탭 */
-.pf-rank-tabs { gap: 6px; margin-top: 14px; border-bottom: 0; }

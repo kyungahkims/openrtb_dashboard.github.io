@@ -1,8 +1,8 @@
 /* =========================================================
-   성과 분석 · 프레임 성과 (g_perf.html · k_perf.html)
+   성과 리포트 · 프레임 성과 (g_perf.html · k_perf.html)
    - 매체별 페이지 (body data-media="g" | "k") — 구글 · 카카오는 섞지 않음
    - 기간: 당일 · 전일 · 최근 7/14/30일 탭 + 달력으로 직접 고르기 (flatpickr)
-   - 요약 카드 · 프레임별 표 · 한눈에 보기 그래프(Chart.js)
+   - 요약 카드 · 프레임별 표 · 일별 성과 그래프(Chart.js)
    - common.js 다음에 불러옵니다
    - [개발] 지금은 화면 확인용 예시 숫자. 서버에서 시간별 { 송출 수, 클릭 수, 광고비, 세션 매출 } 을 받아 hourly() 자리에 넣으면 됩니다
    ========================================================= */
@@ -111,9 +111,9 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   /* ---------- 상태 ---------- */
-  // 페이지 종류 (body data-view): summary 한눈에 보기(거르기 · 요약 숫자 · 일별 달력) · frame 프레임별 성과(유형별 비교 · 시간대 · 표) · size 사이즈별 성과 · place 지면별 성과 · adv 광고주별 성과
+  // 페이지 종류 (body data-view): summary 일별 성과(거르기 · 요약 숫자 · 일별 달력) · frame 프레임별 성과(유형별 비교 · 시간대 · 표) · size 사이즈별 성과 · place 지면별 성과 · adv 광고주별 성과
   const VIEW = document.body.dataset.view;
-  // 처음 기간: 한눈에 보기는 이번 달(1일 ~ 오늘), 나머지는 최근 7일
+  // 처음 기간: 일별 성과는 이번 달(1일 ~ 오늘), 나머지는 최근 30일
   const state = { start: VIEW === 'summary' ? MONTH_START : Y - 29, end: VIEW === 'summary' ? T : Y, type: VIEW === 'size' ? 'fixed' : 'all', q: '', sort: { key: 'range:imp', dir: 'desc' } };
   const len = () => state.end - state.start + 1;
   const visible = () => {
@@ -158,7 +158,7 @@
     ['range', '지정 구간', state.start, state.end, state.start === state.end ? md(DATES[state.start]) : `${md(DATES[state.start])}~${md(DATES[state.end])}`],
   ];
   // 프레임 미리보기 눈 아이콘 (누르면 common.js 미리보기 모달) — 상품 오토 · 비상품은 사이즈 직접 넣기도
-  const pvBtn = (f) => `<button type="button" class="pf-pv" data-preview-sizes="${SIZES.join(',')}"${f.type === 'fixed' ? '' : ' data-preview-custom'} aria-label="${esc(label(f))} 미리보기" title="미리보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>`;
+  const pvBtn = (f) => `<button type="button" class="pf-pv" data-preview-sizes="${SIZES.join(',')}"${f.type === 'fixed' ? '' : ' data-preview-custom'} aria-label="${esc(label(f))} 미리보기" title="미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button>`;
   const statOf = (id, a, b) => rate(sum(Array.from({ length: b - a + 1 }, (_, n) => dayTotal(id, a + n))));
   const renderTable = (list) => {
     const ps = PERIODS();
@@ -417,8 +417,8 @@
       </tr>`).join('') || `<tr class="empty"><td colspan="${COLS.length + 2}">${q ? '검색 결과가 없습니다.' : '송출이 없습니다.'}</td></tr>`;
   };
 
-  /* ---------- 일별 성과 달력 (한눈에 보기) ----------
-     한 달 달력, 날짜마다 소진 금액 · CTR · 송출 수 · 세션 ROAS (한눈에 보기는 전체 프레임 합계)
+  /* ---------- 일별 성과 달력 (일별 성과) ----------
+     한 달 달력, 날짜마다 소진 금액 · CTR · 송출 수 · 세션 ROAS (일별 성과는 전체 프레임 합계)
      그달 CTR 1위 날짜는 연한 하늘 바탕 + 날짜 동그라미 */
   const calGrid = $('[data-cal-grid]');
   let calMonth = new Date(today.getFullYear(), today.getMonth(), 1);
@@ -523,7 +523,7 @@
   $('#pfSearch')?.addEventListener('input', (ev) => { state.q = ev.target.value; render(); });
 
 
-  /* ---------- 한눈에 보기 공통 ---------- */
+  /* ---------- 일별 성과 공통 ---------- */
   const cats = CATS.filter(([k]) => FRAMES.some((f) => catOf(f) === k));
   const ctrOf = (rows) => rate(sum(rows)).ctr;
   const short = (v) => (v >= 10000 ? `${(v / 10000).toFixed(v >= 100000 ? 0 : 1)}만` : n0(v));   // 송출 수 짧게 (1.2만 · 8,350)
