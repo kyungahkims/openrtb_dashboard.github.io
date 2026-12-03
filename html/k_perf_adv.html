@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Kakao RTB 광고주별 성과 | 프레임 어드민</title>
+	<!-- 기간 달력: flatpickr (CDN) -->
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
+	<link rel="stylesheet" href="../css/common.css">
+	<link rel="stylesheet" href="../css/perf.css">
+</head>
+<body data-media="k" data-view="adv">
+	<div class="layout">
+		<!-- ===== 왼쪽 메뉴 (공통) ===== -->
+		<nav class="sidebar" aria-label="어드민 메뉴">
+			<div class="sb-brand"><img src="../img/mobion_log.jpg" alt="MOBON" class="sb-logo"></div>
+			<div class="sb-group is-open" data-group="g">
+				<button type="button" class="sb-group-head" aria-expanded="true"><span class="sb-tile sb-tile--g" aria-hidden="true">G</span>Google RTB 프레임 관리<span class="sb-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
+				<ul class="sb-sub">
+						<li><a href="g_all.html"><span>프레임 전체 보기</span><span class="sb-count">13</span></a></li>
+						<li class="sb-sublabel" aria-hidden="true">유형별로 보기</li>
+						<li><a href="g_fixed.html"><span>상품 고정 프레임</span><span class="sb-count">3</span></a></li>
+						<li><a href="g_auto.html"><span>상품 오토 프레임</span><span class="sb-count">6</span></a></li>
+						<li><a href="g_nonprod.html"><span>비상품 프레임</span><span class="sb-count">1</span></a></li>
+						<li class="sb-sublabel" aria-hidden="true">특정 광고주 전용</li>
+						<li><a href="g_adv.html"><span>광고주 맞춤 상품 고정 프레임</span><span class="sb-count">3</span></a></li>
+				</ul>
+			</div>
+			<div class="sb-group is-open" data-group="k">
+				<button type="button" class="sb-group-head" aria-expanded="true"><span class="sb-tile sb-tile--k" aria-hidden="true">K</span>Kakao RTB 프레임 관리<span class="sb-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
+				<ul class="sb-sub">
+						<li><a href="k_all.html"><span>프레임 전체 보기</span><span class="sb-count">7</span></a></li>
+						<li class="sb-sublabel" aria-hidden="true">유형별로 보기</li>
+						<li><a href="k_fixed.html"><span>상품 고정 프레임</span><span class="sb-count">4</span></a></li>
+						<li><a href="k_nonprod.html"><span>비상품 프레임</span><span class="sb-count">1</span></a></li>
+						<li class="sb-sublabel" aria-hidden="true">특정 광고주 전용</li>
+						<li><a href="k_adv.html"><span>광고주 맞춤 상품 고정 프레임</span><span class="sb-count">2</span></a></li>
+				</ul>
+			</div>
+			<div class="sb-group is-open" data-group="r">
+				<button type="button" class="sb-group-head" aria-expanded="true"><span class="sb-tile sb-tile--r" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20v-9"/></svg></span>성과 리포트<span class="sb-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
+				<ul class="sb-sub">
+						<li class="sb-sublabel" aria-hidden="true">Google RTB</li>
+						<li><a href="g_perf.html"><span>일별</span></a></li>
+						<li><a href="g_perf_frame.html"><span>프레임별</span></a></li>
+						<li><a href="g_perf_size.html"><span>사이즈별</span></a></li>
+						<li><a href="g_perf_place.html"><span>지면별</span></a></li>
+						<li><a href="g_perf_adv.html"><span>광고주별</span></a></li>
+						<li class="sb-sublabel" aria-hidden="true">Kakao RTB</li>
+						<li><a href="k_perf.html"><span>일별</span></a></li>
+						<li><a href="k_perf_frame.html"><span>프레임별</span></a></li>
+						<li><a href="k_perf_size.html"><span>사이즈별</span></a></li>
+						<li><a href="k_perf_place.html"><span>지면별</span></a></li>
+						<li><a href="k_perf_adv.html" class="is-active" aria-current="page"><span>광고주별</span></a></li>
+				</ul>
+			</div>
+		</nav>
+		<div class="content">
+			<!-- ===== 위 막대 (위치 · 담당자) ===== -->
+			<header class="topbar">
+				<nav class="crumb" aria-label="위치"><span>Kakao RTB 성과 리포트</span><span aria-hidden="true">›</span><b>광고주별 성과</b></nav>
+				<span class="topbar-user"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>개발지원본부 김경아</span>
+			</header>
+			<!-- ===== 본문 ===== -->
+			<main class="main">
+			<header class="list-head"><span class="list-cate">Kakao RTB 성과 리포트</span><h1 class="list-title">광고주별 성과</h1></header>
+
+
+			<!-- 거르기: 기간. 바꾸면 순위 표가 바뀜 -->
+			<section class="pf-filters" aria-label="거르기">
+				<div class="pf-seg" role="group" aria-label="기간" data-f="days">
+					<button type="button" data-v="today" aria-pressed="false">당일</button>
+					<button type="button" data-v="yesterday" aria-pressed="false">전일</button>
+					<button type="button" data-v="7" aria-pressed="false">최근 7일</button>
+					<button type="button" data-v="14" aria-pressed="false">최근 14일</button>
+					<button type="button" data-v="30" aria-pressed="true">최근 30일</button>
+					<button type="button" data-v="month" aria-pressed="false">이번 달</button>
+				</div>
+				<!-- 기간 직접 고르기 (시작일 ~ 끝일) -->
+				<label class="pf-date">
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+					<span class="pf-tbl-date-label">지정 구간</span>
+					<input type="text" readonly data-date placeholder="기간 선택">
+				</label>
+				<!-- 광고주ID 검색: 순위 표 줄만 거름 (합계 줄은 그대로 전체) -->
+				<div class="search-field pf-search">
+					<span class="search-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
+					<input type="search" placeholder="광고주ID 검색" aria-label="광고주ID 검색" data-dim-search>
+				</div>
+			</section>
+
+
+			<!-- 순위: 광고주별 전체 프레임 합계 (머리 눌러 정렬) -->
+			<section class="pf-panel pf-sizerank" aria-labelledby="pfDimRankTitle">
+				<div class="pf-panel-head">
+					<h2 class="pf-panel-title" id="pfDimRankTitle">전체 광고주별 세션 ROAS 순위</h2>
+				</div>
+				<div class="pf-tbl-wrap pf-sizerank-wrap">
+					<table class="pf-tbl pf-tbl--size pf-tbl--dim">
+						<colgroup><col class="c-rank"><col class="c-dim"><col span="11"></colgroup>
+						<thead data-dim-rank-head></thead>
+						<tbody data-dim-rank></tbody>
+					</table>
+				</div>
+			</section>
+			</main>
+		</div>
+	</div>
+	<!-- 프레임 미리보기 (목록과 같은 모달 · common.js) -->
+	<div class="modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="pvTitle" hidden>
+		<div class="modal-box">
+			<div class="modal-head"><h2 class="modal-title" id="pvTitle" data-pv-title>프레임 미리보기</h2><button type="button" class="modal-close" aria-label="닫기" data-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+			<div class="modal-chips" data-pv-chips></div>
+			<div class="modal-body checker"><div class="pv-stage" data-pv-stage></div></div>
+		</div>
+	</div>
+	<script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/ko.js"></script>
+	<script src="../js/common.js"></script>
+	<script src="../js/perf.js"></script>
+</body>
+</html>

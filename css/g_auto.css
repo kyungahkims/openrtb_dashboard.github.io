@@ -1,0 +1,71 @@
+/* =========================================================
+   Google RTB · 상품 오토 목록 (g_auto.html) 전용
+   - 공통은 common.css
+   ========================================================= */
+
+/* ---------- 상태 카드 ---------- */
+
+/* ---------- 검색 ---------- */
+.other-hint {
+  flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding: 10px 12px; border-radius: 8px; background: var(--c-warn-soft); border: 1px solid var(--c-warn-line); font-size: 13px; color: var(--c-warn-text);
+}
+
+/* ---------- 목록 표 ---------- */
+.panel { border: 1px solid var(--c-line); border-radius: var(--radius); background: #FFFFFF; overflow-x: auto; }
+/* 그룹 제목: 표 박스 밖 (큰 제목 + 숫자 요약) */
+.grp { display: flex; flex-direction: column; gap: 16px; padding: 16px 20px 16px; border-radius: 12px; background: #FFFFFF; }   /* 그룹 묶음 */
+.grp + .grp { margin-top: 10px; }
+.grp-head { display: flex; align-items: center; gap: 16px; padding: 4px 4px 0; }
+.grp-title { font-size: 17px; font-weight: 700; line-height: 1.2; }
+.grp-stat { display: flex; align-items: center; }   /* 숫자 요약: 전체 4 · 송출 중 3 · 송출 중지 1 (글자) */
+.grp-stat > span { display: inline-flex; align-items: center; font-size: 12px; font-weight: 500; color: var(--c-text-3); }
+.grp-stat > span + span::before { content: "·"; margin: 0 8px; color: var(--c-line-3); }
+.grp-stat > span.is-on b { color: var(--c-primary-dark); }
+.grp-stat b { margin-left: 6px; font-size: 13px; font-weight: 700; color: inherit; font-variant-numeric: tabular-nums; }
+.grp-head .panel-link { margin-left: auto; height: 30px; padding: 0 12px; display: inline-flex; align-items: center; border: 1px solid var(--c-navy-line); border-radius: 8px; font-size: 12px; font-weight: 700; color: var(--c-navy-3); }   /* 바로가기: 작은 테두리 버튼 */
+.grp-head .panel-link:hover { background: var(--c-navy-soft); }
+.panel + .panel { margin-top: 0; }
+.list-tbl { width: 100%; min-width: 1040px; table-layout: fixed; }
+.list-tbl th {
+  padding: 9px 12px; background: var(--c-bg-2); border-bottom: 1px solid var(--c-line);
+  font-size: 15px; font-weight: 700; color: var(--c-text); text-align: left;
+}
+.list-tbl th:first-child, .list-tbl td:first-child { padding-left: 20px; }
+.list-tbl th:last-child, .list-tbl td:last-child { padding-right: 20px; }
+.list-tbl td { padding: 8px 12px; border-bottom: 1px solid var(--c-line-2); vertical-align: middle; }
+.list-tbl .col-frame { width: 30%; }   /* 파일 칸이 남는 폭을 씀 (순서: 프레임 · 송출 · 코드 · 상품 수 · 파일 · 관리) */
+.list-tbl .col-prod { width: 180px; }
+.list-tbl .col-code { width: 230px; }   /* 가운데 정렬 → 송출 칸과 여백 */
+.list-tbl .col-manage { width: 160px; }
+.list-tbl .col-use { width: 72px; }
+.frame-cell { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.frame-name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.frame-meta { display: flex; flex-direction: column; font-size: 13px; color: var(--c-text-2); }
+.frame-meta small { font-size: 12px; color: var(--c-text-3); }
+.manage { display: flex; gap: 2px; }
+.empty-row td { padding: 32px 20px; text-align: center; color: var(--c-text-3); }
+
+/* 관리 열 가운데 정렬 */
+.list-tbl th:nth-child(2), .list-tbl td:nth-child(2),   /* 송출 */
+.list-tbl th:nth-child(4), .list-tbl td:nth-child(4),   /* 상품 수 */
+.list-tbl th:nth-child(6), .list-tbl td:nth-child(6) { text-align: center; }   /* 관리 */
+.list-tbl th:nth-child(3), .list-tbl td:nth-child(3) { text-align: center; }   /* 프레임 코드: 가운데 */
+.list-tbl th:nth-child(5), .list-tbl td:nth-child(5) { padding-left: 48px; }   /* 상품 수 칸과 파일 칸 사이 여백 */
+.list-tbl .manage { justify-content: center; }
+
+/* ---------- 표 꾸밈 (펼친 프레임 강조 + 사이즈 알약) ---------- */
+.list-tbl th { background: var(--c-head-bg); color: var(--c-navy); border-bottom-color: var(--c-head-line); font-size: 13px; font-weight: 600; }   /* 표 머리: 연한 하늘 */
+.list-tbl tr[data-frame-row] td { padding-top: 5px; padding-bottom: 5px; font-size: 13px; border-bottom: 1px solid var(--c-line); }
+.list-tbl tr[data-frame-row]:has([aria-expanded="true"]) td { background: var(--c-navy-soft); }   /* 펼친 줄: 연한 남색 */
+.list-tbl tr[data-frame-row]:has([aria-expanded="true"]) td:first-child { box-shadow: inset 4px 0 0 var(--c-navy); }
+.list-tbl tr[data-frame-row]:has([aria-expanded="true"]) .frame-name { color: var(--c-navy); }
+.size-row td { background: #FFFFFF; }
+.size-row td:first-child { box-shadow: inset 4px 0 0 var(--c-navy-line); }
+.size-row .size-name { display: inline-block; min-width: 76px; padding: 3px 10px; border-radius: 6px; background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--c-navy-line); color: var(--c-navy); text-align: center; }   /* 흰 칸 + 테두리 */
+.size-row.is-off .size-name { background: var(--c-fill); color: var(--c-text-4); }
+
+/* 파일 칸: "14개 사이즈 (송출 중 11 · 송출 중지 3)" 한 줄 */
+.frame-meta { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 6px; }
+.frame-meta small:not(:empty)::before { content: "("; }
+.frame-meta small:not(:empty)::after { content: ")"; }
