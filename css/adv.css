@@ -1,0 +1,45 @@
+/* =========================================================
+   광고주 맞춤 상품 고정 프레임 (g_adv · k_adv 목록, _adv_new 등록, _adv_edit 수정)
+   - 상품 고정 프레임 화면(g_fixed*.css · k_fixed*.css) 그대로 + 광고주ID 표시만 더함
+   ========================================================= */
+
+/* 목록: 광고주ID 표시 */
+.adv-chip { flex: none; font-size: 13px; font-weight: 700; color: var(--c-text); }   /* 광고주ID: 배경 없이 글자만 (프레임 이름과 같은 모양) */
+tr[data-state="paused"] .adv-chip { color: var(--c-text-4); }
+
+
+/* 목록: 광고주ID 칸 맨 앞 (순서: 광고주ID · 프레임 · 송출 · 코드 · 상품 수 · 파일 · 관리) */
+.list-tbl--adv .col-frame { width: 24%; }
+.list-tbl--adv .col-adv { width: 150px; }
+.list-tbl.list-tbl--adv th:nth-child(n), .list-tbl.list-tbl--adv td:nth-child(n) { padding-left: 12px; text-align: center; }
+.list-tbl.list-tbl--adv th:first-child, .list-tbl.list-tbl--adv td:first-child { padding-left: 20px; text-align: left; }
+.list-tbl.list-tbl--adv th:nth-child(2), .list-tbl.list-tbl--adv td:nth-child(2) { text-align: left; }   /* 프레임 */
+.list-tbl.list-tbl--adv th:nth-child(6), .list-tbl.list-tbl--adv td:nth-child(6) { padding-left: 48px; text-align: left; }   /* 파일 */
+.list-tbl.list-tbl--adv tr.more-row td, .list-tbl.list-tbl--adv tr.empty-row td { text-align: left; }
+.list-tbl--adv .col-adv { width: 180px; }
+.list-tbl.list-tbl--adv .size-label { padding-left: 0; }   /* 펼치기 버튼이 광고주ID 칸으로 가서 사이즈는 프레임 이름과 같은 선 */
+
+/* 등록 · 수정: 광고주 고르기 (검색 가능한 선택 상자, 직접 입력 X) */
+.adv-pick-field { flex: 0 0 300px; }
+.adv-pick { position: relative; }
+.adv-pick-btn { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid var(--c-line-3); border-radius: 8px; background: #FFFFFF; text-align: left; }
+.adv-pick-btn:hover { border-color: var(--c-hover-line); }
+.adv-pick-btn[aria-expanded="true"], .adv-pick-btn:focus-visible { outline: none; border-color: var(--c-primary); box-shadow: 0 0 0 3px #E8F1FE; }
+.adv-pick-val { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 8px; overflow: hidden; white-space: nowrap; }
+.adv-pick-val b { font-size: 14px; font-weight: 700; color: var(--c-text); }
+.adv-pick-val small, .adv-pick-list small { overflow: hidden; text-overflow: ellipsis; font-size: 12px; color: var(--c-text-3); }
+.adv-pick-ph { font-size: 14px; color: var(--c-text-4); }
+.adv-pick-caret { flex: none; color: var(--c-text-3); transition: transform .15s; }
+.adv-pick-btn[aria-expanded="true"] .adv-pick-caret { transform: rotate(180deg); }
+.adv-pick-pop { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 20; padding: 8px; border: 1px solid var(--c-line); border-radius: 10px; background: #FFFFFF; box-shadow: 0 10px 28px rgba(20, 32, 58, .14); }
+.adv-pick-search { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 10px; border: 1px solid var(--c-line-3); border-radius: 8px; color: var(--c-text-3); }
+.adv-pick-search:focus-within { border-color: var(--c-primary); }
+.adv-pick-search input { flex: 1; min-width: 0; border: 0; outline: none; font-size: 13px; color: var(--c-text); }
+.adv-pick-list { max-height: 240px; margin-top: 6px; overflow-y: auto; }
+.adv-pick-list li { display: flex; align-items: baseline; gap: 8px; padding: 8px 10px; border-radius: 6px; cursor: pointer; }
+.adv-pick-list li b { font-size: 13px; font-weight: 700; color: var(--c-text); }
+.adv-pick-list li.is-cur { background: #F1F6FE; }
+.adv-pick-list li[aria-selected="true"] b { color: var(--c-primary-dark); }
+.adv-pick-list li[aria-selected="true"]::after { content: '✓'; margin-left: auto; font-size: 13px; font-weight: 700; color: var(--c-primary); }
+.adv-pick-list mark { background: none; color: var(--c-primary-dark); text-decoration: underline; text-underline-offset: 2px; }
+.adv-pick-list .adv-pick-none { justify-content: center; padding: 16px 10px; font-size: 13px; color: var(--c-text-3); cursor: default; }

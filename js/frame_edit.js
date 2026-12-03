@@ -103,7 +103,8 @@
   const memo = $('[data-memo]', form);
   const note = $('[data-save-note]', form);
   function syncSave() {   // 사이즈 추가에서도 부르므로 function (위로 끌어올려짐)
-    const changed = $$('tr.is-changed, tr.is-prod-changed, tr.is-added', form).length > 0;
+    const adv = $('[data-adv-id]', form);   // 커스텀 프레임: 광고주를 바꾼 것도 변경
+    const changed = $$('tr.is-changed, tr.is-prod-changed, tr.is-added', form).length > 0 || (!!adv && adv.value !== adv.dataset.initial);
     const hasMemo = memo.value.trim().length > 0;
     saveBtn.disabled = !(changed && hasMemo);
     note.textContent = !changed ? '변경 사항이 없습니다.' : (!hasMemo ? '변경 메모를 입력해 주세요.' : '');
@@ -121,6 +122,7 @@
   $$('.prod', form).forEach(watchProd);
   form.addEventListener('filechange', syncSave);
   memo.addEventListener('input', syncSave);
+  $('[data-adv-id]', form)?.addEventListener('input', syncSave);
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     if (saveBtn.disabled) return;

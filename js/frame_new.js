@@ -9,6 +9,8 @@
   /* ---------- 등록 버튼: 이름 + 파일 1개 이상 (필수 줄 [data-required] 은 모두)
      상품 고정은 파일을 올린 사이즈만 등록 ---------- */
   const checkReady = () => {
+    const adv = $('[data-adv-id]', form);   // 커스텀 프레임: 광고주 고르기
+    const advOk = !adv || !!adv.value;
     const nameOk = $('[data-reg-name]', form).value.trim().length > 0;
     const hasFile = (tr) => !!$('.file-name', tr)?.textContent;
     const rows = $$('tr[data-file-key]', form).filter((tr) => !tr.hidden);
@@ -16,10 +18,11 @@
     const count = rows.filter(hasFile).length;
     const uses = $$('input[data-use]', form);   // 사용처 (상품 오토만): 하나도 안 고르면 등록 못 함
     const useOk = !uses.length || uses.some((c) => c.checked);
-    $('[data-reg-submit]', form).disabled = !(nameOk && useOk && left === 0 && count > 0);
+    $('[data-reg-submit]', form).disabled = !(advOk && nameOk && useOk && left === 0 && count > 0);
     const total = $('[data-file-count]', form);
     if (total) total.innerHTML = `올린 파일 <b>${count}</b> / ${rows.length}개`;
-    $('[data-reg-note]', form).textContent = !nameOk ? '프레임 이름을 입력해 주세요.'
+    $('[data-reg-note]', form).textContent = !advOk ? '광고주를 골라 주세요.'
+      : !nameOk ? '프레임 이름을 입력해 주세요.'
       : !useOk ? '사용처를 하나 이상 골라 주세요.'
       : left ? `파일 ${left}개를 더 올려 주세요.`
         : count === 0 ? '파일을 1개 이상 올려 주세요.' : '';

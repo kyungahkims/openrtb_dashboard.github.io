@@ -10,15 +10,18 @@ const norm = (s) => String(s ?? '').toLowerCase().replace(/\.html?$/g, '').repla
 
 /* ---------- 알림 · 확인 모달 ----------
    await openAlert({ title, message })                                            → 확인만
-   await openAlert({ title, message, cancel: '취소', ok: '삭제', danger: true }) → true / false */
+   await openAlert({ title, message, cancel: '취소', ok: '삭제', danger: true }) → true / false
+   message 는 줄(\n)로 나눔: 첫 줄 = 무엇을 하는지(진하게), 나머지 = 점 목록, "중지하는 동안 …" 같은 안내 줄은 하늘 상자
+   danger 면 머리 띠 · 아이콘이 빨강(!), 아니면 하늘(i) */
 const openAlert = ({ title = '알림', message = '', ok = '확인', cancel = null, danger = false } = {}) => new Promise((resolve) => {
   let box = $('#alertModal');
   if (!box) {
     document.body.insertAdjacentHTML('beforeend', `
       <div class="modal modal--alert" id="alertModal" role="alertdialog" aria-modal="true" aria-labelledby="alertTitle" aria-describedby="alertMsg" hidden>
         <div class="alert-box">
+          <span class="alert-ic" aria-hidden="true"></span>
           <h2 class="alert-title" id="alertTitle"></h2>
-          <p class="alert-msg" id="alertMsg"></p>
+          <div class="alert-msg" id="alertMsg"></div>
           <div class="alert-actions">
             <button type="button" class="btn btn-gray" data-alert-cancel></button>
             <button type="button" class="btn btn-primary" data-alert-ok></button>
@@ -31,7 +34,11 @@ const openAlert = ({ title = '알림', message = '', ok = '확인', cancel = nul
   const cancelBtn = $('[data-alert-cancel]', box);
   const back = document.activeElement;
   $('#alertTitle', box).textContent = title;
-  $('#alertMsg', box).textContent = message;
+  const lines = String(message).split('\n').map((l) => l.trim()).filter(Boolean);
+  const escText = (t) => t.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const isInfo = (l) => /^중지하는 동안|등록되지 않습니다|되돌릴 수 없/.test(l);   // 덧붙임 안내 줄 → 하늘 상자
+  $('#alertMsg', box).innerHTML = `<p class="alert-lead">${escText(lines[0] ?? '')}</p>${lines.length > 1 ? `<ul class="alert-notes">${lines.slice(1).map((l) => `<li${isInfo(l) ? ' class="is-info"' : ''}>${escText(l)}</li>`).join('')}</ul>` : ''}`;
+  $('.alert-box', box).classList.toggle('is-danger', danger);
   okBtn.textContent = ok;
   okBtn.className = `btn ${danger ? 'btn-danger-fill' : 'btn-primary'}`;
   cancelBtn.textContent = cancel ?? '';

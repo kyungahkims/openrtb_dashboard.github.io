@@ -82,11 +82,17 @@
   const resort = () => { sortRows(); applyFilter(false); };
   // 켜고 끌 때마다 확인 모달: 취소하면 토글을 원래대로 되돌림
   //   what: 제목 앞말 (프레임 전체 / 사이즈), target: 본문 대상 (매거진 프레임 전체를 / 매거진 300x250 사이즈만)
+  // 광고주 맞춤 (커스텀) 프레임: 프레임 전체 중지 → 그 광고주 광고는 일반 상품 고정 프레임으로 나감 / 사이즈 하나 중지 → 그 사이즈는 아예 안 나감
+  const fallbackNote = (row, on, what) => {
+    const adv = $('.adv-chip', row)?.textContent.trim();
+    if (!adv || on) return '';
+    return what ? `중지하는 동안 ${adv} 광고는 ${what} 사이즈로 나가지 않습니다.` : `중지하는 동안 ${adv} 광고는 일반 상품 고정 프레임으로 나갑니다.`;
+  };
   const confirmSwitch = (input, what, target, extra = '') => {
     const on = input.checked;
     input.checked = !on;   // 확인 전까지는 그대로
     return openAlert({
-      title: `${what} ${on ? '송출' : '송출 중지'}`,
+      title: `${what} ${on ? '송출을 시작할까요?' : '송출을 중지할까요?'}`,   // 예: 블랙골드 커스텀 프레임 송출을 중지할까요? · 336x280 사이즈 송출을 시작할까요?
       message: `${target} ${on ? '송출합니다' : '송출 중지합니다'}.${extra ? `\n${extra}` : ''}`,
       cancel: '취소',
       ok: on ? '송출' : '송출 중지',
@@ -99,8 +105,8 @@
       const id = row.dataset.id;
       const sizes = $$(`input[data-size-switch][data-frame="${id}"]`);
       const name = $('.frame-name', row)?.textContent.trim() ?? '';
-      const extra = sizes.length ? `사이즈 ${sizes.length}개가 모두 ${input.checked ? '송출됩니다' : '송출 중지됩니다'}.` : '';
-      if (!(await confirmSwitch(input, '프레임 전체', `${name} 프레임 전체를`, extra))) return;
+      const extra = [sizes.length ? `사이즈 ${sizes.length}개가 모두 ${input.checked ? '송출됩니다' : '송출 중지됩니다'}.` : '', fallbackNote(row, input.checked, '')].filter(Boolean).join('\n');
+      if (!(await confirmSwitch(input, `${name} 프레임`, `${name} 프레임 전체를`, extra))) return;
       for (const i of sizes) i.checked = input.checked;
       syncFrame(id);
       resort();
@@ -111,7 +117,8 @@
     input.addEventListener('change', async () => {
       const frame = $(`tr[data-frame-row][data-id="${input.dataset.frame}"] .frame-name`)?.textContent.trim() ?? '';
       const size = $('.size-name', input.closest('tr'))?.textContent.trim() ?? '';
-      if (!(await confirmSwitch(input, '사이즈', `${frame} ${size} 사이즈만`))) return;
+      const frameRow = $(`tr[data-frame-row][data-id="${input.dataset.frame}"]`);
+      if (!(await confirmSwitch(input, `${size} 사이즈`, `${frame} ${size} 사이즈만`, fallbackNote(frameRow, input.checked, size)))) return;
       syncFrame(input.dataset.frame);
       resort();
       // [개발] 사이즈 송출 / 송출 중지 저장
