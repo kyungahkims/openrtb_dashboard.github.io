@@ -5,14 +5,97 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>프레임 어드민 퍼블 목록</title>
 	<link rel="stylesheet" href="css/common.css">
+	<style>
+		body { background: var(--c-bg); }
+		.hub { max-width: 1080px; margin: 0 auto; padding: 56px 32px 72px; }
+
+		.hub-head { margin-bottom: 32px; }
+		.hub-eyebrow { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--c-primary-soft); color: var(--c-primary-dark); font-size: 12px; font-weight: 700; }
+		.hub-title { margin: 12px 0 8px; font-size: 28px; font-weight: 800; color: var(--c-navy); letter-spacing: -.5px; }
+		.hub-desc { margin: 0; font-size: 14px; line-height: 1.6; color: var(--c-text-3); }
+
+		.hub-sec { margin-top: 28px; padding: 24px 28px; border: 1px solid var(--c-line); border-radius: 14px; background: var(--c-surface); }
+		.hub-sec-title { display: flex; align-items: baseline; gap: 8px; margin: 0 0 16px; font-size: 17px; font-weight: 800; color: var(--c-navy); }
+		.hub-sec-title small { font-size: 12px; font-weight: 500; color: var(--c-text-4); }
+
+		.hub-grid { width: 100%; border-collapse: collapse; table-layout: fixed; }
+		.hub-grid th, .hub-grid td { padding: 14px 12px; border-top: 1px solid var(--c-line-2); text-align: left; vertical-align: middle; }
+		.hub-grid thead th { padding-top: 0; border-top: 0; font-size: 12px; font-weight: 700; color: var(--c-text-4); }
+		.hub-grid thead th .media { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--c-navy); }
+		.hub-grid thead th .media i { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; font-size: 11px; font-style: normal; font-weight: 800; }
+		.media--g i { background: #E8F1FE; color: #2463C9; }
+		.media--k i { background: #FFF4CC; color: #8A6A00; }
+		.hub-grid .c-name { width: 220px; }
+		.hub-grid tbody th { font-size: 14px; font-weight: 700; color: var(--c-text); }
+		.hub-grid tbody th small { display: block; margin-top: 3px; font-size: 12px; font-weight: 400; color: var(--c-text-4); }
+
+		.links { display: flex; flex-wrap: wrap; gap: 6px; }
+		.links a { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border: 1px solid var(--c-primary-line); border-radius: 8px; background: #FFFFFF; color: var(--c-primary-dark); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color .12s, border-color .12s; }
+		.links a:hover { background: var(--c-primary-soft); border-color: var(--c-hover-line); }
+		.links a.is-main { border-color: transparent; background: var(--c-primary); color: #FFFFFF; }
+		.links a.is-main:hover { background: var(--c-primary-hover); }
+		.none { font-size: 13px; color: var(--c-text-4); }
+
+		.hub-foot { margin-top: 28px; font-size: 12px; color: var(--c-text-4); text-align: center; }
+	</style>
 </head>
 <body>
-	<main class="main" style="max-width:960px">
-		<header class="page-head"><div class="page-head-text"><h1 class="page-title">프레임 어드민 퍼블 목록</h1>
-			</div></header>
-		<section class="box"><h2 class="box-title">Google RTB</h2><ul style="display:grid;gap:6px"><li><a href="html/g_all.html" style="color:#2F5BEA">전체 보기</a> <span class="mono" style="font-size:12px;color:#8A929E">html/g_all.html</span></li><li><a href="html/g_fixed.html" style="color:#2F5BEA">상품 고정 · 목록</a> <span class="mono" style="font-size:12px;color:#8A929E">html/g_fixed.html</span></li><li><a href="html/g_fixed_new.html" style="color:#2F5BEA">상품 고정 · 등록</a> <span class="mono" style="font-size:12px;color:#8A929E">html/g_fixed_new.html</span></li><li><a href="html/g_fixed_edit.html" style="color:#2F5BEA">상품 고정 · 수정 (여러 사이즈)</a> <span class="mono" style="font-size:12px;color:#8A929E">html/g_fixed_edit.html</span></li><li><a href="html/g_fixed_edit.html?size=300x250" style="color:#2F5BEA">상품 고정 · 수정 (사이즈 하나)</a> <span class="mono" style="font-size:12px;color:#8A929E">html/g_fixed_edit.html?size=300x250</span></li><li><a href="html/g_auto.html" style="color:#2F5BEA">상품 오토 · 목록</a> <span class="mono" style="font-size:12px;color:#8A929E">html/g_auto.html</span></li><li><a href="html/g_auto_new.html" style="color:#2F5BEA">상품 오토 · 등록</a> <span class="mono" style="font-size:12px;color:#8A929E">html/g_auto_new.html</span></li><li><a href="html/g_auto_edit.html" style="color:#2F5BEA">상품 오토 · 수정</a> <span class="mono" style="font-size:12px;color:#8A929E">html/g_auto_edit.html</span></li><li><a href="html/g_nonprod.html" style="color:#2F5BEA">비상품 · 목록</a> <span class="mono" style="font-size:12px;color:#8A929E">html/g_nonprod.html</span></li><li><a href="html/g_nonprod_new.html" style="color:#2F5BEA">비상품 · 등록</a> <span class="mono" style="font-size:12px;color:#8A929E">html/g_nonprod_new.html</span></li><li><a href="html/g_nonprod_edit.html" style="color:#2F5BEA">비상품 · 수정</a> <span class="mono" style="font-size:12px;color:#8A929E">html/g_nonprod_edit.html</span></li></ul></section>
-		<section class="box"><h2 class="box-title">Kakao RTB</h2><ul style="display:grid;gap:6px"><li><a href="html/k_all.html" style="color:#2F5BEA">전체 보기</a> <span class="mono" style="font-size:12px;color:#8A929E">html/k_all.html</span></li><li><a href="html/k_fixed.html" style="color:#2F5BEA">상품 고정 · 목록</a> <span class="mono" style="font-size:12px;color:#8A929E">html/k_fixed.html</span></li><li><a href="html/k_fixed_new.html" style="color:#2F5BEA">상품 고정 · 등록</a> <span class="mono" style="font-size:12px;color:#8A929E">html/k_fixed_new.html</span></li><li><a href="html/k_fixed_edit.html" style="color:#2F5BEA">상품 고정 · 수정 (여러 사이즈)</a> <span class="mono" style="font-size:12px;color:#8A929E">html/k_fixed_edit.html</span></li><li><a href="html/k_fixed_edit.html?size=728x90" style="color:#2F5BEA">상품 고정 · 수정 (사이즈 하나)</a> <span class="mono" style="font-size:12px;color:#8A929E">html/k_fixed_edit.html?size=728x90</span></li><li><a href="html/k_nonprod.html" style="color:#2F5BEA">비상품 · 목록</a> <span class="mono" style="font-size:12px;color:#8A929E">html/k_nonprod.html</span></li><li><a href="html/k_nonprod_new.html" style="color:#2F5BEA">비상품 · 등록</a> <span class="mono" style="font-size:12px;color:#8A929E">html/k_nonprod_new.html</span></li><li><a href="html/k_nonprod_edit.html" style="color:#2F5BEA">비상품 · 수정</a> <span class="mono" style="font-size:12px;color:#8A929E">html/k_nonprod_edit.html</span></li></ul></section>
-		<section class="box"><h2 class="box-title">성과 리포트</h2><ul style="display:grid;gap:6px"><li><a href="html/g_perf.html" style="color:#2F5BEA">Google · 일별 성과</a> <span class="mono" style="font-size:12px;color:#8A929E">html/g_perf.html</span></li><li><a href="html/g_perf_frame.html" style="color:#2F5BEA">Google · 프레임별 성과</a> <span class="mono" style="font-size:12px;color:#8A929E">html/g_perf_frame.html</span></li><li><a href="html/g_perf_size.html" style="color:#2F5BEA">Google · 사이즈별 성과</a> <span class="mono" style="font-size:12px;color:#8A929E">html/g_perf_size.html</span></li><li><a href="html/k_perf.html" style="color:#2F5BEA">Kakao · 일별 성과</a> <span class="mono" style="font-size:12px;color:#8A929E">html/k_perf.html</span></li><li><a href="html/k_perf_frame.html" style="color:#2F5BEA">Kakao · 프레임별 성과</a> <span class="mono" style="font-size:12px;color:#8A929E">html/k_perf_frame.html</span></li><li><a href="html/k_perf_size.html" style="color:#2F5BEA">Kakao · 사이즈별 성과</a> <span class="mono" style="font-size:12px;color:#8A929E">html/k_perf_size.html</span></li></ul></section>
+	<main class="hub">
+		<header class="hub-head">
+			<span class="hub-eyebrow">기획 데모</span>
+			<h1 class="hub-title">프레임 어드민 퍼블 목록</h1>
+			<p class="hub-desc">Google RTB · Kakao RTB 프레임 어드민 화면 모음이에요. 버튼을 누르면 해당 화면이 열려요.<br>화면 안의 숫자와 프레임은 모두 예시 데이터예요.</p>
+		</header>
+
+		<section class="hub-sec" aria-labelledby="secFrame">
+			<h2 class="hub-sec-title" id="secFrame">프레임 관리 <small>프레임 목록 · 등록 · 수정</small></h2>
+			<table class="hub-grid">
+				<thead><tr><th class="c-name">화면</th><th><span class="media media--g"><i>G</i>Google RTB</span></th><th><span class="media media--k"><i>K</i>Kakao RTB</span></th></tr></thead>
+				<tbody>
+					<tr>
+						<th>프레임 전체 보기<small>유형 구분 없이 한 번에</small></th>
+						<td><div class="links"><a class="is-main" href="html/g_all.html">전체 보기</a></div></td>
+						<td><div class="links"><a class="is-main" href="html/k_all.html">전체 보기</a></div></td>
+					</tr>
+					<tr>
+						<th>상품 고정</th>
+						<td><div class="links"><a class="is-main" href="html/g_fixed.html">목록</a><a href="html/g_fixed_new.html">등록</a><a href="html/g_fixed_edit.html">수정</a><a href="html/g_fixed_edit.html?size=300x250">수정 · 사이즈 하나</a></div></td>
+						<td><div class="links"><a class="is-main" href="html/k_fixed.html">목록</a><a href="html/k_fixed_new.html">등록</a><a href="html/k_fixed_edit.html">수정</a><a href="html/k_fixed_edit.html?size=728x90">수정 · 사이즈 하나</a></div></td>
+					</tr>
+					<tr>
+						<th>상품 오토</th>
+						<td><div class="links"><a class="is-main" href="html/g_auto.html">목록</a><a href="html/g_auto_new.html">등록</a><a href="html/g_auto_edit.html">수정</a></div></td>
+						<td><span class="none">해당 없음</span></td>
+					</tr>
+					<tr>
+						<th>비상품</th>
+						<td><div class="links"><a class="is-main" href="html/g_nonprod.html">목록</a><a href="html/g_nonprod_new.html">등록</a><a href="html/g_nonprod_edit.html">수정</a></div></td>
+						<td><div class="links"><a class="is-main" href="html/k_nonprod.html">목록</a><a href="html/k_nonprod_new.html">등록</a><a href="html/k_nonprod_edit.html">수정</a></div></td>
+					</tr>
+					<tr>
+						<th>광고주 맞춤 상품 고정</th>
+						<td><div class="links"><a class="is-main" href="html/g_adv.html">목록</a><a href="html/g_adv_new.html">등록</a><a href="html/g_adv_edit.html">수정</a></div></td>
+						<td><div class="links"><a class="is-main" href="html/k_adv.html">목록</a><a href="html/k_adv_new.html">등록</a><a href="html/k_adv_edit.html">수정</a></div></td>
+					</tr>
+				</tbody>
+			</table>
+		</section>
+
+		<section class="hub-sec" aria-labelledby="secPerf">
+			<h2 class="hub-sec-title" id="secPerf">성과 리포트 <small>송출 · 클릭 · CTR · ROAS</small></h2>
+			<table class="hub-grid">
+				<thead><tr><th class="c-name">화면</th><th><span class="media media--g"><i>G</i>Google RTB</span></th><th><span class="media media--k"><i>K</i>Kakao RTB</span></th></tr></thead>
+				<tbody>
+					<tr><th>일별 성과</th><td><div class="links"><a class="is-main" href="html/g_perf.html">열기</a></div></td><td><div class="links"><a class="is-main" href="html/k_perf.html">열기</a></div></td></tr>
+					<tr><th>프레임별 성과</th><td><div class="links"><a class="is-main" href="html/g_perf_frame.html">열기</a></div></td><td><div class="links"><a class="is-main" href="html/k_perf_frame.html">열기</a></div></td></tr>
+					<tr><th>사이즈별 성과</th><td><div class="links"><a class="is-main" href="html/g_perf_size.html">열기</a></div></td><td><div class="links"><a class="is-main" href="html/k_perf_size.html">열기</a></div></td></tr>
+					<tr><th>지면별 성과</th><td><div class="links"><a class="is-main" href="html/g_perf_place.html">열기</a></div></td><td><div class="links"><a class="is-main" href="html/k_perf_place.html">열기</a></div></td></tr>
+					<tr><th>광고주별 성과</th><td><div class="links"><a class="is-main" href="html/g_perf_adv.html">열기</a></div></td><td><div class="links"><a class="is-main" href="html/k_perf_adv.html">열기</a></div></td></tr>
+				</tbody>
+			</table>
+		</section>
+
+		<p class="hub-foot">프레임 어드민 · 기획 데모용 퍼블리싱</p>
 	</main>
 </body>
 </html>
