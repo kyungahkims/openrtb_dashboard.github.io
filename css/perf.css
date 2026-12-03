@@ -483,3 +483,18 @@ body[data-view="adv"] .pf-sizerank-wrap:has(tr.pf-total) { max-height: 590.5px; 
 .pf-date input[data-hour-date] { width: 84px; }
 .pf-trend .pf-trend-date input { width: 180px; }
 /* 유형 탭 (프레임 CTR 순위 TOP 3 · 일별 추이): 같은 알약 탭 */
+
+/* 프레임별 성과 표: 가로 스크롤 없이 (숫자 커질 것 대비) — 숫자 칸은 작게 · 좁게, 1위 배지는 칸 왼쪽 위 모서리(폭 안 차지), 프레임 이름 칸은 넓게 */
+.pf-tbl--periods:not(.pf-tbl--trend):not(.pf-tbl--sizegrid) { min-width: 0; }
+.pf-tbl--periods:not(.pf-tbl--trend):not(.pf-tbl--sizegrid) th { font-size: 12px; }
+.pf-tbl--periods:not(.pf-tbl--trend):not(.pf-tbl--sizegrid) th.pf-pg-sub { font-size: 11px; }
+.pf-tbl--periods:not(.pf-tbl--trend):not(.pf-tbl--sizegrid) td { font-size: 12px; }
+.pf-tbl--periods:not(.pf-tbl--trend):not(.pf-tbl--sizegrid) td.num { font-size: 11.5px; }
+.pf-tbl--periods:not(.pf-tbl--trend):not(.pf-tbl--sizegrid) tr.pf-group td { font-size: 13px; }
+.pf-tbl--periods:not(.pf-tbl--trend):not(.pf-tbl--sizegrid) tr.pf-group td.num { font-size: 12px; }
+.pf-tbl--periods:not(.pf-tbl--trend):not(.pf-tbl--sizegrid) :is(th, td):not(:first-child) { padding-left: 4px; padding-right: 4px; }
+.pf-tbl--periods:not(.pf-tbl--trend):not(.pf-tbl--sizegrid) :is(th, td):first-child { padding-left: 12px; }
+.pf-tbl--periods:not(.pf-tbl--trend):not(.pf-tbl--sizegrid) thead tr:first-child > th:first-child { width: 220px; min-width: 220px; }
+.pf-tbl--periods:not(.pf-tbl--trend):not(.pf-tbl--sizegrid) .pf-state { min-width: 0; height: 22px; padding: 0 8px; gap: 4px; font-size: 11px; }
+.pf-tbl--periods:not(.pf-tbl--trend):not(.pf-tbl--sizegrid) td.is-best { position: relative; }
+.pf-tbl--periods:not(.pf-tbl--sizegrid):not(.pf-tbl--trend) td.is-best::before { position: absolute; top: 3px; left: 3px; margin: 0; padding: 0 3px; font-size: 8px; line-height: 12px; letter-spacing: -.3px; }
