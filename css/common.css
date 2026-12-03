@@ -79,8 +79,14 @@ body {
   --c-primary-line: #CFE0FB;
   --c-primary-darker: #1C3A6B;
   --c-on-primary: #FFFFFF;       /* 하늘 위 글자 */
-  --c-grad: linear-gradient(120deg, #4F93F2, #A994F2);   /* 주 버튼 · 메뉴 선택 · 검색 버튼 */
+  --c-grad: linear-gradient(120deg, #4F93F2, #7C93F0);   /* 주 버튼 · 메뉴 선택 · 검색 버튼: 하늘 → 연보라 은은하게 (나머지는 하늘 단색) */
   --c-navy: #1C3A6B;
+  /* 표 머리 · 탭 · 입력칸 공통 */
+  --c-head-bg: #EEF4FE;          /* 표 머리 바탕 */
+  --c-head-line: #DCE8FB;        /* 표 머리 · 하늘 계열 구분선 */
+  --c-hover-line: #BCD6FA;       /* 입력칸 마우스 올림 테두리 · 하늘 띠 선 */
+  --c-seg-bg: #E9EEF6;           /* 탭 묶음 바탕 */
+  --r-ctl: 8px;                  /* 버튼 · 입력칸 · 검색창 · 날짜 · 탭 모서리 */
   /* 남색 위에서 쓰는 글자 · 선 · 칸 */
   --c-on-dark-2: rgba(255, 255, 255, .72);
   --c-on-dark-3: rgba(255, 255, 255, .42);
@@ -143,7 +149,7 @@ body {
   display: flex; flex-direction: column; gap: 18px;
 }
 
-/* ---------- 왼쪽 메뉴 (흰 바탕 · 접이식 · 선택은 하늘 → 라벤더 알약) ---------- */
+/* ---------- 왼쪽 메뉴 (흰 바탕 · 접이식 · 선택은 은은한 하늘 그라데이션 알약) ---------- */
 .sidebar {
   position: sticky; top: 0;
   flex: none; width: 276px; height: 100vh; overflow-y: auto;
@@ -154,7 +160,7 @@ body {
 .sb-brand {                     /* 로고 칸: 위 막대와 같은 60px */
   display: flex; align-items: center; flex: none;
   margin: 0 -14px 4px; padding: 0 24px; height: 60px;
-  border-bottom: 1px solid #EEF1F6;
+  border-bottom: 1px solid var(--c-line-2);
 }
 .sb-logo { display: block; height: 22px; width: auto; }   /* 원래 로고 색 그대로 (초록 · 회색) */
 
@@ -164,12 +170,12 @@ body {
   min-height: 44px; padding: 0 8px; border-radius: 12px;
   font-size: 13px; font-weight: 700; color: var(--c-text); text-align: left; white-space: nowrap;
 }
-.sb-group-head:hover { background: #F1F4F9; }
+.sb-group-head:hover { background: var(--c-fill); }
 .sb-tile {                      /* 매체 글자 뱃지 (G · K) */
   flex: none; width: 24px; height: 24px; border-radius: 6px;
   display: grid; place-items: center; font-size: 12px; font-weight: 800;
 }
-.sb-tile--g { background: #E8F1FE; color: #2463C9; }
+.sb-tile--g { background: var(--c-primary-soft); color: var(--c-primary-dark); }
 .sb-tile--k { background: #FFF6D6; color: #9A7400; }
 .sb-tile--r { background: #E3F6EF; color: #0E8A64; }   /* 성과 분석: 막대 아이콘 */
 .sb-arrow { margin-left: auto; display: flex; color: var(--c-text-4); transition: transform .15s; }
@@ -177,16 +183,16 @@ body {
 .sb-group:not(.is-open) .sb-sub { display: none; }
 .sb-sub {
   display: flex; flex-direction: column; gap: 6px;
-  margin-top: 4px; padding: 8px 0 2px; border-top: 1px solid #EEF1F6;
+  margin-top: 4px; padding: 8px 0 2px; border-top: 1px solid var(--c-line-2);
 }
 .sb-sub a {
   position: relative; display: flex; align-items: center; gap: 10px;
   min-height: 40px; padding: 0 10px 0 14px; border-radius: 10px;
   font-size: 13px; color: var(--c-text-3);
 }
-.sb-sub a:hover { background: #F1F4F9; color: var(--c-text); }
+.sb-sub a:hover { background: var(--c-fill); color: var(--c-text); }
 .sb-count { margin-left: auto; font-size: 12px; font-weight: 500; color: var(--c-text-4); font-variant-numeric: tabular-nums; }   /* 숫자만 */
-/* 선택: 하늘 → 라벤더 알약 + 흰 글씨 */
+/* 선택: 은은한 하늘 그라데이션 알약 + 흰 글씨 */
 .sb-sub li a.is-active { background: var(--c-grad); color: #FFFFFF; font-weight: 700; box-shadow: 0 4px 12px rgba(91, 120, 240, .3); }
 .sb-sub a.is-active .sb-count { color: #FFFFFF; font-weight: 700; }
 /* 전체 보기는 굵게, 그 아래 부분 메뉴 위에 작은 제목 */
@@ -275,18 +281,20 @@ body {
 .search-field {
   flex: 1 1 320px; display: flex; align-items: center; gap: 12px;
   height: 40px; padding: 0 0 0 14px; overflow: hidden;
-  border: 1px solid var(--c-navy-line); border-radius: 8px; background: #FFFFFF;
+  border: 1px solid var(--c-navy-line); border-radius: var(--r-ctl); background: #FFFFFF;
   transition: border-color .15s, box-shadow .15s;
 }
-.search-ic { flex: none; width: 22px; height: 32px; display: grid; place-items: center; color: var(--c-navy); }
-.search-field input { flex: 1; min-width: 0; font-size: 14px; background: transparent; color: var(--c-text); }
+.search-field:hover { border-color: var(--c-hover-line); }
+.search-field:focus-within { border-color: var(--c-primary); box-shadow: 0 0 0 3px rgba(79, 147, 242, .15); }
+.search-ic { flex: none; width: 22px; height: 32px; display: grid; place-items: center; color: var(--c-navy-3); }   /* 날짜 선택 아이콘과 같은 색 */
+.search-field input { flex: 1; min-width: 0; font-size: 13px; background: transparent; color: var(--c-text); }
 .search-field input::placeholder { color: var(--c-text-4); }
 .search-field input:focus-visible { outline: none; }
 .search-clear { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--c-line-2); font-size: 14px; color: var(--c-text-2); }
 .search-go { flex: none; align-self: stretch; padding: 0 22px; border-radius: 0; background: var(--c-grad); color: #FFFFFF; font-size: 13px; font-weight: 700; }
 .search-go:hover { filter: brightness(.96); }
 .search-result { font-size: 13px; color: var(--c-text-2); }
-.search-add { flex: none; height: 40px; min-height: 40px; padding: 0 18px; border-radius: 8px; font-size: 13px; }   /* 프레임 등록: 검색창 옆 */
+.search-add { flex: none; height: 40px; min-height: 40px; padding: 0 18px; border-radius: var(--r-ctl); font-size: 13px; }   /* 프레임 등록: 검색창 옆 */
 /* 표 바로 위 도구 줄: 왼쪽 검색 · 오른쪽 등록 (높이 40px) */
 .search-bar { margin-top: 22px; margin-bottom: -2px; gap: 10px; }   /* 상태 카드와 40px · 표와 16px */
 .search-bar .search-field { flex: 0 1 380px; height: 40px; }
@@ -356,7 +364,7 @@ body {
   padding: 12px 14px; border-radius: 8px; background: var(--c-bg); font-size: 13px;
 }
 .bulk-bar strong { color: var(--c-text-2); }
-.bulk-bar [data-bulk-apply] { background: var(--c-grad); color: #FFFFFF; box-shadow: 0 3px 10px rgba(91, 120, 240, .25); }   /* 전체에 적용: 하늘 → 라벤더 */
+.bulk-bar [data-bulk-apply] { background: var(--c-grad); color: #FFFFFF; box-shadow: 0 3px 10px rgba(91, 120, 240, .25); }   /* 전체에 적용: 주 버튼과 같은 은은한 그라데이션 */
 .bulk-bar [data-bulk-apply]:hover { filter: brightness(.96); }
 .bulk-bar .btn { margin-left: 4px; }
 
@@ -374,8 +382,8 @@ body {
 .form-tbl-wrap { border: 1px solid var(--c-line); border-radius: 6px; overflow-x: auto; }
 .form-tbl { width: 100%; min-width: 960px; table-layout: fixed; }
 .form-tbl th {
-  padding: 10px 12px; background: #EEF4FE; border-bottom: 1px solid #DCE8FB;   /* 표 머리: 연한 하늘 (목록 표와 같게) */
-  font-size: 12px; font-weight: 600; color: #1C3A6B; text-align: left;
+  padding: 10px 12px; background: var(--c-head-bg); border-bottom: 1px solid var(--c-head-line);   /* 표 머리: 연한 하늘 (목록 표와 같게) */
+  font-size: 12px; font-weight: 600; color: var(--c-navy); text-align: left;
 }
 .form-tbl td { padding: 8px 12px; border-bottom: 1px solid var(--c-line-2); vertical-align: middle; }
 .form-tbl th:first-child, .form-tbl td:first-child { padding-left: 16px; }
@@ -458,7 +466,7 @@ body {
 .src-tabs button { min-height: 44px; padding: 0 16px; font-size: 14px; color: var(--c-text-2); border-bottom: 2px solid transparent; margin-bottom: -1px; }
 .src-tabs button[aria-selected="true"] { color: var(--c-navy); font-weight: 700; border-bottom-color: var(--c-navy); }
 .src-code {
-  display: block; width: 100%; height: 100%; padding: 18px; border: 0; background: var(--c-navy); color: #DDE3EC; resize: none; overflow: auto;
+  display: block; width: 100%; height: 100%; padding: 18px; border: 0; background: var(--c-navy); color: #DCE3EC; resize: none; overflow: auto;
   font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.6; tab-size: 2;
 }
 /* 소스보기: 바깥은 스크롤 없이 편집기 칸이 꽉 차고, 긴 소스는 편집기 안에서만 스크롤 */
@@ -582,9 +590,9 @@ input[type="search"]::-ms-clear { display: none; }
 }
 
 /* ---------- 스크롤 막대: 날씬하게 (6px · 둥근 연한 회색, 올리면 하늘) ---------- */
-@supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; scrollbar-color: #C9D3E1 transparent; } }   /* 파이어폭스 */
+@supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; scrollbar-color: #C9D3E0 transparent; } }   /* 파이어폭스 */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { border-radius: 999px; background: #C9D3E1; }
+::-webkit-scrollbar-thumb { border-radius: 999px; background: #C9D3E0; }
 ::-webkit-scrollbar-thumb:hover { background: #8DBBF8; }
 ::-webkit-scrollbar-corner { background: transparent; }

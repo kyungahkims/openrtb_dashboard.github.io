@@ -530,8 +530,8 @@
 
 
   /* ---------- 프레임 CTR 순위 TOP 3 (유형 탭별) ----------
-     유형 탭을 고르면 기간 4칸(당일 · 전일 · 최근 7일 · 최근 30일)에 그 유형 CTR 상위 3개 프레임 가로 막대 (Chart.js · CTR · 송출 수). 1위만 하늘 → 라벤더 그라데이션 */
-  // 가로 막대 (Chart.js): 1위 하늘 → 라벤더 그라데이션 + 진한 숫자, 나머지 연한 라벤더
+     유형 탭을 고르면 기간 4칸(당일 · 전일 · 최근 7일 · 최근 30일)에 그 유형 CTR 상위 3개 프레임 가로 막대 (Chart.js · CTR · 송출 수). 1위만 하늘 단색 */
+  // 가로 막대 (Chart.js): 1위 하늘 단색 + 진한 숫자, 나머지 연한 라벤더
   let rankCharts = [];
   const drawRankCharts = (allRows, nameOf) => {
     rankCharts.forEach((c) => c.destroy());
@@ -548,11 +548,7 @@
           data: rows.map((x) => x.v),
           backgroundColor: (c) => {
             if (c.dataIndex !== 0) return '#E3E3FB';
-            const a = c.chart.chartArea;
-            if (!a) return '#4F93F2';
-            const g = c.chart.ctx.createLinearGradient(a.left, 0, a.right, 0);
-            g.addColorStop(0, '#4F93F2'); g.addColorStop(1, '#A994F2');   // 하늘 → 라벤더
-            return g;
+            return '#4F93F2';   // 1위만 하늘
           },
           borderRadius: 8, barThickness: 22,
         }] },
@@ -568,7 +564,7 @@
           ctx.textBaseline = 'middle';
           c.getDatasetMeta(0).data.forEach((bar, i) => {
             ctx.font = `700 12px ${Chart.defaults.font.family}`;
-            ctx.fillStyle = i === 0 ? '#4B62D6' : '#5B6470';
+            ctx.fillStyle = i === 0 ? '#2463C9' : '#5B6470';
             ctx.fillText(fmt.ctr(rows[i].v), bar.x + 8, bar.y - 6);
             ctx.font = `500 10px ${Chart.defaults.font.family}`;
             ctx.fillStyle = '#8A929E';
