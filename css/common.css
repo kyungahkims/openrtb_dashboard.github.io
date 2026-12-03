@@ -156,7 +156,7 @@ body {
   margin: 0 -14px 4px; padding: 0 24px; height: 60px;
   border-bottom: 1px solid #EEF1F6;
 }
-.sb-logo { display: block; height: 22px; width: auto; filter: brightness(0); }   /* 흰 바탕 위 검은 로고 */
+.sb-logo { display: block; height: 22px; width: auto; }   /* 원래 로고 색 그대로 (초록 · 회색) */
 
 .sb-group { padding: 6px; border-radius: 12px; }
 .sb-group-head {
