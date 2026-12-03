@@ -53,14 +53,16 @@
     for (let i = 0; i < str.length; i += 1) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
     return () => { h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
   };
-  const ZERO = { imp: 0, clk: 0, cost: 0, rev: 0 };
+  const ZERO = { imp: 0, clk: 0, cost: 0, fee: 0, rev: 0 };   // fee 매체피
   const FULL = {};   // id → 하루 전체 숫자 (DATES 순서)
   for (const f of FRAMES) {
     const r = seeded(f.id);
     const baseImp = { fixed: 300000, auto: 600000, np: 150000 }[f.type] * (f.media === 'k' ? 2.5 : 1) * (0.6 + r() * 0.9);   // 하루 송출 7자리 (Kakao 는 프레임이 적어 더 크게)
-    const baseCtr = 0.004 + r() * 0.011;
-    const baseRoas = 1.6 + r() * 4.2;
-    const cpm = 700 + r() * 700;
+    // 실제 데이터 수준 (SSP 플랫폼 요약 기준): CTR 0.1 ~ 0.45%, 1,000회당 소진 250 ~ 550원, 매체피 = 소진의 45 ~ 75% (수익률 25 ~ 55%), 세션 ROAS 300 ~ 1,100%
+    const baseCtr = 0.0012 + r() * 0.003;
+    const baseRoas = 3 + r() * 8;
+    const cpm = 250 + r() * 300;
+    const feeRate = 0.45 + r() * 0.3;
     const trend = (r() - 0.45) * 0.006;
     FULL[f.id] = DATES.map((d, i) => {
       if (f.state === 'paused' && i >= T - 6) return ZERO;   // 송출 중지: 최근 7일 송출 없음
@@ -68,8 +70,9 @@
       const imp = Math.round(baseImp * week * (1 + trend * (i - T / 2)) * (0.88 + r() * 0.24));
       const clk = Math.round(imp * baseCtr * (0.8 + r() * 0.4));
       const cost = Math.round((imp / 1000) * cpm);
+      const fee = Math.round(cost * feeRate * (0.95 + r() * 0.1));
       const rev = Math.round(cost * baseRoas * (0.75 + r() * 0.5));
-      return { imp, clk, cost, rev };
+      return { imp, clk, cost, fee, rev };
     });
   }
   // 하루를 24시간으로 나누기 (새벽 적고 저녁 많음). 오늘은 지금 시간까지만, 뒤는 null
@@ -89,6 +92,7 @@
         imp: Math.round(day.imp * part),
         clk: Math.round(day.clk * part * ctrWobble),
         cost: Math.round(day.cost * part),
+        fee: Math.round(day.fee * part),
         rev: Math.round(day.rev * part * (0.9 + r() * 0.2)),
       };
     });
@@ -97,12 +101,12 @@
   };
 
   /* ---------- 계산 · 글자 ---------- */
-  const add = (a, x) => (x ? { imp: a.imp + x.imp, clk: a.clk + x.clk, cost: a.cost + x.cost, rev: a.rev + x.rev } : a);
+  const add = (a, x) => (x ? { imp: a.imp + x.imp, clk: a.clk + x.clk, cost: a.cost + x.cost, fee: a.fee + x.fee, rev: a.rev + x.rev } : a);
   const sum = (rows) => rows.reduce(add, { ...ZERO });
-  const rate = (t) => ({ ...t, ctr: t.imp ? (t.clk / t.imp) * 100 : null, roas: t.cost ? (t.rev / t.cost) * 100 : null, roi: t.rev ? ((t.rev - t.cost) / t.rev) * 100 : null });   // roi 수익률 = (세션 매출 − 광고비) ÷ 세션 매출 (최대 100%) [개발] 예시 계산식, 기준 정해지면 바꾸기
+  const rate = (t) => ({ ...t, ctr: t.imp ? (t.clk / t.imp) * 100 : null, roas: t.cost ? (t.rev / t.cost) * 100 : null, roi: t.cost ? ((t.cost - t.fee) / t.cost) * 100 : null });   // roi 수익률 = (소진 − 매체피) ÷ 소진 (광고주별_요약_SSP플랫폼 엑셀과 같은 식)
   const dayTotal = (id, i, upToHour = 23) => sum(hourly(id, i).slice(0, upToHour + 1));   // 하루 합 = 시간별 합 (일별 · 시간별 숫자가 맞게)
   const n0 = (v) => Math.round(v).toLocaleString('ko-KR');
-  const fmt = { imp: n0, clk: n0, ctr: (v) => (v == null ? '-' : `${v.toFixed(2)}%`), roas: (v) => (v == null ? '-' : `${n0(v)}%`), roi: (v) => (v == null ? '-' : `${n0(v)}%`) };
+  const fmt = { imp: n0, clk: n0, ctr: (v) => (v == null ? '-' : `${v.toFixed(2)}%`), roas: (v) => (v == null ? '-' : `${n0(v)}%`), roi: (v) => (v == null ? '-' : `${n0(v)}%`), delta: (v) => (v == null ? '-' : `<span class="pf-delta${v > 0 ? ' is-up' : v < 0 ? ' is-down' : ''}">${v > 0 ? '▲' : v < 0 ? '▼' : ''} ${Math.abs(v).toFixed(1)}%</span>`) };
   const md = (d) => `${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -238,7 +242,7 @@
   const sizeStat = (id, size, a, b) => {
     const t = sum(Array.from({ length: b - a + 1 }, (_, n) => dayTotal(id, a + n)));
     const k = splitOf(id)[size];
-    return rate({ imp: Math.round(t.imp * k.imp), clk: Math.round(t.clk * k.clk), cost: Math.round(t.cost * k.imp), rev: Math.round(t.rev * k.imp) });
+    return rate({ imp: Math.round(t.imp * k.imp), clk: Math.round(t.clk * k.clk), cost: Math.round(t.cost * k.imp), fee: Math.round(t.fee * k.imp), rev: Math.round(t.rev * k.imp) });
   };
   const sizeRankBox = $('[data-size-rank]');
   const sizeGrid = $('[data-size-grid]');
@@ -342,17 +346,19 @@
   const DIMS = {
     place: {
       name: '지면', rankKey: 'ctr',
+      rankCols: [['imp', '송출 수', fmt.imp], ['clk', '클릭 수', fmt.clk], ['ctr', 'CTR', fmt.ctr], ['cost', '소진 금액', n0], ['roas', 'ROAS', fmt.roas], ['roi', '수익률', fmt.roi]],
       cols: [['imp', '송출 수', fmt.imp], ['clk', '클릭 수', fmt.clk], ['ctr', 'CTR', fmt.ctr]],
       items: MEDIA === 'g'
-        ? [['데일리뉴스', '웹'], ['스포츠365', '웹'], ['오늘의 레시피', '앱'], ['여행가자', '앱'], ['머니톡', '웹'], ['게임 광장', '웹'], ['날씨플러스', '앱'], ['쇼핑 매거진', '웹'], ['육아 일기', '앱'], ['카 리뷰', '웹'], ['웹툰 플러스', '앱'], ['헬스 노트', '웹']]
-        : [['뉴스 브리핑', '웹'], ['톡톡 커뮤니티', '앱'], ['맛집 지도', '앱'], ['연예 소식', '웹'], ['머니 플러스', '앱'], ['라이프 매거진', '웹'], ['쇼핑 핫딜', '앱'], ['영화 리뷰', '웹']],
+        ? [['데일리뉴스', 'WEB'], ['스포츠365', 'MOBILE WEB'], ['오늘의 레시피', 'APP'], ['여행가자', 'APP'], ['머니톡', 'WEB'], ['게임 광장', 'MOBILE WEB'], ['날씨플러스', 'APP'], ['쇼핑 매거진', 'MOBILE WEB'], ['육아 일기', 'APP'], ['카 리뷰', 'WEB'], ['웹툰 플러스', 'APP'], ['헬스 노트', 'MOBILE WEB']]
+        : [['뉴스 브리핑', 'WEB'], ['톡톡 커뮤니티', 'APP'], ['맛집 지도', 'APP'], ['연예 소식', 'MOBILE WEB'], ['머니 플러스', 'APP'], ['라이프 매거진', 'WEB'], ['쇼핑 핫딜', 'MOBILE WEB'], ['영화 리뷰', 'WEB']],
     },
     adv: {
-      name: '광고주', rankKey: 'roas',
+      name: '광고주ID', rankKey: 'roas',
+      rankCols: [['imp', '송출 수', fmt.imp], ['clk', '클릭 수', fmt.clk], ['ctr', 'CTR', fmt.ctr], ['cost', '소진 금액', n0], ['delta', '소진 증감', fmt.delta], ['fee', '매체피', n0], ['roi', '수익률', fmt.roi], ['roas', 'ROAS', fmt.roas]],
       cols: [['cost', '소진 금액', n0], ['roas', 'ROAS', fmt.roas], ['ctr', 'CTR', fmt.ctr]],
       items: MEDIA === 'g'
-        ? [['하루방 코스메틱', '뷰티'], ['모아 가구', '리빙'], ['스텝업 슈즈', '패션'], ['푸드마켓', '식품'], ['트립온', '여행'], ['키즈랜드', '유아'], ['펫프렌즈', '반려동물'], ['디지털하우스', '가전'], ['그린 웰니스', '건강'], ['북스토리', '도서'], ['오피스몰', '사무'], ['캠핑존', '레저'], ['데일리 백', '패션'], ['홈카페', '식품']]
-        : [['하루방 코스메틱', '뷰티'], ['모아 가구', '리빙'], ['푸드마켓', '식품'], ['트립온', '여행'], ['펫프렌즈', '반려동물'], ['디지털하우스', '가전'], ['그린 웰니스', '건강'], ['캠핑존', '레저'], ['데일리 백', '패션'], ['키즈랜드', '유아']],
+        ? [['harubang_cos', '뷰티'], ['moafurniture', '리빙'], ['stepupshoes', '패션'], ['foodmarket01', '식품'], ['tripon', '여행'], ['kidsland', '유아'], ['petfriends', '반려동물'], ['digitalhouse', '가전'], ['greenwellness', '건강'], ['bookstory', '도서'], ['officemall', '사무'], ['campingzone', '레저'], ['dailybag2024', '패션'], ['homecafe', '식품']]
+        : [['harubang_cos', '뷰티'], ['moafurniture', '리빙'], ['foodmarket01', '식품'], ['tripon', '여행'], ['petfriends', '반려동물'], ['digitalhouse', '가전'], ['greenwellness', '건강'], ['campingzone', '레저'], ['dailybag2024', '패션'], ['kidsland', '유아']],
     },
   };
   const DIM = DIMS[VIEW];
@@ -361,18 +367,19 @@
   const dimSplitOf = (id) => {   // 지면 · 광고주마다 { 송출 비중, 클릭 비중, 매출 비중 } — 합이 프레임 숫자와 같게 맞춤. 몇 곳은 그 프레임 송출 없음
     if (dimCache.has(id)) return dimCache.get(id);
     const r = seeded(`${id}:${VIEW}`);
-    const raw = DIM_ITEMS.map((d, i) => ({ d, share: i > 0 && r() < 0.18 ? 0 : 0.3 + r() * (i < 3 ? 2.2 : 1), ctrMul: 0.6 + r() * 0.9, roasMul: VIEW === 'adv' ? 0.5 + r() * 1.2 : 0.85 + r() * 0.3 }));
+    const raw = DIM_ITEMS.map((d, i) => ({ d, share: i > 0 && r() < 0.18 ? 0 : 0.3 + r() * (i < 3 ? 2.2 : 1), ctrMul: 0.6 + r() * 0.9, roasMul: VIEW === 'adv' ? 0.5 + r() * 1.2 : 0.85 + r() * 0.3, feeMul: 0.85 + r() * 0.3, tr: (r() - 0.3) * 0.05 }));   // tr 지면 · 광고주마다 하루 증감 (최근 7일 송출 중지 프레임 몫만큼 전체가 줄어 조금 위로 치우치게) (기간 비교 때 늘고 주는 곳이 섞이게)
     const s1 = raw.reduce((a, x) => a + x.share, 0);
     const s2 = raw.reduce((a, x) => a + x.share * x.ctrMul, 0);
     const s3 = raw.reduce((a, x) => a + x.share * x.roasMul, 0);
-    const out = Object.fromEntries(raw.map((x) => [x.d.id, { imp: x.share / s1, clk: (x.share * x.ctrMul) / s2, rev: (x.share * x.roasMul) / s3 }]));
+    const out = Object.fromEntries(raw.map((x) => [x.d.id, { imp: x.share / s1, clk: (x.share * x.ctrMul) / s2, rev: (x.share * x.roasMul) / s3, feeMul: x.feeMul, tr: x.tr }]));
     dimCache.set(id, out);
     return out;
   };
   const dimStat = (id, d, a, b) => {
-    const t = sum(Array.from({ length: b - a + 1 }, (_, n) => dayTotal(id, a + n)));
     const k = dimSplitOf(id)[d.id];
-    return rate({ imp: Math.round(t.imp * k.imp), clk: Math.round(t.clk * k.clk), cost: Math.round(t.cost * k.imp), rev: Math.round(t.rev * k.rev) });
+    const g = (i) => Math.max(0.2, 1 + k.tr * (i - Y));   // 어제 = 1 기준으로 날마다 늘거나 줆
+    const t = sum(Array.from({ length: b - a + 1 }, (_, n) => { const x = dayTotal(id, a + n); const m = g(a + n); return { imp: x.imp * m, clk: x.clk * m, cost: x.cost * m, fee: x.fee * m, rev: x.rev * m }; }));
+    return rate({ imp: Math.round(t.imp * k.imp), clk: Math.round(t.clk * k.clk), cost: Math.round(t.cost * k.imp), fee: Math.round(t.fee * k.imp * (k.feeMul ?? 1)), rev: Math.round(t.rev * k.rev) });
   };
   const dimRankBox = $('[data-dim-rank]');
   const dimCmp = { picked: null, paused: false };
@@ -395,14 +402,18 @@
   const renderDims = (list) => {
     const per = DIM_ITEMS.map((d) => {
       const byFrame = list.map((f) => ({ f, ...dimStat(f.id, d, state.start, state.end) }));
-      return { d, all: rate(sum(byFrame)), byFrame };
+      const all = rate(sum(byFrame));
+      const pa = state.start - len();   // 바로 앞 같은 길이 기간
+      const prevCost = pa < 0 ? 0 : sum(list.map((f) => dimStat(f.id, d, pa, state.start - 1))).cost;
+      all.delta = prevCost ? ((all.cost - prevCost) / prevCost) * 100 : null;
+      return { d, all, byFrame };
     });
     const nameCell = (d) => `<div class="pf-name"><b>${esc(d.name)}</b><span class="pf-type">${esc(d.tag)}</span></div>`;
     // 1) 순위 표: 순위 · 이름 · 송출 수 · 클릭 수 · CTR · 소진 금액 · ROAS · 수익률 (순위 기준 칸에 막대)
     const rk = DIM.rankKey;
     const base = per.filter((p) => p.all[rk] != null).sort((x, y) => y.all[rk] - x.all[rk]).map((p, i) => ({ ...p, rank: i + 1 }));
     const max = Math.max(...base.map((p) => p.all[rk]), 0.0001);
-    const COLS = [['imp', '송출 수', fmt.imp], ['clk', '클릭 수', fmt.clk], ['ctr', 'CTR', fmt.ctr], ['cost', '소진 금액', n0], ['roas', 'ROAS', fmt.roas], ['roi', '수익률', fmt.roi]];
+    const COLS = DIM.rankCols;
     $('[data-dim-rank-head]').innerHTML = `<tr><th scope="col" class="ta-c">${sBtn('drank', 'rank', '순위')}</th><th scope="col">${sBtn('drank', 'name', DIM.name)}</th>${COLS.map(([k, t]) => `<th scope="col" class="ta-r">${sBtn('drank', k, t)}</th>`).join('')}</tr>`;
     const rows = sortBy(base, sizeSort.drank, (p, k) => (k === 'rank' ? p.rank : k === 'name' ? p.d.name : p.all[k]));
     dimRankBox.innerHTML = rows.map((p) => `<tr>
@@ -411,7 +422,7 @@
         ${COLS.map(([k, , f]) => (k === rk
           ? `<td class="num"><div class="pf-ctr"><span class="pf-ctr-bar" aria-hidden="true"><i style="width:${(p.all[k] / max) * 100}%"></i></span><em>${f(p.all[k])}</em></div></td>`
           : `<td class="num${k === 'cost' ? ' pf-cost' : ''}">${f(p.all[k])}</td>`)).join('')}
-      </tr>`).join('') || '<tr class="empty"><td colspan="8">송출이 없습니다.</td></tr>';
+      </tr>`).join('') || `<tr class="empty"><td colspan="${COLS.length + 2}">송출이 없습니다.</td></tr>`;
     // 2) 프레임 비교 표 (사이즈별 비교와 같은 꼴): 칩에서 골라(최대 6개). 기본은 송출 중 프레임 앞에서부터
     const pk = dimCmp.picked ??= new Map(list.filter((f) => f.state === 'live').slice(0, SC_COLORS.length).map((f, i) => [f.id, SC_COLORS[i]]));
     const sent = (f) => per.some((p) => p.byFrame.some((x) => x.f === f && x.imp > 0));

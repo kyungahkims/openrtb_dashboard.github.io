@@ -485,3 +485,8 @@ td.pf-cost { color: #E5484D; font-weight: 700; }   /* 소진 금액은 빨강 */
 .pf-dimcmp .pf-tbl--trend tr > :nth-child(1) { width: 190px; min-width: 190px; }
 .pf-dimcmp .pf-tbl--trend tr > .pf-trend-on-col { left: 190px; }
 .pf-dimcmp .pf-name { display: flex; align-items: center; gap: 6px; }
+/* 소진 증감 (이전 같은 기간 대비): 늘면 빨강 ▲ · 줄면 파랑 ▼ */
+.pf-delta { font-weight: 700; color: var(--c-text-3); white-space: nowrap; }
+.pf-delta.is-up { color: #E5484D; }
+.pf-delta.is-down { color: #2463C9; }
+body[data-view="adv"] .pf-tbl--dim { min-width: 1180px; }
