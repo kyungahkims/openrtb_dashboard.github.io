@@ -613,12 +613,9 @@
         const best = Math.max(...stats.map((s) => s[d].ctr ?? -1));
         const bestK = best < 0 ? -1 : stats.findIndex((s) => s[d].ctr === best);   // 그날 CTR 1위 한 칸만 (같으면 앞 프레임)
         const wd = '일월화수목금토'[DATES[i].getDay()];
-        // 그날 송출된 프레임 수 + 전날보다 늘고 준 것 (마우스 올리면 이름)
+        // 그날 송출된 프레임 수 (마우스 올리면 이름)
         const on = onDay(i);
-        const prev = onDay(i - 1);
-        const plus = on.filter((f) => !prev.includes(f)).length;
-        const minus = prev.filter((f) => !on.includes(f)).length;
-        return `<tr><td class="pf-trend-day${wd === '일' ? ' is-sun' : wd === '토' ? ' is-sat' : ''}">${md(DATES[i])} <small>(${wd})</small></td><td class="pf-trend-on-col"><button type="button" class="pf-trend-on" data-day-frames="${i}">${on.length}개</button>${plus ? `<em class="pf-trend-chg is-up">+${plus}</em>` : ''}${minus ? `<em class="pf-trend-chg is-down">−${minus}</em>` : ''}</td>${stats.map((s, k) => `<td class="num pf-trend-imp">${n0(s[d].imp)}</td><td class="num">${n0(s[d].clk)}</td><td class="num${frames.length > 1 && k === bestK ? ' is-best' : ''}">${fmt.ctr(s[d].ctr)}</td>`).join('')}</tr>`;
+        return `<tr><td class="pf-trend-day${wd === '일' ? ' is-sun' : wd === '토' ? ' is-sat' : ''}">${md(DATES[i])} <small>(${wd})</small></td><td class="pf-trend-on-col"><button type="button" class="pf-trend-on" data-day-frames="${i}">${on.length}개</button></td>${stats.map((s, k) => `<td class="num pf-trend-imp">${n0(s[d].imp)}</td><td class="num">${n0(s[d].clk)}</td><td class="num${frames.length > 1 && k === bestK ? ' is-best' : ''}">${fmt.ctr(s[d].ctr)}</td>`).join('')}</tr>`;
       }).join('');
     }
     if (typeof Chart === 'undefined') return;

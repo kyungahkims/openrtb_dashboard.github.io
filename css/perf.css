@@ -365,9 +365,6 @@
 .pf-tbl--trend .pf-trend-on-col { white-space: nowrap; border-left: 1px solid var(--c-line-2); }
 .pf-trend-on { padding: 2px 8px; border-radius: 999px; background: #E8F1FE; font-size: 12px; font-weight: 700; color: #2463C9; font-variant-numeric: tabular-nums; cursor: default; }
 .pf-trend-on:hover, .pf-trend-on:focus-visible { background: #D6E6FD; }
-.pf-trend-chg { margin-left: 4px; font-size: 11px; font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
-.pf-trend-chg.is-up { color: #0E8A64; }
-.pf-trend-chg.is-down { color: #E5484D; }
 .pf-day-tip { position: fixed; z-index: 50; max-width: 300px; padding: 12px 14px; border-radius: 12px; background: #FFFFFF; box-shadow: 0 12px 32px rgba(20, 32, 58, .16), inset 0 0 0 1px #E6EBF2; font-size: 12px; pointer-events: none; }
 .pf-day-tip > b { display: block; margin-bottom: 6px; font-size: 13px; color: #1C3A6B; }
 .pf-day-tip div { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; }
