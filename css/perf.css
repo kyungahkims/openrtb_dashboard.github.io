@@ -49,10 +49,11 @@
 .pf-name b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pf-type { flex: none; padding: 1px 7px; border-radius: 999px; background: var(--c-fill); font-size: 11px; font-weight: 600; color: var(--c-text-2); }
 /* 송출 상태: 송출 중 = 연한 민트 알약, 송출 중지 = 회색 알약 */
-.pf-state { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px; background: #F1F3F6; font-size: 12px; font-weight: 700; color: #8A929E; white-space: nowrap; }
+.pf-state { display: inline-flex; align-items: center; justify-content: center; min-width: 88px; box-sizing: border-box; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px; background: #F1F3F6; font-size: 12px; font-weight: 700; color: #8A929E; white-space: nowrap; }
 .pf-state i { width: 7px; height: 7px; border-radius: 50%; background: #B5BCC7; }
 .pf-state.is-live { background: #E3F6EF; color: #0E8A64; }
 .pf-state.is-live i { background: #2DBE8C; }
+.pf-tbl th.pf-state-col, .pf-tbl td.pf-state-col { text-align: center; }   /* 상태 칸 가운데 */
 /* CTR: 숫자 + 가는 막대 (표 안에서 크기 비교) */
 .pf-ctr { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
 .pf-ctr-bar { flex: 1; max-width: 90px; height: 6px; border-radius: 3px; background: var(--c-fill); overflow: hidden; }

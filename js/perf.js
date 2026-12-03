@@ -139,8 +139,8 @@
   const totalBox = $('[data-total]');
   const headBox = $('[data-head]');
   const PERIODS = () => [
-    ['today', '오늘', T, T, `${NOW_H}시까지`],
-    ['yday', '어제', Y, Y, md(DATES[Y])],
+    ['today', '당일', T, T, `${NOW_H}시까지`],
+    ['yday', '전일', Y, Y, md(DATES[Y])],
     ['d7', '최근 7일', Y - 6, Y, `${md(DATES[Y - 6])}~${md(DATES[Y])}`],
     ['d30', '최근 30일', Y - 29, Y, `${md(DATES[Y - 29])}~${md(DATES[Y])}`],
     ['range', '지정 구간', state.start, state.end, state.start === state.end ? md(DATES[state.start]) : `${md(DATES[state.start])}~${md(DATES[state.end])}`],
@@ -152,7 +152,7 @@
     const ps = PERIODS();
     // 머리 두 줄: 기간 · (송출 수 | CTR)
     const sortBtn = (key, text) => `<button type="button" class="pf-sort" data-sort="${key}" data-dir="${state.sort.key === key ? state.sort.dir : ''}">${text}</button>`;
-    headBox.innerHTML = `<tr><th scope="col" rowspan="2">${sortBtn('name', '프레임')}</th><th scope="col" rowspan="2">상태</th>${ps.map(([k, name, , , sub]) => `<th scope="colgroup" colspan="2" class="pf-pg${k === 'range' ? ' is-range' : ''}">${name}<small>${sub}</small></th>`).join('')}</tr>
+    headBox.innerHTML = `<tr><th scope="col" rowspan="2">${sortBtn('name', '프레임')}</th><th scope="col" rowspan="2" class="pf-state-col">상태</th>${ps.map(([k, name, , , sub]) => `<th scope="colgroup" colspan="2" class="pf-pg${k === 'range' ? ' is-range' : ''}">${name}<small>${sub}</small></th>`).join('')}</tr>
       <tr>${ps.map(([k]) => `<th scope="col" class="ta-r pf-pg-sub${k === 'range' ? ' is-range' : ''}">${sortBtn(`${k}:imp`, '송출 수')}</th><th scope="col" class="ta-r pf-pg-sub${k === 'range' ? ' is-range' : ''}">${sortBtn(`${k}:ctr`, 'CTR')}</th>`).join('')}</tr>`;
     const rows = list.map((f) => ({ f, s: Object.fromEntries(ps.map(([k, , a, b]) => [k, statOf(f.id, a, b)])) }));
     const { key, dir } = state.sort;
@@ -169,7 +169,7 @@
     }).join('');
     const rowHtml = (r, best) => `<tr>
         <td><div class="pf-name"><b>${esc(r.f.name)}</b>${state.type === 'all' ? '' : `<span class="pf-type">${TYPE_NAME[r.f.type]}${r.f.sub ? ` · ${r.f.sub}` : ''}</span>`}${pvBtn(r.f)}</div></td>
-        <td><span class="pf-state ${r.f.state === 'live' ? 'is-live' : ''}"><i aria-hidden="true"></i>${r.f.state === 'live' ? '송출 중' : '송출 중지'}</span></td>
+        <td class="pf-state-col"><span class="pf-state ${r.f.state === 'live' ? 'is-live' : ''}"><i aria-hidden="true"></i>${r.f.state === 'live' ? '송출 중' : '송출 중지'}</span></td>
         ${cells(r.s, best)}
       </tr>`;
     const sumOf = (rs) => Object.fromEntries(ps.map(([k]) => [k, rate(sum(rs.map((r) => r.s[k])))]));
@@ -420,7 +420,7 @@
   let rankTab = cats[0]?.[0];   // 처음엔 첫 유형 (상품 고정)
   const renderRank = () => {
     const nameOf = (f) => (f.type === 'auto' ? f.name : label(f));   // 오토는 유형 이름에 웹·모바일 / 앱이 이미 있음
-    const periods = [['오늘', T, T, `${NOW_H}시까지`], ['어제', Y, Y, md(DATES[Y])], ['최근 7일', Y - 6, Y, `${md(DATES[Y - 6])} ~ ${md(DATES[Y])}`], ['최근 30일', Y - 29, Y, `${md(DATES[Y - 29])} ~ ${md(DATES[Y])}`]];
+    const periods = [['당일', T, T, `${NOW_H}시까지`], ['전일', Y, Y, md(DATES[Y])], ['최근 7일', Y - 6, Y, `${md(DATES[Y - 6])} ~ ${md(DATES[Y])}`], ['최근 30일', Y - 29, Y, `${md(DATES[Y - 29])} ~ ${md(DATES[Y])}`]];
     // 기간 4칸 (한 유형)
     // 기간마다 그 유형 프레임 CTR 순위 (높은 순)
     const rankRows = (k, a, b) => {
