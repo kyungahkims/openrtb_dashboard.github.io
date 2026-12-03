@@ -15,24 +15,24 @@
 			<div class="sb-group is-open" data-group="g">
 				<button type="button" class="sb-group-head" aria-expanded="true"><span class="sb-tile sb-tile--g" aria-hidden="true">G</span>Google RTB 프레임 관리<span class="sb-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
 				<ul class="sb-sub">
-						<li><a href="g_all.html"><span>프레임 전체 보기</span><span class="sb-count">10</span></a></li>
+						<li><a href="g_all.html"><span>프레임 전체 보기</span><span class="sb-count">13</span></a></li>
 						<li class="sb-sublabel" aria-hidden="true">유형별로 보기</li>
 						<li><a href="g_fixed.html"><span>상품 고정 프레임</span><span class="sb-count">3</span></a></li>
 						<li><a href="g_auto.html"><span>상품 오토 프레임</span><span class="sb-count">6</span></a></li>
 						<li><a href="g_nonprod.html"><span>비상품 프레임</span><span class="sb-count">1</span></a></li>
-						<li class="sb-sublabel" aria-hidden="true">광고주 맞춤</li>
-						<li><a href="g_adv.html"><span>상품 고정 커스텀 프레임</span><span class="sb-count">3</span></a></li>
+						<li class="sb-sublabel" aria-hidden="true">특정 광고주 전용</li>
+						<li><a href="g_adv.html"><span>광고주 맞춤 상품 고정 프레임</span><span class="sb-count">3</span></a></li>
 				</ul>
 			</div>
 			<div class="sb-group is-open" data-group="k">
 				<button type="button" class="sb-group-head" aria-expanded="true"><span class="sb-tile sb-tile--k" aria-hidden="true">K</span>Kakao RTB 프레임 관리<span class="sb-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
 				<ul class="sb-sub">
-						<li><a href="k_all.html"><span>프레임 전체 보기</span><span class="sb-count">5</span></a></li>
+						<li><a href="k_all.html"><span>프레임 전체 보기</span><span class="sb-count">7</span></a></li>
 						<li class="sb-sublabel" aria-hidden="true">유형별로 보기</li>
 						<li><a href="k_fixed.html"><span>상품 고정 프레임</span><span class="sb-count">4</span></a></li>
 						<li><a href="k_nonprod.html" class="is-active" aria-current="page"><span>비상품 프레임</span><span class="sb-count">1</span></a></li>
-						<li class="sb-sublabel" aria-hidden="true">광고주 맞춤</li>
-						<li><a href="k_adv.html"><span>상품 고정 커스텀 프레임</span><span class="sb-count">2</span></a></li>
+						<li class="sb-sublabel" aria-hidden="true">특정 광고주 전용</li>
+						<li><a href="k_adv.html"><span>광고주 맞춤 상품 고정 프레임</span><span class="sb-count">2</span></a></li>
 				</ul>
 			</div>
 			<div class="sb-group is-open" data-group="r">
@@ -117,10 +117,11 @@
 	<!-- ===== 프레임 등록: 종류 고르기 모달 (고르면 그 등록 페이지로) ===== -->
 	<div class="modal" id="registerModal" role="dialog" aria-modal="true" aria-labelledby="regTitle" hidden>
 		<div class="pick-box">
-			<div class="pick-head"><h2 class="modal-title pick-title" id="regTitle">어떤 카카오 프레임을 등록할까요?</h2><button type="button" class="modal-close" aria-label="닫기" data-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+			<div class="pick-head"><h2 class="modal-title pick-title" id="regTitle">어떤 <span class="pick-media pick-media--k">카카오</span> 프레임을 등록할까요?</h2><button type="button" class="modal-close" aria-label="닫기" data-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 			<div class="pick-list">
 				<a href="k_fixed_new.html" class="pick-item pick-item--fixed"><span class="pick-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="8" width="15" height="12" rx="2"/><path d="M6 4.5h15M6 3.5v2M21 3.5v2"/><path d="M2.5 8v12M1.5 8h2M1.5 20h2"/></svg></span><span class="pick-text"><b>상품 고정</b><small>사이즈마다 파일을 하나씩 등록</small></span><svg class="pick-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
 				<a href="k_nonprod_new.html" class="pick-item pick-item--np"><span class="pick-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg></span><span class="pick-text"><b>비상품</b><small>상품 없이 파일 1개로 모든 사이즈</small></span><svg class="pick-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+				<a href="k_adv_new.html" class="pick-item pick-item--custom"><span class="pick-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.9-3.6 3.5-5.5 6.5-5.5 1.6 0 3 .5 4.2 1.5"/><path d="M18 13.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z"/></svg></span><span class="pick-text"><b>광고주 맞춤 상품 고정</b><small>특정 광고주 전용 · 사이즈마다 파일을 하나씩 등록</small></span><svg class="pick-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
 			</div>
 		</div>
 	</div>

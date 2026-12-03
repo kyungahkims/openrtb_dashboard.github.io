@@ -6,6 +6,7 @@
 	<title>Google RTB 프레임 전체 보기 | 프레임 어드민</title>
 	<link rel="stylesheet" href="../css/common.css">
 	<link rel="stylesheet" href="../css/g_all.css">
+	<link rel="stylesheet" href="../css/adv.css">
 </head>
 <body>
 	<div class="layout">
@@ -15,24 +16,24 @@
 			<div class="sb-group is-open" data-group="g">
 				<button type="button" class="sb-group-head" aria-expanded="true"><span class="sb-tile sb-tile--g" aria-hidden="true">G</span>Google RTB 프레임 관리<span class="sb-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
 				<ul class="sb-sub">
-						<li><a href="g_all.html" class="is-active" aria-current="page"><span>프레임 전체 보기</span><span class="sb-count">10</span></a></li>
+						<li><a href="g_all.html" class="is-active" aria-current="page"><span>프레임 전체 보기</span><span class="sb-count">13</span></a></li>
 						<li class="sb-sublabel" aria-hidden="true">유형별로 보기</li>
 						<li><a href="g_fixed.html"><span>상품 고정 프레임</span><span class="sb-count">3</span></a></li>
 						<li><a href="g_auto.html"><span>상품 오토 프레임</span><span class="sb-count">6</span></a></li>
 						<li><a href="g_nonprod.html"><span>비상품 프레임</span><span class="sb-count">1</span></a></li>
-						<li class="sb-sublabel" aria-hidden="true">광고주 맞춤</li>
-						<li><a href="g_adv.html"><span>상품 고정 커스텀 프레임</span><span class="sb-count">3</span></a></li>
+						<li class="sb-sublabel" aria-hidden="true">특정 광고주 전용</li>
+						<li><a href="g_adv.html"><span>광고주 맞춤 상품 고정 프레임</span><span class="sb-count">3</span></a></li>
 				</ul>
 			</div>
 			<div class="sb-group is-open" data-group="k">
 				<button type="button" class="sb-group-head" aria-expanded="true"><span class="sb-tile sb-tile--k" aria-hidden="true">K</span>Kakao RTB 프레임 관리<span class="sb-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
 				<ul class="sb-sub">
-						<li><a href="k_all.html"><span>프레임 전체 보기</span><span class="sb-count">5</span></a></li>
+						<li><a href="k_all.html"><span>프레임 전체 보기</span><span class="sb-count">7</span></a></li>
 						<li class="sb-sublabel" aria-hidden="true">유형별로 보기</li>
 						<li><a href="k_fixed.html"><span>상품 고정 프레임</span><span class="sb-count">4</span></a></li>
 						<li><a href="k_nonprod.html"><span>비상품 프레임</span><span class="sb-count">1</span></a></li>
-						<li class="sb-sublabel" aria-hidden="true">광고주 맞춤</li>
-						<li><a href="k_adv.html"><span>상품 고정 커스텀 프레임</span><span class="sb-count">2</span></a></li>
+						<li class="sb-sublabel" aria-hidden="true">특정 광고주 전용</li>
+						<li><a href="k_adv.html"><span>광고주 맞춤 상품 고정 프레임</span><span class="sb-count">2</span></a></li>
 				</ul>
 			</div>
 			<div class="sb-group is-open" data-group="r">
@@ -554,17 +555,172 @@
 				</div>
 				<nav class="pager" data-pager aria-label="페이지 이동"></nav>
 			</section>
+			<section class="grp" aria-label="광고주 맞춤 상품 고정">
+				<div class="grp-head"><h2 class="grp-title">광고주 맞춤 상품 고정 프레임</h2><div class="grp-stat" data-group-sum="custom"><span>전체<b data-n="all"></b></span><span class="is-on">송출 중<b data-n="live"></b></span><span class="is-off">송출 중지<b data-n="paused"></b></span></div><a href="g_adv.html" class="panel-link">바로가기 ›</a></div>
+				<div class="panel">
+					<table class="list-tbl list-tbl--adv">
+						<colgroup><col class="col-adv"><col class="col-frame"><col class="col-use"><col class="col-code"><col class="col-prod"><col class="col-file"><col class="col-manage"></colgroup>
+						<thead><tr><th scope="col">광고주ID</th><th scope="col">프레임</th><th scope="col">송출</th><th scope="col">프레임 코드</th><th scope="col">상품 수</th><th scope="col">파일</th><th scope="col">관리</th></tr></thead>
+						<tbody>
+						<!-- 프레임: 블랙골드 커스텀 (adv_car01 전용) -->
+						<tr data-frame-row data-id="ga-car01" data-state="live" data-group="custom" data-search="블랙골드 커스텀 adv_car01 car01_blackgold GF0103">
+							<td><div class="frame-cell"><button type="button" class="expand-btn" data-expand="ga-car01" aria-expanded="false" aria-label="블랙골드 커스텀 사이즈 펼치기 / 접기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span class="adv-chip">adv_car01</span></div></td>
+							<td><div class="frame-cell"><span class="frame-name">블랙골드 커스텀</span><small class="frame-sum" data-size-sum></small></div></td>
+							<td><label class="switch"><input type="checkbox" data-frame-switch checked aria-label="블랙골드 커스텀 송출"><span></span></label></td>
+							<td></td>
+							<td></td>
+							<td><div class="frame-meta"><span>5개</span></div></td>
+							<td><div class="manage"><button type="button" class="btn btn-gray btn-sm" data-preview-sizes="300x250,336x280,300x600,728x90,320x100">미리보기</button><a href="g_adv_edit.html" class="btn btn-gray btn-sm">수정</a></div></td>
+						</tr>
+						<tr class="size-row" data-size-row data-frame="ga-car01" data-search="300x250 GF0103S001 car01_blackgold_300x250.html" hidden>
+							<td></td>
+							<td><span class="size-label"><span class="size-name">300x250</span></span></td>
+							<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="ga-car01" checked aria-label="블랙골드 커스텀 300x250 송출"><span></span></label></td>
+							<td><span class="code">GF0103S001</span></td>
+							<td><span class="prod-count">3개</span></td>
+							<td><span class="code">car01_blackgold_300x250.html</span></td>
+							<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="300x250">미리보기</button><a href="g_adv_edit.html?size=300x250" class="btn btn-gray btn-xs">수정</a></div></td>
+						</tr>
+						<tr class="size-row" data-size-row data-frame="ga-car01" data-search="336x280 GF0103S002 car01_blackgold_336x280.html" hidden>
+							<td></td>
+							<td><span class="size-label"><span class="size-name">336x280</span></span></td>
+							<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="ga-car01" checked aria-label="블랙골드 커스텀 336x280 송출"><span></span></label></td>
+							<td><span class="code">GF0103S002</span></td>
+							<td><span class="prod-count">3개</span></td>
+							<td><span class="code">car01_blackgold_336x280.html</span></td>
+							<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="336x280">미리보기</button><a href="g_adv_edit.html?size=336x280" class="btn btn-gray btn-xs">수정</a></div></td>
+						</tr>
+						<tr class="size-row" data-size-row data-frame="ga-car01" data-search="300x600 GF0103S003 car01_blackgold_300x600.html" hidden>
+							<td></td>
+							<td><span class="size-label"><span class="size-name">300x600</span></span></td>
+							<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="ga-car01" checked aria-label="블랙골드 커스텀 300x600 송출"><span></span></label></td>
+							<td><span class="code">GF0103S003</span></td>
+							<td><span class="prod-count">2개</span></td>
+							<td><span class="code">car01_blackgold_300x600.html</span></td>
+							<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="300x600">미리보기</button><a href="g_adv_edit.html?size=300x600" class="btn btn-gray btn-xs">수정</a></div></td>
+						</tr>
+						<tr class="size-row" data-size-row data-frame="ga-car01" data-search="728x90 GF0103S004 car01_blackgold_728x90.html" hidden>
+							<td></td>
+							<td><span class="size-label"><span class="size-name">728x90</span></span></td>
+							<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="ga-car01" checked aria-label="블랙골드 커스텀 728x90 송출"><span></span></label></td>
+							<td><span class="code">GF0103S004</span></td>
+							<td><span class="prod-count">1개</span></td>
+							<td><span class="code">car01_blackgold_728x90.html</span></td>
+							<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="728x90">미리보기</button><a href="g_adv_edit.html?size=728x90" class="btn btn-gray btn-xs">수정</a></div></td>
+						</tr>
+						<tr class="size-row" data-size-row data-frame="ga-car01" data-search="320x100 GF0103S005 car01_blackgold_320x100.html" hidden>
+							<td></td>
+							<td><span class="size-label"><span class="size-name">320x100</span></span></td>
+							<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="ga-car01" checked aria-label="블랙골드 커스텀 320x100 송출"><span></span></label></td>
+							<td><span class="code">GF0103S005</span></td>
+							<td><span class="prod-count">2개</span></td>
+							<td><span class="code">car01_blackgold_320x100.html</span></td>
+							<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="320x100">미리보기</button><a href="g_adv_edit.html?size=320x100" class="btn btn-gray btn-xs">수정</a></div></td>
+						</tr>
+						<tr class="more-row" data-more-row data-frame="ga-car01" hidden><td colspan="7"><button type="button" class="link-btn"><span data-more-text></span></button></td></tr>
+						<!-- 프레임: 비비 커스텀 (adv_fashion02 전용) -->
+						<tr data-frame-row data-id="ga-fashion02" data-state="live" data-group="custom" data-search="비비 커스텀 adv_fashion02 fashion02_bb GF0102">
+							<td><div class="frame-cell"><button type="button" class="expand-btn" data-expand="ga-fashion02" aria-expanded="false" aria-label="비비 커스텀 사이즈 펼치기 / 접기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span class="adv-chip">adv_fashion02</span></div></td>
+							<td><div class="frame-cell"><span class="frame-name">비비 커스텀</span><small class="frame-sum" data-size-sum></small></div></td>
+							<td><label class="switch"><input type="checkbox" data-frame-switch checked aria-label="비비 커스텀 송출"><span></span></label></td>
+							<td></td>
+							<td></td>
+							<td><div class="frame-meta"><span>3개</span></div></td>
+							<td><div class="manage"><button type="button" class="btn btn-gray btn-sm" data-preview-sizes="300x250,320x50,320x100">미리보기</button><a href="g_adv_edit.html" class="btn btn-gray btn-sm">수정</a></div></td>
+						</tr>
+						<tr class="size-row" data-size-row data-frame="ga-fashion02" data-search="300x250 GF0102S001 fashion02_bb_300x250.html" hidden>
+							<td></td>
+							<td><span class="size-label"><span class="size-name">300x250</span></span></td>
+							<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="ga-fashion02" checked aria-label="비비 커스텀 300x250 송출"><span></span></label></td>
+							<td><span class="code">GF0102S001</span></td>
+							<td><span class="prod-count">3개</span></td>
+							<td><span class="code">fashion02_bb_300x250.html</span></td>
+							<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="300x250">미리보기</button><a href="g_adv_edit.html?size=300x250" class="btn btn-gray btn-xs">수정</a></div></td>
+						</tr>
+						<tr class="size-row" data-size-row data-frame="ga-fashion02" data-search="320x50 GF0102S002 fashion02_bb_320x50.html" hidden>
+							<td></td>
+							<td><span class="size-label"><span class="size-name">320x50</span></span></td>
+							<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="ga-fashion02" checked aria-label="비비 커스텀 320x50 송출"><span></span></label></td>
+							<td><span class="code">GF0102S002</span></td>
+							<td><span class="prod-count">1개</span></td>
+							<td><span class="code">fashion02_bb_320x50.html</span></td>
+							<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="320x50">미리보기</button><a href="g_adv_edit.html?size=320x50" class="btn btn-gray btn-xs">수정</a></div></td>
+						</tr>
+						<tr class="size-row" data-size-row data-frame="ga-fashion02" data-search="320x100 GF0102S003 fashion02_bb_320x100.html" hidden>
+							<td></td>
+							<td><span class="size-label"><span class="size-name">320x100</span></span></td>
+							<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="ga-fashion02" checked aria-label="비비 커스텀 320x100 송출"><span></span></label></td>
+							<td><span class="code">GF0102S003</span></td>
+							<td><span class="prod-count">2개</span></td>
+							<td><span class="code">fashion02_bb_320x100.html</span></td>
+							<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="320x100">미리보기</button><a href="g_adv_edit.html?size=320x100" class="btn btn-gray btn-xs">수정</a></div></td>
+						</tr>
+						<tr class="more-row" data-more-row data-frame="ga-fashion02" hidden><td colspan="7"><button type="button" class="link-btn"><span data-more-text></span></button></td></tr>
+						<!-- 프레임: 매거진 커스텀 (adv_travel03 전용) -->
+						<tr data-frame-row data-id="ga-travel03" data-state="paused" data-group="custom" data-search="매거진 커스텀 adv_travel03 travel03_magazine GF0101">
+							<td><div class="frame-cell"><button type="button" class="expand-btn" data-expand="ga-travel03" aria-expanded="false" aria-label="매거진 커스텀 사이즈 펼치기 / 접기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span class="adv-chip">adv_travel03</span></div></td>
+							<td><div class="frame-cell"><span class="frame-name">매거진 커스텀</span><small class="frame-sum" data-size-sum></small></div></td>
+							<td><label class="switch"><input type="checkbox" data-frame-switch aria-label="매거진 커스텀 송출"><span></span></label></td>
+							<td></td>
+							<td></td>
+							<td><div class="frame-meta"><span>4개</span></div></td>
+							<td><div class="manage"><button type="button" class="btn btn-gray btn-sm" data-preview-sizes="300x250,336x280,250x250,728x90">미리보기</button><a href="g_adv_edit.html" class="btn btn-gray btn-sm">수정</a></div></td>
+						</tr>
+						<tr class="size-row" data-size-row data-frame="ga-travel03" data-search="300x250 GF0101S001 travel03_magazine_300x250.html" hidden>
+							<td></td>
+							<td><span class="size-label"><span class="size-name">300x250</span></span></td>
+							<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="ga-travel03" aria-label="매거진 커스텀 300x250 송출"><span></span></label></td>
+							<td><span class="code">GF0101S001</span></td>
+							<td><span class="prod-count">3개</span></td>
+							<td><span class="code">travel03_magazine_300x250.html</span></td>
+							<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="300x250">미리보기</button><a href="g_adv_edit.html?size=300x250" class="btn btn-gray btn-xs">수정</a></div></td>
+						</tr>
+						<tr class="size-row" data-size-row data-frame="ga-travel03" data-search="336x280 GF0101S002 travel03_magazine_336x280.html" hidden>
+							<td></td>
+							<td><span class="size-label"><span class="size-name">336x280</span></span></td>
+							<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="ga-travel03" aria-label="매거진 커스텀 336x280 송출"><span></span></label></td>
+							<td><span class="code">GF0101S002</span></td>
+							<td><span class="prod-count">3개</span></td>
+							<td><span class="code">travel03_magazine_336x280.html</span></td>
+							<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="336x280">미리보기</button><a href="g_adv_edit.html?size=336x280" class="btn btn-gray btn-xs">수정</a></div></td>
+						</tr>
+						<tr class="size-row" data-size-row data-frame="ga-travel03" data-search="250x250 GF0101S003 travel03_magazine_250x250.html" hidden>
+							<td></td>
+							<td><span class="size-label"><span class="size-name">250x250</span></span></td>
+							<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="ga-travel03" aria-label="매거진 커스텀 250x250 송출"><span></span></label></td>
+							<td><span class="code">GF0101S003</span></td>
+							<td><span class="prod-count">1~2개</span></td>
+							<td><span class="code">travel03_magazine_250x250.html</span></td>
+							<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="250x250">미리보기</button><a href="g_adv_edit.html?size=250x250" class="btn btn-gray btn-xs">수정</a></div></td>
+						</tr>
+						<tr class="size-row" data-size-row data-frame="ga-travel03" data-search="728x90 GF0101S004 travel03_magazine_728x90.html" hidden>
+							<td></td>
+							<td><span class="size-label"><span class="size-name">728x90</span></span></td>
+							<td><label class="switch switch--sm"><input type="checkbox" data-size-switch data-frame="ga-travel03" aria-label="매거진 커스텀 728x90 송출"><span></span></label></td>
+							<td><span class="code">GF0101S004</span></td>
+							<td><span class="prod-count">1개</span></td>
+							<td><span class="code">travel03_magazine_728x90.html</span></td>
+							<td><div class="manage"><button type="button" class="btn btn-gray btn-xs" data-preview="728x90">미리보기</button><a href="g_adv_edit.html?size=728x90" class="btn btn-gray btn-xs">수정</a></div></td>
+						</tr>
+						<tr class="more-row" data-more-row data-frame="ga-travel03" hidden><td colspan="7"><button type="button" class="link-btn"><span data-more-text></span></button></td></tr>
+						<tr class="empty-row" data-empty-row hidden><td colspan="7" data-empty-text></td></tr>
+						</tbody>
+					</table>
+				</div>
+				<nav class="pager" data-pager aria-label="페이지 이동"></nav>
+			</section>
 			</main>
 		</div>
 	</div>
 	<!-- ===== 프레임 등록: 종류 고르기 모달 (고르면 그 등록 페이지로) ===== -->
 	<div class="modal" id="registerModal" role="dialog" aria-modal="true" aria-labelledby="regTitle" hidden>
 		<div class="pick-box">
-			<div class="pick-head"><h2 class="modal-title pick-title" id="regTitle">어떤 구글 프레임을 등록할까요?</h2><button type="button" class="modal-close" aria-label="닫기" data-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+			<div class="pick-head"><h2 class="modal-title pick-title" id="regTitle">어떤 <span class="pick-media pick-media--g">구글</span> 프레임을 등록할까요?</h2><button type="button" class="modal-close" aria-label="닫기" data-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 			<div class="pick-list">
 				<a href="g_fixed_new.html" class="pick-item pick-item--fixed"><span class="pick-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="8" width="15" height="12" rx="2"/><path d="M6 4.5h15M6 3.5v2M21 3.5v2"/><path d="M2.5 8v12M1.5 8h2M1.5 20h2"/></svg></span><span class="pick-text"><b>상품 고정</b><small>사이즈마다 파일을 하나씩 등록</small></span><svg class="pick-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
 				<a href="g_auto_new.html" class="pick-item pick-item--auto"><span class="pick-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l11-11"/><path d="M13 7l4 4"/><path d="M18 3v3M16.5 4.5h3M7 4v2M6 5h2M19 14v2M18 15h2"/></svg></span><span class="pick-text"><b>상품 오토</b><small>파일 1개로 모든 사이즈 · 상품 자동</small></span><svg class="pick-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
 				<a href="g_nonprod_new.html" class="pick-item pick-item--np"><span class="pick-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg></span><span class="pick-text"><b>비상품</b><small>상품 없이 파일 1개로 모든 사이즈</small></span><svg class="pick-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+				<a href="g_adv_new.html" class="pick-item pick-item--custom"><span class="pick-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.9-3.6 3.5-5.5 6.5-5.5 1.6 0 3 .5 4.2 1.5"/><path d="M18 13.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z"/></svg></span><span class="pick-text"><b>광고주 맞춤 상품 고정</b><small>특정 광고주 전용 · 사이즈마다 파일을 하나씩 등록</small></span><svg class="pick-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
 			</div>
 		</div>
 	</div>

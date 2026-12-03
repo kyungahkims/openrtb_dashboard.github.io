@@ -144,17 +144,18 @@
 .pf-tbl--periods th.pf-pg { text-align: center; border-left: 1px solid var(--c-head-line); padding-bottom: 4px; }
 .pf-tbl--periods th.pf-pg small { display: block; font-size: 10px; font-weight: 400; opacity: .7; font-variant-numeric: tabular-nums; }
 .pf-tbl--periods th.pf-pg-sub { padding-top: 4px; font-size: 12px; }
-.pf-tbl--periods th.pf-pg-sub:nth-child(odd) { border-left: 1px solid var(--c-head-line); }
+.pf-tbl--periods th.pf-pg-sub:nth-child(4n+1) { border-left: 1px solid var(--c-head-line); }   /* 묶음(송출 수 · 클릭 수 · ROAS · CTR) 첫 칸 앞 선 */
 .pf-tbl--periods th.is-range { background: var(--c-primary-soft); color: var(--c-primary-dark); }
 .pf-tbl--periods td.num { white-space: nowrap; }
-.pf-tbl--periods td.num:nth-child(even) { border-left: 1px solid var(--c-line-2); }
+.pf-tbl--periods td.num:nth-child(4n+3) { border-left: 1px solid var(--c-line-2); }
+.pf-tbl--periods:not(.pf-tbl--trend) :is(th, td) { padding-left: 8px; padding-right: 8px; }   /* 프레임별 성과 표: 칸 여백 줄여 한 화면에 (가로 스크롤 없이) */
 .pf-tbl--periods td.is-range { background: var(--c-navy-soft); }
 .pf-tbl--periods td.is-best { font-weight: 800; color: var(--c-navy); }
 .pf-tbl--periods td.is-sum { font-weight: 700; }
 
 /* ---------- 사이즈별 성과 (상품 고정) ---------- */
 .list-title-sub { margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--c-navy-soft); font-size: 12px; font-weight: 700; color: var(--c-navy); vertical-align: 4px; letter-spacing: 0; }
-.pf-tbl--size { min-width: 860px; }
+.pf-tbl--size { min-width: 980px; }
 .pf-tbl--size .c-rank { width: 64px; }
 .pf-tbl--size .c-size { width: 130px; }
 .pf-tbl--size .c-num { width: 140px; }
@@ -466,6 +467,8 @@ body[data-view="adv"] .pf-tbl--dim th:last-child { width: 160px; }   /* ROAS 막
 .pf-sizerank-wrap:has(tr.pf-total) tbody tr { scroll-snap-align: start; }
 .pf-sizerank-wrap:has(tr.pf-total) thead th { z-index: 2; }   /* 합계 줄을 머리에 1px 겹쳐 틈 없앰 (머리가 위) */
 .pf-sizerank-wrap:has(tr.pf-total) { max-height: 505.5px; }   /* 합계 줄 한 줄만큼 더 높게 → 10위까지 보임 */
+body[data-view="place"] .pf-sizerank-wrap { max-height: 548px; }   /* 지면별 순위: 12위까지 보이고 나머지는 스크롤 (머리 38 + 줄 42.5 × 12) */
+body[data-view="adv"] .pf-sizerank-wrap:has(tr.pf-total) { max-height: 590.5px; }   /* 광고주별 순위: 합계 줄 + 12위까지 (줄 42.5 × 2 더) */
 
 /* ========== 공통 컨트롤 통일 (탭 · 날짜 선택 · 유형 탭) — 모든 성과 페이지 같은 모양 ==========
    높이 40px · 모서리 var(--r-ctl) · 테두리 남색 선 · 마우스 올리면 하늘 선 · 포커스 하늘 테두리 + 옅은 링 (검색창과 같음) */

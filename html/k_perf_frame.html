@@ -17,24 +17,24 @@
 			<div class="sb-group is-open" data-group="g">
 				<button type="button" class="sb-group-head" aria-expanded="true"><span class="sb-tile sb-tile--g" aria-hidden="true">G</span>Google RTB 프레임 관리<span class="sb-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
 				<ul class="sb-sub">
-						<li><a href="g_all.html"><span>프레임 전체 보기</span><span class="sb-count">10</span></a></li>
+						<li><a href="g_all.html"><span>프레임 전체 보기</span><span class="sb-count">13</span></a></li>
 						<li class="sb-sublabel" aria-hidden="true">유형별로 보기</li>
 						<li><a href="g_fixed.html"><span>상품 고정 프레임</span><span class="sb-count">3</span></a></li>
 						<li><a href="g_auto.html"><span>상품 오토 프레임</span><span class="sb-count">6</span></a></li>
 						<li><a href="g_nonprod.html"><span>비상품 프레임</span><span class="sb-count">1</span></a></li>
-						<li class="sb-sublabel" aria-hidden="true">광고주 맞춤</li>
-						<li><a href="g_adv.html"><span>상품 고정 커스텀 프레임</span><span class="sb-count">3</span></a></li>
+						<li class="sb-sublabel" aria-hidden="true">특정 광고주 전용</li>
+						<li><a href="g_adv.html"><span>광고주 맞춤 상품 고정 프레임</span><span class="sb-count">3</span></a></li>
 				</ul>
 			</div>
 			<div class="sb-group is-open" data-group="k">
 				<button type="button" class="sb-group-head" aria-expanded="true"><span class="sb-tile sb-tile--k" aria-hidden="true">K</span>Kakao RTB 프레임 관리<span class="sb-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
 				<ul class="sb-sub">
-						<li><a href="k_all.html"><span>프레임 전체 보기</span><span class="sb-count">5</span></a></li>
+						<li><a href="k_all.html"><span>프레임 전체 보기</span><span class="sb-count">7</span></a></li>
 						<li class="sb-sublabel" aria-hidden="true">유형별로 보기</li>
 						<li><a href="k_fixed.html"><span>상품 고정 프레임</span><span class="sb-count">4</span></a></li>
 						<li><a href="k_nonprod.html"><span>비상품 프레임</span><span class="sb-count">1</span></a></li>
-						<li class="sb-sublabel" aria-hidden="true">광고주 맞춤</li>
-						<li><a href="k_adv.html"><span>상품 고정 커스텀 프레임</span><span class="sb-count">2</span></a></li>
+						<li class="sb-sublabel" aria-hidden="true">특정 광고주 전용</li>
+						<li><a href="k_adv.html"><span>광고주 맞춤 상품 고정 프레임</span><span class="sb-count">2</span></a></li>
 				</ul>
 			</div>
 			<div class="sb-group is-open" data-group="r">
@@ -95,7 +95,7 @@
 				</div>
 			</section>
 
-			<!-- 일별 추이: 유형 탭 → 그 유형 프레임 고르기(최대 6개) → 날짜별 CTR · 송출 수 · 클릭 수 꺾은선 + 일별 숫자 표 (전일까지) -->
+			<!-- 일별 추이: 유형 탭 → 그 유형 프레임 고르기(최대 6개) → 날짜별 CTR · 송출 수 · 클릭 수 · ROAS 꺾은선 + 일별 숫자 표 (전일까지) -->
 			<section class="pf-panel pf-trend" aria-labelledby="pfTrendTitle">
 				<div class="pf-panel-head">
 					<h2 class="pf-panel-title" id="pfTrendTitle">일별 추이</h2>
@@ -103,11 +103,12 @@
 						<button type="button" data-v="ctr" aria-pressed="true">CTR</button>
 						<button type="button" data-v="imp" aria-pressed="false">송출 수</button>
 						<button type="button" data-v="clk" aria-pressed="false">클릭 수</button>
+						<button type="button" data-v="roas" aria-pressed="false">세션 ROAS</button>
 					</div>
 					<div class="pf-seg pf-seg--sm" role="group" aria-label="기간" data-trend-days>
-						<button type="button" data-v="7" aria-pressed="false">최근 7일</button>
-						<button type="button" data-v="14" aria-pressed="true">최근 14일</button>
-						<button type="button" data-v="30" aria-pressed="true">최근 30일</button>
+						<button type="button" data-v="7" aria-pressed="true">최근 7일</button>
+						<button type="button" data-v="14" aria-pressed="false">최근 14일</button>
+						<button type="button" data-v="30" aria-pressed="false">최근 30일</button>
 					</div>
 					<label class="pf-date pf-date--sm pf-trend-date">
 						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
@@ -126,7 +127,7 @@
 				</div>
 			</section>
 
-			<!-- 프레임별 표: 당일 · 전일 · 최근 7일 · 최근 30일 · 지정 구간 마다 송출 수 · CTR. 머리를 누르면 정렬 -->
+			<!-- 프레임별 표: 당일 · 전일 · 최근 7일 · 지정 구간 마다 송출 수 · 클릭 수 · ROAS · CTR. 머리를 누르면 정렬 -->
 			<section class="pf-panel" aria-labelledby="pfTableTitle">
 				<div class="pf-panel-head">
 					<h2 class="pf-panel-title" id="pfTableTitle">프레임별 성과</h2>

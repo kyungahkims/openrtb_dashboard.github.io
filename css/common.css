@@ -545,6 +545,10 @@ input[type="search"]::-ms-clear { display: none; }
 .pick-head { display: flex; align-items: center; gap: 12px; padding: 16px 18px 6px 22px; }
 .pick-head .modal-close { width: 36px; height: 36px; border: 0; color: var(--c-text-3); }
 .pick-head .modal-close:hover { background: var(--c-line-2); }
+/* 제목의 매체명 형광펜: 구글 = 하늘, 카카오 = 노랑 */
+.pick-media { padding: 0 2px; }
+.pick-media--g { background: linear-gradient(transparent 52%, #CFE2FD 52%); }
+.pick-media--k { background: linear-gradient(transparent 52%, #FFEB80 52%); }
 .pick-list { display: flex; flex-direction: column; gap: 10px; padding: 12px 22px 24px; }
 .pick-item {
   display: flex; align-items: center; gap: 14px; padding: 14px 16px;
@@ -555,6 +559,7 @@ input[type="search"]::-ms-clear { display: none; }
 .pick-ic { flex: none; width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--c-fill); color: var(--c-navy); }
 .pick-item--auto .pick-ic { background: var(--c-primary-soft); color: var(--c-primary-dark); }
 .pick-item--np .pick-ic { background: var(--c-navy-soft); color: var(--c-navy); }
+.pick-item--custom .pick-ic { background: #F3EEFE; color: #7C5CD6; }   /* 광고주 맞춤: 연한 보라 */
 .pick-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .pick-text b { font-size: 15px; font-weight: 700; }
 .pick-text small { font-size: 13px; color: var(--c-text-3); }
