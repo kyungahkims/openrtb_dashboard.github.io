@@ -481,27 +481,15 @@ const initLayers = () => {
 };
 
 /* ---------- 왼쪽 메뉴: 매체 그룹 접기 / 펼치기 ----------
-   기본은 모두 펼침. 접은 상태는 브라우저에 기억해서 다른 페이지로 가도 그대로 (지금 페이지 그룹은 늘 펼침) */
-const NAV_STORE = 'frameAdminNavOpen.v2';
-const readNavOpen = () => {
-  try { return JSON.parse(localStorage.getItem(NAV_STORE)) ?? {}; } catch { return {}; }
-};
+   지금 보는 메뉴가 든 그룹만 펼치고 나머지는 접힌 채로 시작. 제목 줄을 누르면 펼치고 접어요(저장 안 함) */
 const setGroupOpen = (g, open) => {
   g.classList.toggle('is-open', open);
   $('.sb-group-head', g).setAttribute('aria-expanded', String(open));
 };
 const initNav = () => {
-  const saved = readNavOpen();
   for (const g of $$('.sb-group[data-group]')) {
-    const key = g.dataset.group;
-    const hasActive = !!$('.is-active', g);
-    if (key in saved) setGroupOpen(g, saved[key] || hasActive);
-    $('.sb-group-head', g).addEventListener('click', () => {
-      setGroupOpen(g, !g.classList.contains('is-open'));
-      const now = readNavOpen();
-      now[key] = g.classList.contains('is-open');
-      try { localStorage.setItem(NAV_STORE, JSON.stringify(now)); } catch { /* 저장 못 하는 환경 */ }
-    });
+    setGroupOpen(g, !!$('.is-active', g));
+    $('.sb-group-head', g).addEventListener('click', () => setGroupOpen(g, !g.classList.contains('is-open')));
   }
 };
 
