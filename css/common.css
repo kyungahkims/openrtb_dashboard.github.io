@@ -433,6 +433,7 @@ body {
   box-shadow: 0 -4px 16px rgba(20, 24, 31, .06);
 }
 .form-foot-note { margin-right: auto; font-size: 13px; color: #E5484D; }   /* 안내문은 빨강 ("송출 중지" 숫자와 같은 색) */
+.form-foot .btn-ghost { border: 1px solid var(--c-line-3); background: #FFFFFF; color: var(--c-text); font-weight: 500; }   /* [취소]도 [등록하기]처럼 네모 버튼 */
 
 /* ---------- 모달 · 패널 ---------- */
 .modal {
