@@ -425,13 +425,14 @@ body {
 .check-text--warn { color: var(--c-warn-text); }
 .check-text--same { font-weight: 500; color: var(--c-text-4); }
 .form-tbl td:has(> [data-check]) { text-align: center; }   /* 점검 칸 가운데 */
-.form-foot {
+.form-foot {   /* 아래 고정 띠: 본문 좌우·아래 여백까지 꽉 차게 (둥근 모서리 없음) */
   position: sticky; bottom: 0; z-index: 5;
+  margin: 0 -26px -56px;
   display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
-  padding: 14px 18px; border: 1px solid var(--c-line); border-radius: var(--radius); background: #FFFFFF;
+  padding: 14px 26px; border-top: 1px solid var(--c-line); background: #FFFFFF;
   box-shadow: 0 -4px 16px rgba(20, 24, 31, .06);
 }
-.form-foot-note { margin-right: auto; font-size: 13px; color: var(--c-text-3); }
+.form-foot-note { margin-right: auto; font-size: 13px; color: #E5484D; }   /* 안내문은 빨강 ("송출 중지" 숫자와 같은 색) */
 
 /* ---------- 모달 · 패널 ---------- */
 .modal {
@@ -475,6 +476,7 @@ body {
 #sourceModal [data-tab-panel="live"] { overflow: auto; }
 @media (max-width: 1100px) {
   .main { padding: 24px 20px 48px; }
+  .form-foot { margin: 0 -20px -48px; padding-left: 20px; padding-right: 20px; }
 }
 
 /* ---------- 알림 · 확인 모달 (openAlert) ---------- */
