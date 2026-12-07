@@ -492,10 +492,20 @@ const setGroupOpen = (g, open) => {
   g.classList.toggle('is-open', open);
   $('.sb-group-head', g).setAttribute('aria-expanded', String(open));
 };
+const NAV_KEY = 'sbGroupsOpen';   // 묶음별 펼침 상태 저장 (다른 메뉴로 이동해도 펼쳐 둔 묶음이 닫히지 않도록)
+const readNavState = () => { try { return JSON.parse(localStorage.getItem(NAV_KEY)) || {}; } catch (e) { return {}; } };
+const saveNavState = () => {
+  const state = {};
+  for (const g of $$('.sb-group[data-group]')) state[g.dataset.group] = g.classList.contains('is-open');
+  try { localStorage.setItem(NAV_KEY, JSON.stringify(state)); } catch (e) {}
+};
 const initNav = () => {
+  const saved = readNavState();
   for (const g of $$('.sb-group[data-group]')) {
-    setGroupOpen(g, !!$('.is-active', g));
-    $('.sb-group-head', g).addEventListener('click', () => setGroupOpen(g, !g.classList.contains('is-open')));
+    const id = g.dataset.group;
+    // 지금 보는 메뉴가 든 묶음은 항상 펼침 · 나머지는 마지막으로 펼치고 접어 둔 대로 (처음이면 접힘)
+    setGroupOpen(g, !!$('.is-active', g) || saved[id] === true);
+    $('.sb-group-head', g).addEventListener('click', () => { setGroupOpen(g, !g.classList.contains('is-open')); saveNavState(); });
   }
 };
 
