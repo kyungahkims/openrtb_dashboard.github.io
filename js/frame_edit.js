@@ -98,16 +98,23 @@
     });
   }
 
-  /* ---------- 수정 완료 (저장 · 송출 반영): 바뀐 것(파일 · 소스 · 상품 수) + 변경 메모 ---------- */
+  /* ---------- 수정 완료 (저장 · 송출 반영): 바뀐 것(이름 · 메모 · 파일 · 소스 · 상품 수 · 사이즈 추가 · 광고주) + 변경 메모 ---------- */
   const saveBtn = $('[data-save]', form);
   const memo = $('[data-memo]', form);
   const note = $('[data-save-note]', form);
+  const nameBox = $('[data-reg-name]', form);          // 기본 정보: 프레임 이름(필수) · 메모(선택) — 처음 값(defaultValue)과 다르면 변경
+  const infoBox = $('textarea[name="frame_memo"]', form);
   function syncSave() {   // 사이즈 추가에서도 부르므로 function (위로 끌어올려짐)
     const adv = $('[data-adv-id]', form);   // 커스텀 프레임: 광고주를 바꾼 것도 변경
-    const changed = $$('tr.is-changed, tr.is-prod-changed, tr.is-added', form).length > 0 || (!!adv && adv.value !== adv.dataset.initial);
+    const nameOk = !nameBox || nameBox.value.trim().length > 0;
+    const infoChanged = (!!nameBox && nameBox.value.trim() !== nameBox.defaultValue.trim())
+      || (!!infoBox && infoBox.value.trim() !== infoBox.defaultValue.trim());
+    const changed = infoChanged || $$('tr.is-changed, tr.is-prod-changed, tr.is-added', form).length > 0 || (!!adv && adv.value !== adv.dataset.initial);
     const hasMemo = memo.value.trim().length > 0;
-    saveBtn.disabled = !(changed && hasMemo);
-    note.textContent = !changed ? '변경 사항이 없습니다.' : (!hasMemo ? '변경 메모를 입력해 주세요.' : '');
+    saveBtn.disabled = !(nameOk && changed && hasMemo);
+    note.textContent = !nameOk ? '프레임 이름을 입력해 주세요.'
+      : !changed ? '변경 사항이 없습니다.'
+      : (!hasMemo ? '변경 메모를 입력해 주세요.' : '');
   };
   // 상품 수를 바꾸면 그 줄에 "수정됨" (파일을 취소해도 상품 수 변경은 남도록 따로 표시)
   function watchProd(box) {
@@ -122,6 +129,8 @@
   $$('.prod', form).forEach(watchProd);
   form.addEventListener('filechange', syncSave);
   memo.addEventListener('input', syncSave);
+  nameBox?.addEventListener('input', syncSave);
+  infoBox?.addEventListener('input', syncSave);
   $('[data-adv-id]', form)?.addEventListener('input', syncSave);
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
