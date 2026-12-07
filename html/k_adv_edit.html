@@ -71,16 +71,8 @@
 				<section class="box" aria-labelledby="b1">
 					<h2 class="box-title" id="b1">1. 기본 정보</h2>
 					<div class="field-row">
-						<div class="field adv-pick-field"><span id="advLabel">광고주 <span class="req" aria-hidden="true">*</span><span class="sr-only">(필수)</span></span>
-							<div class="adv-pick" data-adv-pick>
-								<input type="hidden" name="adv_id" value="adv_car01" data-initial="adv_car01" data-adv-id>
-								<button type="button" class="adv-pick-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="advLabel"><span class="adv-pick-val" data-adv-picked></span><svg class="adv-pick-caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-								<div class="adv-pick-pop" hidden>
-									<label class="adv-pick-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="광고주ID, 광고주 이름 검색" aria-label="광고주 검색" aria-controls="advList" autocomplete="off" data-adv-q></label>
-									<ul class="adv-pick-list" id="advList" role="listbox" aria-label="광고주" data-adv-list></ul>
-								</div>
-							</div>
-						</div>
+						<label class="field adv-pick-field"><span>광고주</span>
+							<input type="text" class="input" name="adv_id" value="adv_car01 · 예시 자동차 A" readonly aria-readonly="true" title="광고주는 바꿀 수 없어요"></label>
 						<label class="field field--grow"><span>프레임 이름 <span class="req" aria-hidden="true">*</span><span class="sr-only">(필수)</span></span>
 							<input type="text" class="input" name="frame_name" value="블랙골드 커스텀" required data-reg-name></label>
 					</div>
@@ -287,7 +279,6 @@
 		</div>
 	</div>
 	<script src="../js/common.js"></script>
-	<script src="../js/adv_pick.js"></script>
 	<script src="../js/frame_edit.js"></script>
 </body>
 </html>

@@ -509,6 +509,50 @@ const initNav = () => {
   }
 };
 
+/* ---------- 고치다가 나갈 때 확인 (등록 · 수정 페이지) ----------
+   guardLeave(isDirty) → { leave() }: isDirty() 가 true 일 때 링크 · 브라우저 뒤로 가기는 공통 확인 창,
+   새로 고침 · 창 닫기는 브라우저 기본 창. 저장 · 삭제로 나갈 때는 leave() 를 먼저 불러 묻지 않게 해요 */
+const guardLeave = (isDirty, { title = '수정 취소', cancel = '계속 수정' } = {}) => {
+  let leaving = false;
+  const dirty = () => !leaving && isDirty();
+  const ask = () => openAlert({
+    title,
+    message: '저장하지 않은 내용이 있습니다.\n이 화면을 나가면 입력한 내용이 사라집니다. 나가시겠습니까?',
+    cancel, ok: '나가기', danger: true,
+  });
+  // 화면 안 링크 (왼쪽 메뉴 · 위치 · [취소] …)
+  document.addEventListener('click', async (ev) => {
+    const a = ev.target.closest('a[href]');
+    if (!a || ev.defaultPrevented || ev.button !== 0 || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+    if (a.target === '_blank' || a.hasAttribute('download') || a.getAttribute('href').startsWith('#')) return;
+    if (!dirty()) return;
+    ev.preventDefault();
+    if (!(await ask())) return;
+    leaving = true;
+    location.href = a.href;
+  }, true);
+  // 브라우저 뒤로 가기: 처음 무언가 바꿀 때 기록을 하나 더 쌓아 두고, 뒤로 가기를 누르면 그 자리에서 물어요
+  // (페이지를 열 때 미리 쌓으면 Chrome 이 "사용자 조작 없이 쌓은 기록"으로 보고 건너뛰어요)
+  let guarded = false, asking = false;
+  const guard = () => { if (!guarded && dirty()) { guarded = true; history.pushState({ leaveGuard: true }, ''); } };
+  for (const t of ['input', 'change', 'filechange']) document.addEventListener(t, guard);
+  addEventListener('popstate', async () => {
+    if (asking || !guarded) return;
+    guarded = false;
+    if (!dirty()) { history.back(); return; }   // 되돌려서 바뀐 게 없으면 그대로 한 번 더 뒤로
+    history.pushState({ leaveGuard: true }, '');
+    guarded = true; asking = true;
+    const ok = await ask();
+    asking = false;
+    if (!ok) return;
+    leaving = true;
+    history.go(-2);
+  });
+  // 새로 고침 · 창 닫기: 브라우저가 직접 띄우는 기본 창 (모양 · 문구를 바꿀 수 없음)
+  addEventListener('beforeunload', (ev) => { if (dirty()) { ev.preventDefault(); ev.returnValue = ''; } });
+  return { leave: () => { leaving = true; } };
+};
+
 /* ---------- 시작 ---------- */
 initNav();
 $$('.prod').forEach(bindProd);

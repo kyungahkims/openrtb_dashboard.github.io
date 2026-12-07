@@ -347,6 +347,9 @@ body {
   font-size: 14px; color: var(--c-text);
 }
 .textarea { padding: 10px 12px; resize: vertical; }
+/* 바꿀 수 없는 칸 (광고주 맞춤의 광고주 · 상품 오토의 사용처): 비활성처럼 회색 바탕 · 옅은 글자 */
+.input[readonly] { background: var(--c-bg); border-color: var(--c-line); color: var(--c-text-4); cursor: default; }
+.input[readonly]:focus { outline: none; border-color: var(--c-line); }
 /* 파일 끌어 놓기: 가운데 정렬 · 흰 칸 · 1.5px 남색 점선 · 남색 동그라미 아이콘 */
 .dropzone {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;

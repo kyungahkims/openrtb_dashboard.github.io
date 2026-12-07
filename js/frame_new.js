@@ -79,6 +79,13 @@
 
   form.addEventListener('input', checkReady);
   form.addEventListener('filechange', checkReady);
+
+  /* ---------- 입력하다가 나갈 때 확인: 이름 · 메모 · 파일 · 광고주 · 추가한 사이즈 중 하나라도 있으면 (common.js guardLeave) ---------- */
+  const leaveGuard = guardLeave(() =>
+    $$('input[type="text"]:not([data-adv-q]), textarea', form).some((el) => el.value.trim().length > 0)   // 광고주 검색어는 입력으로 안 침
+    || $$('tr[data-file-key] .file-name', form).some((el) => el.textContent)
+    || !!$('[data-adv-id]', form)?.value,
+  { title: '등록 취소', cancel: '계속 입력' });
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     if ($('[data-reg-submit]', form).disabled) return;
@@ -92,6 +99,7 @@
     const ok = await openAlert({ title: '프레임 등록', message: `${name} 프레임을 등록하시겠습니까?${sizeNote}`, cancel: '취소', ok: '등록' });
     if (!ok) return;
     // [개발] 등록 저장 (프레임 코드는 이때 생성)
+    leaveGuard.leave();
     const back = $('.form-foot a.btn-ghost', form)?.href;   // [취소] 와 같은 목록으로
     if (back) location.href = back;
   });

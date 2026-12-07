@@ -98,18 +98,20 @@
     });
   }
 
-  /* ---------- 수정 완료 (저장 · 송출 반영): 바뀐 것(이름 · 메모 · 파일 · 소스 · 상품 수 · 사이즈 추가 · 광고주) + 변경 메모 ---------- */
+  /* ---------- 수정 완료 (저장 · 송출 반영): 바뀐 것(이름 · 메모 · 파일 · 소스 · 상품 수 · 사이즈 추가) + 변경 메모 ---------- */
   const saveBtn = $('[data-save]', form);
   const memo = $('[data-memo]', form);
   const note = $('[data-save-note]', form);
   const nameBox = $('[data-reg-name]', form);          // 기본 정보: 프레임 이름(필수) · 메모(선택) — 처음 값(defaultValue)과 다르면 변경
   const infoBox = $('textarea[name="frame_memo"]', form);
-  function syncSave() {   // 사이즈 추가에서도 부르므로 function (위로 끌어올려짐)
-    const adv = $('[data-adv-id]', form);   // 커스텀 프레임: 광고주를 바꾼 것도 변경
-    const nameOk = !nameBox || nameBox.value.trim().length > 0;
+  const hasChanges = () => {
     const infoChanged = (!!nameBox && nameBox.value.trim() !== nameBox.defaultValue.trim())
       || (!!infoBox && infoBox.value.trim() !== infoBox.defaultValue.trim());
-    const changed = infoChanged || $$('tr.is-changed, tr.is-prod-changed, tr.is-added', form).length > 0 || (!!adv && adv.value !== adv.dataset.initial);
+    return infoChanged || $$('tr.is-changed, tr.is-prod-changed, tr.is-added', form).length > 0;
+  };
+  function syncSave() {   // 사이즈 추가에서도 부르므로 function (위로 끌어올려짐)
+    const nameOk = !nameBox || nameBox.value.trim().length > 0;
+    const changed = hasChanges();
     const hasMemo = memo.value.trim().length > 0;
     saveBtn.disabled = !(nameOk && changed && hasMemo);
     note.textContent = !nameOk ? '프레임 이름을 입력해 주세요.'
@@ -131,7 +133,6 @@
   memo.addEventListener('input', syncSave);
   nameBox?.addEventListener('input', syncSave);
   infoBox?.addEventListener('input', syncSave);
-  $('[data-adv-id]', form)?.addEventListener('input', syncSave);
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     if (saveBtn.disabled) return;
@@ -150,10 +151,14 @@
     });
     if (!ok) return;
     // [개발] 바뀐 파일 · 상품 수 · 변경 메모 저장 → 새 버전 생성 · 송출 반영
+    leaveGuard.leave();
     const back = $('.form-foot a.btn-ghost', form)?.href;   // [취소] 와 같은 목록으로
     if (back) location.href = back;
   });
   syncSave();
+
+  /* ---------- 고치다가 나갈 때 확인: 저장하지 않은 변경(또는 적어 둔 변경 메모)이 있으면 (common.js guardLeave) ---------- */
+  const leaveGuard = guardLeave(() => hasChanges() || memo.value.trim().length > 0);
 
   /* ---------- 버전 관리 / 삭제 패널 ---------- */
   const dr = $('#versionDrawer');
@@ -212,6 +217,7 @@
         syncPick();
         syncDel();
         if (document.body.classList.contains('is-single') && list.includes(one)) {
+          leaveGuard.leave();
           location.href = $('.form-foot a.btn-ghost', form)?.href ?? location.href;   // 고치던 사이즈를 지웠으면 목록으로
         }
       });
@@ -222,6 +228,7 @@
       const ok = await openAlert({ title: '프레임 삭제', message: `${del.dataset.name} 프레임을 삭제하시겠습니까? 송출이 바로 중지됩니다.`, cancel: '취소', ok: '삭제', danger: true });
       if (!ok) return;
       // [개발] 프레임 삭제 후 목록으로 이동 (완료 알림 없음)
+      leaveGuard.leave();
       const back = $('.form-foot a.btn-ghost', form)?.href;
       if (back) location.href = back;
     });
