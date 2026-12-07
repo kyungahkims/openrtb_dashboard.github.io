@@ -669,14 +669,24 @@
 		const setTocH = () => document.documentElement.style.setProperty('--toc-h', toc.offsetHeight + 'px');
 		setTocH(); addEventListener('resize', setTocH);
 		let spyTick = false;
+		// 목차를 눌러 간 항목은 직접 스크롤하기 전까지 그대로 켜 둬요 (문서 끝 가까운 묶음은 맨 아래까지 내려가도 기준선에 못 닿아서, 스크롤 위치만 보면 마지막 묶음이 켜져 버림)
+		let pinned = tocLinks.find((a) => a.getAttribute('href') === location.hash) || null;
 		const spy = () => {
 			spyTick = false;
-			const line = toc.offsetHeight + 40;
 			let cur = null;
-			for (const el of tocTargets) { if (el.getBoundingClientRect().top <= line) cur = el; else break; }
-			if (cur && innerHeight + scrollY >= document.body.scrollHeight - 2) cur = tocTargets[tocTargets.length - 1];
+			if (pinned) cur = document.getElementById(pinned.getAttribute('href').slice(1));
+			else {
+				const line = toc.offsetHeight + 40;
+				for (const el of tocTargets) { if (el.getBoundingClientRect().top <= line) cur = el; else break; }
+				if (cur && innerHeight + scrollY >= document.body.scrollHeight - 2) cur = tocTargets[tocTargets.length - 1];
+			}
 			for (const a of tocLinks) a.classList.toggle('is-active', !!cur && a.getAttribute('href') === '#' + cur.id);
 		};
+		for (const a of tocLinks) a.addEventListener('click', () => { pinned = a; spy(); });
+		const unpin = () => { if (pinned) { pinned = null; spy(); } };
+		addEventListener('wheel', unpin, { passive: true });
+		addEventListener('touchmove', unpin, { passive: true });
+		addEventListener('keydown', (ev) => { if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(ev.key)) unpin(); });
 		addEventListener('scroll', () => { if (!spyTick) { spyTick = true; requestAnimationFrame(spy); } }, { passive: true });
 		spy();
 
