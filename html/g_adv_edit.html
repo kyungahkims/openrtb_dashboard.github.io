@@ -108,16 +108,15 @@
 						</div>
 						<!-- 오른쪽: 작업 칸 -->
 						<div class="work">
-							<div class="work-empty" data-pick-empty>수정할 사이즈를 선택해 주세요.</div>
+							<div class="dropzone" data-dropzone>
+							<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2463C9" stroke-width="1.8" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+							<div class="dropzone-text"><strong data-pick-empty>수정할 사이즈를 왼쪽에서 선택하거나 파일을 끌어 놓으세요</strong><strong>사이즈별 파일을 끌어 놓으세요</strong><span>파일 이름의 사이즈로 연결 (예: magazine_300x250.html · magazine_300X250.html · magazine_300_250.html)</span></div>
+							<label class="btn btn-line" style="cursor:pointer"><input type="file" accept=".html,.htm,.zip" multiple hidden>파일 고르기</label>
+							</div>
 							<div data-pick-has hidden style="display:flex;flex-direction:column;gap:12px">
 								<div class="work-head"><strong data-pick-title>선택한 사이즈</strong>
 								</div>
 								<div class="work-body">
-						<div class="dropzone" data-dropzone>
-							<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2463C9" stroke-width="1.8" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
-							<div class="dropzone-text"><strong>사이즈별 파일을 끌어 놓으세요</strong><span>파일 이름의 사이즈로 연결 (예: magazine_300x250.html · magazine_300X250.html · magazine_300_250.html)</span></div>
-							<label class="btn btn-line" style="cursor:pointer"><input type="file" accept=".html,.htm,.zip" multiple hidden>파일 고르기</label>
-						</div>
 									<div class="bulk-bar" data-bulk-prod="picked" data-multi-only>
 										<strong>한 번에 바꾸기</strong><span>선택한 <span data-pick-n>0</span>개 사이즈를</span>
 										<span class="prod"><select aria-label="선택한 사이즈 상품 수 방식"><option value="fixed" selected>고정</option><option value="range">범위</option><option value="min">이상</option></select><input type="number" min="1" class="prod-a" value="2" aria-label="선택한 사이즈 상품 수"><span class="prod-sep" aria-hidden="true">~</span><input type="number" min="1" class="prod-b" value="3" aria-label="선택한 사이즈 최대 상품 수"><span class="prod-unit">개</span></span>

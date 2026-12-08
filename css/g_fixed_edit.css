@@ -18,10 +18,12 @@
 .work { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 1px solid var(--c-line); border-radius: 8px; }
 .work-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .work-head strong { font-size: 15px; }
-.work-empty {
-  min-height: 240px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-  color: var(--c-text-4); font-size: 14px; text-align: center;
-}
+/* 사이즈를 하나도 안 골랐을 때: 파일 끌어 놓기 칸이 빈 상태 안내를 겸해요(크게 하나만) */
+.work:has([data-pick-empty]:not([hidden])) .dropzone { min-height: 320px; gap: 14px; }
+.work:has([data-pick-empty]:not([hidden])) .dropzone > svg { width: 32px; height: 32px; padding: 14px; }
+.work:has([data-pick-empty]:not([hidden])) .dropzone-text span { color: var(--c-text-4); }
+.dropzone-text strong[data-pick-empty] { font-size: 15px; }
+.dropzone-text strong[data-pick-empty]:not([hidden]) + strong { display: none; }   /* 안 골랐을 땐 "사이즈별 파일을 끌어 놓으세요" 대신 위 문장만 */
 .is-single .size-pick { display: none; }
 /* 목록에 없는 사이즈 추가 (왼쪽 목록 맨 아래) */
 .size-pick-add { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 14px; background: var(--c-bg-2); }

@@ -210,6 +210,7 @@ const openPickFiles = (groups, text = {}) => new Promise((resolve) => {
     document.body.insertAdjacentHTML('beforeend', `
       <div class="modal modal--alert" id="pickFileModal" role="dialog" aria-modal="true" aria-labelledby="pickFileTitle" hidden>
         <div class="alert-box pick-file-box">
+          <span class="alert-ic" aria-hidden="true"></span>
           <h2 class="alert-title pick-file-title" id="pickFileTitle">같은 사이즈 파일이 있습니다</h2>
           <p class="alert-msg">사이즈마다 넣을 파일을 하나 선택하세요.</p>
           <div class="pick-file-list" data-pick-list></div>
