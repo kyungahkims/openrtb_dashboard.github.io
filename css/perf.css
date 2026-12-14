@@ -55,6 +55,9 @@
 .pf-state i { width: 7px; height: 7px; border-radius: 50%; background: var(--c-line-4); }
 .pf-state.is-live { background: #E3F6EF; color: #0E8A64; }
 .pf-state.is-live i { background: #2DBE8C; }
+.pf-state.is-deleted { background: var(--c-red-soft); color: var(--c-red-dark); }   /* 삭제된 프레임: 성과만 남음 */
+.pf-state.is-deleted i { background: var(--c-red); }
+.pf-trend-off.is-deleted { background: var(--c-red-soft); color: var(--c-red-dark); }
 .pf-tbl th.pf-state-col, .pf-tbl td.pf-state-col { text-align: center; }   /* 상태 칸 가운데 */
 /* CTR: 숫자 + 가는 막대 (표 안에서 크기 비교) */
 .pf-ctr { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }

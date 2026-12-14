@@ -26,13 +26,16 @@
     { id: 'ga-app-mag', media: 'g', type: 'auto', sub: '앱', name: '매거진오토', code: 'GAA0040000', state: 'live' },
     { id: 'ga-app-magno', media: 'g', type: 'auto', sub: '앱', name: '매거진오토 (가격 숨김)', code: 'GAA0030000', state: 'live' },
     { id: 'gn-blackgold', media: 'g', type: 'np', name: '블랙골드', code: 'GN00040000', state: 'live' },
+    { id: 'gf-summer', media: 'g', type: 'fixed', name: '여름 특가', code: 'GF0004', state: 'deleted' },   // 삭제된 프레임: 파일은 없고 성과만 남음
     { id: 'kf-magazine', media: 'k', type: 'fixed', name: '매거진', code: 'KF0011', state: 'live' },
     { id: 'kf-tetris', media: 'k', type: 'fixed', name: '테트리스', code: 'KF0010', state: 'live' },
     { id: 'kf-accordion', media: 'k', type: 'fixed', name: '아코디언', code: 'KF0009', state: 'live' },
     { id: 'kf-verygoodtour', media: 'k', type: 'fixed', name: '베리굿투어', code: 'KF0008', state: 'paused' },
     { id: 'kn-blackgold', media: 'k', type: 'np', name: '블랙골드', code: 'KN00040000', state: 'live' },
+    { id: 'kf-chuseok', media: 'k', type: 'fixed', name: '추석 기획전', code: 'KF0007', state: 'deleted' },   // 삭제된 프레임
   ].filter((f) => f.media === MEDIA);
   const label = (f) => `${f.name}${f.sub ? ` · ${f.sub}` : ''}`;   // 이름 (오토는 웹·모바일 / 앱 구분)
+  const offName = (f) => (f.state === 'deleted' ? '삭제됨' : '송출 중지');   // 송출 중이 아닌 프레임의 상태 글자 (삭제된 프레임은 성과만 남음)
 
   /* ---------- 날짜 (마지막 칸 = 오늘) ---------- */
   const HISTORY = PICK_DAYS * 2 + 1;   // 고를 수 있는 기간 + 비교용 이전 기간
@@ -66,6 +69,7 @@
     const trend = (r() - 0.45) * 0.006;
     FULL[f.id] = DATES.map((d, i) => {
       if (f.state === 'paused' && i >= T - 6) return ZERO;   // 송출 중지: 최근 7일 송출 없음
+      if (f.state === 'deleted' && i >= T - 13) return ZERO;  // 삭제됨: 최근 14일 송출 없음 (그 전 성과는 남음)
       const week = [0.82, 1.04, 1.06, 1.05, 1.03, 1.0, 0.86][d.getDay()];
       const imp = Math.round(baseImp * week * (1 + trend * (i - T / 2)) * (0.88 + r() * 0.24));
       const clk = Math.round(imp * baseCtr * (0.8 + r() * 0.4));
@@ -157,7 +161,7 @@
     ['range', '지정 구간', state.start, state.end, state.start === state.end ? md(DATES[state.start]) : `${md(DATES[state.start])}~${md(DATES[state.end])}`],
   ];
   // 프레임 미리보기 눈 아이콘 (누르면 common.js 미리보기 모달) — 상품 오토 · 비상품은 사이즈 직접 넣기도
-  const pvBtn = (f) => `<button type="button" class="pf-pv" data-preview-sizes="${SIZES.join(',')}"${f.type === 'fixed' ? '' : ' data-preview-custom'} aria-label="${esc(label(f))} 미리보기" title="미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button>`;
+  const pvBtn = (f) => f.state === 'deleted' ? '' : `<button type="button" class="pf-pv" data-preview-sizes="${SIZES.join(',')}"${f.type === 'fixed' ? '' : ' data-preview-custom'} aria-label="${esc(label(f))} 미리보기" title="미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button>`;
   const statOf = (id, a, b) => rate(sum(Array.from({ length: b - a + 1 }, (_, n) => dayTotal(id, a + n))));
   const renderTable = (list) => {
     const ps = PERIODS();
@@ -180,7 +184,7 @@
     }).join('');
     const rowHtml = (r, best) => `<tr>
         <td><div class="pf-name"><b>${esc(r.f.name)}</b>${state.type === 'all' ? '' : `<span class="pf-type">${TYPE_NAME[r.f.type]}${r.f.sub ? ` · ${r.f.sub}` : ''}</span>`}${pvBtn(r.f)}</div></td>
-        <td class="pf-state-col"><span class="pf-state ${r.f.state === 'live' ? 'is-live' : ''}"><i aria-hidden="true"></i>${r.f.state === 'live' ? '송출 중' : '송출 중지'}</span></td>
+        <td class="pf-state-col"><span class="pf-state ${r.f.state === 'live' ? 'is-live' : r.f.state === 'deleted' ? 'is-deleted' : ''}"><i aria-hidden="true"></i>${r.f.state === 'live' ? '송출 중' : offName(r.f)}</span></td>
         ${cells(r.s, best)}
       </tr>`;
     const sumOf = (rs) => Object.fromEntries(ps.map(([k]) => [k, rate(sum(rs.map((r) => r.s[k])))]));
@@ -304,7 +308,7 @@
     sizeRankBox.innerHTML = rows.map((r) => `<tr>
         <td class="ta-c">${r.rank}</td>
         <td><span class="pf-size">${r.s}</span></td>
-        <td>${r.f ? `<div class="pf-name"><span>${esc(nameOf(r.f))}</span>${pvBtn(r.f)}${r.f.state === 'live' ? '' : '<small>송출 중지</small>'}</div>` : '-'}</td>
+        <td>${r.f ? `<div class="pf-name"><span>${esc(nameOf(r.f))}</span>${pvBtn(r.f)}${r.f.state === 'live' ? '' : `<small>${offName(r.f)}</small>`}</div>` : '-'}</td>
         <td class="num">${fmt.imp(r.imp)}</td>
         <td class="num">${fmt.clk(r.clk)}</td>
         <td class="num">${fmt.roas(r.roas)}</td>
@@ -316,7 +320,7 @@
     const hiddenN = fixed.filter((f) => !sent(f)).length;
     $('[data-sc-pick]').innerHTML = `<div class="pf-trend-group">${fixed.filter((f) => sizeCmp.paused || sent(f) || pk.has(f.id)).map((f) => {
       const c = pk.get(f.id);
-      return `<span class="pf-trend-chip${c ? ' is-on' : ''}"${c ? ` style="--c:${c}"` : ''}><button type="button" data-sc-frame="${f.id}" aria-pressed="${!!c}"><i aria-hidden="true"></i>${esc(nameOf(f))}${f.state === 'live' ? '' : '<em class="pf-trend-off">송출 중지</em>'}</button>${pvBtn(f)}</span>`;
+      return `<span class="pf-trend-chip${c ? ' is-on' : ''}"${c ? ` style="--c:${c}"` : ''}><button type="button" data-sc-frame="${f.id}" aria-pressed="${!!c}"><i aria-hidden="true"></i>${esc(nameOf(f))}${f.state === 'live' ? '' : `<em class="pf-trend-off${f.state === 'deleted' ? ' is-deleted' : ''}">${offName(f)}</em>`}</button>${pvBtn(f)}</span>`;
     }).join('') || '<span class="pf-trend-none">기간 안에 송출된 프레임이 없어요</span>'}</div>${hiddenN ? `<label class="pf-trend-toggle"><input type="checkbox" data-sc-paused${sizeCmp.paused ? ' checked' : ''}><span aria-hidden="true"></span>송출 없는 프레임도 보기<small>${hiddenN}</small></label>` : ''}`;
     const frames = fixed.filter((f) => pk.has(f.id));
     // 고른 프레임을 빼서 그 칸으로 정렬할 수 없으면 기본 순서로
@@ -749,7 +753,7 @@
     const mine = FRAMES.filter((f) => catOf(f) === trend.tab);
     const shown = (f) => trend.paused || sent(f) || pk.has(f.id);
     const hiddenN = mine.filter((f) => !sent(f)).length;
-    const offTag = (f) => (f.state === 'live' ? '' : `<em class="pf-trend-off">${last.get(f.id) < 0 ? '송출 없음' : `${md(DATES[last.get(f.id)])}까지`}</em>`);
+    const offTag = (f) => (f.state === 'live' ? '' : `<em class="pf-trend-off${f.state === 'deleted' ? ' is-deleted' : ''}">${f.state === 'deleted' ? '삭제됨' : last.get(f.id) < 0 ? '송출 없음' : `${md(DATES[last.get(f.id)])}까지`}</em>`);
     $('[data-trend-tabs]').innerHTML = cats.map(([k, n]) => `<button type="button" data-trend-tab="${k}" aria-pressed="${k === trend.tab}">${n}<small>${FRAMES.filter((f) => catOf(f) === k).length}</small></button>`).join('');
     $('[data-trend-pick]').innerHTML = `<div class="pf-trend-group">${mine.filter(shown).map((f) => {
       const c = pk.get(f.id);

@@ -433,8 +433,12 @@ const initSource = () => {
     code.focus();
   });
   code.addEventListener('input', () => { source.dirty = true; });
-  $('[data-src-apply]', sm).addEventListener('click', () => {
+  $('[data-src-apply]', sm).addEventListener('click', async () => {
     const row = source.row;
+    if (source.dirty) {   // 고친 게 있으면 한 번 묻기 (적용은 화면에만, 저장은 수정 완료에서)
+      const ok = await openAlert({ title: '소스 수정', message: '수정한 소스를 적용하고 닫으시겠습니까?', cancel: '취소', ok: '적용 후 닫기' });
+      if (!ok) return;
+    }
     if (source.dirty && row) {
       row.classList.add('is-changed');
       const chk = row.querySelector('[data-check]');
