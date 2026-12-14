@@ -15,7 +15,8 @@ tr[data-state="paused"] .adv-chip { color: var(--c-text-4); }
 .list-tbl.list-tbl--adv th:first-child, .list-tbl.list-tbl--adv td:first-child { padding-left: 20px; text-align: left; }
 .list-tbl.list-tbl--adv th:nth-child(2), .list-tbl.list-tbl--adv td:nth-child(2) { text-align: left; }   /* 프레임 */
 .list-tbl.list-tbl--adv th:nth-child(6), .list-tbl.list-tbl--adv td:nth-child(6) { padding-left: 48px; text-align: left; }   /* 파일 */
-.list-tbl.list-tbl--adv tr.more-row td, .list-tbl.list-tbl--adv tr.empty-row td { text-align: left; }
+.list-tbl.list-tbl--adv tr.more-row td { text-align: left; }
+.list-tbl.list-tbl--adv tr.empty-row td { padding-left: 20px; text-align: center; }   /* 빈 상태 문구는 다른 표처럼 가운데 */
 .list-tbl--adv .col-adv { width: 180px; }
 .list-tbl.list-tbl--adv .size-label { padding-left: 0; }   /* 펼치기 버튼이 광고주ID 칸으로 가서 사이즈는 프레임 이름과 같은 선 */
 

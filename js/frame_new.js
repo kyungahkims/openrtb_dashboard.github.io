@@ -80,9 +80,9 @@
   form.addEventListener('input', checkReady);
   form.addEventListener('filechange', checkReady);
 
-  /* ---------- 입력하다가 나갈 때 확인: 이름 · 메모 · 파일 · 광고주 · 추가한 사이즈 중 하나라도 있으면 (common.js guardLeave) ---------- */
+  /* ---------- 입력하다가 나갈 때 확인: 이름 · 파일 · 광고주 · 추가한 사이즈 중 하나라도 있으면 (common.js guardLeave) ---------- */
   const leaveGuard = guardLeave(() =>
-    $$('input[type="text"]:not([data-adv-q]), textarea', form).some((el) => el.value.trim().length > 0)   // 광고주 검색어는 입력으로 안 침
+    $$('input[type="text"]:not([data-adv-q])', form).some((el) => el.value.trim().length > 0)   // 광고주 검색어는 입력으로 안 침
     || $$('tr[data-file-key] .file-name', form).some((el) => el.textContent)
     || !!$('[data-adv-id]', form)?.value,
   { title: '등록 취소', cancel: '계속 입력' });
