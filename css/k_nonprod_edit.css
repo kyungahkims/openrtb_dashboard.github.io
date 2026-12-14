@@ -27,4 +27,10 @@
 .ver-msg { font-size: 13px; color: var(--c-text-2); }
 .ver-scope { font-size: 12px; color: var(--c-text-3); }
 .ver-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.ver-item.is-archived .ver-dot { border-style: dashed; }
+/* 파일이 남아 있는 최근 3개 버전(현재 · 전 · 전전)은 연한 하늘 상자로 묶고, 그 아래는 이력만 */
+.ver-keep { margin-bottom: 16px; padding: 14px 12px 10px; border-radius: 10px; background: #F3F8FF; border: 1px solid #D8E7FB; }
+.ver-keep-list { display: flex; flex-direction: column; }
+.ver-keep-list .ver-item:last-child { padding-bottom: 4px; }
+.ver-keep-cap { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #C9DCF7; font-size: 11px; color: #4F93F2; text-align: right; }
 .drawer-danger { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--c-line); display: flex; flex-direction: column; gap: 8px; }

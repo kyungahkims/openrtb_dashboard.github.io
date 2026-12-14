@@ -203,8 +203,9 @@
 	<div class="drawer" id="versionDrawer" role="dialog" aria-modal="true" aria-labelledby="drTitle" hidden>
 		<button type="button" class="drawer-dim" aria-label="닫기" data-close></button>
 		<div class="drawer-box">
-			<div class="drawer-head"><div><h3 id="drTitle">버전 관리 / 삭제</h3><p>매거진 · 6건</p></div><button type="button" class="modal-close" aria-label="닫기" data-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+			<div class="drawer-head"><div><h3 id="drTitle">버전 관리 / 삭제</h3></div><button type="button" class="modal-close" aria-label="닫기" data-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 			<ol class="ver-list">
+				<li class="ver-keep"><ol class="ver-keep-list">
 				<li class="ver-item is-current">
 					<span class="ver-dot" aria-hidden="true"></span>
 					<div class="ver-body">
@@ -234,34 +235,28 @@
 						<button type="button" class="btn btn-gray btn-xs" data-revert="v4">↺ 되돌리기</button></div>
 					</div>
 				</li>
-				<li class="ver-item">
+				</ol><p class="ver-keep-cap">파일 보관 중 · 최근 3개 버전</p></li>
+				<li class="ver-item is-archived">
 					<span class="ver-dot" aria-hidden="true"></span>
 					<div class="ver-body">
 						<div class="ver-top"><b>v3</b><span class="tag tag--edited">상품 수</span><time>11/14 09:30</time></div>
 						<p class="ver-msg">상품 1개 이상으로 변경</p>
 						<p class="ver-scope">160x600 상품 수</p>
-						<div class="ver-actions"><button type="button" class="btn btn-gray btn-xs">전체 소스 파일 받기</button>
-						<button type="button" class="btn btn-gray btn-xs" data-revert="v3">↺ 되돌리기</button></div>
 					</div>
 				</li>
-				<li class="ver-item">
+				<li class="ver-item is-archived">
 					<span class="ver-dot" aria-hidden="true"></span>
 					<div class="ver-body">
 						<div class="ver-top"><b>v2</b><span class="tag tag--edited">파일</span><time>11/12 18:02</time></div>
 						<p class="ver-msg">로고 위치 수정</p>
 						<p class="ver-scope">300x250 · 336x280 수정</p>
-						<div class="ver-actions"><button type="button" class="btn btn-gray btn-xs">전체 소스 파일 받기</button>
-						<button type="button" class="btn btn-gray btn-xs" data-revert="v2">↺ 되돌리기</button></div>
 					</div>
 				</li>
-				<li class="ver-item">
+				<li class="ver-item is-archived">
 					<span class="ver-dot" aria-hidden="true"></span>
 					<div class="ver-body">
 						<div class="ver-top"><b>v1</b><span class="tag tag--edited">등록</span><time>11/10 14:00</time></div>
 						<p class="ver-msg">처음 등록</p>
-						<p class="ver-scope">처음 등록</p>
-						<div class="ver-actions"><button type="button" class="btn btn-gray btn-xs">전체 소스 파일 받기</button>
-						<button type="button" class="btn btn-gray btn-xs" data-revert="v1">↺ 되돌리기</button></div>
 					</div>
 				</li>
 			</ol>
