@@ -340,6 +340,9 @@ body {
 .field-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; }
 .field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--c-text-2); }
 .field--grow { flex: 1 1 220px; }
+.field-err { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #E5484D; }   /* 입력 칸 아래 빨간 안내 (이름 중복) — 아래 띠 안내(.form-foot-note)와 같은 빨강, 앞에 ! 동그라미 */
+.field-err::before { content: '!'; display: grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; background: #E5484D; color: #FFFFFF; font: 800 10px/1 sans-serif; }
+.input.is-invalid { border-color: #E5484D; }
 .req { color: var(--c-red); font-weight: 700; }
 .opt { font-size: 12px; color: var(--c-text-3); }
 .input, .textarea, .select {

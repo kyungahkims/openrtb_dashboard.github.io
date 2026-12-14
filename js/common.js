@@ -201,6 +201,28 @@ const putFile = (row, f) => {
   } catch { /* files 를 바꿀 수 없는 브라우저 */ }
   setFile(cell, f);
 };
+/* ---------- 프레임 이름 중복 검사 (입력 중 바로) ----------
+   같은 매체 · 같은 유형의 기존 이름은 입력 칸의 data-existing 에 "|" 로 (지금은 예시 값). 수정 화면은 자기 이름(defaultValue)은 빼고 봄.
+   [개발] data-existing 대신 서버에 이름 중복 확인 API 를 부르면 됨 (입력이 멈춘 뒤 300ms 쯤) */
+const nameDup = (input) => {
+  if (!input) return false;
+  const norm = (t) => t.trim().replace(/\s+/g, ' ').toLowerCase();
+  const list = (input.dataset.existing || '').split('|').map(norm).filter(Boolean);
+  const v = norm(input.value);
+  const dup = !!v && v !== norm(input.defaultValue || '') && list.includes(v);
+  let msg = input.parentElement.querySelector('[data-name-dup]');
+  if (!msg) {
+    msg = document.createElement('span');
+    msg.className = 'field-err';
+    msg.dataset.nameDup = '';
+    msg.textContent = '이미 같은 유형에 있는 프레임 이름입니다.';
+    input.insertAdjacentElement('afterend', msg);
+  }
+  msg.hidden = !dup;
+  input.classList.toggle('is-invalid', dup);
+  return dup;
+};
+
 /* ---------- 넣을 파일 고르기 (같은 사이즈 파일 · 칸보다 많은 파일) ----------
    groups: [[칸 이름, [File, ...]], ...] → Map(칸 이름 → 고른 File) / 취소하면 null
    text: { title, message } 를 주면 제목 · 안내 바꿈 */

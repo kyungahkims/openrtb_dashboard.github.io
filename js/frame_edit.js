@@ -86,7 +86,7 @@
     window.addSizeRow = addRow;
     const add = () => {
       const v = addInput.value.replace(/\s+/g, '').replace(/[×*X_-]/g, 'x');   // 300_300 · 300-300 · 300×300 도 됨
-      if (!/^\d{2,4}x\d{2,4}$/.test(v)) return say('형식: 300x300', 'is-err');
+      if (!/^\d+x\d+$/.test(v)) return say('형식: 300x300', 'is-err');
       if ($(`input[data-pick="${v}"]`, form)) return say('이미 있는 사이즈입니다.', 'is-err');
       addRow(v);
       addInput.value = '';
@@ -108,11 +108,13 @@
     return infoChanged || $$('tr.is-changed, tr.is-prod-changed, tr.is-added', form).length > 0;
   };
   function syncSave() {   // 사이즈 추가에서도 부르므로 function (위로 끌어올려짐)
-    const nameOk = !nameBox || nameBox.value.trim().length > 0;
+    const dup = nameDup(nameBox);   // 다른 프레임 이름으로 바꾸면 안 됨 (자기 이름은 괜찮음)
+    const nameOk = !nameBox || (nameBox.value.trim().length > 0 && !dup);
     const changed = hasChanges();
     const hasMemo = memo.value.trim().length > 0;
     saveBtn.disabled = !(nameOk && changed && hasMemo);
-    note.textContent = !nameOk ? '프레임 이름을 입력해 주세요.'
+    note.textContent = dup ? '이미 같은 유형에 있는 프레임 이름입니다.'
+      : !nameOk ? '프레임 이름을 입력해 주세요.'
       : !changed ? '변경 사항이 없습니다.'
       : (!hasMemo ? '변경 메모를 입력해 주세요.' : '');
   };
