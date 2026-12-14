@@ -6,7 +6,7 @@
    ========================================================= */
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-const norm = (s) => String(s ?? '').toLowerCase().replace(/\.html?$/g, '').replace(/[^a-z0-9가-힣]/g, '');
+const norm = (s) => String(s ?? '').toLowerCase().replace(/\.html$/g, '').replace(/[^a-z0-9가-힣]/g, '');
 
 /* ---------- 알림 · 확인 모달 ----------
    await openAlert({ title, message })                                            → 확인만
@@ -162,12 +162,7 @@ const setFile = (cell, file) => {
   }
   cell.dispatchEvent(new Event('filechange', { bubbles: true }));
 };
-/* 수정 화면: 그 칸의 사이즈와 파일 이름의 사이즈가 다르면 넣지 않음 */
-const wrongSizeFor = (row, fileName) => {
-  const size = row?.dataset.size;
-  const fileSize = sizeFromName(fileName);
-  return !!(size && fileSize && fileSize !== size && $('.file-cell[data-current]', row)) && fileSize;
-};
+/* 사이즈 하나만 고치는 수정(?size=)에서 다른 사이즈 파일을 놓았을 때 알림. 보통 칸은 다른 사이즈 파일도 넣되 빨간 "파일 사이즈 다름" 경고만 (막지 않음) */
 const alertWrongSize = (size, names) => openAlert({
   title: '파일을 확인해 주세요',
   message: `${size} 사이즈에 다른 사이즈 파일은 넣을 수 없습니다.\n${names.join('\n')}`,
@@ -176,12 +171,6 @@ const bindFileCell = (cell) => {
   for (const input of $$('input[type=file]', cell)) {
     input.addEventListener('change', () => {
       const file = input.files[0] ?? null;
-      const row = cell.closest('tr');
-      if (file && wrongSizeFor(row, file.name)) {
-        input.value = '';
-        alertWrongSize(row.dataset.size, [file.name]);
-        return;
-      }
       setFile(cell, file);
     });
   }

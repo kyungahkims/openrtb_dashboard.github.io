@@ -64,7 +64,7 @@
           <td><span class="cell-size"><span class="size-name">${v}</span><span class="tag tag--added">추가</span></span></td>
           <td><span class="code-pending">저장 후 생성</span></td>
           <td><div class="prod-line"><span class="prod"><select aria-label="${v} 상품 수 방식"><option value="fixed" selected>고정</option><option value="range">범위</option><option value="min">이상</option></select><input type="number" min="1" class="prod-a" value="2" aria-label="${v} 상품 수"><span class="prod-sep" aria-hidden="true">~</span><input type="number" min="1" class="prod-b" value="3" aria-label="${v} 최대 상품 수"><span class="prod-unit">개</span></span></div><span class="opt">새 사이즈</span></td>
-          <td><div class="file-cell"><div class="file-line"><label class="file-add"><input type="file" accept=".html,.htm,.zip">＋ 파일 등록<span class="sr-only"> (${v})</span></label><span class="file-name" hidden></span><button type="button" class="icon-x" aria-label="${v} 파일 삭제" hidden>${svgX}</button></div><span class="file-meta"></span></div></td>
+          <td><div class="file-cell"><div class="file-line"><label class="file-add"><input type="file" accept=".html,.zip">＋ 파일 등록<span class="sr-only"> (${v})</span></label><span class="file-name" hidden></span><button type="button" class="icon-x" aria-label="${v} 파일 삭제" hidden>${svgX}</button></div><span class="file-meta"></span></div></td>
           <td><span class="check-text" data-check></span></td>
           <td class="ta-c"><button type="button" class="icon-btn icon-btn--preview" data-preview="${v}" aria-label="${v} 미리보기">미리보기</button></td>
           <td class="ta-c"><button type="button" class="icon-btn" data-source="${v}" data-file="" aria-label="${v} 소스보기">소스</button></td>

@@ -428,7 +428,7 @@ body {
 }
 .file-add input, .file-up input { display: none; }
 .check-text { font-size: 12px; font-weight: 700; color: var(--c-primary-dark); }
-.check-text--warn { color: var(--c-warn-text); }
+.check-text--warn { color: #E5484D; }   /* 파일 사이즈 다름: 빨간 경고 (막지는 않음) */
 .check-text--same { font-weight: 500; color: var(--c-text-4); }
 .form-tbl td:has(> [data-check]) { text-align: center; }   /* 점검 칸 가운데 */
 /* 등록 · 수정 화면: 본문이 짧아 스크롤이 없어도 아래 띠가 화면 맨 아래에 붙도록 폼이 남는 높이를 채움 (위 막대 60px 제외) */
