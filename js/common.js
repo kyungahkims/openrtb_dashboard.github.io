@@ -212,7 +212,7 @@ const openPickFiles = (groups, text = {}) => new Promise((resolve) => {
         <div class="alert-box pick-file-box">
           <span class="alert-ic" aria-hidden="true"></span>
           <h2 class="alert-title pick-file-title" id="pickFileTitle">같은 사이즈 파일이 있습니다</h2>
-          <p class="alert-msg">사이즈마다 넣을 파일을 하나 선택하세요.</p>
+          <p class="alert-msg">사이즈별로 파일을 하나씩 골라 주세요.</p>
           <div class="pick-file-list" data-pick-list></div>
           <div class="alert-actions">
             <button type="button" class="btn btn-gray" data-pick-cancel>취소</button>
@@ -223,7 +223,7 @@ const openPickFiles = (groups, text = {}) => new Promise((resolve) => {
     box = $('#pickFileModal');
   }
   $('#pickFileTitle', box).textContent = text.title ?? '같은 사이즈 파일이 있습니다';
-  $('.alert-msg', box).textContent = text.message ?? '사이즈마다 넣을 파일을 하나 선택하세요.';
+  $('.alert-msg', box).textContent = text.message ?? '사이즈별로 파일을 하나씩 골라 주세요.';
   const list = $('[data-pick-list]', box);
   list.innerHTML = '';
   groups.forEach(([size, files], gi) => {
@@ -271,7 +271,7 @@ const routeFiles = async (files) => {
     const groups = rows.map((tr, i) => [label(tr, i), list]);
     const picked = await openPickFiles(groups, {
       title: '파일이 여러 개입니다',
-      message: rows.length > 1 ? `파일은 칸마다 1개만 등록할 수 있습니다.\n칸마다 넣을 파일을 하나 선택하세요.` : '파일은 1개만 등록할 수 있습니다.\n넣을 파일을 하나 선택하세요.',
+      message: rows.length > 1 ? `칸마다 파일 1개만 넣을 수 있습니다.\n칸별로 파일을 하나씩 골라 주세요.` : '파일은 1개만 넣을 수 있습니다.\n넣을 파일을 하나 골라 주세요.',
     });
     if (!picked) return;
     groups.forEach(([name], i) => putFile(rows[i], picked.get(name)));
