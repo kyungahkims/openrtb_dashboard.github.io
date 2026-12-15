@@ -55,7 +55,7 @@
       // 왼쪽 목록: 맨 아래(추가 칸 위)에 체크된 채로
       const item = document.createElement('label');
       item.className = 'size-pick-item';
-      item.innerHTML = `<input type="checkbox" data-pick="${v}" checked><span class="size-name">${v}</span><span class="tag tag--added">추가</span><span class="prod-note">새 사이즈</span>`;
+      item.innerHTML = `<input type="checkbox" data-pick="${v}" checked><span class="size-name">${v}</span><span class="tag tag--added">추가</span><span class="prod-note">2개</span>`;
       $('.size-pick-add', pickList).before(item);
       // 사이즈 표: 번호 · 사이즈 · 프레임 코드 · 상품 수 · 파일 · 점검 · 미리보기 · 소스
       fileBody.insertAdjacentHTML('beforeend', `
@@ -73,6 +73,14 @@
       $$('.file-cell', fileRow).forEach(bindFileCell);
       $$('.prod', fileRow).forEach(bindProd);
       $$('.prod', fileRow).forEach(watchProd);
+      // 왼쪽 목록의 상품 수는 표에서 고른 값을 따라감 (2개 · 1~3개 · 2개 이상)
+      const prodBox = $('.prod', fileRow);
+      const note = $('.prod-note', item);
+      prodBox.addEventListener('change', () => {
+        const mode = $('select', prodBox).value;
+        const a = $('.prod-a', prodBox).value, b = $('.prod-b', prodBox).value;
+        note.textContent = mode === 'range' ? `${a}~${b}개` : mode === 'min' ? `${a}개 이상` : `${a}개`;
+      });
       // [개발] 프레임 코드는 저장할 때 서버에서 만들어짐
       const box = $('input', item);
       box.addEventListener('change', syncPick);

@@ -81,23 +81,39 @@
   };
   const resort = () => { sortRows(); applyFilter(false); };
   // 켜고 끌 때마다 확인 모달: 취소하면 토글을 원래대로 되돌림
-  //   what: 제목 앞말 (프레임 전체 / 사이즈), target: 본문 대상 (매거진 프레임 전체를 / 매거진 300x250 사이즈만)
-  // 광고주 맞춤 (커스텀) 프레임: 프레임 전체 중지 → 그 광고주 광고는 일반 상품 고정 프레임으로 나감 / 사이즈 하나 중지 → 그 사이즈는 아예 안 나감
+  //   제목에는 이름을 넣지 않음(이름이 길면 잘림): "이 프레임의 / 이 사이즈의 송출을 중지할까요?" — 이름은 본문 첫 줄에
+  // 광고주 맞춤 (커스텀) 프레임: 프레임 중지 → 그 광고주 광고는 일반 상품 고정 프레임으로 나감 / 사이즈 하나 중지 → 그 사이즈는 아예 안 나감
   const fallbackNote = (row, on, what) => {
     const adv = $('.adv-chip', row)?.textContent.trim();
     if (!adv || on) return '';
     return what ? `중지하는 동안 ${adv} 광고는 ${what} 사이즈로 나가지 않습니다.` : `중지하는 동안 ${adv} 광고는 일반 상품 고정 프레임으로 나갑니다.`;
   };
-  const confirmSwitch = (input, what, target, extra = '') => {
+  // 받침 따라 을/를 · 은/는 (괄호 · 기호는 건너뛰고 마지막 글자로)
+  const josa = (word, a, b) => {
+    const ch = word.replace(/[^가-힣a-zA-Z0-9]+$/, '').slice(-1);
+    const code = ch.charCodeAt(0) - 0xAC00;
+    const has = code >= 0 && code <= 11171 ? code % 28 !== 0 : /[0-9lmnLMN]$/.test(ch);
+    return word + (has ? a : b);
+  };
+  // kind: 프레임 / 사이즈, lines: 본문 줄들 (빈 줄은 뺌)
+  const confirmSwitch = (input, kind, lines) => {
     const on = input.checked;
     input.checked = !on;   // 확인 전까지는 그대로
     return openAlert({
-      title: `${what} ${on ? '송출을 시작할까요?' : '송출을 중지할까요?'}`,   // 예: 블랙골드 커스텀 프레임 송출을 중지할까요? · 336x280 사이즈 송출을 시작할까요?
-      message: `${target} ${on ? '송출합니다' : '송출 중지합니다'}.${extra ? `\n${extra}` : ''}`,
+      title: `이 ${kind}의 송출을 ${on ? '시작' : '중지'}할까요?`,
+      message: lines.filter(Boolean).join('\n'),
       cancel: '취소',
       ok: on ? '송출' : '송출 중지',
       danger: !on,
     }).then((ok) => { if (ok) input.checked = on; return ok; });
+  };
+  // 상품 오토: 사용처(웹 · 모바일 / 앱)가 따로라 어느 쪽인지 본문에 넣음
+  const USES = ['웹 · 모바일', '앱'];
+  const useOf = (row) => {
+    const tag = $('.tag--web, .tag--app', row)?.textContent.trim();
+    if (tag) return tag;
+    const grp = row.closest('section.grp')?.getAttribute('aria-label');
+    return USES.includes(grp) ? grp : '';
   };
   for (const input of $$('input[data-frame-switch]')) {
     input.addEventListener('change', async () => {
@@ -105,8 +121,15 @@
       const id = row.dataset.id;
       const sizes = $$(`input[data-size-switch][data-frame="${id}"]`);
       const name = $('.frame-name', row)?.textContent.trim() ?? '';
-      const extra = [sizes.length ? `사이즈 ${sizes.length}개가 모두 ${input.checked ? '송출됩니다' : '송출 중지됩니다'}.` : '', fallbackNote(row, input.checked, '')].filter(Boolean).join('\n');
-      if (!(await confirmSwitch(input, `${name} 프레임`, `${name} 프레임 전체를`, extra))) return;
+      const on = input.checked;
+      const act = on ? '송출' : '송출 중지';
+      const use = useOf(row);
+      // 예: 웹 · 모바일에서 레드오토를 송출 중지합니다. / 앱 레드오토는 바뀌지 않습니다.
+      //     매거진을 송출 중지합니다. / 사이즈 15개가 모두 송출 중지됩니다.
+      const lines = use
+        ? [`${use}에서 ${josa(name, '을', '를')} ${act}합니다.`, `${USES.find((u) => u !== use)} ${josa(name, '은', '는')} 바뀌지 않습니다.`]
+        : [`${josa(name, '을', '를')} ${act}합니다.`, sizes.length ? `사이즈 ${sizes.length}개가 모두 ${on ? '송출됩니다' : '송출 중지됩니다'}.` : '', fallbackNote(row, on, '')];
+      if (!(await confirmSwitch(input, '프레임', lines))) return;
       for (const i of sizes) i.checked = input.checked;
       syncFrame(id);
       resort();
@@ -118,7 +141,8 @@
       const frame = $(`tr[data-frame-row][data-id="${input.dataset.frame}"] .frame-name`)?.textContent.trim() ?? '';
       const size = $('.size-name', input.closest('tr'))?.textContent.trim() ?? '';
       const frameRow = $(`tr[data-frame-row][data-id="${input.dataset.frame}"]`);
-      if (!(await confirmSwitch(input, `${size} 사이즈`, `${frame} ${size} 사이즈만`, fallbackNote(frameRow, input.checked, size)))) return;
+      const lines = [`${frame} ${size} 사이즈를 ${input.checked ? '송출' : '송출 중지'}합니다.`, '다른 사이즈는 바뀌지 않습니다.', fallbackNote(frameRow, input.checked, size)];
+      if (!(await confirmSwitch(input, '사이즈', lines))) return;
       syncFrame(input.dataset.frame);
       resort();
       // [개발] 사이즈 송출 / 송출 중지 저장
