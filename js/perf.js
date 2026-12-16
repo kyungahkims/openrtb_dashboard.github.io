@@ -432,7 +432,7 @@
   const dayMemo = new Map();   // 프레임 하루 합 (광고주 1,000곳이라 한 번만 계산)
   const dayOf = (id, i) => { const k = `${id}:${i}`; if (!dayMemo.has(k)) dayMemo.set(k, dayTotal(id, i)); return dayMemo.get(k); };
   // 지면별 · 광고주별 · 카테고리별 기간: 일별 추이 기간(버튼 · 지정 구간)을 같이 씀 (renderTrend 가 맞춰 줌)
-  const DIM_ST = { start: Y - 6, end: Y };
+  const DIM_ST = { start: Y - 29, end: Y };
   // 판 하나 (key = place | adv | cat): 정렬 · 검색 · 펼침은 판마다 따로, 기간은 DIM_ST 공통
   const makeDim = (box, key) => {
     const DIM = DIMS[key];
@@ -646,10 +646,9 @@
       const sClear = box.querySelector('[data-dim-search-clear]');   // 검색창 x: 글자나 고른 광고주가 있을 때만
       const syncClear = () => { if (sClear) sClear.hidden = !sIn.value; };
       let sOpen = false, sIdx = 0;
-      const MENU_MAX = 100;   // 목록은 100곳까지 (더 치면 좁혀짐)
       // 고른 광고주 이름이 검색창에 있으면 목록은 전체
       const pickedName = () => ITEMS.find((d) => d.id === pickedAdv)?.name;
-      const sItems = () => { const k = pickedAdv && sIn.value === pickedName() ? '' : norm(sIn.value); return ITEMS.filter((d) => !k || norm(d.name).includes(k)).sort((x, y) => x.name.localeCompare(y.name)).slice(0, MENU_MAX); };   // 이름순
+      const sItems = () => { const k = pickedAdv && sIn.value === pickedName() ? '' : norm(sIn.value); return ITEMS.filter((d) => !k || norm(d.name).includes(k)).sort((x, y) => x.name.localeCompare(y.name)); };   // 맞는 광고주는 다 보여줌 (목록 안 스크롤)   // 이름순
       const renderMenu = () => {
         if (!sMenu) return;   // 목록 없는 판 (카테고리별)
         const items = sItems();
@@ -806,7 +805,7 @@
   const TREND_COLORS = ['#4F93F2', '#A994F2', '#3DBE9C', '#EC86B2', '#F2A93B', '#6B7A99'];
   const TREND_MAX = TREND_COLORS.length;
   // tab: 유형 · pickedBy: 유형마다 고른 프레임 (id → 색, 탭 바꿔도 기억) · paused: 기간 안 송출 없는 프레임도 칩으로 보이기
-  const trend = { tab: cats[0]?.[0], pickedBy: {}, metric: 'ctr', days: 7, paused: false };   // 처음 기간: 최근 7일
+  const trend = { tab: cats[0]?.[0], pickedBy: {}, metric: 'ctr', days: 30, paused: false };   // 처음 기간: 최근 30일 (리포트 3개 같음)
   const picked = () => {   // 처음 여는 유형은 그 유형 송출 중 프레임을 앞에서부터 골라 둠
     if (!trend.pickedBy[trend.tab]) trend.pickedBy[trend.tab] = new Map(FRAMES.filter((f) => catOf(f) === trend.tab && f.state === 'live').slice(0, TREND_MAX).map((f, i) => [f.id, TREND_COLORS[i]]));
     return trend.pickedBy[trend.tab];
@@ -1013,7 +1012,7 @@
     trendDate.title = '달력 도구(flatpickr)를 불러오지 못했습니다';
   }
 
-  /* ---------- 처음: 최근 7일 ---------- */
+  /* ---------- 처음: 최근 30일 ---------- */
   if ($('[data-rank-grid]')) renderRank();
   renderTrend();
   render();
