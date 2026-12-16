@@ -6,7 +6,7 @@
    프레임이 수십 개여도 보이게:
    - 요약: 커스텀 프레임 수 · 일반보다 높은 광고주 수 · 평균 차이 · 높음/비슷/낮음 분포
    - 광고주 맞춤 프레임별 성과 (한 패널): 위 기간 하나만 따라감. 일별 추이 → 표. 표 [추이] 누르면 위 그래프에 선 추가
-   - 표: 맨 위 일반 상품 고정 전체 (기준) · 광고주 맞춤 상품 고정 전체 (합계) + 광고주 줄 (시안 여러 개면 눌러서 펼침)
+   - 표: 맨 위 일반 상품 고정 전체 (기준) · 광고주 맞춤 상품 고정 전체 (합계) + 광고주 줄 (프레임 여러 개면 눌러서 펼침)
              광고주 칸 · 프레임 칸 따로. 번호 = 지금 정렬 순위, CTR 칸에 광고주 맞춤 프레임 전체 CTR 순위 (n위). 검색 · 송출 중만 · 칸 정렬 · 광고주 10곳씩 페이지
    - 일별 추이: 광고주 맞춤 전체 vs 일반 상품 고정 전체 (전일까지) + 광고주 검색 · 표 [추이]로 최대 5곳 선 추가
    - 광고주 맞춤 사이즈별 성과 (프레임별 아래): 전체 또는 고른 광고주를 사이즈로 나눠 같은 사이즈의 일반 상품 고정 전체 · 광고주 맞춤 전체와 비교. 표 [사이즈] 버튼으로 광고주 고름
@@ -253,17 +253,22 @@
       dCtr: dOf(stat.ctr, gAll.ctr), dRoas: dOf(stat.roas, gAll.roas),
       dCtr2: vsTot ? dOf(stat.ctr, tAll.ctr) : null, dRoas2: vsTot ? dOf(stat.roas, tAll.roas) : null });
     const nums = (o) => `<td class="num">${n0(o.c.imp)}</td><td class="num">${n0(o.c.clk)}</td><td class="num">${n0(o.c.cost)}</td>
-          <td class="num"><b>${fmt.ctr(o.c.ctr)}</b></td>${sd(o.dCtr, 'ctr', o.g.ctr)}${sd(o.dCtr2, 'ctr', o.t.ctr)}
+          <td class="num${o.rk === 1 ? ' is-best' : o.rk && o.rk <= 3 ? ' is-top3' : ''}">${o.low ? lowTag : ''}${o.rk ? `<span class="pc-ctr-rank${o.rk <= 3 ? ` is-${o.rk}` : ''}">${o.rk}위</span>` : ''}<b>${fmt.ctr(o.c.ctr)}</b></td>${sd(o.dCtr, 'ctr', o.g.ctr)}${sd(o.dCtr2, 'ctr', o.t.ctr)}
           <td class="num"><b>${fmt.roas(o.c.roas)}</b></td>${sd(o.dRoas, 'roas', o.g.roas)}${sd(o.dRoas2, 'roas', o.t.roas)}`;
     // 표 하나 (cnt = 프레임 수 칸 있음: 전체 보기)
-    const table = (rows, cnt, tot) => `<div class="pf-tbl-wrap"><table class="pf-tbl pc-size-tbl">
+    const table = (rows, cnt, tot) => {
+      // 표 안 사이즈끼리 CTR 순위 (같은 값은 같은 순위, 송출 없는 줄은 없음): 1위 진하게 + 연노랑 칸, 2 · 3위 연하게, 나머지 n위 글자만 — 프레임별 성과 표와 같음
+      const order = [...new Set(rows.filter((o) => o.c.imp > 0 && o.c.ctr > 0).map((o) => o.c.ctr))].sort((a, b) => b - a);
+      for (const o of rows) o.rk = o.c.imp > 0 && o.c.ctr > 0 ? order.indexOf(o.c.ctr) + 1 : 0;
+      return `<div class="pf-tbl-wrap"><table class="pf-tbl pc-size-tbl">
         <colgroup><col class="c-size">${cnt ? '<col class="c-cnt">' : ''}${SIZE_COLS.map(([k]) => `<col class="${SIZE_W[k] || 'c-diff'}">`).join('')}</colgroup>
         <thead><tr class="pc-th-grp"><th colspan="${cnt ? 5 : 4}"></th><th colspan="3" scope="colgroup" class="is-ctr">CTR</th><th colspan="3" scope="colgroup" class="is-roas">세션 ROAS</th></tr>
         <tr><th scope="col">사이즈</th>${cnt ? `<th scope="col" class="num">${sortBtn('frames', '프레임 수', '', '이 사이즈로 송출된 광고주 맞춤 프레임 수')}</th>` : ''}${SIZE_COLS.map(([k, l, s, g]) => `<th scope="col" class="num${g ? ` is-${g}` : ''}">${sortBtn(k, l, s, s && (s.includes('맞춤') ? TIP_DIFF.tot : TIP_DIFF.gen))}</th>`).join('')}</tr></thead>
         <tbody>${tot ? `<tr class="pc-size-total">
           <td><span class="pc-size-name">합계</span></td>${cnt ? `<td class="num">${tot.frames}</td>` : ''}${nums(tot)}</tr>` : ''}${sortRows(rows).map((o) => `<tr${o.low ? ' class="is-low"' : ''}>
-          <td><span class="pc-size-name">${o.s}</span>${o.low ? lowTag : ''}</td>${cnt ? `<td class="num">${o.frames}</td>` : ''}${nums(o)}</tr>`).join('')
+          <td><span class="pc-size-name">${o.s}</span></td>${cnt ? `<td class="num">${o.frames}</td>` : ''}${nums(o)}</tr>`).join('')
           || `<tr class="empty"><td colspan="${cnt ? 11 : 10}">송출이 없습니다.</td></tr>`}</tbody></table></div>`;
+    };
     let html;
     if (!sizeAdv) {
       const rows = SIZES.map((s, i) => (ctx.raw[i].frames ? sizeRow(ctx, i, ctx.all[i], ctx.raw[i].frames, false) : null)).filter(Boolean);
@@ -316,7 +321,7 @@
         <td class="num"><b>${fmt.roas(tot.s.roas)}</b></td>${diffCell(tot.dRoas, 'roas')}<td class="num">-</td>
       </tr>`;
     const nums = (o, rank = null) => `<td class="num">${n0(o.s.imp)}</td><td class="num">${n0(o.s.clk)}</td><td class="num">${n0(o.s.cost)}</td>
-        <td class="num pc-ctr-cell"><b>${rank ? `<span class="pc-ctr-rank${rank <= 3 ? ` is-${rank}` : ''}">${rank}위</span>` : ''}${fmt.ctr(o.s.ctr)}</b></td>${diffCell(o.dCtr, 'ctr')}${diffCell(o.dCtr2, 'ctr')}
+        <td class="num pc-ctr-cell${rank === 1 ? ' is-best' : rank && rank <= 3 ? ' is-top3' : ''}"><b>${rank ? `<span class="pc-ctr-rank${rank <= 3 ? ` is-${rank}` : ''}">${rank}위</span>` : ''}${fmt.ctr(o.s.ctr)}</b></td>${diffCell(o.dCtr, 'ctr')}${diffCell(o.dCtr2, 'ctr')}
         <td class="num"><b>${fmt.roas(o.s.roas)}</b></td>${diffCell(o.dRoas, 'roas')}${diffCell(o.dRoas2, 'roas')}`;
     const q = normQ(tbl.q);
     const hit = (x) => !q || normQ(x.c.adv).includes(q) || normQ(x.c.name).includes(q);
@@ -326,19 +331,19 @@
     // 일별 추이에 선 넣기 / 빼기 (최대 PICK_MAX)
     const sizeBtn = (adv) => `<button type="button" class="pc-trend-btn pc-size-btn" data-pc-size-go="${esc(adv)}" aria-pressed="${sizeAdv === adv}" title="아래 광고주 맞춤 사이즈별 성과에서 이 광고주 보기"><svg class="pc-btn-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>사이즈</span></button>`;
     const trendBtn = (adv) => { const on = picks.includes(adv); return `<button type="button" class="pc-trend-btn" data-pc-trend-add="${esc(adv)}" aria-pressed="${on}"${!on && picks.length >= PICK_MAX ? ' disabled' : ''} title="${on ? '일별 추이에서 빼기' : '일별 추이에 선 추가'}"><svg class="pc-btn-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>추이</span></button>`; };
-    const chev = (g, open) => `<button type="button" class="pf-dim-toggle" aria-expanded="${open}" aria-label="${esc(g.adv)} 시안 보기"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`;
+    const chev = (g, open) => `<button type="button" class="pf-dim-toggle" aria-expanded="${open}" aria-label="${esc(g.adv)} 프레임 보기"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`;
     const gap = '<span class="pc-toggle-gap" aria-hidden="true"></span>';
     const rows = sorted(gs).filter((g) => g.items.some(hit) && (!tbl.live || g.live > 0));
     const draw = (g, i) => {
       const no = (tbl.page - 1) * PAGE + i + 1;   // 번호 = 지금 정렬 순위 (페이지 이어서)
       const multi = g.items.length > 1;
-      const open = multi && (tbl.open.has(g.adv) || (q && !normQ(g.adv).includes(q)));   // 시안 이름으로 찾으면 펼쳐서 보임
+      const open = multi && (tbl.open.has(g.adv) || (q && !normQ(g.adv).includes(q)));   // 프레임 이름으로 찾으면 펼쳐서 보임
       const one = g.items[0];
       const head = `<tr class="pc-adv-row${multi ? ' is-multi' : ''}${open ? ' is-open' : ''}${g.low ? ' is-low' : ''}"${multi ? ` data-pc-open="${esc(g.adv)}"` : ''}>
           <td class="pc-no">${no}</td>
           <td><div class="pf-name">${multi ? chev(g, open) : gap}<b title="${esc(g.adv)}">${esc(g.adv)}</b>${g.low ? lowTag : ''}</div></td>
           <td class="pc-act">${trendBtn(g.adv)}${sizeBtn(g.adv)}</td>
-          <td><div class="pf-name pc-frame">${multi ? `<small class="pc-code pc-n">시안 ${g.items.length}개</small>` : `<b title="${esc(one.c.name)}">${esc(one.c.name)}</b>${pvBtn(one.c)}`}</div></td>
+          <td><div class="pf-name pc-frame">${multi ? `<small class="pc-code pc-n">프레임 ${g.items.length}개</small>` : `<b title="${esc(one.c.name)}">${esc(one.c.name)}</b>${pvBtn(one.c)}`}</div></td>
           <td class="pf-state-col">${multi ? `<span class="pc-live-n">송출 중 <b>${g.live}</b> / ${g.items.length}</span>` : stateTag(one.c)}</td>${nums(g, multi ? null : frameRank.get(one.c.id))}</tr>`;
       const subs = open ? g.items.filter((x) => !tbl.live || x.c.state === 'live').map((x) => `<tr class="pc-sub${x.low ? ' is-low' : ''}">
           <td class="pc-no"></td><td></td><td class="pc-act"></td>
@@ -376,8 +381,7 @@
     renderPicks();
     for (const b of $$('[data-pc-trend-key] button')) b.setAttribute('aria-pressed', String(b.dataset.v === trendKey));
     const { start, end } = trendSpan();
-    // 위 기간과 같으면 안 적음, 다르면 (하루만 고른 경우 최근 7일) 실제 그린 기간을 적음
-    $('[data-pc-trend-span]').textContent = start === st.start && end === st.end ? '' : `${md(DATES[start])} ~ ${md(DATES[end])}`;
+    // 그린 기간 글자는 안 적음 (하루만 고르면 그날까지 최근 7일을 그리지만 날짜는 안 보임)
     const idx = Array.from({ length: end - start + 1 }, (_, n) => start + n);
     const val = (days, i) => statOf(days, i, i)[trendKey];
     const isCount = trendKey === 'imp' || trendKey === 'clk';
