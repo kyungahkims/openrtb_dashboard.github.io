@@ -266,6 +266,19 @@
   };
   const sizeRankBox = $('[data-size-rank]');
   const sizeGrid = $('[data-size-grid]');
+  // 사이즈별 비교 전체 칸 왼쪽 고정 위치: 사이즈 · 송출 프레임 칸 다음부터 실제 칸 폭만큼 더해 감 (표 폭이 바뀌면 다시 잼)
+  const stickSizeSum = () => {
+    const r0 = sizeGrid?.rows[0];
+    if (!r0 || r0.cells.length < 3) return;
+    const base = r0.cells[0].getBoundingClientRect().left;
+    const cells = [...r0.querySelectorAll('.pf-trend-sum')];
+    for (const c of cells) c.style.left = '';
+    const lefts = cells.map((c) => 0);
+    let x = r0.cells[0].getBoundingClientRect().width + r0.cells[1].getBoundingClientRect().width;
+    cells.forEach((c, i) => { lefts[i] = x; x += c.getBoundingClientRect().width; });
+    for (const c of sizeGrid.closest('table').querySelectorAll('.pf-trend-sum')) c.style.left = `${lefts[Number(c.dataset.sc)]}px`;
+  };
+  if (sizeGrid && window.ResizeObserver) new ResizeObserver(() => stickSizeSum()).observe(sizeGrid.closest('table'));
   const SC_COLORS = ['#4F93F2', '#A994F2', '#3DBE9C', '#EC86B2', '#F2A93B', '#6B7A99'];   // 일별 추이와 같은 색
   // 프레임 칩 색: 앞 20개는 정해 둔 색 (앞 6개 = 일별 추이 색), 그 뒤는 알아서 만듦 (색상환을 황금각만큼 돌려 겹치지 않게, 파스텔 · 보라 쪽은 건너뜀). 고르는 개수 제한 없음
   const PLACE_COLORS = [...SC_COLORS, '#5BB8E8', '#F08A8A', '#8CC665', '#9C7BE0', '#E3B94A', '#4DB6AC', '#F39BC4', '#7F8FD6', '#FFA866', '#6FA8DC', '#B07CC6', '#A8927F', '#93A9B8', '#C9C35A'];
@@ -345,8 +358,8 @@
     const frames = fixed.filter((f) => pk.has(f.id));
     // 고른 프레임을 빼서 그 칸으로 정렬할 수 없으면 기본 순서로
     if (sizeSort.grid.key && !/^(size|on|all:)/.test(sizeSort.grid.key) && !pk.has(sizeSort.grid.key.split(':')[0])) sizeSort.grid = { key: null, dir: 'asc' };
-    const sub = (id) => { const c = `ta-r pf-pg-sub${id === 'all' ? ' is-range' : ''}`; return `<th scope="col" class="${c}">${sBtn('grid', `${id}:imp`, '송출 수')}</th><th scope="col" class="${c}">${sBtn('grid', `${id}:clk`, '클릭 수')}</th><th scope="col" class="${c}">${sBtn('grid', `${id}:roas`, '세션 ROAS')}</th><th scope="col" class="${c}">${sBtn('grid', `${id}:ctr`, 'CTR')}</th>`; };   // 전체 칸은 하늘 바탕 (is-range)
-    $('[data-size-head]').innerHTML = `<tr><th scope="col" rowspan="2">${sBtn('grid', 'size', '사이즈')}</th><th scope="col" rowspan="2" class="pf-trend-on-col">${sBtn('grid', 'on', '송출 프레임')}</th><th scope="colgroup" colspan="4" class="pf-pg is-range">전체 (상품 고정 합계)</th>${frames.map((f) => `<th scope="colgroup" colspan="4" class="pf-pg"><span class="pf-trend-th"><i style="background:${pk.get(f.id)}"></i>${esc(nameOf(f))}</span></th>`).join('')}</tr>
+    const sub = (id) => { const all = id === 'all'; const c = `ta-r pf-pg-sub${all ? ' is-range pf-trend-sum' : ''}`; const sc = (n) => (all ? ` data-sc="${n}"` : ''); return `<th scope="col" class="${c}"${sc(0)}>${sBtn('grid', `${id}:imp`, '송출 수')}</th><th scope="col" class="${c}"${sc(1)}>${sBtn('grid', `${id}:clk`, '클릭 수')}</th><th scope="col" class="${c}"${sc(2)}>${sBtn('grid', `${id}:roas`, '세션 ROAS')}</th><th scope="col" class="${c}${all ? ' is-last' : ''}"${sc(3)}>${sBtn('grid', `${id}:ctr`, 'CTR')}</th>`; };   // 전체 칸은 하늘 바탕 (is-range) + 왼쪽 고정 (pf-trend-sum)   // 전체 칸은 하늘 바탕 (is-range)
+    $('[data-size-head]').innerHTML = `<tr><th scope="col" rowspan="2">${sBtn('grid', 'size', '사이즈')}</th><th scope="col" rowspan="2" class="pf-trend-on-col">${sBtn('grid', 'on', '송출 프레임')}</th><th scope="colgroup" colspan="4" class="pf-pg is-range pf-trend-sum is-last" data-sc="0">전체 (상품 고정 합계)</th>${frames.map((f) => `<th scope="colgroup" colspan="4" class="pf-pg"><span class="pf-trend-th"><i style="background:${pk.get(f.id)}"></i>${esc(nameOf(f))}</span></th>`).join('')}</tr>
       <tr>${sub('all')}${frames.map((f) => sub(f.id)).join('')}</tr>`;
     syncTh1($('[data-size-head]').closest('table'));
     const gridRows = sortBy(per, sizeSort.grid, (p, k) => {
@@ -363,8 +376,9 @@
       const onList = p.byFrame.filter((x) => x.imp > 0).sort((a, b) => b.imp - a.imp);
       sizeOn.set(p.s, onList);
       const on = onList.length;
-      return `<tr><td><span class="pf-size">${p.s}</span></td><td class="pf-trend-on-col"><button type="button" class="pf-trend-on" data-size-frames="${p.s}">${on}개</button></td><td class="num pf-trend-imp is-range">${fmt.imp(p.all.imp)}</td><td class="num is-range">${fmt.clk(p.all.clk)}</td><td class="num is-range">${fmt.roas(p.all.roas)}</td><td class="num is-range is-sum${lowCls(p.all)}">${lowIf(p.all)}${fmt.ctr(p.all.ctr)}</td>${xs.map((x, k) => `<td class="num pf-trend-imp">${fmt.imp(x.imp)}</td><td class="num">${fmt.clk(x.clk)}</td><td class="num">${fmt.roas(x.roas)}</td><td class="num${rkOf(x) === 1 ? ' is-best' : rkOf(x) && rkOf(x) <= 3 ? ' is-top3' : ''}${lowCls(x)}">${lowIf(x)}${rkOf(x) ? `<span class="pc-ctr-rank${rkOf(x) <= 3 ? ` is-${rkOf(x)}` : ''}">${rkOf(x)}위</span>` : ''}${fmt.ctr(x.ctr)}</td>`).join('')}</tr>`;   // 사이즈 칸 송출 1만 회 미만: 표본 적음
+      return `<tr><td><span class="pf-size">${p.s}</span></td><td class="pf-trend-on-col"><button type="button" class="pf-trend-on" data-size-frames="${p.s}">${on}개</button></td><td class="num pf-trend-imp is-range pf-trend-sum" data-sc="0">${fmt.imp(p.all.imp)}</td><td class="num is-range pf-trend-sum" data-sc="1">${fmt.clk(p.all.clk)}</td><td class="num is-range pf-trend-sum" data-sc="2">${fmt.roas(p.all.roas)}</td><td class="num is-range is-sum pf-trend-sum is-last${lowCls(p.all)}" data-sc="3">${lowIf(p.all)}${fmt.ctr(p.all.ctr)}</td>${xs.map((x, k) => `<td class="num pf-trend-imp">${fmt.imp(x.imp)}</td><td class="num">${fmt.clk(x.clk)}</td><td class="num">${fmt.roas(x.roas)}</td><td class="num${rkOf(x) === 1 ? ' is-best' : rkOf(x) && rkOf(x) <= 3 ? ' is-top3' : ''}${lowCls(x)}">${lowIf(x)}${rkOf(x) ? `<span class="pc-ctr-rank${rkOf(x) <= 3 ? ` is-${rkOf(x)}` : ''}">${rkOf(x)}위</span>` : ''}${fmt.ctr(x.ctr)}</td>`).join('')}</tr>`;   // 사이즈 칸 송출 1만 회 미만: 표본 적음
     }).join('');
+    stickSizeSum();
   };
 
   /* ---------- 지면별 프레임 비교 · 광고주별 프레임 효율 · 카테고리별 프레임 효율 (전체 프레임, 판 세 개 · 기간은 판마다 따로) ----------
@@ -500,23 +514,30 @@
       for (const r of rows) r.best = bestOf(r.cells);
       const totCells = list.map((_, i) => rate(sum(rows.map((r) => r.cells[i]))));
       // 머리: 지면 · 프레임마다 (색 막대 · 이름 · 미리보기) 아래 클릭 수 · CTR 두 칸 (송출 많은 지면 20곳이라 송출 수는 없음)
-      box.querySelector('[data-dim-cols]').innerHTML = `<col class="c-dim">${list.map(() => '<col class="c-pf c-pf-clk"><col class="c-pf c-pf-ctr">').join('')}`;   // 클릭 수 칸은 좁게 고정, CTR 칸이 나머지
-      const anyLow = rows.some((r) => r.cells.some(isLow));
-      box.querySelector('table').style.minWidth = `${170 + list.length * (anyLow ? PLACE_COL_MIN_LOW : PLACE_COL_MIN)}px`;   // 프레임 칸은 폭을 나눠 갖다가, 하나가 최소 폭보다 좁아지면 가로 스크롤
-      box.querySelector('[data-dim-rank-head]').innerHTML = `<tr><th scope="col" rowspan="2">${sBtn(sg, 'name', '지면')}</th>${list.map((fr, i) => `<th scope="colgroup" colspan="2" class="pf-place-th"><span class="pf-place-fr"><i class="pf-dot" style="background:${color(i)}" aria-hidden="true"></i>${esc(fr.name)}${pvBtn(fr)}</span></th>`).join('')}</tr>
-        <tr>${list.map((fr) => `<th scope="col" class="ta-r pf-place-sub">${sBtn(sg, `f:${fr.id}:clk`, '클릭 수')}</th><th scope="col" class="ta-r pf-place-sub pf-place-ctr">${sBtn(sg, `f:${fr.id}:ctr`, 'CTR')}</th>`).join('')}</tr>`;
+      box.querySelector('[data-dim-cols]').innerHTML = `<col class="c-dim">${list.length ? '<col class="c-pf c-pf-clk"><col class="c-pf-sumctr">' : ''}${list.map(() => '<col class="c-pf c-pf-clk"><col class="c-pf c-pf-ctr">').join('')}`;   // 클릭 수 칸은 좁게 고정, CTR 칸이 나머지
+      const anyLow = rows.some((r) => r.cells.some(isLow) || isLow(r.all));
+      box.querySelector('table').style.minWidth = `${170 + 84 + 120 + list.length * (anyLow ? PLACE_COL_MIN_LOW : PLACE_COL_MIN)}px`;   // 프레임 칸은 폭을 나눠 갖다가, 하나가 최소 폭보다 좁아지면 가로 스크롤
+      box.querySelector('[data-dim-rank-head]').innerHTML = `<tr><th scope="col" rowspan="2">${sBtn(sg, 'name', '지면')}</th>${list.length ? '<th scope="colgroup" colspan="2" class="pf-place-th pf-place-sumh">합계</th>' : ''}${list.map((fr, i) => `<th scope="colgroup" colspan="2" class="pf-place-th"><span class="pf-place-fr"><i class="pf-dot" style="background:${color(i)}" aria-hidden="true"></i>${esc(fr.name)}${pvBtn(fr)}</span></th>`).join('')}</tr>
+        <tr>${list.length ? `<th scope="col" class="ta-r pf-place-sub pf-place-sumh">${sBtn(sg, 'all:clk', '클릭 수')}</th><th scope="col" class="ta-r pf-place-sub pf-place-ctr pf-place-sumh">${sBtn(sg, 'all:ctr', 'CTR')}</th>` : ''}${list.map((fr) => `<th scope="col" class="ta-r pf-place-sub">${sBtn(sg, `f:${fr.id}:clk`, '클릭 수')}</th><th scope="col" class="ta-r pf-place-sub pf-place-ctr">${sBtn(sg, `f:${fr.id}:ctr`, 'CTR')}</th>`).join('')}</tr>`;
       syncTh1(box.querySelector('table'));
       const order = list.map((_, i) => i);
-      const sorted = sizeSort[sg].key ? sortBy(rows, sizeSort[sg], (r, k) => { if (k === 'name') return r.d.name; const [, id, m] = String(k).split(':'); return r.cells[list.findIndex((fr) => fr.id === id)]?.[m] ?? null; })
+      const sorted = sizeSort[sg].key ? sortBy(rows, sizeSort[sg], (r, k) => { if (k === 'name') return r.d.name; if (String(k).startsWith('all:')) return r.all[String(k).slice(4)] ?? null; const [, id, m] = String(k).split(':'); return r.cells[list.findIndex((fr) => fr.id === id)]?.[m] ?? null; })
         : rows;   // 기본: 송출 많은 지면부터 (topItems 순)
       const td = (c, i, rks) => {   // 클릭 수 · CTR 두 칸. CTR 순위 배지는 프레임별 성과 · 일별 추이와 같음
         const rk = rks[i];
         if (!(c.imp > 0)) return '<td class="num is-none">−</td><td class="num is-none pf-place-ctr">−</td>';
         return `<td class="num">${n0(c.clk)}</td><td class="num pf-place-ctr${rk === 1 ? ' is-best' : rk && rk <= 3 ? ' is-top3' : ''}${rks.length ? lowCls(c) : ''}">${rks.length ? lowIf(c) : ''}${rk ? `<span class="pc-ctr-rank${rk <= 3 ? ` is-${rk}` : ''}">${rk}위</span>` : ''}${fmt.ctr(c.ctr)}</td>`;   // 지면 칸 송출 1만 회 미만: 표본 적음 (합계 줄은 빼고)
       };
-      rankBox.innerHTML = `<tr class="pf-total"><td><b>합계</b></td>${order.map((i) => td(totCells[i], i, [])).join('')}</tr>`
-        + (sorted.map((r) => `<tr><td><div class="pf-name"><b>${esc(r.d.name)}</b></div></td>${order.map((i) => td(r.cells[i], i, r.best)).join('')}</tr>`).join('')
-          || `<tr class="empty"><td colspan="${list.length * 2 + 1}">${list.length ? '송출이 없습니다.' : '위에서 프레임을 고르세요.'}</td></tr>`);
+      // 지면 옆 합계: 고른 프레임을 합친 그 지면 숫자 (순위 배지 없음, 표본 적음은 지면 줄만)
+      const sumTd = (c, low) => (c.imp > 0 ? `<td class="num pf-place-sum">${n0(c.clk)}</td><td class="num pf-place-ctr pf-place-sum${low ? lowCls(c) : ''}">${low ? lowIf(c) : ''}${fmt.ctr(c.ctr)}</td>` : '<td class="num is-none pf-place-sum">−</td><td class="num is-none pf-place-ctr pf-place-sum">−</td>');
+      const grand = rate(sum(rows.map((r) => r.all)));
+      const sumCol = (c, low) => (list.length ? sumTd(c, low) : '');
+      rankBox.innerHTML = `<tr class="pf-total"><td><b>합계</b></td>${sumCol(grand, false)}${order.map((i) => td(totCells[i], i, [])).join('')}</tr>`
+        + (sorted.map((r) => `<tr><td><div class="pf-name"><b>${esc(r.d.name)}</b></div></td>${sumCol(r.all, true)}${order.map((i) => td(r.cells[i], i, r.best)).join('')}</tr>`).join('')
+          || `<tr class="empty"><td colspan="${list.length * 2 + 3}">${list.length ? '송출이 없습니다.' : '위에서 프레임을 고르세요.'}</td></tr>`);
+      // 합계 두 칸은 지면 칸 옆에 고정: 실제 칸 폭을 재서 left 위치를 맞춤
+      const tbl = box.querySelector('table'); const r0 = rankBox.rows[0];
+      if (r0 && r0.cells.length > 2) { const w1 = r0.cells[0].getBoundingClientRect().width; tbl.style.setProperty('--pl1', `${w1}px`); tbl.style.setProperty('--pl2', `${w1 + r0.cells[1].getBoundingClientRect().width}px`); }
     };
     const render = key === 'place' ? renderPlace : (list) => {
       const { start, end } = st;

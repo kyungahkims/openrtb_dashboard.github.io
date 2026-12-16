@@ -671,6 +671,17 @@ body[data-view="frame"] .pf-tbl--trend td.is-best::before { margin-right: 3px; p
 .pf-tbl--place td + td:not(.pf-place-ctr) { border-left: 1px solid var(--c-line); }
 .pf-tbl--place thead tr:nth-child(2) th { top: var(--h1, 37px); }   /* 둘째 머리줄(클릭 수 · CTR)은 첫 줄 아래 고정 */
 .pf-tbl--place th.pf-place-th, .pf-tbl--place td.num { text-align: center; }   /* 프레임 이름 · 숫자 가운데 */
+.pf-tbl--place th.pf-place-sumh { background: #DCE8FB !important; color: var(--c-primary-dark) !important; }   /* 지면 옆 합계 묶음 머리 (프레임별 성과 지정 구간 머리와 같은 색) */
+.pf-tbl--place td.pf-place-sum { background: #F3F7FE !important; }   /* 합계 칸 연한 바탕 */
+.pf-tbl--place td.pf-place-sum.pf-place-ctr { font-weight: 700; color: var(--c-navy); }
+.pf-tbl--place .c-pf-sumctr { width: 120px; }   /* 합계 CTR 칸 폭 고정 (표본 적음 태그 + CTR 한 줄) */
+/* 합계 두 칸: 가로 스크롤 때 지면 칸 옆에 고정 (그림자는 합계 오른쪽으로) */
+.pf-tbl--place :is(td, th).pf-place-sum, .pf-tbl--place th.pf-place-sumh { position: sticky; left: var(--pl1, 170px); z-index: 2; }
+.pf-tbl--place :is(td, th).pf-place-sum.pf-place-ctr, .pf-tbl--place th.pf-place-sumh.pf-place-ctr { left: var(--pl2, 254px); box-shadow: 6px 0 8px -6px rgba(20, 32, 58, .15); }
+.pf-tbl--place thead tr:first-child th.pf-place-sumh { left: var(--pl1, 170px); box-shadow: 6px 0 8px -6px rgba(20, 32, 58, .15); }
+.pf-tbl--place tr.pf-total td.pf-place-sum { z-index: 3; }
+.pf-sizerank-wrap .pf-tbl--place thead th.pf-place-sumh { z-index: 4; }
+.pf-tbl--place:has(.pf-place-sumh) :is(thead tr:first-child, tbody tr) > :nth-child(1) { box-shadow: none; }   /* 합계가 있으면 지면 칸 그림자는 뺌 */
 .pf-place-th .pf-place-fr { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; }
 .pf-place-fr .pf-sort { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pf-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; }
