@@ -325,7 +325,9 @@
         <td class="num"><b>${fmt.roas(o.s.roas)}</b></td>${diffCell(o.dRoas, 'roas')}${diffCell(o.dRoas2, 'roas')}`;
     const q = normQ(tbl.q);
     const hit = (x) => !q || normQ(x.c.adv).includes(q) || normQ(x.c.name).includes(q);
-    const frameRank = new Map(all.filter((x) => x.s.ctr != null).sort((a, b) => b.s.ctr - a.s.ctr).map((x, i) => [x.c.id, i + 1]));   // 프레임 전체 CTR 순위 (표본 적음 포함)
+    // CTR 순위 (같은 값은 같은 순위, 표본 적음 포함): 광고주 줄 = 광고주끼리 (광고주 프레임 합계 CTR), 펼친 프레임 줄 = 그 광고주 안 프레임끼리
+    const rankBy = (list) => { const v = [...new Set(list.filter((o) => o.s.ctr > 0).map((o) => o.s.ctr))].sort((a, b) => b - a); return (o) => (o.s.ctr > 0 ? v.indexOf(o.s.ctr) + 1 : null); };   // 클릭 0 (CTR 0) 은 순위 없음
+    const advRank = rankBy(gs);
     // 프레임 미리보기 (목록 · 프레임별 성과와 같은 common.js 모달)
     const pvBtn = (c) => `<button type="button" class="pf-pv" data-preview-sizes="${SIZES.join(',')}" aria-label="${esc(c.name)} 미리보기" title="미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button>`;
     // 일별 추이에 선 넣기 / 빼기 (최대 PICK_MAX)
@@ -344,11 +346,12 @@
           <td><div class="pf-name">${multi ? chev(g, open) : gap}<b title="${esc(g.adv)}">${esc(g.adv)}</b>${g.low ? lowTag : ''}</div></td>
           <td class="pc-act">${trendBtn(g.adv)}${sizeBtn(g.adv)}</td>
           <td><div class="pf-name pc-frame">${multi ? `<small class="pc-code pc-n">프레임 ${g.items.length}개</small>` : `<b title="${esc(one.c.name)}">${esc(one.c.name)}</b>${pvBtn(one.c)}`}</div></td>
-          <td class="pf-state-col">${multi ? `<span class="pc-live-n">송출 중 <b>${g.live}</b> / ${g.items.length}</span>` : stateTag(one.c)}</td>${nums(g, multi ? null : frameRank.get(one.c.id))}</tr>`;
+          <td class="pf-state-col">${multi ? `<span class="pc-live-n">송출 중 <b>${g.live}</b> / ${g.items.length}</span>` : stateTag(one.c)}</td>${nums(g, advRank(g))}</tr>`;
+      const inRank = rankBy(g.items);
       const subs = open ? g.items.filter((x) => !tbl.live || x.c.state === 'live').map((x) => `<tr class="pc-sub${x.low ? ' is-low' : ''}">
           <td class="pc-no"></td><td></td><td class="pc-act"></td>
           <td><div class="pf-name pc-frame pc-sub-name"><b title="${esc(x.c.name)}">${esc(x.c.name)}</b>${x.low ? lowTag : ''}${pvBtn(x.c)}</div></td>
-          <td class="pf-state-col">${stateTag(x.c)}</td>${nums(x, frameRank.get(x.c.id))}</tr>`).join('') : '';
+          <td class="pf-state-col">${stateTag(x.c)}</td>${nums(x, inRank(x))}</tr>`).join('') : '';
       return head + subs;
     };
     const pages = Math.max(1, Math.ceil(rows.length / PAGE));

@@ -674,7 +674,7 @@ body[data-view="frame"] .pf-tbl--trend td.is-best::before { margin-right: 3px; p
 .pf-tbl--place th.pf-place-sumh { background: #DCE8FB !important; color: var(--c-primary-dark) !important; }   /* 지면 옆 합계 묶음 머리 (프레임별 성과 지정 구간 머리와 같은 색) */
 .pf-tbl--place td.pf-place-sum { background: #F3F7FE !important; }   /* 합계 칸 연한 바탕 */
 .pf-tbl--place td.pf-place-sum.pf-place-ctr { font-weight: 700; color: var(--c-navy); }
-.pf-tbl--place .c-pf-sumctr { width: 120px; }   /* 합계 CTR 칸 폭 고정 (표본 적음 태그 + CTR 한 줄) */
+.pf-tbl--place .c-pf-sumctr { width: 150px; }   /* 합계 CTR 칸 폭 고정 (표본 적음 태그 + 순위 + CTR 한 줄) */
 /* 합계 두 칸: 가로 스크롤 때 지면 칸 옆에 고정 (그림자는 합계 오른쪽으로) */
 .pf-tbl--place :is(td, th).pf-place-sum, .pf-tbl--place th.pf-place-sumh { position: sticky; left: var(--pl1, 170px); z-index: 2; }
 .pf-tbl--place :is(td, th).pf-place-sum.pf-place-ctr, .pf-tbl--place th.pf-place-sumh.pf-place-ctr { left: var(--pl2, 254px); box-shadow: 6px 0 8px -6px rgba(20, 32, 58, .15); }

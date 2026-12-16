@@ -336,7 +336,7 @@
       .sort((x, y) => y.ctr - x.ctr).map((x, i) => ({ ...x, rank: i + 1 }));
     const max = Math.max(...base.map((r) => r.ctr), 0.0001);
     $('[data-size-rank-cols]').innerHTML = '<col class="c-rank"><col class="c-size"><col><col class="c-num"><col class="c-num"><col class="c-num"><col class="c-ctr">';
-    $('[data-size-rank-head]').innerHTML = `<tr><th scope="col" class="ta-c">${sBtn('rank', 'rank', '순위')}</th><th scope="col">${sBtn('rank', 'size', '사이즈')}</th><th scope="col">${sBtn('rank', 'frame', '프레임')}</th><th scope="col" class="ta-r">${sBtn('rank', 'imp', '송출 수')}</th><th scope="col" class="ta-r">${sBtn('rank', 'clk', '클릭 수')}</th><th scope="col" class="ta-r">${sBtn('rank', 'roas', '세션 ROAS')}</th><th scope="col" class="ta-r">${sBtn('rank', 'ctr', `CTR${qMark('n위 = 그 기간 상품 고정 프레임 × 사이즈 조합 전체의 CTR 순위 (1 · 2 · 3위는 색 배지)')}`)}</th></tr>`;
+    $('[data-size-rank-head]').innerHTML = `<tr><th scope="col" class="ta-c">${sBtn('rank', 'rank', '순위')}</th><th scope="col">${sBtn('rank', 'size', '사이즈')}</th><th scope="col">${sBtn('rank', 'frame', '프레임')}</th><th scope="col" class="ta-r">${sBtn('rank', 'imp', '송출 수')}</th><th scope="col" class="ta-r">${sBtn('rank', 'clk', '클릭 수')}</th><th scope="col" class="ta-r">${sBtn('rank', 'roas', '세션 ROAS')}</th><th scope="col" class="ta-r">${sBtn('rank', 'ctr', `CTR${qMark('n위 = 그 기간 상품 고정 프레임 × 사이즈 조합 전체의 CTR 순위 (1 · 2 · 3위는 색 배지, 1위 칸은 연노랑)')}`)}</th></tr>`;
     const rows = sortBy(base, sizeSort.rank, (r, k) => (k === 'size' ? r.s : k === 'frame' ? (r.f ? nameOf(r.f) : '') : r[k]));
     sizeRankBox.innerHTML = rows.map((r) => `<tr${isLow(r) ? ' class="is-low"' : ''}>
         <td class="ta-c">${r.rank}</td>
@@ -516,7 +516,7 @@
       // 머리: 지면 · 프레임마다 (색 막대 · 이름 · 미리보기) 아래 클릭 수 · CTR 두 칸 (송출 많은 지면 20곳이라 송출 수는 없음)
       box.querySelector('[data-dim-cols]').innerHTML = `<col class="c-dim">${list.length ? '<col class="c-pf c-pf-clk"><col class="c-pf-sumctr">' : ''}${list.map(() => '<col class="c-pf c-pf-clk"><col class="c-pf c-pf-ctr">').join('')}`;   // 클릭 수 칸은 좁게 고정, CTR 칸이 나머지
       const anyLow = rows.some((r) => r.cells.some(isLow) || isLow(r.all));
-      box.querySelector('table').style.minWidth = `${170 + 84 + 120 + list.length * (anyLow ? PLACE_COL_MIN_LOW : PLACE_COL_MIN)}px`;   // 프레임 칸은 폭을 나눠 갖다가, 하나가 최소 폭보다 좁아지면 가로 스크롤
+      box.querySelector('table').style.minWidth = `${170 + 84 + 150 + list.length * (anyLow ? PLACE_COL_MIN_LOW : PLACE_COL_MIN)}px`;   // 프레임 칸은 폭을 나눠 갖다가, 하나가 최소 폭보다 좁아지면 가로 스크롤
       box.querySelector('[data-dim-rank-head]').innerHTML = `<tr><th scope="col" rowspan="2">${sBtn(sg, 'name', '지면')}</th>${list.length ? '<th scope="colgroup" colspan="2" class="pf-place-th pf-place-sumh">합계</th>' : ''}${list.map((fr, i) => `<th scope="colgroup" colspan="2" class="pf-place-th"><span class="pf-place-fr"><i class="pf-dot" style="background:${color(i)}" aria-hidden="true"></i>${esc(fr.name)}${pvBtn(fr)}</span></th>`).join('')}</tr>
         <tr>${list.length ? `<th scope="col" class="ta-r pf-place-sub pf-place-sumh">${sBtn(sg, 'all:clk', '클릭 수')}</th><th scope="col" class="ta-r pf-place-sub pf-place-ctr pf-place-sumh">${sBtn(sg, 'all:ctr', 'CTR')}</th>` : ''}${list.map((fr) => `<th scope="col" class="ta-r pf-place-sub">${sBtn(sg, `f:${fr.id}:clk`, '클릭 수')}</th><th scope="col" class="ta-r pf-place-sub pf-place-ctr">${sBtn(sg, `f:${fr.id}:ctr`, 'CTR')}</th>`).join('')}</tr>`;
       syncTh1(box.querySelector('table'));
@@ -528,8 +528,9 @@
         if (!(c.imp > 0)) return '<td class="num is-none">−</td><td class="num is-none pf-place-ctr">−</td>';
         return `<td class="num">${n0(c.clk)}</td><td class="num pf-place-ctr${rk === 1 ? ' is-best' : rk && rk <= 3 ? ' is-top3' : ''}${rks.length ? lowCls(c) : ''}">${rks.length ? lowIf(c) : ''}${rk ? `<span class="pc-ctr-rank${rk <= 3 ? ` is-${rk}` : ''}">${rk}위</span>` : ''}${fmt.ctr(c.ctr)}</td>`;   // 지면 칸 송출 1만 회 미만: 표본 적음 (합계 줄은 빼고)
       };
-      // 지면 옆 합계: 고른 프레임을 합친 그 지면 숫자 (순위 배지 없음, 표본 적음은 지면 줄만)
-      const sumTd = (c, low) => (c.imp > 0 ? `<td class="num pf-place-sum">${n0(c.clk)}</td><td class="num pf-place-ctr pf-place-sum${low ? lowCls(c) : ''}">${low ? lowIf(c) : ''}${fmt.ctr(c.ctr)}</td>` : '<td class="num is-none pf-place-sum">−</td><td class="num is-none pf-place-ctr pf-place-sum">−</td>');
+      // 지면 옆 합계: 고른 프레임을 합친 그 지면 숫자. 지면끼리 합계 CTR 순위 배지 (1위 칸 연노랑, 같은 값은 같은 순위). 합계 줄은 배지 · 표본 적음 없음
+      const sumVals = [...new Set(rows.filter((r) => r.all.imp > 0 && r.all.ctr > 0).map((r) => r.all.ctr))].sort((a, b) => b - a);
+      const sumTd = (c, low) => { const rk = low && c.imp > 0 && c.ctr > 0 ? sumVals.indexOf(c.ctr) + 1 : 0; return c.imp > 0 ? `<td class="num pf-place-sum">${n0(c.clk)}</td><td class="num pf-place-ctr pf-place-sum${rk === 1 ? ' is-best' : rk && rk <= 3 ? ' is-top3' : ''}${low ? lowCls(c) : ''}">${low ? lowIf(c) : ''}${rk ? `<span class="pc-ctr-rank${rk <= 3 ? ` is-${rk}` : ''}">${rk}위</span>` : ''}${fmt.ctr(c.ctr)}</td>` : '<td class="num is-none pf-place-sum">−</td><td class="num is-none pf-place-ctr pf-place-sum">−</td>'; };
       const grand = rate(sum(rows.map((r) => r.all)));
       const sumCol = (c, low) => (list.length ? sumTd(c, low) : '');
       rankBox.innerHTML = `<tr class="pf-total"><td><b>합계</b></td>${sumCol(grand, false)}${order.map((i) => td(totCells[i], i, [])).join('')}</tr>`
