@@ -630,3 +630,23 @@ input[type="search"]::-ms-clear { display: none; }
 	table.list-tbl .col-code { width: 170px; }
 	table.list-tbl .col-prod { width: 130px; }
 }
+
+/* 상단 담당자 메뉴 (이름을 누르면 정보 수정 · 로그아웃) */
+.user-menu { position: relative; margin-left: auto; }
+.user-menu-btn { margin-left: 0; height: 36px; padding: 0 10px 0 12px; border: 1px solid transparent; border-radius: 10px; background: none; cursor: pointer; }
+.user-menu-btn:hover, .user-menu.is-open .user-menu-btn { border-color: var(--c-primary-line); background: var(--c-primary-soft); color: var(--c-primary-darker); }
+.user-menu-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px #E8F1FE; border-color: var(--c-primary); }
+.user-menu-caret { color: var(--c-text-4); transition: transform .15s; }
+.user-menu.is-open .user-menu-caret { transform: rotate(180deg); color: var(--c-primary-dark); }
+.user-menu-pop { position: absolute; top: calc(100% + 8px); right: 0; z-index: 40; width: 220px; padding: 6px; border: 1px solid var(--c-line); border-radius: 14px; background: #FFFFFF; box-shadow: 0 12px 32px rgba(28, 58, 107, 0.14); animation: userMenuIn .14s ease-out; }
+@keyframes userMenuIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.user-menu-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; padding: 10px 10px 12px; border-bottom: 1px solid var(--c-line-2); }
+.user-menu-av { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #DCEBFF, #E6E0FF); color: var(--c-primary-dark); font-size: 14px; font-weight: 800; }
+.user-menu-head b { display: block; font-size: 14px; color: var(--c-text); }
+.user-menu-head small { display: block; margin-top: 2px; font-size: 12px; color: var(--c-text-4); }
+.user-menu-item { display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 10px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--c-text-2); text-decoration: none; }
+.user-menu-item svg { color: var(--c-text-4); }
+.user-menu-item:hover, .user-menu-item:focus-visible { outline: none; background: var(--c-primary-soft); color: var(--c-primary-darker); }
+.user-menu-item:hover svg, .user-menu-item:focus-visible svg { color: var(--c-primary-dark); }
+.user-menu-item.is-out:hover, .user-menu-item.is-out:focus-visible { background: #FFF1F4; color: #D6466A; }
+.user-menu-item.is-out:hover svg, .user-menu-item.is-out:focus-visible svg { color: #E4486E; }

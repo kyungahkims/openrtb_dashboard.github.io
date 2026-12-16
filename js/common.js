@@ -610,3 +610,44 @@ initLayers();
 
 
 
+
+/* ---------- 상단 담당자 메뉴: 이름을 누르면 정보 수정 · 로그아웃 ----------
+   [개발] OpenRTB통계 · 정보 수정 · 로그아웃 주소 연결 */
+(() => {
+  const user = $('.topbar-user');
+  if (!user || user.closest('.user-menu')) return;
+  const txt = user.textContent.trim();
+  const sp = txt.lastIndexOf(' ');
+  const dept = sp > 0 ? txt.slice(0, sp) : '';
+  const name = sp > 0 ? txt.slice(sp + 1) : txt;
+  const ic = {
+    admin: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M3 9h18M8 21h8"/></svg>',
+    edit: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 21c1.2-3.6 3.8-5.5 7-5.5"/><path d="M17.5 13.5l3 3-5 5H12.5v-3z"/></svg>',
+    out: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4M6 12h10"/></svg>',
+  };
+  const wrap = document.createElement('div');
+  wrap.className = 'user-menu';
+  wrap.innerHTML = `<button type="button" class="topbar-user user-menu-btn" aria-haspopup="menu" aria-expanded="false">${user.innerHTML}<svg class="user-menu-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="user-menu-pop" role="menu" hidden>
+      <div class="user-menu-head"><span class="user-menu-av" aria-hidden="true">${name.slice(0, 1)}</span><span><b>${name}</b><small>${dept}</small></span></div>
+      <a href="#" role="menuitem" class="user-menu-item">${ic.admin}OpenRTB통계</a>
+      <a href="#" role="menuitem" class="user-menu-item">${ic.edit}정보 수정</a>
+      <a href="#" role="menuitem" class="user-menu-item is-out">${ic.out}로그아웃</a>
+    </div>`;
+  user.replaceWith(wrap);
+  const btn = $('.user-menu-btn', wrap);
+  const pop = $('.user-menu-pop', wrap);
+  const set = (open) => { pop.hidden = !open; btn.setAttribute('aria-expanded', String(open)); wrap.classList.toggle('is-open', open); };
+  btn.addEventListener('click', () => { set(pop.hidden); });
+  pop.addEventListener('click', (ev) => { if (ev.target.closest('.user-menu-item')) { ev.preventDefault(); set(false); } });   // [개발] 각 주소로 이동
+  document.addEventListener('click', (ev) => { if (!wrap.contains(ev.target)) set(false); });
+  wrap.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape' && !pop.hidden) { set(false); btn.focus(); }
+    if ((ev.key === 'ArrowDown' || ev.key === 'ArrowUp') && !pop.hidden) {
+      ev.preventDefault();
+      const items = $$('.user-menu-item', pop);
+      const i = items.indexOf(document.activeElement);
+      items[(i + (ev.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus();
+    }
+  });
+})();
