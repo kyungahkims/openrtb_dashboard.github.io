@@ -267,18 +267,20 @@
   const sizeRankBox = $('[data-size-rank]');
   const sizeGrid = $('[data-size-grid]');
   // 사이즈별 비교 전체 칸 왼쪽 고정 위치: 사이즈 · 송출 프레임 칸 다음부터 실제 칸 폭만큼 더해 감 (표 폭이 바뀌면 다시 잼)
-  const stickSizeSum = () => {
-    const r0 = sizeGrid?.rows[0];
+  // 앞 두 칸 다음 합계 칸들 왼쪽 고정 위치 (사이즈별 비교 · 일별 추이 같이 씀). 표 폭이 바뀌면 다시 잼
+  const stickSum = (tbody) => {
+    const r0 = tbody?.rows[0];
     if (!r0 || r0.cells.length < 3) return;
-    const base = r0.cells[0].getBoundingClientRect().left;
     const cells = [...r0.querySelectorAll('.pf-trend-sum')];
-    for (const c of cells) c.style.left = '';
-    const lefts = cells.map((c) => 0);
+    if (!cells.length) return;
+    const lefts = [];
     let x = r0.cells[0].getBoundingClientRect().width + r0.cells[1].getBoundingClientRect().width;
-    cells.forEach((c, i) => { lefts[i] = x; x += c.getBoundingClientRect().width; });
-    for (const c of sizeGrid.closest('table').querySelectorAll('.pf-trend-sum')) c.style.left = `${lefts[Number(c.dataset.sc)]}px`;
+    cells.forEach((c) => { lefts.push(x); x += c.getBoundingClientRect().width; });
+    for (const c of tbody.closest('table').querySelectorAll('.pf-trend-sum')) c.style.left = `${lefts[Number(c.dataset.sc)]}px`;
   };
-  if (sizeGrid && window.ResizeObserver) new ResizeObserver(() => stickSizeSum()).observe(sizeGrid.closest('table'));
+  const stickOnResize = (tbody) => { if (tbody && window.ResizeObserver) new ResizeObserver(() => stickSum(tbody)).observe(tbody.closest('table')); };
+  const stickSizeSum = () => stickSum(sizeGrid);
+  stickOnResize(sizeGrid);
   const SC_COLORS = ['#4F93F2', '#A994F2', '#3DBE9C', '#EC86B2', '#F2A93B', '#6B7A99'];   // 일별 추이와 같은 색
   // 프레임 칩 색: 앞 20개는 정해 둔 색 (앞 6개 = 일별 추이 색), 그 뒤는 알아서 만듦 (색상환을 황금각만큼 돌려 겹치지 않게, 파스텔 · 보라 쪽은 건너뜀). 고르는 개수 제한 없음
   const PLACE_COLORS = [...SC_COLORS, '#5BB8E8', '#F08A8A', '#8CC665', '#9C7BE0', '#E3B94A', '#4DB6AC', '#F39BC4', '#7F8FD6', '#FFA866', '#6FA8DC', '#B07CC6', '#A8927F', '#93A9B8', '#C9C35A'];
@@ -348,7 +350,7 @@
         <td class="num${r.rank === 1 ? ' is-best' : r.rank <= 3 ? ' is-top3' : ''}">${lowIf(r)}<span class="pc-ctr-rank${r.rank <= 3 ? ` is-${r.rank}` : ''}">${r.rank}위</span>${fmt.ctr(r.ctr)}</td>
       </tr>`).join('') || '<tr class="empty"><td colspan="7">송출이 없습니다.</td></tr>';
     // 2) 사이즈 × 프레임 (일별 추이 표처럼): 프레임 칩에서 골라 비교 (개수 제한 없음). 기본은 기간 안 송출된 프레임만 칩으로
-    const pk = sizeCmp.picked ??= new Map(fixed.filter((f) => f.state === 'live').slice(0, SC_COLORS.length).map((f, i) => [f.id, SC_COLORS[i]]));
+    const pk = sizeCmp.picked ??= new Map(fixed.filter((f) => f.state === 'live').slice(0, 4).map((f, i) => [f.id, SC_COLORS[i]]));
     const sent = (f) => per.some((p) => p.byFrame.some((x) => x.f === f && x.imp > 0));
     const hiddenN = fixed.filter((f) => !sent(f)).length;
     $('[data-sc-pick]').innerHTML = `<div class="pf-trend-group">${fixed.filter((f) => sizeCmp.paused || sent(f) || pk.has(f.id)).map((f) => {
@@ -477,7 +479,7 @@
     const PLACE_COL_MIN = 190;   // 프레임 한 묶음(클릭 수 · CTR 두 칸) 최소 폭 (이보다 좁아지면 가로 스크롤)
     const PLACE_COL_MIN_LOW = 262;   // 표본 적음 태그가 든 칸이 있으면 (태그 + 순위 + CTR 이 한 줄에 들어가게)
     let shownIds = new Set();
-    const PLACE_FIRST = SC_COLORS.length;   // 처음 골라 두는 프레임 수 (고르는 개수 제한은 없음)
+    const PLACE_FIRST = 4;   // 처음 골라 두는 프레임 수 4개 (고르는 개수 제한은 없음)
     const pickedBy = {};   // 유형마다 고른 프레임 (id → 색, 탭 바꿔도 기억). 처음엔 그 유형 송출 중 프레임 앞에서부터 6개
     const pickedP = () => {
       if (!pickedBy[ptype]) pickedBy[ptype] = new Map(FRAMES.filter((f) => catOf(f) === ptype && f.state === 'live').slice(0, PLACE_FIRST).map((f, i) => [f.id, placeColor(i)]));
@@ -803,11 +805,11 @@
      유형 탭(상품 고정 · 오토 웹·모바일 · 오토 앱 · 비상품)마다 따로. 그 유형 프레임을 골라(개수 제한 없음) 날짜별 CTR · 송출 수 · 클릭 수 꺾은선 + 아래 일별 숫자 표
      전일까지 (당일은 하루가 안 끝나 뺌). 색은 고른 프레임에 붙어 다님 (빼기 전까지 안 바뀜) */
   const TREND_COLORS = ['#4F93F2', '#A994F2', '#3DBE9C', '#EC86B2', '#F2A93B', '#6B7A99'];
-  const TREND_MAX = TREND_COLORS.length;
+  const TREND_FIRST = 2;   // 처음 골라 두는 프레임 수 2개
   // tab: 유형 · pickedBy: 유형마다 고른 프레임 (id → 색, 탭 바꿔도 기억) · paused: 기간 안 송출 없는 프레임도 칩으로 보이기
   const trend = { tab: cats[0]?.[0], pickedBy: {}, metric: 'ctr', days: 30, paused: false };   // 처음 기간: 최근 30일 (리포트 3개 같음)
   const picked = () => {   // 처음 여는 유형은 그 유형 송출 중 프레임을 앞에서부터 골라 둠
-    if (!trend.pickedBy[trend.tab]) trend.pickedBy[trend.tab] = new Map(FRAMES.filter((f) => catOf(f) === trend.tab && f.state === 'live').slice(0, TREND_MAX).map((f, i) => [f.id, TREND_COLORS[i]]));
+    if (!trend.pickedBy[trend.tab]) trend.pickedBy[trend.tab] = new Map(FRAMES.filter((f) => catOf(f) === trend.tab && f.state === 'live').slice(0, TREND_FIRST).map((f, i) => [f.id, TREND_COLORS[i]]));
     return trend.pickedBy[trend.tab];
   };
   let trendChart = null;
@@ -905,12 +907,8 @@
         return `<tr><td class="pf-trend-day${wd === '일' ? ' is-sun' : wd === '토' ? ' is-sat' : ''}">${md(DATES[i])} <small>(${wd})</small></td><td class="pf-trend-on-col"><button type="button" class="pf-trend-on" data-day-frames="${i}">${on.length}개</button></td>${((t) => `<td class="num pf-trend-sum" data-sc="0">${n0(t.imp)}</td><td class="num pf-trend-sum" data-sc="1">${n0(t.clk)}</td><td class="num pf-trend-sum" data-sc="2">${fmt.roas(t.roas)}</td><td class="num pf-trend-sum is-last is-sum" data-sc="3">${fmt.ctr(t.ctr)}</td>`)(rate(sum(stats.map((s) => s[d]))))}${stats.map((s, k) => `<td class="num pf-trend-imp">${n0(s[d].imp)}</td><td class="num">${n0(s[d].clk)}</td><td class="num">${fmt.roas(s[d].roas)}</td><td class="num${rkOf(s[d].ctr) === 1 ? ' is-best' : rkOf(s[d].ctr) && rkOf(s[d].ctr) <= 3 ? ' is-top3' : ''}${lowCls(s[d])}">${lowIf(s[d])}${rkTag(rkOf(s[d].ctr))}${fmt.ctr(s[d].ctr)}</td>`).join('')}</tr>`;   // 그날 송출 1만 회 미만 칸: 표본 적음
       }).join('');
       // 합산 칸 왼쪽 고정 위치: 날짜 · 송출 프레임 칸 폭 다음부터 칸 폭만큼 더해 감
-      const r0 = body.rows[0];
-      if (r0) {
-        let x = r0.cells[0].offsetWidth + r0.cells[1].offsetWidth;
-        const lefts = [...r0.querySelectorAll('.pf-trend-sum')].map((c) => { const l = x; x += c.offsetWidth; return l; });
-        for (const c of head.closest('table').querySelectorAll('.pf-trend-sum')) c.style.left = `${lefts[Number(c.dataset.sc)]}px`;
-      }
+      stickSum(body);
+      if (!body.dataset.stick) { body.dataset.stick = '1'; stickOnResize(body); }
     }
     if (typeof Chart === 'undefined') return;
     trendChart?.destroy();

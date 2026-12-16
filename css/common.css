@@ -623,3 +623,10 @@ input[type="search"]::-ms-clear { display: none; }
 ::-webkit-scrollbar-thumb { border-radius: 999px; background: #C9D3E0; }
 ::-webkit-scrollbar-thumb:hover { background: #8DBBF8; }
 ::-webkit-scrollbar-corner { background: transparent; }
+
+/* 목록 표: 좁은 화면(1600px 이하)에서는 프레임 · 코드 · 상품 수 칸을 줄여 파일 칸 확보 (파일 이름이 미리보기와 겹치던 것) */
+@media (max-width: 1600px) {
+	table.list-tbl .col-frame { width: 24%; }
+	table.list-tbl .col-code { width: 170px; }
+	table.list-tbl .col-prod { width: 130px; }
+}
