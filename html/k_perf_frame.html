@@ -29,29 +29,22 @@
 			<div class="sb-group" data-group="k">
 				<button type="button" class="sb-group-head" aria-expanded="false"><span class="sb-tile sb-tile--k" aria-hidden="true">K</span>Kakao RTB 프레임 관리<span class="sb-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
 				<ul class="sb-sub">
-						<li><a href="k_all.html"><span>프레임 전체 보기</span><span class="sb-count">7</span></a></li>
+						<li><a href="k_all.html"><span>프레임 전체 보기</span><span class="sb-count">5</span></a></li>
 						<li class="sb-sublabel" aria-hidden="true">유형별로 보기</li>
 						<li><a href="k_fixed.html"><span>상품 고정 프레임</span><span class="sb-count">4</span></a></li>
 						<li><a href="k_nonprod.html"><span>비상품 프레임</span><span class="sb-count">1</span></a></li>
-						<li class="sb-sublabel" aria-hidden="true">특정 광고주 전용</li>
-						<li><a href="k_adv.html"><span>광고주 맞춤 상품 고정 프레임</span><span class="sb-count">2</span></a></li>
 				</ul>
 			</div>
 			<div class="sb-group is-open" data-group="r">
 				<button type="button" class="sb-group-head" aria-expanded="true"><span class="sb-tile sb-tile--r" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20v-9"/></svg></span>성과 리포트<span class="sb-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
 				<ul class="sb-sub">
 						<li class="sb-sublabel" aria-hidden="true">Google RTB</li>
-						<li><a href="g_perf.html"><span>일별</span></a></li>
-						<li><a href="g_perf_frame.html"><span>프레임별</span></a></li>
-						<li><a href="g_perf_size.html"><span>사이즈별</span></a></li>
-						<li><a href="g_perf_place.html"><span>지면별</span></a></li>
-						<li><a href="g_perf_adv.html"><span>광고주별</span></a></li>
+						<li><a href="g_perf_frame.html"><span>프레임별 성과</span></a></li>
+						<li><a href="g_perf_size.html"><span>사이즈별 성과</span></a></li>
+						<li><a href="g_perf_custom.html"><span>광고주 맞춤 성과</span></a></li>
 						<li class="sb-sublabel" aria-hidden="true">Kakao RTB</li>
-						<li><a href="k_perf.html"><span>일별</span></a></li>
-						<li><a href="k_perf_frame.html" class="is-active" aria-current="page"><span>프레임별</span></a></li>
-						<li><a href="k_perf_size.html"><span>사이즈별</span></a></li>
-						<li><a href="k_perf_place.html"><span>지면별</span></a></li>
-						<li><a href="k_perf_adv.html"><span>광고주별</span></a></li>
+						<li><a href="k_perf_frame.html" class="is-active" aria-current="page"><span>프레임별 성과</span></a></li>
+						<li><a href="k_perf_size.html"><span>사이즈별 성과</span></a></li>
 				</ul>
 			</div>
 		</nav>
@@ -64,61 +57,69 @@
 			<!-- ===== 본문 ===== -->
 			<main class="main">
 			<header class="list-head"><span class="list-cate">Kakao RTB 성과 리포트</span><h1 class="list-title">프레임별 성과</h1></header>
+			<!-- 기간 (페이지 맨 위, 광고주 맞춤 성과처럼): 일별 추이 그래프 · 일별 표 · 지면별 · 광고주별 · 카테고리별 표가 같이 씀 -->
+			<section class="pf-filters pf-trend-filters" aria-label="기간">
+				<div class="pf-seg" role="group" aria-label="기간" data-trend-days>
+					<button type="button" data-v="yesterday" aria-pressed="false">전일</button>
+					<button type="button" data-v="7" aria-pressed="true">최근 7일</button>
+					<button type="button" data-v="30" aria-pressed="false">최근 30일</button>
+					<button type="button" data-v="month" aria-pressed="false">이번 달</button>
+					<button type="button" data-v="prev" aria-pressed="false">전월</button>
+				</div>
+				<label class="pf-date pf-trend-date">
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+					<span class="pf-tbl-date-label">지정 구간</span>
+					<input type="text" readonly data-trend-date placeholder="기간 선택">
+				</label>
+			</section>
 
 
 			<!-- 프레임 CTR 순위 TOP 3: 유형 탭 고르면 기간(당일 · 전일 · 7일 · 30일)마다 프레임 순위 막대 -->
 			<section class="pf-panel pf-rank" aria-labelledby="pfFrameRankTitle">
 				<div class="pf-panel-head">
-					<h2 class="pf-panel-title" id="pfFrameRankTitle">프레임 CTR 순위 TOP 3</h2>
+					<h2 class="pf-panel-title" id="pfFrameRankTitle">프레임 CTR 순위 TOP 3<i class="pc-q" data-tip="고른 유형 안에서 기간마다 CTR 높은 프레임 3개. 시상대 가운데가 1위, 왼쪽 2위, 오른쪽 3위. 이름 아래는 CTR · 송출 수. 송출 1만 회 미만이면 표본 적음 태그" aria-label="고른 유형 안에서 기간마다 CTR 높은 프레임 3개. 시상대 가운데가 1위, 왼쪽 2위, 오른쪽 3위. 이름 아래는 CTR · 송출 수. 송출 1만 회 미만이면 표본 적음 태그">?</i></h2><span class="pf-fixed-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 17v5M8 3h8l-1 6 3 4H6l3-4z"/></svg>기간 고정<i class="pc-q" data-tip="맨 위 기간 탭과 상관없이 전일 · 최근 7일 · 최근 30일 · 이번 달 · 전월 5칸을 늘 같이 보여줘요" aria-label="맨 위 기간 탭과 상관없이 전일 · 최근 7일 · 최근 30일 · 이번 달 · 전월 5칸을 늘 같이 보여줘요">?</i></span>
+					<div class="pf-rank-tabs" role="group" aria-label="유형" data-rank-tabs></div>
 				</div>
-				<div class="pf-rank-tabs" role="group" aria-label="유형" data-rank-tabs></div>
 				<div class="pf-rank-grid" data-rank-grid></div>
-				<!-- 시간대별: 위 유형별(유형 × 시간) · 아래 프레임별(유형마다 묶은 프레임 × 시간), 칸마다 CTR · 송출 수, 시간마다 1·2·3위 하늘색 진하기 -->
-				<div class="pf-hours">
-					<div class="pf-hours-head">
-						<h2 class="pf-panel-title" id="pfHourTitle">시간대별 CTR · 송출 수</h2>
-						<div class="pf-seg pf-hour-view" role="group" aria-label="보기" data-hour-view>
-							<button type="button" data-v="type" aria-pressed="false">유형별</button>
-							<button type="button" data-v="frame" aria-pressed="true">프레임별</button>
-						</div><span class="pf-rank-key"><i class="is-r1"></i>1위<i class="is-r2"></i>2위<i class="is-r3"></i>3위<i></i>나머지</span>
-						<div class="pf-seg pf-seg--sm pf-hour-days" role="group" aria-label="날짜" data-hour-day>
-							<button type="button" data-v="today" aria-pressed="true">당일</button>
-							<button type="button" data-v="yesterday" aria-pressed="false">전일</button>
-						</div>
-						<label class="pf-date pf-date--sm">
-							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
-							<span class="pf-tbl-date-label">지정일</span>
-							<input type="text" readonly data-hour-date placeholder="날짜 선택">
-						</label>
-					</div>
-					<div class="pf-hour-grid" data-hour-grid></div>
+			</section>
+
+			<!-- 프레임별 표: 전일 · 최근 7일 · 최근 30일 · 지정 구간 마다 송출 수 · 클릭 수 · ROAS · CTR. 머리를 누르면 정렬 -->
+			<section class="pf-panel" aria-labelledby="pfTableTitle">
+				<div class="pf-panel-head">
+					<h2 class="pf-panel-title" id="pfTableTitle">프레임별 성과<i class="pc-q" data-tip="CTR 칸의 n위 = 고른 유형 안에서 그 기간의 CTR 순위 (1위 칸은 연노랑). 기간 송출 1만 회 미만인 칸은 표본 적음 태그. 머리 글자를 누르면 그 기간 · 지표로 정렬" aria-label="CTR 칸의 n위 = 고른 유형 안에서 그 기간의 CTR 순위 (1위 칸은 연노랑). 기간 송출 1만 회 미만인 칸은 표본 적음 태그. 머리 글자를 누르면 그 기간 · 지표로 정렬">?</i></h2><span class="pf-fixed-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 17v5M8 3h8l-1 6 3 4H6l3-4z"/></svg>기간 고정<i class="pc-q" data-tip="맨 위 기간 탭과 상관없이 전일 · 최근 7일 · 최근 30일 · 지정 구간(머리의 날짜 버튼으로 고름)을 늘 같이 보여줘요" aria-label="맨 위 기간 탭과 상관없이 전일 · 최근 7일 · 최근 30일 · 지정 구간(머리의 날짜 버튼으로 고름)을 늘 같이 보여줘요">?</i></span>
+					<div class="pf-rank-tabs" role="group" aria-label="유형" data-tbl-tabs></div>
+				</div>
+				<div class="pf-tbl-tabbar">
+					<!-- 지정 구간 달력: 표 머리 '지정 구간' 칸의 날짜 버튼을 누르면 열림 (이 입력칸은 달력이 붙는 자리만, 안 보임) -->
+					<input type="text" readonly data-date class="pf-range-input" tabindex="-1" aria-hidden="true">
+				</div>
+				<div class="pf-tbl-wrap">
+					<table class="pf-tbl pf-tbl--periods pf-tbl--frames">
+						<!-- 머리는 JS 가 그림 (기간 날짜가 바뀌므로) -->
+						<thead data-head></thead>
+						<tbody data-rows></tbody>
+						<tfoot data-total></tfoot>
+					</table>
 				</div>
 			</section>
 
-			<!-- 일별 추이: 유형 탭 → 그 유형 프레임 고르기(최대 6개) → 날짜별 CTR · 송출 수 · 클릭 수 · ROAS 꺾은선 + 일별 숫자 표 (전일까지) -->
+			<!-- 일별 추이: 유형 탭 → 그 유형 프레임 고르기(개수 제한 없음) → 날짜별 CTR · 송출 수 · 클릭 수 · ROAS 꺾은선 + 일별 숫자 표 (전일까지) -->
 			<section class="pf-panel pf-trend" aria-labelledby="pfTrendTitle">
 				<div class="pf-panel-head">
-					<h2 class="pf-panel-title" id="pfTrendTitle">일별 추이</h2>
+					<h2 class="pf-panel-title" id="pfTrendTitle">프레임별 일별 추이</h2>
 					<div class="pf-seg pf-seg--sm pf-trend-metric" role="group" aria-label="지표" data-trend-metric>
 						<button type="button" data-v="ctr" aria-pressed="true">CTR</button>
 						<button type="button" data-v="imp" aria-pressed="false">송출 수</button>
 						<button type="button" data-v="clk" aria-pressed="false">클릭 수</button>
 						<button type="button" data-v="roas" aria-pressed="false">세션 ROAS</button>
 					</div>
-					<div class="pf-seg pf-seg--sm" role="group" aria-label="기간" data-trend-days>
-						<button type="button" data-v="7" aria-pressed="true">최근 7일</button>
-						<button type="button" data-v="14" aria-pressed="false">최근 14일</button>
-						<button type="button" data-v="30" aria-pressed="false">최근 30일</button>
-					</div>
-					<label class="pf-date pf-date--sm pf-trend-date">
-						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
-						<span class="pf-tbl-date-label">지정 구간</span>
-						<input type="text" readonly data-trend-date placeholder="기간 선택">
-					</label>
+					<div class="pf-rank-tabs" role="group" aria-label="유형" data-trend-tabs></div>
 				</div>
-				<div class="pf-rank-tabs" role="group" aria-label="유형" data-trend-tabs></div>
-				<div class="pf-trend-pick" role="group" aria-label="비교할 프레임 (최대 6개)" data-trend-pick></div>
-				<div class="pf-trend-chart" data-trend-chart><canvas></canvas></div>
+				<div class="pf-trend-pick" role="group" aria-label="비교할 프레임" data-trend-pick></div>
+				<!-- 일별 추이 그래프: 연한 박스 안 흰 카드 (광고주 맞춤 일별 추이와 같은 박스 · 카드). 지표 버튼(CTR · 송출 수 …)은 제목 줄 유형 탭 앞 -->
+				<div class="pf-trend-chartbox">
+					<div class="pf-trend-chart" data-trend-chart><canvas></canvas></div>
+				</div>
 				<div class="pf-tbl-wrap pf-trend-tbl">
 					<table class="pf-tbl pf-tbl--periods pf-tbl--trend">
 						<thead data-trend-head></thead>
@@ -127,25 +128,64 @@
 				</div>
 			</section>
 
-			<!-- 프레임별 표: 당일 · 전일 · 최근 7일 · 지정 구간 마다 송출 수 · 클릭 수 · ROAS · CTR. 머리를 누르면 정렬 -->
-			<section class="pf-panel" aria-labelledby="pfTableTitle">
+			<!-- 지면별 · 광고주별 · 카테고리별 프레임 효율: 일별 추이와 따로 판 하나, 기간은 페이지 맨 위 기간 · 지정 구간을 같이 씀 -->
+			<section class="pf-panel pf-dims" aria-labelledby="pfDimsTitle">
 				<div class="pf-panel-head">
-					<h2 class="pf-panel-title" id="pfTableTitle">프레임별 성과</h2>
-					<!-- 지정 구간 고르기 (시작일 ~ 끝일) -->
-					<label class="pf-date pf-tbl-date">
-						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
-						<span class="pf-tbl-date-label">지정 구간</span>
-						<input type="text" readonly data-date placeholder="기간 선택">
-					</label>
+					<h2 class="pf-panel-title" id="pfDimsTitle">프레임 효율 상세</h2>
 				</div>
-				<div class="pf-tbl-wrap">
-					<table class="pf-tbl pf-tbl--periods">
-						<!-- 머리는 JS 가 그림 (지정 구간 날짜가 바뀌므로) -->
-						<thead data-head></thead>
-						<tbody data-rows></tbody>
-						<tfoot data-total></tfoot>
+			<!-- 지면별 프레임 비교: 줄 = 지면 (송출 많은 순), 칸 = 프레임. 송출 수 · 클릭 수 · CTR 중 하나를 골라 보고, 지면마다 1위 프레임 표시. 기간은 위 일별 추이 기간 -->
+			<section class="pf-dim-part pf-sizerank pf-dim" data-dim="place" aria-labelledby="pfPlaceRankTitle">
+				<div class="pf-panel-head">
+					<h3 class="pf-panel-title pf-dim-title" id="pfPlaceRankTitle">지면별<small>송출 많은 지면 20곳</small><i class="pc-q" data-tip="기간 안 전체 프레임 송출 합이 많은 지면 20곳. 지면마다 고른 프레임끼리 CTR 순위 (1위 칸 연노랑), 그 지면에 송출 없는 프레임은 −. 송출 1만 회 미만 칸은 표본 적음" aria-label="기간 안 전체 프레임 송출 합이 많은 지면 20곳. 지면마다 고른 프레임끼리 CTR 순위 (1위 칸 연노랑), 그 지면에 송출 없는 프레임은 −. 송출 1만 회 미만 칸은 표본 적음">?</i></h3>
+					<div class="pf-rank-tabs" role="group" aria-label="유형" data-place-tabs></div>
+				</div>
+				<!-- 그 유형 프레임 칩: 눌러서 비교할 프레임 고르기 (개수 제한 없음, 많으면 표가 가로 스크롤) -->
+				<div class="pf-trend-pick" role="group" aria-label="비교할 프레임" data-place-pick></div>
+				<div class="pf-tbl-wrap pf-sizerank-wrap">
+					<table class="pf-tbl pf-tbl--size pf-tbl--dim pf-tbl--place">
+						<colgroup data-dim-cols></colgroup>
+						<thead data-dim-rank-head></thead>
+						<tbody data-dim-rank></tbody>
 					</table>
 				</div>
+			</section>
+
+			<!-- 광고주별 프레임 효율: 광고주마다 전체 프레임 합계 (CTR 높은 순), 줄을 누르면 그 광고주 광고가 나간 프레임 CTR 순위 + 그 프레임 전체 CTR 대비 차이. 기간은 위 일별 추이 기간 -->
+			<section class="pf-dim-part pf-sizerank pf-dim is-adv" data-dim="adv" aria-labelledby="pfAdvRankTitle">
+				<div class="pf-panel-head">
+					<h3 class="pf-panel-title pf-dim-title" id="pfAdvRankTitle">광고주별<small>CTR 순위</small></h3>
+					<!-- 검색: 제목 줄 오른쪽, 기간 버튼 앞 -->
+					<div class="search-field pf-search pf-dim-search pf-head-search">
+						<span class="search-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
+						<input type="search" placeholder="광고주ID 검색 · 비우면 전체" aria-label="광고주ID 검색" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="pfAdvMenu" data-dim-search>
+						<button type="button" class="search-clear" aria-label="검색어 지우기" data-dim-search-clear hidden>×</button>
+						<!-- 고르기 목록: 치면 맞는 광고주ID, 누르면 그 광고주만 (고른 이름은 검색창에 남음, 지우면 전체) -->
+						<ul class="pc-adv-menu" id="pfAdvMenu" role="listbox" data-dim-adv-list hidden></ul>
+					</div>
+				</div>
+				<div class="pf-tbl-wrap pf-sizerank-wrap">
+					<table class="pf-tbl pf-tbl--size pf-tbl--dim">
+						<colgroup data-dim-cols></colgroup>
+						<thead data-dim-rank-head></thead>
+						<tbody data-dim-rank></tbody>
+					</table>
+				</div>
+				<nav class="pager pf-dim-pager" data-dim-pager aria-label="페이지 이동" hidden></nav>
+			</section>
+
+			<!-- 카테고리별 프레임 효율: 광고주 업종(카테고리)마다 전체 프레임 합계 (CTR 높은 순), 줄을 누르면 그 카테고리 광고주들이 나간 프레임 CTR 순위 + 그 프레임 전체 CTR 대비 차이. 기간은 위 일별 추이 기간 -->
+			<section class="pf-dim-part pf-sizerank pf-dim is-adv" data-dim="cat" aria-labelledby="pfCatRankTitle">
+				<div class="pf-panel-head">
+					<h3 class="pf-panel-title pf-dim-title" id="pfCatRankTitle">카테고리별<small>CTR 순위</small></h3>
+				</div>
+				<div class="pf-tbl-wrap pf-sizerank-wrap">
+					<table class="pf-tbl pf-tbl--size pf-tbl--dim">
+						<colgroup data-dim-cols></colgroup>
+						<thead data-dim-rank-head></thead>
+						<tbody data-dim-rank></tbody>
+					</table>
+				</div>
+			</section>
 			</section>
 			</main>
 		</div>

@@ -579,3 +579,34 @@ $$('[data-tabs]').forEach(bindTabs);
 initPreview();
 initSource();
 initLayers();
+
+/* ---------- 설명 툴팁: [data-tip] (? 동그라미 .pc-q · 태그) 에 마우스 · 포커스 → 흰 카드 .pc-tip (perf.css). 위 막대에 안 가리게, 위 공간 없으면 아래 ---------- */
+(() => {
+  const tip = document.createElement('div');
+  tip.className = 'pc-tip';
+  tip.setAttribute('role', 'tooltip');
+  tip.hidden = true;
+  document.body.appendChild(tip);
+  const showTip = (el) => {
+    tip.textContent = el.dataset.tip;
+    tip.hidden = false;
+    const r = el.getBoundingClientRect();
+    const t = tip.getBoundingClientRect();
+    const x = Math.max(8, Math.min(r.left + r.width / 2 - t.width / 2, innerWidth - t.width - 8));
+    const y = r.top - t.height - 8 < 68 ? r.bottom + 8 : r.top - t.height - 8;
+    tip.style.left = `${x}px`;
+    tip.style.top = `${y}px`;
+  };
+  const onTip = (ev) => { const el = ev.target.closest?.('[data-tip]'); if (el) showTip(el); else tip.hidden = true; };
+  document.addEventListener('click', (ev) => { if (ev.target.closest?.('.pc-q')) { ev.stopPropagation(); ev.preventDefault(); } }, true);   // ? 는 정렬 안 함
+  document.addEventListener('mouseover', onTip);
+  document.addEventListener('focusin', onTip);
+  document.addEventListener('focusout', () => { tip.hidden = true; });
+  addEventListener('scroll', () => { tip.hidden = true; }, true);
+})();
+
+
+
+
+
+

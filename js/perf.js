@@ -1,5 +1,5 @@
 /* =========================================================
-   성과 리포트 · 프레임 성과 (g_perf.html · k_perf.html)
+   성과 리포트 (프레임별 [gk]_perf_frame.html · 사이즈별 [gk]_perf_size.html)
    - 매체별 페이지 (body data-media="g" | "k") — 구글 · 카카오는 섞지 않음
    - 기간: 당일 · 전일 · 최근 7/14/30일 탭 + 달력으로 직접 고르기 (flatpickr)
    - 요약 카드 · 프레임별 표 · 일별 성과 그래프(Chart.js)
@@ -34,6 +34,7 @@
     { id: 'kn-blackgold', media: 'k', type: 'np', name: '블랙골드', code: 'KN00040000', state: 'live' },
     { id: 'kf-chuseok', media: 'k', type: 'fixed', name: '추석 기획전', code: 'KF0007', state: 'deleted' },   // 삭제된 프레임
   ].filter((f) => f.media === MEDIA);
+  { const n = 10 - FRAMES.filter((f) => f.type === 'fixed').length; for (let i = 1; i <= n; i++) FRAMES.push({ id: (MEDIA === 'g' ? 'gf' : 'kf') + '-demo' + i, media: MEDIA, type: 'fixed', name: '데모 프레임 ' + i, code: (MEDIA === 'g' ? 'GF00' : 'KF00') + (20 + i), state: 'live', tiny: i === n }); }   // [데모] 상품 고정은 데모 프레임을 채워 10개로 (표 · 스크롤 모양 확인용). 마지막 하나는 송출이 아주 적음 (표본 적음 예시)
   const label = (f) => `${f.name}${f.sub ? ` · ${f.sub}` : ''}`;   // 이름 (오토는 웹·모바일 / 앱 구분)
   const offName = (f) => (f.state === 'deleted' ? '삭제됨' : '송출 중지');   // 송출 중이 아닌 프레임의 상태 글자 (삭제된 프레임은 성과만 남음)
 
@@ -48,6 +49,8 @@
   const NOW_FRAC = now.getMinutes() / 60;   // 지금 시간은 지난 분만큼만
   // 이번 달 1일 (DATES 칸 번호)
   const MONTH_START = (() => { const d = new Date(today); d.setDate(1); return Math.round((d - DATES[0]) / 86400000); })();
+  // 전월: 지난달 1일 ~ 말일 (DATES 칸 번호)
+  const PREV_MONTH = (() => { const d = new Date(today.getFullYear(), today.getMonth() - 1, 1); return { start: Math.round((d - DATES[0]) / 86400000), end: MONTH_START - 1 }; })();
   const dayIndex = (d) => Math.round((new Date(d).setHours(0, 0, 0, 0) - DATES[0]) / 86400000);
 
   /* ---------- 예시 숫자 (프레임마다 늘 같은 값이 나오게 씨앗 고정) ---------- */
@@ -60,7 +63,7 @@
   const FULL = {};   // id → 하루 전체 숫자 (DATES 순서)
   for (const f of FRAMES) {
     const r = seeded(f.id);
-    const baseImp = { fixed: 300000, auto: 600000, np: 150000 }[f.type] * (f.media === 'k' ? 2.5 : 1) * (0.6 + r() * 0.9);   // 하루 송출 7자리 (Kakao 는 프레임이 적어 더 크게)
+    const baseImp = { fixed: 300000, auto: 600000, np: 150000 }[f.type] * (f.media === 'k' ? 2.5 : 1) * (0.6 + r() * 0.9) * (f.tiny ? (f.media === 'k' ? 0.008 : 0.02) : 1);   // tiny: 하루 6천 안팎 (전일은 표본 적음, 7일 합치면 넘음. Kakao 는 기본이 커서 더 줄임)   // 하루 송출 7자리 (Kakao 는 프레임이 적어 더 크게)
     // 실제 데이터 수준 (SSP 플랫폼 요약 기준): CTR 0.1 ~ 0.45%, 1,000회당 소진 250 ~ 550원, 매체피 = 소진의 45 ~ 75% (수익률 25 ~ 55%), 세션 ROAS 300 ~ 1,100%
     const baseCtr = 0.0012 + r() * 0.003;
     const baseRoas = 3 + r() * 8;
@@ -112,13 +115,21 @@
   const n0 = (v) => Math.round(v).toLocaleString('ko-KR');
   const fmt = { imp: n0, clk: n0, ctr: (v) => (v == null ? '-' : `${v.toFixed(2)}%`), roas: (v) => (v == null ? '-' : `${n0(v)}%`), roi: (v) => (v == null ? '-' : `${n0(v)}%`), delta: (v) => (v == null ? '-' : `<span class="pf-delta${v > 0 ? ' is-up' : v < 0 ? ' is-down' : ''}">${v > 0 ? '▲' : v < 0 ? '▼' : ''} ${Math.abs(v).toFixed(1)}%</span>`) };
   const md = (d) => `${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+  const syncTh1 = (tbl) => { const h = tbl?.tHead?.rows[0]?.getBoundingClientRect().height; if (h) tbl.style.setProperty('--th1', `${h}px`); };   // 두 줄 머리: 둘째 줄 고정(top) 위치를 첫 줄 실제 높이로
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // 표본 적음 · ? 설명 (광고주 맞춤 성과와 같은 기준 · 모양): 기간 송출 1만 회 미만이면 CTR 이 크게 튈 수 있어 태그만 붙이고 빼지는 않음. 줄 단위(광고주 · 사이즈 조합)면 줄에, 칸 단위(기간 · 지면 · 사이즈 칸)면 그 칸에
+  const MIN_IMP = 10000;
+  const isLow = (t) => t.imp > 0 && t.imp < MIN_IMP;
+  const qMark = (t) => `<i class="pc-q" data-tip="${t}" aria-label="${t}">?</i>`;   // 제목 · 태그 · 머리 옆 ? 동그라미 (마우스 올리면 common.js 가 흰 카드 툴팁)
+  const lowTag = `<span class="pc-low">표본 적음${qMark('기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요')}</span>`;
+  const lowIf = (t) => (isLow(t) ? lowTag : '');
+  const lowCls = (t) => (isLow(t) ? ' is-low' : '');
 
   /* ---------- 상태 ---------- */
-  // 페이지 종류 (body data-view): summary 일별 성과(거르기 · 요약 숫자 · 일별 달력) · frame 프레임별 성과(유형별 비교 · 시간대 · 표) · size 사이즈별 성과 · place 지면별 성과 · adv 광고주별 성과
+  // 페이지 종류 (body data-view): frame 프레임별 성과(CTR 순위 · 시간대 · 일별 추이 · 표 · 지면 · 광고주별 순위) · size 사이즈별 성과
   const VIEW = document.body.dataset.view;
-  // 처음 기간: 일별 성과는 이번 달(1일 ~ 오늘), 나머지는 최근 30일
-  const state = { start: VIEW === 'summary' ? MONTH_START : Y - 29, end: VIEW === 'summary' ? T : Y, type: VIEW === 'size' ? 'fixed' : 'all', q: '', sort: { key: 'range:imp', dir: 'desc' } };
+  // 처음 기간: 최근 30일
+  const state = { start: VIEW === 'size' ? Y - 29 : Math.min(MONTH_START, Y), end: Y, type: VIEW === 'size' ? 'fixed' : 'all', q: '', sort: { key: 'd30:imp', dir: 'desc' } };   // 지정 구간 처음 값: 프레임별은 이번 달 (최근 30일 칸과 안 겹치게), 사이즈별은 최근 30일 · 프레임별 표 처음 정렬: 최근 30일 송출 많은 순
   const len = () => state.end - state.start + 1;
   const visible = () => {
     const q = norm(state.q);
@@ -126,48 +137,40 @@
       && (!q || norm(`${f.name} ${f.code} ${f.sub ?? ''}`).includes(q)));
   };
 
-  /* ---------- 요약 카드 ---------- */
-  const kpiBox = $('[data-kpis]');
-  // 고른 기간 합계 (소진 금액은 맨 오른쪽)
-  const renderKpis = (list) => {
-    const days = Array.from({ length: len() }, (_, n) => state.start + n);
-    const cur = rate(sum(list.flatMap((f) => days.map((i) => dayTotal(f.id, i)))));
-    // 금액 한글: 12345678 → 1,234만 5,678원 (억 · 만 단위)
-    const korWon = (v) => {
-      const w = Math.round(v);
-      if (!w) return '0원';
-      const parts = [[Math.floor(w / 1e8), '억'], [Math.floor((w % 1e8) / 1e4), '만'], [w % 1e4, '']].filter(([n]) => n);
-      return `${parts.map(([n, u]) => n.toLocaleString('ko-KR') + u).join(' ')}원`;
-    };
-    const card = (name, value, unit, sub = '') => `<div class="pf-kpi"><div class="pf-kpi-label">${name}${sub ? `<span class="pf-kpi-sub">${sub}</span>` : ''}</div><div class="pf-kpi-num">${value}<small>${unit}</small></div></div>`;
-    kpiBox.innerHTML = card('총 송출 수', n0(cur.imp), '회')
-      + card('클릭 수', n0(cur.clk), '회')
-      + card('CTR', cur.ctr == null ? '-' : cur.ctr.toFixed(2), '%')
-      + card('세션 ROAS', cur.roas == null ? '-' : n0(cur.roas), '%')
-      + card('수익률', cur.roi == null ? '-' : n0(cur.roi), '%')
-      + card('소진 금액', n0(cur.cost), '원', korWon(cur.cost));
-  };
-
   /* ---------- 프레임별 표: 기간을 나눠 한 줄에 ----------
-     당일 · 전일 · 최근 7일 · 지정 구간(위 기간 탭 · 달력) 마다 송출 수 · 클릭 수 · ROAS · CTR
+     전일 · 최근 7일 · 최근 30일 · 지정 구간(달력) 마다 (당일은 하루가 안 끝나 뺌) 송출 수 · 클릭 수 · ROAS · CTR
      같은 유형 안에서 기간마다 CTR 1위 굵게. 칸 머리를 누르면 그 기간 · 지표로 정렬 */
   const rowsBox = $('[data-rows]');
   const totalBox = $('[data-total]');
   const headBox = $('[data-head]');
   const PERIODS = () => [
-    ['today', '당일', T, T, `${NOW_H}시까지`],
     ['yday', '전일', Y, Y, md(DATES[Y])],
     ['d7', '최근 7일', Y - 6, Y, `${md(DATES[Y - 6])}~${md(DATES[Y])}`],
+    ['d30', '최근 30일', Y - 29, Y, `${md(DATES[Y - 29])}~${md(DATES[Y])}`],
     ['range', '지정 구간', state.start, state.end, state.start === state.end ? md(DATES[state.start]) : `${md(DATES[state.start])}~${md(DATES[state.end])}`],
   ];
   // 프레임 미리보기 눈 아이콘 (누르면 common.js 미리보기 모달) — 상품 오토 · 비상품은 사이즈 직접 넣기도
   const pvBtn = (f) => f.state === 'deleted' ? '' : `<button type="button" class="pf-pv" data-preview-sizes="${SIZES.join(',')}"${f.type === 'fixed' ? '' : ' data-preview-custom'} aria-label="${esc(label(f))} 미리보기" title="미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button>`;
   const statOf = (id, a, b) => rate(sum(Array.from({ length: b - a + 1 }, (_, n) => dayTotal(id, a + n))));
-  const renderTable = (list) => {
+  const dateInput = $('[data-date]');   // 지정 구간 달력이 붙는 입력칸 (프레임별: 안 보이고 표 머리 날짜 버튼으로 엶)
+  const tblTabsBox = $('[data-tbl-tabs]');
+  let tblTab = null;   // 프레임별 표 유형 탭 (상품 고정 · 상품 오토 웹·모바일 · 상품 오토 앱 · 비상품)
+  tblTabsBox?.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-tbl-tab]');
+    if (b && b.dataset.tblTab !== tblTab) { tblTab = b.dataset.tblTab; render(); }
+  });
+  const renderTable = (all) => {
+    let list = all;
+    if (tblTabsBox) {
+      const tabs = CATS.map(([k, n]) => [k, n, all.filter((f) => catOf(f) === k).length]).filter((x) => x[2]);
+      if (!tabs.some(([k]) => k === tblTab)) tblTab = tabs[0]?.[0] ?? null;
+      tblTabsBox.innerHTML = tabs.map(([k, n, c]) => `<button type="button" data-tbl-tab="${k}" aria-pressed="${k === tblTab}">${n}<small>${c}</small></button>`).join('');
+      list = all.filter((f) => catOf(f) === tblTab);
+    }
     const ps = PERIODS();
     // 머리 두 줄: 기간 · (송출 수 | 클릭 수 | ROAS | CTR)
     const sortBtn = (key, text) => `<button type="button" class="pf-sort" data-sort="${key}" data-dir="${state.sort.key === key ? state.sort.dir : ''}">${text}</button>`;
-    headBox.innerHTML = `<tr><th scope="col" rowspan="2">${sortBtn('name', '프레임')}</th><th scope="col" rowspan="2" class="pf-state-col">현재 상태</th>${ps.map(([k, name, , , sub]) => `<th scope="colgroup" colspan="4" class="pf-pg${k === 'range' ? ' is-range' : ''}">${name}<small>${sub}</small></th>`).join('')}</tr>
+    headBox.innerHTML = `<tr><th scope="col" rowspan="2">${sortBtn('name', '프레임')}</th><th scope="col" rowspan="2" class="pf-state-col">현재 상태</th>${ps.map(([k, name, , , sub]) => `<th scope="colgroup" colspan="4" class="pf-pg${k === 'range' ? ' is-range' : ''}">${name}${k === 'range' && dateInput ? `<button type="button" class="pf-range-pick" data-range-pick aria-label="지정 구간 날짜 고르기 (지금 ${sub})"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>${sub}</button>` : `<small>${sub}</small>`}</th>`).join('')}</tr>
       <tr>${ps.map(([k]) => `<th scope="col" class="ta-r pf-pg-sub${k === 'range' ? ' is-range' : ''}">${sortBtn(`${k}:imp`, '송출 수')}</th><th scope="col" class="ta-r pf-pg-sub${k === 'range' ? ' is-range' : ''}">${sortBtn(`${k}:clk`, '클릭 수')}</th><th scope="col" class="ta-r pf-pg-sub${k === 'range' ? ' is-range' : ''}">${sortBtn(`${k}:roas`, '세션 ROAS')}</th><th scope="col" class="ta-r pf-pg-sub${k === 'range' ? ' is-range' : ''}">${sortBtn(`${k}:ctr`, 'CTR')}</th>`).join('')}</tr>`;
     const rows = list.map((f) => ({ f, s: Object.fromEntries(ps.map(([k, , a, b]) => [k, statOf(f.id, a, b)])) }));
     const { key, dir } = state.sort;
@@ -179,25 +182,36 @@
     });
     const cells = (s, best, bold) => ps.map(([k]) => {
       const x = s[k];
-      const top = best && x.ctr != null && x.ctr === best[k];
-      return `<td class="num pf-p-imp${k === 'range' ? ' is-range' : ''}">${fmt.imp(x.imp)}</td><td class="num${k === 'range' ? ' is-range' : ''}">${fmt.clk(x.clk)}</td><td class="num${k === 'range' ? ' is-range' : ''}">${fmt.roas(x.roas)}</td><td class="num${k === 'range' ? ' is-range' : ''}${top ? ' is-best' : ''}${bold ? ' is-sum' : ''}">${fmt.ctr(x.ctr)}</td>`;
+      const rk = best && x.ctr != null && x.ctr > 0 ? best[k].indexOf(x.ctr) + 1 : 0;   // 탭 안 CTR 순위 (같은 값은 같은 순위)
+      const rkTag = rk ? `<span class="pc-ctr-rank${rk <= 3 ? ` is-${rk}` : ''}">${rk}위</span>` : '';   // 광고주 맞춤 광고주 · 프레임별과 같은 배지 (1위 진하게 · 2 · 3위 연하게 · 나머지 글자만)
+      return `<td class="num pf-p-imp${k === 'range' ? ' is-range' : ''}">${fmt.imp(x.imp)}</td><td class="num${k === 'range' ? ' is-range' : ''}">${fmt.clk(x.clk)}</td><td class="num${k === 'range' ? ' is-range' : ''}">${fmt.roas(x.roas)}</td><td class="num${k === 'range' ? ' is-range' : ''}${rk === 1 ? ' is-best' : rk && rk <= 3 ? ' is-top3' : ''}${bold ? ' is-sum' : lowCls(x)}">${rkTag}${bold ? '' : lowIf(x)}${fmt.ctr(x.ctr)}</td>`;   // 기간 송출 1만 회 미만 칸: 표본 적음 태그 + 칸 흐리게
     }).join('');
     const rowHtml = (r, best) => `<tr>
-        <td><div class="pf-name"><b>${esc(r.f.name)}</b>${state.type === 'all' ? '' : `<span class="pf-type">${TYPE_NAME[r.f.type]}${r.f.sub ? ` · ${r.f.sub}` : ''}</span>`}${pvBtn(r.f)}</div></td>
+        <td><div class="pf-name"><b>${esc(r.f.name)}</b>${state.type === 'all' || tblTabsBox ? '' : `<span class="pf-type">${TYPE_NAME[r.f.type]}${r.f.sub ? ` · ${r.f.sub}` : ''}</span>`}${pvBtn(r.f)}</div></td>
         <td class="pf-state-col"><span class="pf-state ${r.f.state === 'live' ? 'is-live' : r.f.state === 'deleted' ? 'is-deleted' : ''}"><i aria-hidden="true"></i>${r.f.state === 'live' ? '송출 중' : offName(r.f)}</span></td>
         ${cells(r.s, best)}
       </tr>`;
     const sumOf = (rs) => Object.fromEntries(ps.map(([k]) => [k, rate(sum(rs.map((r) => r.s[k])))]));
-    const bestOf = (rs) => (rs.length > 1 ? Object.fromEntries(ps.map(([k]) => [k, Math.max(...rs.map((r) => r.s[k].ctr ?? -1))])) : null);
+    const bestOf = (rs) => (rs.length ? Object.fromEntries(ps.map(([k]) => [k, [...new Set(rs.map((r) => r.s[k].ctr).filter((v) => v != null && v > 0))].sort((a, b) => b - a)])) : null);   // 기간마다 CTR 높은 순 (순위용)
     let html = '';
-    const groups = state.type === 'all' ? CATS.map(([k, name]) => [name, rows.filter((r) => catOf(r.f) === k)]).filter(([, g]) => g.length) : [[null, rows]];
+    const groups = state.type === 'all' && !tblTabsBox ? CATS.map(([k, name]) => [name, rows.filter((r) => catOf(r.f) === k)]).filter(([, g]) => g.length) : [[null, rows]];
     for (const [name, g] of groups) {
       const best = bestOf(g);
       if (name) html += `<tr class="pf-group"><td>${name} <small>${g.length}개</small></td><td></td>${cells(sumOf(g), null, true)}</tr>`;
       html += g.map((r) => rowHtml(r, best)).join('');
     }
-    rowsBox.innerHTML = html || `<tr class="empty"><td colspan="${2 + ps.length * 4}">조건에 맞는 프레임이 없습니다.</td></tr>`;
-    totalBox.innerHTML = rows.length ? `<tr><td>합계 (${rows.length}개)</td><td></td>${cells(sumOf(rows), null, true)}</tr>` : '';
+    const totalRow = rows.length ? `<tr class="pf-sum-top"><td>합계 (${rows.length}개)</td><td></td>${cells(sumOf(rows), null, true)}</tr>` : '';
+    if (tblTabsBox) {   // 프레임별 표: 합계는 머리 바로 아래 줄 (스크롤해도 고정)
+      rowsBox.innerHTML = totalRow + (html || `<tr class="empty"><td colspan="${2 + ps.length * 4}">조건에 맞는 프레임이 없습니다.</td></tr>`);
+      if (totalBox) totalBox.innerHTML = '';
+      const hr = headBox.rows;   // 고정 위치: 머리 첫 줄 높이 · 둘째 줄까지 높이
+      const wrap = headBox.closest('.pf-tbl-wrap');
+      wrap.style.setProperty('--h1', `${hr[0].offsetHeight}px`);
+      wrap.style.setProperty('--h2', `${hr[0].offsetHeight + hr[1].offsetHeight}px`);
+    } else {
+      rowsBox.innerHTML = html || `<tr class="empty"><td colspan="${2 + ps.length * 4}">조건에 맞는 프레임이 없습니다.</td></tr>`;
+      totalBox.innerHTML = rows.length ? `<tr><td>합계 (${rows.length}개)</td><td></td>${cells(sumOf(rows), null, true)}</tr>` : '';
+    }
   };
   // 정렬: 머리가 다시 그려지므로 머리 전체에 한 번만
   headBox?.addEventListener('click', (ev) => {
@@ -213,6 +227,8 @@
     if (state.start === T && state.end === T) return 'today';
     if (state.start === Y && state.end === Y) return 'yesterday';
     if (state.start === MONTH_START && state.end === T) return 'month';
+    if (state.start === Math.min(MONTH_START, Y) && state.end === Y) return 'month';   // 이번 달 1일 ~ 전일 (광고주 맞춤과 같음)
+    if (state.start === PREV_MONTH.start && state.end === PREV_MONTH.end) return 'prevMonth';
     if (state.end === Y && [7, 14, 30].includes(len())) return String(len());
     return null;   // 달력으로 직접 고른 기간
   };
@@ -251,10 +267,15 @@
   const sizeRankBox = $('[data-size-rank]');
   const sizeGrid = $('[data-size-grid]');
   const SC_COLORS = ['#4F93F2', '#A994F2', '#3DBE9C', '#EC86B2', '#F2A93B', '#6B7A99'];   // 일별 추이와 같은 색
+  // 프레임 칩 색: 앞 20개는 정해 둔 색 (앞 6개 = 일별 추이 색), 그 뒤는 알아서 만듦 (색상환을 황금각만큼 돌려 겹치지 않게, 파스텔 · 보라 쪽은 건너뜀). 고르는 개수 제한 없음
+  const PLACE_COLORS = [...SC_COLORS, '#5BB8E8', '#F08A8A', '#8CC665', '#9C7BE0', '#E3B94A', '#4DB6AC', '#F39BC4', '#7F8FD6', '#FFA866', '#6FA8DC', '#B07CC6', '#A8927F', '#93A9B8', '#C9C35A'];
+  const placeHue = (i) => { const h = Math.round((i * 137.508 + 20) % 360); return h >= 255 && h <= 320 ? (h + 75) % 360 : h; };
+  const placeColor = (i) => PLACE_COLORS[i] ?? `hsl(${placeHue(i)} 62% ${66 + (i % 3) * 4}%)`;
+  const nextPlaceColor = (used) => { let i = 0; while (used.has(placeColor(i))) i++; return placeColor(i); };
   const sizeCmp = { picked: null, paused: false };
   // 머리 정렬 (위아래): rank 사이즈 순위 표 (기본 순위 = CTR 높은 순) · grid 사이즈 × 프레임 표 (기본 사이즈 목록 순)
-  const sizeSort = { rank: { key: 'rank', dir: 'asc' }, grid: { key: null, dir: 'asc' }, drank: { key: 'rank', dir: 'asc' } };   // drank 지면별 · 광고주별 페이지
-  const TEXT_KEYS = ['rank', 'size', 'frame', 'name'];   // 처음 누르면 오름차순 (나머지 숫자는 큰 순부터)
+  const sizeSort = { rank: { key: 'rank', dir: 'asc' }, grid: { key: null, dir: 'asc' } };   // 지면별 · 광고주별 판은 dplace · dadv 를 판마다 넣음
+  const TEXT_KEYS = ['rank', 'size', 'frame', 'name', 'tag'];   // 처음 누르면 오름차순 (나머지 숫자는 큰 순부터)
   const sBtn = (g, key, text) => `<button type="button" class="pf-sort" data-ssort="${g}" data-key="${key}" data-dir="${sizeSort[g].key === key ? sizeSort[g].dir : ''}">${text}</button>`;
   const sortBy = (rows, { key, dir }, get) => {
     if (!key) return rows;
@@ -282,9 +303,7 @@
     const id = b.dataset.scFrame;
     if (pk.has(id)) pk.delete(id);
     else {
-      if (pk.size >= SC_COLORS.length) { b.title = `최대 ${SC_COLORS.length}개까지 비교할 수 있어요`; return; }
-      const used = new Set(pk.values());
-      pk.set(id, SC_COLORS.find((c) => !used.has(c)));
+      pk.set(id, nextPlaceColor(new Set(pk.values())));
     }
     render();
   });
@@ -303,31 +322,32 @@
       .sort((x, y) => y.ctr - x.ctr).map((x, i) => ({ ...x, rank: i + 1 }));
     const max = Math.max(...base.map((r) => r.ctr), 0.0001);
     $('[data-size-rank-cols]').innerHTML = '<col class="c-rank"><col class="c-size"><col><col class="c-num"><col class="c-num"><col class="c-num"><col class="c-ctr">';
-    $('[data-size-rank-head]').innerHTML = `<tr><th scope="col" class="ta-c">${sBtn('rank', 'rank', '순위')}</th><th scope="col">${sBtn('rank', 'size', '사이즈')}</th><th scope="col">${sBtn('rank', 'frame', '프레임')}</th><th scope="col" class="ta-r">${sBtn('rank', 'imp', '송출 수')}</th><th scope="col" class="ta-r">${sBtn('rank', 'clk', '클릭 수')}</th><th scope="col" class="ta-r">${sBtn('rank', 'roas', '세션 ROAS')}</th><th scope="col" class="ta-r">${sBtn('rank', 'ctr', 'CTR')}</th></tr>`;
+    $('[data-size-rank-head]').innerHTML = `<tr><th scope="col" class="ta-c">${sBtn('rank', 'rank', '순위')}</th><th scope="col">${sBtn('rank', 'size', '사이즈')}</th><th scope="col">${sBtn('rank', 'frame', '프레임')}</th><th scope="col" class="ta-r">${sBtn('rank', 'imp', '송출 수')}</th><th scope="col" class="ta-r">${sBtn('rank', 'clk', '클릭 수')}</th><th scope="col" class="ta-r">${sBtn('rank', 'roas', '세션 ROAS')}</th><th scope="col" class="ta-r">${sBtn('rank', 'ctr', `CTR${qMark('n위 = 그 기간 상품 고정 프레임 × 사이즈 조합 전체의 CTR 순위 (1 · 2 · 3위는 색 배지)')}`)}</th></tr>`;
     const rows = sortBy(base, sizeSort.rank, (r, k) => (k === 'size' ? r.s : k === 'frame' ? (r.f ? nameOf(r.f) : '') : r[k]));
-    sizeRankBox.innerHTML = rows.map((r) => `<tr>
+    sizeRankBox.innerHTML = rows.map((r) => `<tr${isLow(r) ? ' class="is-low"' : ''}>
         <td class="ta-c">${r.rank}</td>
         <td><span class="pf-size">${r.s}</span></td>
-        <td>${r.f ? `<div class="pf-name"><span>${esc(nameOf(r.f))}</span>${pvBtn(r.f)}${r.f.state === 'live' ? '' : `<small>${offName(r.f)}</small>`}</div>` : '-'}</td>
+        <td>${r.f ? `<div class="pf-name"><span>${esc(nameOf(r.f))}</span>${lowIf(r)}${pvBtn(r.f)}${r.f.state === 'live' ? '' : `<small>${offName(r.f)}</small>`}</div>` : '-'}</td>
         <td class="num">${fmt.imp(r.imp)}</td>
         <td class="num">${fmt.clk(r.clk)}</td>
         <td class="num">${fmt.roas(r.roas)}</td>
-        <td class="num"><div class="pf-ctr"><span class="pf-ctr-bar" aria-hidden="true"><i style="width:${(r.ctr / max) * 100}%"></i></span><em>${fmt.ctr(r.ctr)}</em></div></td>
+        <td class="num${r.rank <= 3 ? ' is-top3' : ''}"><span class="pc-ctr-rank${r.rank <= 3 ? ` is-${r.rank}` : ''}">${r.rank}위</span>${fmt.ctr(r.ctr)}</td>
       </tr>`).join('') || '<tr class="empty"><td colspan="7">송출이 없습니다.</td></tr>';
-    // 2) 사이즈 × 프레임 (일별 추이 표처럼): 프레임 칩에서 골라(최대 6개) 비교. 기본은 기간 안 송출된 프레임만 칩으로
+    // 2) 사이즈 × 프레임 (일별 추이 표처럼): 프레임 칩에서 골라 비교 (개수 제한 없음). 기본은 기간 안 송출된 프레임만 칩으로
     const pk = sizeCmp.picked ??= new Map(fixed.filter((f) => f.state === 'live').slice(0, SC_COLORS.length).map((f, i) => [f.id, SC_COLORS[i]]));
     const sent = (f) => per.some((p) => p.byFrame.some((x) => x.f === f && x.imp > 0));
     const hiddenN = fixed.filter((f) => !sent(f)).length;
     $('[data-sc-pick]').innerHTML = `<div class="pf-trend-group">${fixed.filter((f) => sizeCmp.paused || sent(f) || pk.has(f.id)).map((f) => {
       const c = pk.get(f.id);
       return `<span class="pf-trend-chip${c ? ' is-on' : ''}"${c ? ` style="--c:${c}"` : ''}><button type="button" data-sc-frame="${f.id}" aria-pressed="${!!c}"><i aria-hidden="true"></i>${esc(nameOf(f))}${f.state === 'live' ? '' : `<em class="pf-trend-off${f.state === 'deleted' ? ' is-deleted' : ''}">${offName(f)}</em>`}</button>${pvBtn(f)}</span>`;
-    }).join('') || '<span class="pf-trend-none">기간 안에 송출된 프레임이 없어요</span>'}</div>${hiddenN ? `<label class="pf-trend-toggle"><input type="checkbox" data-sc-paused${sizeCmp.paused ? ' checked' : ''}><span aria-hidden="true"></span>송출 없는 프레임도 보기<small>${hiddenN}</small></label>` : ''}`;
+    }).join('') || '<span class="pf-trend-none">기간 안에 송출된 프레임이 없어요</span>'}${hiddenN ? `<label class="pf-trend-toggle"><input type="checkbox" data-sc-paused${sizeCmp.paused ? ' checked' : ''}><span aria-hidden="true"></span>송출 없는 프레임도 보기<small>${hiddenN}</small></label>` : ''}</div>`;
     const frames = fixed.filter((f) => pk.has(f.id));
     // 고른 프레임을 빼서 그 칸으로 정렬할 수 없으면 기본 순서로
     if (sizeSort.grid.key && !/^(size|on|all:)/.test(sizeSort.grid.key) && !pk.has(sizeSort.grid.key.split(':')[0])) sizeSort.grid = { key: null, dir: 'asc' };
     const sub = (id) => { const c = `ta-r pf-pg-sub${id === 'all' ? ' is-range' : ''}`; return `<th scope="col" class="${c}">${sBtn('grid', `${id}:imp`, '송출 수')}</th><th scope="col" class="${c}">${sBtn('grid', `${id}:clk`, '클릭 수')}</th><th scope="col" class="${c}">${sBtn('grid', `${id}:roas`, '세션 ROAS')}</th><th scope="col" class="${c}">${sBtn('grid', `${id}:ctr`, 'CTR')}</th>`; };   // 전체 칸은 하늘 바탕 (is-range)
     $('[data-size-head]').innerHTML = `<tr><th scope="col" rowspan="2">${sBtn('grid', 'size', '사이즈')}</th><th scope="col" rowspan="2" class="pf-trend-on-col">${sBtn('grid', 'on', '송출 프레임')}</th><th scope="colgroup" colspan="4" class="pf-pg is-range">전체 (상품 고정 합계)</th>${frames.map((f) => `<th scope="colgroup" colspan="4" class="pf-pg"><span class="pf-trend-th"><i style="background:${pk.get(f.id)}"></i>${esc(nameOf(f))}</span></th>`).join('')}</tr>
       <tr>${sub('all')}${frames.map((f) => sub(f.id)).join('')}</tr>`;
+    syncTh1($('[data-size-head]').closest('table'));
     const gridRows = sortBy(per, sizeSort.grid, (p, k) => {
       if (k === 'size') return p.s;
       if (k === 'on') return p.byFrame.filter((x) => x.imp > 0).length;
@@ -339,151 +359,322 @@
       const best = Math.max(...xs.map((x) => x.ctr ?? -1));
       const bestK = best < 0 ? -1 : xs.findIndex((x) => x.ctr === best);   // 그 사이즈 CTR 1위 한 칸만 (고른 프레임 중)
       const on = p.byFrame.filter((x) => x.imp > 0).length;
-      return `<tr><td><span class="pf-size">${p.s}</span></td><td class="pf-trend-on-col"><span class="pf-trend-on">${on}개</span></td><td class="num pf-trend-imp is-range">${fmt.imp(p.all.imp)}</td><td class="num is-range">${fmt.clk(p.all.clk)}</td><td class="num is-range">${fmt.roas(p.all.roas)}</td><td class="num is-range is-sum">${fmt.ctr(p.all.ctr)}</td>${xs.map((x, k) => `<td class="num pf-trend-imp">${fmt.imp(x.imp)}</td><td class="num">${fmt.clk(x.clk)}</td><td class="num">${fmt.roas(x.roas)}</td><td class="num${frames.length > 1 && k === bestK ? ' is-best' : ''}">${fmt.ctr(x.ctr)}</td>`).join('')}</tr>`;
+      return `<tr><td><span class="pf-size">${p.s}</span></td><td class="pf-trend-on-col"><span class="pf-trend-on">${on}개</span></td><td class="num pf-trend-imp is-range">${fmt.imp(p.all.imp)}</td><td class="num is-range">${fmt.clk(p.all.clk)}</td><td class="num is-range">${fmt.roas(p.all.roas)}</td><td class="num is-range is-sum${lowCls(p.all)}">${lowIf(p.all)}${fmt.ctr(p.all.ctr)}</td>${xs.map((x, k) => `<td class="num pf-trend-imp">${fmt.imp(x.imp)}</td><td class="num">${fmt.clk(x.clk)}</td><td class="num">${fmt.roas(x.roas)}</td><td class="num${frames.length > 1 && k === bestK ? ' is-best' : ''}${lowCls(x)}">${frames.length > 1 && k === bestK ? '<span class="pc-ctr-rank is-1">1위</span>' : ''}${lowIf(x)}${fmt.ctr(x.ctr)}</td>`).join('')}</tr>`;   // 사이즈 칸 송출 1만 회 미만: 표본 적음
     }).join('');
   };
 
-  /* ---------- 지면별 · 광고주별 성과 (전체 프레임) ----------
-     [개발] 지면 · 광고주 숫자도 지금은 예시: 프레임 숫자를 지면 · 광고주마다 나눔 (비중 · CTR · ROAS 차이 고정)
-     순위 표: 지면 · 광고주마다 전체 프레임 합계 (지면은 CTR 높은 순, 광고주는 ROAS 높은 순) */
-  const DIMS = {
-    place: {
-      name: '지면', rankKey: 'ctr',
-      rankCols: [['imp', '송출 수', fmt.imp], ['clk', '클릭 수', fmt.clk], ['roas', '세션 ROAS', fmt.roas], ['roi', '수익률', fmt.roi], ['cost', '소진 금액', n0], ['ctr', 'CTR', fmt.ctr]],   // 순위 기준(CTR)은 맨 오른쪽 (광고주별 ROAS와 같게)
-      items: MEDIA === 'g'
-        ? [['데일리뉴스', 'WEB'], ['스포츠365', 'MOBILE WEB'], ['오늘의 레시피', 'APP'], ['여행가자', 'APP'], ['머니톡', 'WEB'], ['게임 광장', 'MOBILE WEB'], ['날씨플러스', 'APP'], ['쇼핑 매거진', 'MOBILE WEB'], ['육아 일기', 'APP'], ['카 리뷰', 'WEB'], ['웹툰 플러스', 'APP'], ['헬스 노트', 'MOBILE WEB'], ['부동산 리포트', 'WEB'], ['맛집 탐방', 'APP'], ['영화 산책', 'MOBILE WEB'], ['테크 리뷰', 'WEB'], ['반려 생활', 'APP'], ['캠핑 노트', 'MOBILE WEB'], ['패션 피드', 'APP'], ['주식 레이더', 'WEB'], ['홈 인테리어', 'MOBILE WEB'], ['음악 차트', 'APP']]
-        : [['뉴스 브리핑', 'WEB'], ['톡톡 커뮤니티', 'APP'], ['맛집 지도', 'APP'], ['연예 소식', 'MOBILE WEB'], ['머니 플러스', 'APP'], ['라이프 매거진', 'WEB'], ['쇼핑 핫딜', 'MOBILE WEB'], ['영화 리뷰', 'WEB'], ['스포츠 라이브', 'APP'], ['육아 톡', 'MOBILE WEB'], ['여행 다이어리', 'APP'], ['부동산 소식', 'WEB'], ['게임 톡', 'APP'], ['날씨 알림', 'MOBILE WEB'], ['건강 상식', 'WEB'], ['웹소설 판', 'APP'], ['자동차 톡', 'MOBILE WEB'], ['요리 노트', 'APP'], ['IT 소식', 'WEB'], ['반려 톡', 'APP'], ['재테크 노트', 'MOBILE WEB'], ['뷰티 톡', 'APP']],
-    },
-    adv: {
-      name: '광고주ID', rankKey: 'roas',
-      rankCols: [['imp', '송출 수', fmt.imp], ['clk', '클릭 수', fmt.clk], ['ctr', 'CTR', fmt.ctr], ['cpc', '평균 소진', (v) => (v == null ? '-' : n0(v))], ['cost', '소진 금액', n0], ['delta', '소진 증감', fmt.delta], ['fee', '매체피', n0], ['roi', '수익률', fmt.roi], ['conv', '전환 수', n0], ['rev', '전환 매출', n0], ['roas', '세션 ROAS', fmt.roas]],
-      total: true, search: true,   // 맨 위 전체 합계 줄 · 광고주ID 검색
-      items: MEDIA === 'g'
-        ? [['harubang_cos', '뷰티'], ['moafurniture', '리빙'], ['stepupshoes', '패션'], ['foodmarket01', '식품'], ['tripon', '여행'], ['kidsland', '유아'], ['petfriends', '반려동물'], ['digitalhouse', '가전'], ['greenwellness', '건강'], ['bookstory', '도서'], ['officemall', '사무'], ['campingzone', '레저'], ['dailybag2024', '패션'], ['homecafe', '식품'], ['adv_car01', '자동차'], ['adv_shop02', '종합몰'], ['adv_golf03', '레저'], ['adv_baby04', '유아'], ['adv_tea05', '식품'], ['adv_bike06', '레저'], ['adv_lens07', '패션'], ['adv_bed08', '리빙']]
-        : [['harubang_cos', '뷰티'], ['moafurniture', '리빙'], ['foodmarket01', '식품'], ['tripon', '여행'], ['petfriends', '반려동물'], ['digitalhouse', '가전'], ['greenwellness', '건강'], ['campingzone', '레저'], ['dailybag2024', '패션'], ['kidsland', '유아'], ['adv_car01', '자동차'], ['adv_shop02', '종합몰'], ['adv_golf03', '레저'], ['adv_baby04', '유아'], ['adv_tea05', '식품'], ['adv_bike06', '레저'], ['adv_lens07', '패션'], ['adv_bed08', '리빙'], ['adv_wine09', '식품'], ['adv_desk10', '사무']],
-    },
-  };
-  const DIM = DIMS[VIEW];
-  const DIM_ITEMS = DIM ? DIM.items.map(([name, tag], i) => ({ id: `d${i}`, name, tag })) : [];
-  const dimCache = new Map();
-  const dimSplitOf = (id) => {   // 지면 · 광고주마다 { 송출 비중, 클릭 비중, 매출 비중 } — 합이 프레임 숫자와 같게 맞춤. 몇 곳은 그 프레임 송출 없음
-    if (dimCache.has(id)) return dimCache.get(id);
-    const r = seeded(`${id}:${VIEW}`);
-    const raw = DIM_ITEMS.map((d, i) => ({ d, share: i > 0 && r() < 0.18 ? 0 : 0.3 + r() * (i < 3 ? 2.2 : 1), ctrMul: 0.6 + r() * 0.9, roasMul: VIEW === 'adv' ? 0.5 + r() * 1.2 : 0.85 + r() * 0.3, feeMul: 0.85 + r() * 0.3, tr: (r() - 0.3) * 0.05 }));   // tr 지면 · 광고주마다 하루 증감 (최근 7일 송출 중지 프레임 몫만큼 전체가 줄어 조금 위로 치우치게) (기간 비교 때 늘고 주는 곳이 섞이게)
-    const s1 = raw.reduce((a, x) => a + x.share, 0);
-    const s2 = raw.reduce((a, x) => a + x.share * x.ctrMul, 0);
-    const s3 = raw.reduce((a, x) => a + x.share * x.roasMul, 0);
-    const out = Object.fromEntries(raw.map((x) => [x.d.id, { imp: x.share / s1, clk: (x.share * x.ctrMul) / s2, rev: (x.share * x.roasMul) / s3, feeMul: x.feeMul, tr: x.tr }]));
-    dimCache.set(id, out);
+  /* ---------- 지면별 프레임 비교 · 광고주별 프레임 효율 · 카테고리별 프레임 효율 (전체 프레임, 판 세 개 · 기간은 판마다 따로) ----------
+     [개발] 지면 · 광고주 숫자도 지금은 예시: 프레임 숫자를 지면 · 광고주마다 나눔 (비중 · CTR · ROAS 차이 고정). 실제는 프레임 × 지면 · 프레임 × 광고주 집계
+     지면별: 지면마다 전체 프레임 합계, CTR 높은 순
+     광고주별: 광고주마다 전체 프레임 합계, CTR 높은 순. 줄을 누르면 그 광고주 광고가 나간 프레임 (CTR 높은 순)
+               차이 = 광고주 줄은 전체 광고주 CTR 대비, 프레임 줄은 그 프레임 전체(모든 광고주) CTR 대비 → 이 광고주에게 특히 잘 맞는 프레임이 ▲
+     카테고리별: 광고주별 숫자를 광고주 업종(카테고리)으로 묶음. 줄을 누르면 그 카테고리 광고주들이 나간 프레임 (CTR 높은 순) → 카테고리마다 잘 나가는 프레임 */
+  // [데모] 광고주가 1,000곳일 때 화면 보기용: 이름 있는 광고주 뒤에 업종_번호 ID 를 채움
+  const ADV_TOTAL = 1000;
+  const ADV_FILL = [['beauty', '뷰티'], ['living', '리빙'], ['fashion', '패션'], ['food', '식품'], ['travel', '여행'], ['kids', '유아'], ['pet', '반려동물'], ['digital', '가전'], ['health', '건강'], ['book', '도서'], ['office', '사무'], ['leisure', '레저'], ['golf', '레저'], ['car', '자동차'], ['shop', '종합몰'], ['game', '게임'], ['sports', '레저'], ['home', '리빙'], ['bag', '패션'], ['shoes', '패션'], ['cos', '뷰티']];
+  const withAdvFill = (named) => {
+    const out = [...named];
+    for (let n = 1; out.length < ADV_TOTAL; n += 1) { const [p, t] = ADV_FILL[n % ADV_FILL.length]; out.push([`${p}_${String(n).padStart(4, '0')}`, t]); }
     return out;
   };
-  const dimStat = (id, d, a, b) => {
-    const k = dimSplitOf(id)[d.id];
-    const g = (i) => Math.max(0.2, 1 + k.tr * (i - Y));   // 어제 = 1 기준으로 날마다 늘거나 줆
-    const t = sum(Array.from({ length: b - a + 1 }, (_, n) => { const x = dayTotal(id, a + n); const m = g(a + n); return { imp: x.imp * m, clk: x.clk * m, cost: x.cost * m, fee: x.fee * m, rev: x.rev * m }; }));
-    return rate({ imp: Math.round(t.imp * k.imp), clk: Math.round(t.clk * k.clk), cost: Math.round(t.cost * k.imp), fee: Math.round(t.fee * k.imp * (k.feeMul ?? 1)), rev: Math.round(t.rev * k.rev) });
+  const DIMS = {
+    place: {
+      name: '지면', rankKey: 'ctr', title: '지면별 프레임 효율',   // 지면(줄) × 프레임(칸) 표, 칸 = 송출 수 · 클릭 수 · CTR 중 하나. 줄마다 1위 프레임 표시
+      rankCols: [['imp', '송출 수', fmt.imp], ['clk', '클릭 수', fmt.clk], ['roas', '세션 ROAS', fmt.roas], ['roi', '수익률', fmt.roi], ['cost', '소진 금액', n0], ['ctr', 'CTR', fmt.ctr]],   // 순위 기준(CTR)은 맨 오른쪽
+      items: MEDIA === 'g'
+        ? [['데일리뉴스', 'PC 웹'], ['스포츠365', '모바일 웹'], ['오늘의 레시피', '앱'], ['여행가자', '앱'], ['머니톡', 'PC 웹'], ['게임 광장', '모바일 웹'], ['날씨플러스', '앱'], ['쇼핑 매거진', '모바일 웹'], ['육아 일기', '앱'], ['카 리뷰', 'PC 웹'], ['웹툰 플러스', '앱'], ['헬스 노트', '모바일 웹'], ['부동산 리포트', 'PC 웹'], ['맛집 탐방', '앱'], ['영화 산책', '모바일 웹'], ['테크 리뷰', 'PC 웹'], ['반려 생활', '앱'], ['캠핑 노트', '모바일 웹'], ['패션 피드', '앱'], ['주식 레이더', 'PC 웹'], ['홈 인테리어', '모바일 웹'], ['음악 차트', '앱']]
+        : [['뉴스 브리핑', 'PC 웹'], ['톡톡 커뮤니티', '앱'], ['맛집 지도', '앱'], ['연예 소식', '모바일 웹'], ['머니 플러스', '앱'], ['라이프 매거진', 'PC 웹'], ['쇼핑 핫딜', '모바일 웹'], ['영화 리뷰', 'PC 웹'], ['스포츠 라이브', '앱'], ['육아 톡', '모바일 웹'], ['여행 다이어리', '앱'], ['부동산 소식', 'PC 웹'], ['게임 톡', '앱'], ['날씨 알림', '모바일 웹'], ['건강 상식', 'PC 웹'], ['웹소설 판', '앱'], ['자동차 톡', '모바일 웹'], ['요리 노트', '앱'], ['IT 소식', 'PC 웹'], ['반려 톡', '앱'], ['재테크 노트', '모바일 웹'], ['뷰티 톡', '앱']],
+    },
+    adv: {
+      name: '광고주ID', rankKey: 'ctr', title: '광고주별 프레임 효율 (CTR 순위)',
+      rankCols: [['imp', '송출 수', fmt.imp], ['clk', '클릭 수', fmt.clk], ['cost', '소진 금액', n0], ['roas', '세션 ROAS', fmt.roas], ['ctr', 'CTR', fmt.ctr], ['dCtr', '차이', null]],
+      total: true,   // 맨 위 전체 합계 줄
+      items: withAdvFill(MEDIA === 'g'
+        ? [['harubang_cos', '뷰티'], ['moafurniture', '리빙'], ['stepupshoes', '패션'], ['foodmarket01', '식품'], ['tripon', '여행'], ['kidsland', '유아'], ['petfriends', '반려동물'], ['digitalhouse', '가전'], ['greenwellness', '건강'], ['bookstory', '도서'], ['officemall', '사무'], ['campingzone', '레저'], ['dailybag2024', '패션'], ['homecafe', '식품'], ['adv_car01', '자동차'], ['adv_shop02', '종합몰'], ['adv_golf03', '레저'], ['adv_baby04', '유아'], ['adv_tea05', '식품'], ['adv_bike06', '레저'], ['adv_lens07', '패션'], ['adv_bed08', '리빙'], ['playgame09', '게임']]
+        : [['harubang_cos', '뷰티'], ['moafurniture', '리빙'], ['foodmarket01', '식품'], ['tripon', '여행'], ['petfriends', '반려동물'], ['digitalhouse', '가전'], ['greenwellness', '건강'], ['campingzone', '레저'], ['dailybag2024', '패션'], ['kidsland', '유아'], ['adv_car01', '자동차'], ['adv_shop02', '종합몰'], ['adv_golf03', '레저'], ['adv_baby04', '유아'], ['adv_tea05', '식품'], ['adv_bike06', '레저'], ['adv_lens07', '패션'], ['adv_bed08', '리빙'], ['adv_wine09', '식품'], ['adv_desk10', '사무'], ['playgame09', '게임']]),   // [데모] 광고주 1,000곳 (앞은 이름 있는 광고주, 나머지는 만든 ID)
+      stateCol: true,   // 이름 옆 상태 칸 (펼친 프레임: 송출 중 · 송출 중지 · 삭제됨)
+      tip: '광고주 줄 = 전체 광고주 CTR 대비 · 펼친 프레임 줄 = 그 프레임 전체(모든 광고주) CTR 대비. ▲ 이면 이 광고주에게 특히 잘 맞는 프레임',
+      ctrTip: '광고주 줄 = 그 광고주 광고가 나간 모든 프레임을 더한 CTR (순위는 이 값). 펼친 프레임 줄의 n위 = 그 광고주 안에서 같은 유형끼리 CTR 순위',
+    },
+    // 카테고리별 프레임 효율: 광고주별과 같은 숫자(광고주 나눔)를 업종으로 묶음. 줄 = 카테고리 (광고주 수 = 기간 안 송출 있는 광고주), 펼치면 프레임 (광고주 수 = 그 프레임에 나간 광고주)
+    cat: {
+      name: '카테고리', rankKey: 'ctr', title: '카테고리별 프레임 효율 (CTR 순위)', src: 'adv',
+      rankCols: [['frames', '광고주 수', n0], ['imp', '송출 수', fmt.imp], ['clk', '클릭 수', fmt.clk], ['cost', '소진 금액', n0], ['roas', '세션 ROAS', fmt.roas], ['ctr', 'CTR', fmt.ctr], ['dCtr', '차이', null]],
+      total: true, stateCol: true,
+      tip: '카테고리 줄 = 전체 CTR 대비 · 펼친 프레임 줄 = 그 프레임 전체(모든 카테고리) CTR 대비. ▲ 이면 이 카테고리에 특히 잘 맞는 프레임',
+      ctrTip: '카테고리 줄 = 그 업종 광고주들이 나간 모든 프레임을 더한 CTR (순위는 이 값). 펼친 프레임 줄의 n위 = 그 카테고리 안에서 같은 유형끼리 CTR 순위',
+    },
   };
-  const dimRankBox = $('[data-dim-rank]');
-  let dimQ = '';   // 광고주ID 검색어
-  $('[data-dim-search]')?.addEventListener('input', (ev) => { dimQ = ev.target.value; render(); });
-  const renderDims = (list) => {
-    const per = DIM_ITEMS.map((d) => {
-      const byFrame = list.map((f) => ({ f, ...dimStat(f.id, d, state.start, state.end) }));
-      const all = rate(sum(byFrame));
-      const pa = state.start - len();   // 바로 앞 같은 길이 기간
-      const prevCost = pa < 0 ? 0 : sum(list.map((f) => dimStat(f.id, d, pa, state.start - 1))).cost;
-      all.delta = prevCost ? ((all.cost - prevCost) / prevCost) * 100 : null;
-      all.cpc = all.clk ? all.cost / all.clk : null;   // 클릭당 비용 (엑셀 평균소진)
-      all.conv = Math.round(all.rev / (25000 + seeded(`aov:${d.name}`)() * 55000));   // [개발] 전환 수 예시: 전환 매출 ÷ 객단가
-      return { d, all, byFrame, prevCost };
+  const diffTd = (v) => `<td class="num pf-diff${v == null || Math.abs(v) < 0.005 ? '' : v > 0 ? ' is-up' : ' is-down'}">${v == null ? '-' : Math.abs(v) < 0.005 ? '0.00%' : `${v > 0 ? '▲' : '▼'} ${Math.abs(v).toFixed(2)}%`}</td>`;
+  const pageNums = (cur, last) => {   // 페이지 번호: 처음 · 지금 앞뒤 2개 · 끝 (사이는 …)
+    const set = [...new Set([1, last, ...Array.from({ length: 5 }, (_, k) => cur - 2 + k)])].filter((n) => n >= 1 && n <= last).sort((x, y) => x - y);
+    return set.flatMap((n, k) => (k && n - set[k - 1] > 1 ? ['…', n] : [n]));
+  };
+  const dimCache = new Map();
+  const dayMemo = new Map();   // 프레임 하루 합 (광고주 1,000곳이라 한 번만 계산)
+  const dayOf = (id, i) => { const k = `${id}:${i}`; if (!dayMemo.has(k)) dayMemo.set(k, dayTotal(id, i)); return dayMemo.get(k); };
+  // 지면별 · 광고주별 · 카테고리별 기간: 일별 추이 기간(버튼 · 지정 구간)을 같이 씀 (renderTrend 가 맞춰 줌)
+  const DIM_ST = { start: Y - 6, end: Y };
+  // 판 하나 (key = place | adv | cat): 정렬 · 검색 · 펼침은 판마다 따로, 기간은 DIM_ST 공통
+  const makeDim = (box, key) => {
+    const DIM = DIMS[key];
+    const src = DIM.src || key;   // 숫자를 나눈 기준 (카테고리별은 광고주별 숫자를 묶어 씀)
+    const isAdv = key !== 'place';   // 줄 펼침 · 페이지 있는 판 (광고주별 · 카테고리별)
+    const isCat = key === 'cat';   // 카테고리별: 광고주를 업종으로 묶음
+    const ITEMS = DIMS[src].items.map(([name, tag], i) => ({ id: `${src}${i}`, name, tag }));
+    const st = DIM_ST;
+    const sg = `d${key}`;   // 정렬 묶음 이름 (sizeSort)
+    sizeSort[sg] = { key: key === 'place' ? null : 'rank', dir: 'asc' };
+    const len = () => st.end - st.start + 1;
+    let q = '';   // 광고주ID 검색어 (치는 대로 표도 걸러짐)
+    let pickedAdv = null;   // 목록에서 고른 광고주 id → 그 광고주만
+    let page = 1;   // 광고주별: 10곳씩 페이지
+    const PER = 10;
+    const pager = box.querySelector('[data-dim-pager]');
+    let open = null;   // 펼친 광고주 (처음엔 없음)
+    const splitOf = (id) => {   // 지면 · 광고주마다 { 송출 비중, 클릭 비중, 매출 비중 } — 합이 프레임 숫자와 같게 맞춤. 몇 곳은 그 프레임 송출 없음
+      const ck = `${id}:${src}`;
+      if (dimCache.has(ck)) return dimCache.get(ck);
+      const r = seeded(ck);
+      // 예시 데이터: 광고주는 업종마다 그 프레임과 맞고 안 맞음이 있음 (카테고리별 비교에 차이가 보이게)
+      const tagFit = new Map();
+      const fitOf = (tag) => { if (!tagFit.has(tag)) { const q = seeded(`${id}:fit:${tag}`); tagFit.set(tag, { ctr: 0.55 + q() * 1.1, roas: 0.6 + q() * 0.9 }); } return tagFit.get(tag); };
+      const raw = ITEMS.map((d, i) => ({ d, share: i > 0 && r() < 0.18 ? 0 : 0.3 + r() * (i < 3 ? 2.2 : 1), ctrMul: (0.6 + r() * 0.9) * (src === 'adv' ? fitOf(d.tag).ctr : 1), roasMul: src === 'adv' ? (0.5 + r() * 1.2) * fitOf(d.tag).roas : 0.85 + r() * 0.3, feeMul: 0.85 + r() * 0.3, tr: (r() - 0.3) * 0.05 }));   // tr 하루 증감
+      const s1 = raw.reduce((a, x) => a + x.share, 0);
+      const s2 = raw.reduce((a, x) => a + x.share * x.ctrMul, 0);
+      const s3 = raw.reduce((a, x) => a + x.share * x.roasMul, 0);
+      const out = Object.fromEntries(raw.map((x) => [x.d.id, { imp: x.share / s1, clk: (x.share * x.ctrMul) / s2, rev: (x.share * x.roasMul) / s3, feeMul: x.feeMul, tr: x.tr }]));
+      dimCache.set(ck, out);
+      return out;
+    };
+    const statOf = (id, d, a, b) => {
+      const k = splitOf(id)[d.id];
+      const g = (i) => Math.max(0.2, 1 + k.tr * (i - Y));   // 어제 = 1 기준으로 날마다 늘거나 줆
+      const t = sum(Array.from({ length: b - a + 1 }, (_, n) => { const x = dayOf(id, a + n); const m = g(a + n); return { imp: x.imp * m, clk: x.clk * m, cost: x.cost * m, fee: x.fee * m, rev: x.rev * m }; }));
+      return rate({ imp: Math.round(t.imp * k.imp), clk: Math.round(t.clk * k.clk), cost: Math.round(t.cost * k.imp), fee: Math.round(t.fee * k.imp * (k.feeMul ?? 1)), rev: Math.round(t.rev * k.rev) });
+    };
+    const rankBox = box.querySelector('[data-dim-rank]');
+    let ptype = null;   // 지면별 비교: 유형 탭 (상품 고정 · 오토 웹·모바일 · 오토 앱 · 비상품), 처음엔 프레임 있는 첫 유형
+    const PLACE_TOP = 20;   // 지면은 기간 안 송출 많은 20곳만 (전체 프레임 합 기준, 탭 · 칩 바꿔도 같은 지면)
+    const PLACE_COL_MIN = 190;   // 프레임 한 묶음(클릭 수 · CTR 두 칸) 최소 폭 (이보다 좁아지면 가로 스크롤)
+    let shownIds = new Set();
+    const PLACE_FIRST = SC_COLORS.length;   // 처음 골라 두는 프레임 수 (고르는 개수 제한은 없음)
+    const pickedBy = {};   // 유형마다 고른 프레임 (id → 색, 탭 바꿔도 기억). 처음엔 그 유형 송출 중 프레임 앞에서부터 6개
+    const pickedP = () => {
+      if (!pickedBy[ptype]) pickedBy[ptype] = new Map(FRAMES.filter((f) => catOf(f) === ptype && f.state === 'live').slice(0, PLACE_FIRST).map((f, i) => [f.id, placeColor(i)]));
+      return pickedBy[ptype];
+    };
+    // 지면별 프레임 비교: 줄 = 지면 (송출 많은 순), 칸 = 프레임 (유형별 묶음). 줄마다 지표 1위 프레임을 색 칸 + 1위 배지. 맨 위 합계 줄 = 프레임마다 모든 지면 합
+    const renderPlace = (all) => {
+      const { start, end } = st;
+      // 유형 탭 (프레임 수): 고른 유형 프레임만 칸으로
+      const tabs = CATS.map(([k, n]) => [k, n, all.filter((fr) => catOf(fr) === k).length]).filter((x) => x[2]);
+      if (!tabs.some(([k]) => k === ptype)) ptype = tabs[0]?.[0] ?? null;
+      box.querySelector('[data-place-tabs]').innerHTML = tabs.map(([k, n, c]) => `<button type="button" data-place-tab="${k}" aria-pressed="${k === ptype}">${n}<small>${c}</small></button>`).join('');
+      // 프레임 칩: 그 유형 프레임 전부, 고른 것은 색 점
+      const mine = all.filter((fr) => catOf(fr) === ptype);
+      shownIds = new Set(mine.map((fr) => fr.id));   // 칩으로 보이는 프레임 (위 검색으로 숨은 건 빼고)
+      const pk = pickedP();
+      box.querySelector('[data-place-pick]').innerHTML = `<div class="pf-trend-group">${mine.map((f) => {
+        const c = pk.get(f.id);
+        return `<span class="pf-trend-chip${c ? ' is-on' : ''}"${c ? ` style="--c:${c}"` : ''}><button type="button" data-place-frame="${f.id}" aria-pressed="${!!c}"><i aria-hidden="true"></i>${esc(f.name)}${f.state === 'live' ? '' : `<em class="pf-trend-off${f.state === 'deleted' ? ' is-deleted' : ''}">${f.state === 'deleted' ? '삭제됨' : '송출 중지'}</em>`}</button>${pvBtn(f)}</span>`;
+      }).join('')}</div>`;   // 고른 개수 글씨는 뺌
+      const list = mine.filter((fr) => pk.has(fr.id));
+      const color = (i) => pk.get(list[i].id);
+      if (String(sizeSort[sg].key).startsWith('f:') && !list.some((fr) => String(sizeSort[sg].key).startsWith(`f:${fr.id}:`))) sizeSort[sg] = { key: null, dir: 'asc' };   // 다른 유형 프레임으로 정렬 중이었으면 기본으로
+      // 지면 20곳: 전체 프레임(유형 · 칩과 상관없이) 송출 합이 많은 순
+      const topItems = ITEMS.map((d) => ({ d, imp: sum(all.map((fr) => statOf(fr.id, d, start, end))).imp })).filter((x) => x.imp > 0).sort((a, b) => b.imp - a.imp).slice(0, PLACE_TOP).map((x) => x.d);
+      const rows = topItems.map((d) => {
+        const cells = list.map((fr) => statOf(fr.id, d, start, end));
+        return { d, cells, all: rate(sum(cells)) };
+      }).filter((r) => r.all.imp > 0);
+      const bestOf = (cells) => {   // 지면마다 CTR 순위 (송출 없는 칸은 0, 같은 값은 같은 순위)
+        const vals = [...new Set(cells.filter((c) => c.imp > 0 && c.ctr != null).map((c) => c.ctr))].sort((a, b) => b - a);
+        return cells.map((c) => (c.imp > 0 && c.ctr != null ? vals.indexOf(c.ctr) + 1 : 0));
+      };
+      for (const r of rows) r.best = bestOf(r.cells);
+      const totCells = list.map((_, i) => rate(sum(rows.map((r) => r.cells[i]))));
+      // 머리: 지면 · 프레임마다 (색 막대 · 이름 · 미리보기) 아래 클릭 수 · CTR 두 칸 (송출 많은 지면 20곳이라 송출 수는 없음)
+      box.querySelector('[data-dim-cols]').innerHTML = `<col class="c-dim">${list.map(() => '<col class="c-pf"><col class="c-pf">').join('')}`;
+      box.querySelector('table').style.minWidth = `${170 + list.length * PLACE_COL_MIN}px`;   // 프레임 칸은 폭을 나눠 갖다가, 하나가 PLACE_COL_MIN보다 좁아지면 가로 스크롤
+      box.querySelector('[data-dim-rank-head]').innerHTML = `<tr><th scope="col" rowspan="2">${sBtn(sg, 'name', '지면')}</th>${list.map((fr, i) => `<th scope="colgroup" colspan="2" class="pf-place-th"><span class="pf-place-fr"><i class="pf-dot" style="background:${color(i)}" aria-hidden="true"></i>${esc(fr.name)}${pvBtn(fr)}</span></th>`).join('')}</tr>
+        <tr>${list.map((fr) => `<th scope="col" class="ta-r pf-place-sub">${sBtn(sg, `f:${fr.id}:clk`, '클릭 수')}</th><th scope="col" class="ta-r pf-place-sub pf-place-ctr">${sBtn(sg, `f:${fr.id}:ctr`, 'CTR')}</th>`).join('')}</tr>`;
+      syncTh1(box.querySelector('table'));
+      const order = list.map((_, i) => i);
+      const sorted = sizeSort[sg].key ? sortBy(rows, sizeSort[sg], (r, k) => { if (k === 'name') return r.d.name; const [, id, m] = String(k).split(':'); return r.cells[list.findIndex((fr) => fr.id === id)]?.[m] ?? null; })
+        : rows;   // 기본: 송출 많은 지면부터 (topItems 순)
+      const td = (c, i, rks) => {   // 클릭 수 · CTR 두 칸. CTR 순위 배지는 프레임별 성과 · 일별 추이와 같음
+        const rk = rks[i];
+        if (!(c.imp > 0)) return '<td class="num is-none">−</td><td class="num is-none pf-place-ctr">−</td>';
+        return `<td class="num">${n0(c.clk)}</td><td class="num pf-place-ctr${rk === 1 ? ' is-best' : rk && rk <= 3 ? ' is-top3' : ''}${rks.length ? lowCls(c) : ''}">${rk ? `<span class="pc-ctr-rank${rk <= 3 ? ` is-${rk}` : ''}">${rk}위</span>` : ''}${rks.length ? lowIf(c) : ''}${fmt.ctr(c.ctr)}</td>`;   // 지면 칸 송출 1만 회 미만: 표본 적음 (합계 줄은 빼고)
+      };
+      rankBox.innerHTML = `<tr class="pf-total"><td><b>합계</b></td>${order.map((i) => td(totCells[i], i, [])).join('')}</tr>`
+        + (sorted.map((r) => `<tr><td><div class="pf-name"><b>${esc(r.d.name)}</b></div></td>${order.map((i) => td(r.cells[i], i, r.best)).join('')}</tr>`).join('')
+          || `<tr class="empty"><td colspan="${list.length * 2 + 1}">${list.length ? '송출이 없습니다.' : '위에서 프레임을 고르세요.'}</td></tr>`);
+    };
+    const render = key === 'place' ? renderPlace : (list) => {
+      const { start, end } = st;
+      const per = ITEMS.map((d) => {
+        const byFrame = list.map((fr) => ({ f: fr, ...statOf(fr.id, d, start, end) }));
+        return { d, byFrame, all: rate(sum(byFrame)) };
+      });
+      const tot = rate(sum(per.map((p) => p.all)));   // 전체 합계 (모든 지면 · 광고주)
+      const frameTot = list.map((_, i) => rate(sum(per.map((p) => p.byFrame[i]))));   // 프레임마다 전체 (모든 광고주)
+      // 카테고리별: 광고주를 업종으로 묶음 — 프레임마다 합 + 그 프레임에 나간 광고주 수 (n)
+      const units = !isCat ? per : [...new Set(ITEMS.map((d) => d.tag))].map((tag, i) => {
+        const advs = per.filter((p) => p.d.tag === tag);
+        const byFrame = list.map((fr, j) => ({ f: fr, ...rate(sum(advs.map((p) => p.byFrame[j]))), n: advs.filter((p) => p.byFrame[j].imp > 0).length }));
+        return { d: { id: `cat${i}`, name: tag }, byFrame, all: rate(sum(byFrame)), nAdv: advs.filter((p) => p.all.imp > 0).length };
+      });
+      for (const p of units) {
+        // 줄을 펼치면: 그 광고주(카테고리) 광고가 나간 프레임 (CTR 높은 순) + 그 프레임 전체 CTR 대비 차이
+        p.frames = p.byFrame.map((x, i) => ({ ...x, dCtr: x.ctr != null && frameTot[i].ctr != null ? x.ctr - frameTot[i].ctr : null })).filter((x) => x.imp > 0).sort((x, y) => (y.ctr ?? -1) - (x.ctr ?? -1));
+        p.all.frames = isCat ? p.nAdv : p.frames.length;   // 광고주별: 프레임 수 · 카테고리별: 광고주 수
+        p.all.dCtr = p.all.ctr != null && tot.ctr != null ? p.all.ctr - tot.ctr : null;
+      }
+      const subName = (x) => `<b>${esc(label(x.f))}</b>${lowIf(x)}${pvBtn(x.f)}`;   // 이름 + 미리보기 (상태는 옆 상태 칸에)
+      // 순위 표: 칸은 DIM.rankCols 순서
+      const rk = DIM.rankKey;
+      const base = units.filter((p) => p.all[rk] != null).sort((x, y) => y.all[rk] - x.all[rk]).map((p, i) => ({ ...p, rank: i + 1 }));
+      const COLS = DIM.rankCols;
+      const colCls = { frames: 'c-cnt', roas: 'c-roas', ctr: 'c-roas', dCtr: 'c-diff' };   // CTR 칸은 막대 없이 숫자만
+      const stateCol = !!DIM.stateCol;   // 이름 옆 상태 칸 (광고주 · 카테고리 줄은 -, 펼친 프레임 줄에 지금 상태)
+      const extra = stateCol ? 1 : 0;   // 이름 뒤 더 있는 칸 수 (colspan 계산)
+      const stateTd = (f) => `<td class="pf-state-col"><span class="pf-state ${f.state === 'live' ? 'is-live' : f.state === 'deleted' ? 'is-deleted' : ''}"><i aria-hidden="true"></i>${f.state === 'live' ? '송출 중' : offName(f)}</span></td>`;
+      const colsHtml = `<col class="c-rank"><col class="c-dim">${stateCol ? '<col class="c-state">' : ''}${COLS.map(([k]) => `<col class="${colCls[k] || 'c-num'}">`).join('')}`;
+      box.querySelector('[data-dim-cols]').innerHTML = colsHtml;
+      box.querySelector('[data-dim-rank-head]').innerHTML = `<tr><th scope="col" class="ta-c">${sBtn(sg, 'rank', '순위')}</th><th scope="col">${sBtn(sg, 'name', DIM.name)}</th>${stateCol ? '<th scope="col" class="pf-state-col">상태</th>' : ''}${COLS.map(([k, t]) => `<th scope="col" class="ta-r">${k === 'dCtr' ? sBtn(sg, k, `${t}${qMark(DIM.tip)}`) : k === 'ctr' && DIM.ctrTip ? sBtn(sg, k, `${t}${qMark(DIM.ctrTip)}`) : sBtn(sg, k, t)}</th>`).join('')}</tr>`;
+      const qq = norm(q);
+      const rows = sortBy(base, sizeSort[sg], (p, k) => (k === 'rank' ? p.rank : k === 'name' ? p.d.name : p.all[k])).filter((p) => (pickedAdv ? p.d.id === pickedAdv : !qq || norm(p.d.name).includes(qq)));
+      const cell = (k, f, v) => (k === 'dCtr' ? diffTd(v) : `<td class="num${k === 'cost' ? ' pf-cost' : ''}">${f(v)}</td>`);
+      let totalRow = '';
+      if (DIM.total) {   // 전체 합계 (검색과 상관없이 전체 광고주)
+        const t = { ...tot, frames: isCat ? per.filter((p) => p.all.imp > 0).length : list.filter((_, i) => frameTot[i].imp > 0).length, dCtr: null };   // 광고주별: 송출 있는 프레임 수 · 카테고리별: 송출 있는 광고주 수
+        totalRow = `<tr class="pf-total"><td class="ta-c">-</td><td><b>전체 합계</b></td>${extra ? '<td></td>' : ''}${COLS.map(([k, , f]) => (k === 'dCtr' ? '<td class="num">-</td>' : cell(k, f, t[k]))).join('')}</tr>`;
+      }
+      const subRow = (x, i) => `<tr class="pf-dim-sub${lowCls(x)}">
+          <td></td>
+          <td><div class="pf-name pf-sub-name">${subName(x)}</div></td>${stateCol ? stateTd(x.f) : ''}
+          ${COLS.map(([k, , f]) => (k === 'frames' ? `<td class="num">${x.n != null ? n0(x.n) : '-'}</td>`
+            : k === 'ctr' ? `<td class="num"><b><span class="pc-ctr-rank${i < 3 ? ` is-${i + 1}` : ''}">${i + 1}위</span>${f(x.ctr)}</b></td>`
+            : cell(k, f, x[k]))).join('')}
+        </tr>`;
+      // 광고주별: 펼친 프레임을 유형(상품 고정 · 상품 오토 웹·모바일 · 상품 오토 앱 · 비상품)마다 머리 줄로 나누고, 순위는 유형 안에서 (유형끼리는 CTR 을 견주기 어려움)
+      const subList = (p) => (CATS.map(([k, name]) => [name, p.frames.filter((x) => catOf(x.f) === k), k]).filter(([, g, k]) => g.length || list.some((fr) => catOf(fr) === k))   // 이 매체에 있는 유형은 송출 없어도 머리 줄은 보임
+          .map(([name, g, k]) => `<tr class="pf-dim-sub pf-dim-subnote pf-dim-subhead${g.length ? '' : ' is-empty'}" data-cat="${k}"><td></td><td colspan="${COLS.length + (1 + extra)}"><span class="pf-cat-name">${name}</span> <small>${g.length ? `${g.length}개` : '송출 없음'}</small></td></tr>` + g.map(subRow).join('')).join(''));
+      if (open === null) open = new Set();   // 처음엔 모두 닫힌 채로
+      // 광고주별: 10곳씩 페이지 (순위 번호는 전체 순위 그대로)
+      const pages = Math.max(1, Math.ceil(rows.length / PER));
+      page = Math.min(page, pages);
+      const shown = pager ? rows.slice((page - 1) * PER, page * PER) : rows;
+      if (pager) {
+        pager.hidden = pages < 2;
+        const pb = (to, txt, off) => `<button type="button" class="pg-btn pg-nav" data-page="${to}"${off ? ' disabled' : ''}>${txt}</button>`;
+        pager.innerHTML = pb(page - 1, '‹ 이전', page === 1)
+          + pageNums(page, pages).map((n) => (n === '…' ? '<span class="pg-gap" aria-hidden="true">…</span>' : `<button type="button" class="pg-btn pg-num" data-page="${n}"${n === page ? ' aria-current="page"' : ''}>${n}</button>`)).join('')
+          + pb(page + 1, '다음 ›', page === pages);
+      }
+      rankBox.innerHTML = totalRow + shown.map((p) => `<tr class="pf-dim-row${open.has(p.d.id) ? ' is-open' : ''}${lowCls(p.all)}" data-dim-row="${p.d.id}">
+          <td class="ta-c">${p.rank}</td>
+          <td><div class="pf-name"><button type="button" class="pf-dim-toggle" aria-expanded="${open.has(p.d.id)}" aria-label="${esc(p.d.name)} 프레임별 보기"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><b>${esc(p.d.name)}</b>${lowIf(p.all)}</div></td>
+          ${stateCol ? '<td class="pf-state-col">-</td>' : ''}
+          ${COLS.map(([k, , f]) => (k === rk
+            ? `<td class="num"><b>${f(p.all[k])}</b></td>`
+            : cell(k, f, p.all[k]))).join('')}
+        </tr>${open.has(p.d.id) ? subList(p) : ''}`).join('') || `<tr class="empty"><td colspan="${COLS.length + (2 + extra)}">${qq ? '검색 결과가 없습니다.' : '송출이 없습니다.'}</td></tr>`;
+    };
+    const draw = () => render(visible());
+    box.querySelector('[data-place-tabs]')?.addEventListener('click', (ev) => {   // 지면별 비교: 유형 탭
+      const b = ev.target.closest('[data-place-tab]');
+      if (!b || b.dataset.placeTab === ptype) return;
+      ptype = b.dataset.placeTab;
+      render(visible());
     });
-    const nameCell = (d) => `<div class="pf-name"><b>${esc(d.name)}</b>${VIEW === 'adv' ? '' : `<span class="pf-type">${esc(d.tag)}</span>`}</div>`;   // 광고주는 업종 안 보임
-    // 순위 표: 칸은 DIM.rankCols 순서, 순위 기준 칸(맨 오른쪽)에 막대
-    const rk = DIM.rankKey;
-    const base = per.filter((p) => p.all[rk] != null).sort((x, y) => y.all[rk] - x.all[rk]).map((p, i) => ({ ...p, rank: i + 1 }));
-    const max = Math.max(...base.map((p) => p.all[rk]), 0.0001);
-    const COLS = DIM.rankCols;
-    $('[data-dim-rank-head]').innerHTML = `<tr><th scope="col" class="ta-c">${sBtn('drank', 'rank', '순위')}</th><th scope="col">${sBtn('drank', 'name', DIM.name)}</th>${COLS.map(([k, t]) => `<th scope="col" class="ta-r">${sBtn('drank', k, t)}</th>`).join('')}</tr>`;
-    const q = norm(dimQ);
-    const rows = sortBy(base, sizeSort.drank, (p, k) => (k === 'rank' ? p.rank : k === 'name' ? p.d.name : p.all[k])).filter((p) => !q || norm(p.d.name).includes(q));
-    let totalRow = '';
-    if (DIM.total) {   // 전체 합계 (검색과 상관없이 전체 광고주)
-      const t = rate(sum(per.map((p) => p.all)));
-      const prev = per.reduce((a, p) => a + p.prevCost, 0);
-      Object.assign(t, { delta: prev ? ((t.cost - prev) / prev) * 100 : null, cpc: t.clk ? t.cost / t.clk : null, conv: per.reduce((a, p) => a + p.all.conv, 0) });
-      totalRow = `<tr class="pf-total"><td class="ta-c">-</td><td><b>전체 합계</b></td>${COLS.map(([k, , f]) => `<td class="num${k === 'cost' ? ' pf-cost' : ''}">${f(t[k])}</td>`).join('')}</tr>`;
+    box.querySelector('[data-place-pick]')?.addEventListener('click', (ev) => {   // 지면별 비교: 프레임 칩 넣기 / 빼기 
+      const b = ev.target.closest('[data-place-frame]');
+      if (!b) return;
+      const id = b.dataset.placeFrame;
+      const pk = pickedP();
+      for (const k of [...pk.keys()]) if (!shownIds.has(k)) pk.delete(k);   // 검색으로 숨은 프레임은 고른 것에서 빼고 셈 (안 보이는데 자리 차지하지 않게)
+      if (pk.has(id)) pk.delete(id);
+      else {
+        const used = new Set(pk.values());
+        pk.set(id, nextPlaceColor(used));
+      }
+      render(visible());
+    });
+    if (isAdv) {
+      // 광고주 줄을 누르면 그 광고주의 프레임별 줄을 펼치고 접음 (머리 정렬 · ? 는 제외)
+      rankBox.addEventListener('click', (ev) => {
+        const tr = ev.target.closest('tr[data-dim-row]');
+        if (!tr) return;
+        const id = tr.dataset.dimRow;
+        if (open.has(id)) open.delete(id); else open.add(id);
+        render(visible());
+      });
+      // 광고주ID 검색: 치면 표가 걸러지고 맞는 광고주 목록이 뜸 → 누르면(↑↓ Enter) 그 광고주만 펼쳐서 봄 (광고주 맞춤 성과와 같음)
+      const sIn = box.querySelector('[data-dim-search]');
+      const sMenu = box.querySelector('[data-dim-adv-list]');
+      const sClear = box.querySelector('[data-dim-search-clear]');   // 검색창 x: 글자나 고른 광고주가 있을 때만
+      const syncClear = () => { if (sClear) sClear.hidden = !sIn.value; };
+      let sOpen = false, sIdx = 0;
+      const MENU_MAX = 100;   // 목록은 100곳까지 (더 치면 좁혀짐)
+      // 고른 광고주 이름이 검색창에 있으면 목록은 전체
+      const pickedName = () => ITEMS.find((d) => d.id === pickedAdv)?.name;
+      const sItems = () => { const k = pickedAdv && sIn.value === pickedName() ? '' : norm(sIn.value); return ITEMS.filter((d) => !k || norm(d.name).includes(k)).sort((x, y) => x.name.localeCompare(y.name)).slice(0, MENU_MAX); };   // 이름순
+      const renderMenu = () => {
+        if (!sMenu) return;   // 목록 없는 판 (카테고리별)
+        const items = sItems();
+        sMenu.hidden = !sOpen;
+        sIn.setAttribute('aria-expanded', String(sOpen));
+        if (!sOpen) return;
+        sIdx = Math.min(sIdx, Math.max(items.length - 1, 0));
+        sMenu.innerHTML = items.length
+          ? items.map((d, i) => `<li role="option" aria-selected="${d.id === pickedAdv}" data-adv-id="${d.id}" class="${[i === sIdx ? 'is-active' : '', d.id === pickedAdv ? 'is-picked' : ''].filter(Boolean).join(' ')}">${esc(d.name)}${d.id === pickedAdv ? '<span class="pc-adv-on">✓ 보는 중</span>' : ''}</li>`).join('')
+          : '<li class="pc-adv-empty">맞는 광고주가 없어요</li>';
+        sMenu.querySelector('.is-active')?.scrollIntoView({ block: 'nearest' });
+      };
+      const pickAdv = (id) => {
+        pickedAdv = id || null;
+        if (pickedAdv) open.add(pickedAdv);   // 고르면 바로 펼쳐서 프레임까지
+        sIn.value = pickedAdv ? pickedName() ?? '' : ''; q = ''; page = 1; sOpen = false;   // 고른 광고주는 검색창에 그대로 남김 (지우면 전체)
+        syncClear(); renderMenu(); render(visible());
+      };
+      sClear?.addEventListener('click', () => { pickAdv(null); sIn.focus(); });   // 지우면 전체 광고주
+      sIn?.addEventListener('focus', () => { sOpen = true; sIdx = 0; renderMenu(); });
+      sIn?.addEventListener('input', (ev) => { pickedAdv = null; q = ev.target.value; syncClear(); page = 1; sOpen = true; sIdx = 0; renderMenu(); render(visible()); });
+      sIn?.addEventListener('blur', () => setTimeout(() => { sOpen = false; renderMenu(); }, 120));
+      sIn?.addEventListener('keydown', (ev) => {
+        const items = sItems();
+        if (ev.key === 'ArrowDown') { ev.preventDefault(); sOpen = true; sIdx = Math.min(sIdx + 1, items.length - 1); renderMenu(); }
+        else if (ev.key === 'ArrowUp') { ev.preventDefault(); sIdx = Math.max(sIdx - 1, 0); renderMenu(); }
+        else if (ev.key === 'Enter') { ev.preventDefault(); if (sOpen && items[sIdx]) pickAdv(items[sIdx].id); }
+        else if (ev.key === 'Escape') { sOpen = false; renderMenu(); }
+      });
+      sMenu?.addEventListener('mousedown', (ev) => ev.preventDefault());
+      sMenu?.addEventListener('click', (ev) => { const li = ev.target.closest('[data-adv-id]'); if (li) pickAdv(li.dataset.advId === pickedAdv ? null : li.dataset.advId); });
+      pager?.addEventListener('click', (ev) => {
+        const b = ev.target.closest('button[data-page]');
+        if (!b || b.disabled) return;
+        page = Number(b.dataset.page);
+        render(visible());
+      });
     }
-    dimRankBox.innerHTML = totalRow + rows.map((p) => `<tr>
-        <td class="ta-c">${p.rank}</td>
-        <td>${nameCell(p.d)}</td>
-        ${COLS.map(([k, , f]) => (k === rk
-          ? `<td class="num"><div class="pf-ctr"><span class="pf-ctr-bar" aria-hidden="true"><i style="width:${(p.all[k] / max) * 100}%"></i></span><em>${f(p.all[k])}</em></div></td>`
-          : `<td class="num${k === 'cost' ? ' pf-cost' : ''}">${f(p.all[k])}</td>`)).join('')}
-      </tr>`).join('') || `<tr class="empty"><td colspan="${COLS.length + 2}">${q ? '검색 결과가 없습니다.' : '송출이 없습니다.'}</td></tr>`;
+    return { draw, reset: () => { page = 1; draw(); } };
   };
+  const DIM_PANELS = $$('[data-dim]').map((box) => makeDim(box, box.dataset.dim));
 
-  /* ---------- 일별 성과 달력 (일별 성과) ----------
-     한 달 달력, 날짜마다 소진 금액 · CTR · 송출 수 · 세션 ROAS (일별 성과는 전체 프레임 합계)
-     그달 CTR 1위 날짜는 연한 하늘 바탕 + 날짜 동그라미 */
-  const calGrid = $('[data-cal-grid]');
-  let calMonth = new Date(today.getFullYear(), today.getMonth(), 1);
-  const FIRST_MONTH = new Date(DATES[0].getFullYear(), DATES[0].getMonth(), 1);
-  const renderCal = (list) => {
-    const y = calMonth.getFullYear();
-    const mo = calMonth.getMonth();
-    const days = new Date(y, mo + 1, 0).getDate();
-    const lead = new Date(y, mo, 1).getDay();
-    $('[data-cal-month]').textContent = `${y}년 ${mo + 1}월`;
-    $('[data-cal-move="-1"]').disabled = calMonth <= FIRST_MONTH;
-    $('[data-cal-move="1"]').disabled = y === today.getFullYear() && mo === today.getMonth();
-    const stats = Array.from({ length: days }, (_, n) => {
-      const i = dayIndex(new Date(y, mo, n + 1));
-      return i < 0 || i > T ? null : { i, ...rate(sum(list.map((f) => dayTotal(f.id, i)))) };
-    });
-    const best = Math.max(...stats.map((s) => s?.ctr ?? -1));
-    // 칸 색 진하기: 그달 CTR 최저 0 ~ 최고 1
-    const ctrs = stats.filter((s) => s?.ctr != null).map((s) => s.ctr);
-    const lo = Math.min(...ctrs);
-    const heat = (c) => (c == null ? 0 : best > lo ? (c - lo) / (best - lo) : 1);
-    let html = '<div class="pf-cal-day is-blank"></div>'.repeat(lead);
-    stats.forEach((s, n) => {
-      const wd = (lead + n) % 7;
-      const cls = ['pf-cal-day', wd === 0 ? 'is-sun' : wd === 6 ? 'is-sat' : ''];
-      if (!s) { html += `<div class="${cls.join(' ')} is-off"><b class="pf-cal-d">${n + 1}</b></div>`; return; }
-      if (s.i === T) cls.push('is-today');
-      if (s.ctr != null && s.ctr === best) cls.push('is-best');
-      const tip = `${md(DATES[s.i])}${s.i === T ? ` (${NOW_H}시까지)` : ''} · 소진 ${n0(s.cost)}원 · CTR ${fmt.ctr(s.ctr)} · 송출 ${n0(s.imp)}회 · 세션 ROAS ${fmt.roas(s.roas)} · 수익률 ${fmt.roi(s.roi)}`;
-      html += `<div class="${cls.filter(Boolean).join(' ')}" data-cal-day="${s.i}" style="--h:${heat(s.ctr).toFixed(3)}" title="${tip}">
-        <span class="pf-cal-top"><b class="pf-cal-d">${n + 1}</b>${s.i === T ? `<small>${NOW_H}시까지</small>` : ''}<span class="pf-cal-cost">${n0(s.cost)}<small>원</small></span></span>
-        <span class="pf-cal-row is-imp"><em>송출</em><b>${n0(s.imp)}</b></span>
-        <span class="pf-cal-row is-ctr"><em>CTR</em><b>${fmt.ctr(s.ctr)}</b></span>
-        <span class="pf-cal-row is-roas"><em>세션 ROAS</em><b>${fmt.roas(s.roas)}</b></span>
-        <span class="pf-cal-row is-roi"><em>수익률</em><b>${fmt.roi(s.roi)}</b></span>
-      </div>`;
-    });
-    html += '<div class="pf-cal-day is-blank"></div>'.repeat((7 - ((lead + days) % 7)) % 7);
-    calGrid.innerHTML = html;
-  };
-  for (const b of $$('[data-cal-move]')) {
-    b.addEventListener('click', () => {
-      calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + Number(b.dataset.calMove), 1);
-      render();
-    });
-  }
 
   /* ---------- 전부 다시 그리기 ---------- */
   const render = () => {
     const list = visible();
     syncControls();
-    if (kpiBox) renderKpis(list);
     if (rowsBox) renderTable(list);
     if (sizeGrid) renderSizes(list);
-    if (dimRankBox) renderDims(list);
-    if (calGrid) renderCal(list);
+    DIM_PANELS.forEach((p) => p.draw());
   };
 
   /* ---------- 기간 탭 · 달력 ---------- */
-  const dateInput = $('[data-date]');
   let picker = null;
   if (dateInput && typeof flatpickr === 'function') {
     picker = flatpickr(dateInput, {
@@ -491,7 +682,7 @@
       locale: { ...(flatpickr.l10ns.ko ?? {}), rangeSeparator: ' ~ ' },
       dateFormat: 'Y.m.d',
       minDate: DATES[T - PICK_DAYS + 1],
-      maxDate: DATES[T],
+      maxDate: DATES[VIEW === 'frame' ? Y : T],   // 프레임별: 전일까지 (당일 뺌)
       disableMobile: true,
       onClose: (sel) => {
         if (!sel.length) return syncControls();
@@ -499,6 +690,11 @@
         state.end = dayIndex(sel[sel.length - 1]);   // 하루만 누르고 닫으면 그날 하루
         render();
       },
+    });
+    // 프레임별 표 머리 '지정 구간' 날짜 버튼 → 그 버튼 아래에 달력
+    headBox?.addEventListener('click', (ev) => {
+      const b = ev.target.closest('[data-range-pick]');
+      if (b) picker.open(undefined, b);
     });
   } else if (dateInput) {
     dateInput.disabled = true;   // 달력 도구를 못 불러오면 탭만
@@ -510,7 +706,8 @@
     const v = b.dataset.v;
     if (v === 'today') { state.start = T; state.end = T; }
     else if (v === 'yesterday') { state.start = Y; state.end = Y; }
-    else if (v === 'month') { state.start = MONTH_START; state.end = T; }   // 이번 달 1일 ~ 오늘
+    else if (v === 'month') { state.start = Math.min(MONTH_START, Y); state.end = Y; }   // 이번 달 1일 ~ 전일 (광고주 맞춤과 같음, 1일이면 전일 하루)
+    else if (v === 'prevMonth') { state.start = PREV_MONTH.start; state.end = PREV_MONTH.end; }   // 전월 1일 ~ 말일
     else { state.end = Y; state.start = Y - Number(v) + 1; }
     render();
   });
@@ -530,61 +727,17 @@
 
   /* ---------- 일별 성과 공통 ---------- */
   const cats = CATS.filter(([k]) => FRAMES.some((f) => catOf(f) === k));
-  const ctrOf = (rows) => rate(sum(rows)).ctr;
   const short = (v) => (v >= 10000 ? `${(v / 10000).toFixed(v >= 100000 ? 0 : 1)}만` : n0(v));   // 송출 수 짧게 (1.2만 · 8,350)
 
 
   /* ---------- 프레임 CTR 순위 TOP 3 (유형 탭별) ----------
-     유형 탭을 고르면 기간 4칸(당일 · 전일 · 최근 7일 · 최근 30일)에 그 유형 CTR 상위 3개 프레임 가로 막대 (Chart.js · CTR · 송출 수). 1위만 하늘 단색 */
+     유형 탭을 고르면 기간 5칸(전일 · 최근 7일 · 최근 30일 · 이번 달 · 전월)에 그 유형 CTR 상위 3개 프레임 가로 막대 (Chart.js · CTR · 송출 수). 1위만 하늘 단색 */
   // 가로 막대 (Chart.js): 1위 하늘 단색 + 진한 숫자, 나머지 연한 라벤더
-  let rankCharts = [];
-  const drawRankCharts = (allRows, nameOf) => {
-    rankCharts.forEach((c) => c.destroy());
-    rankCharts = [];
-    if (typeof Chart === 'undefined') return;
-    Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
-    const boxes = $$('[data-rank-grid] .pf-rank-card');
-    allRows.forEach((rows, pi) => {
-      const canvas = $('canvas', boxes[pi]);
-      if (!canvas || !rows.length) return;
-      rankCharts.push(new Chart(canvas, {
-        type: 'bar',
-        data: { labels: rows.map((x) => nameOf(x.f)), datasets: [{
-          data: rows.map((x) => x.v),
-          backgroundColor: (c) => {
-            if (c.dataIndex !== 0) return '#E3E3FB';
-            return '#4F93F2';   // 1위만 하늘
-          },
-          borderRadius: 8, barThickness: 22,
-        }] },
-        options: {
-          indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: { duration: 400 },
-          layout: { padding: { right: 64, top: 0, bottom: 0 } },
-          plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` CTR ${fmt.ctr(c.raw)} · 송출 ${n0(rows[c.dataIndex].imp)}회` } } },
-          scales: { x: { display: false, beginAtZero: true }, y: { display: false } },   // 이름은 왼쪽 HTML 칸 (미리보기 아이콘 때문)
-        },
-        plugins: [{ id: 'rankVal', afterDatasetsDraw(c) {   // 막대 끝에 CTR · 송출 수
-          const { ctx } = c;
-          ctx.save();
-          ctx.textBaseline = 'middle';
-          c.getDatasetMeta(0).data.forEach((bar, i) => {
-            ctx.font = `700 12px ${Chart.defaults.font.family}`;
-            ctx.fillStyle = i === 0 ? '#2463C9' : '#5B6470';
-            ctx.fillText(fmt.ctr(rows[i].v), bar.x + 8, bar.y - 6);
-            ctx.font = `500 10px ${Chart.defaults.font.family}`;
-            ctx.fillStyle = '#8A929E';
-            ctx.fillText(short(rows[i].imp), bar.x + 8, bar.y + 8);
-          });
-          ctx.restore();
-        } }],
-      }));
-    });
-  };
   let rankTab = cats[0]?.[0];   // 처음엔 첫 유형 (상품 고정)
   const renderRank = () => {
     const nameOf = (f) => (f.type === 'auto' ? f.name : label(f));   // 오토는 유형 이름에 웹·모바일 / 앱이 이미 있음
-    const periods = [['당일', T, T, `${NOW_H}시까지`], ['전일', Y, Y, md(DATES[Y])], ['최근 7일', Y - 6, Y, `${md(DATES[Y - 6])} ~ ${md(DATES[Y])}`], ['최근 30일', Y - 29, Y, `${md(DATES[Y - 29])} ~ ${md(DATES[Y])}`]];
-    // 기간 4칸 (한 유형)
+    const periods = [['전일', Y, Y, md(DATES[Y])], ['최근 7일', Y - 6, Y, `${md(DATES[Y - 6])} ~ ${md(DATES[Y])}`], ['최근 30일', Y - 29, Y, `${md(DATES[Y - 29])} ~ ${md(DATES[Y])}`], ['이번 달', Math.min(MONTH_START, Y), Y, `${md(DATES[Math.min(MONTH_START, Y)])} ~ ${md(DATES[Y])}`], ['전월', PREV_MONTH.start, PREV_MONTH.end, `${md(DATES[PREV_MONTH.start])} ~ ${md(DATES[PREV_MONTH.end])}`]];   // 전일까지 (당일은 하루가 안 끝나 뺌)
+    // 기간 5칸 (한 유형) · 이번 달은 1일 ~ 전일 (1일이면 전일 하루)
     // 기간마다 그 유형 프레임 CTR 순위 (높은 순)
     const rankRows = (k, a, b) => {
       const days = Array.from({ length: b - a + 1 }, (_, n) => a + n);
@@ -592,69 +745,25 @@
         .map((f) => { const t = rate(sum(days.map((i) => dayTotal(f.id, i)))); return { f, v: t.ctr, imp: t.imp }; })
         .filter((x) => x.v != null).sort((x, y) => y.v - x.v).slice(0, 3);   // 프레임이 많아도 TOP 3만
     };
-    const hasChart = typeof Chart !== 'undefined';
-    const cards = (k) => periods.map(([name, a, b, sub]) => {
+    // 카드 머리: 광고주 맞춤 요약 카드처럼 아이콘 타일 + 이름 (기간마다 색 · 아이콘)
+    const RANK_ICONS = [
+      '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',   // 전일: 시계
+      '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',   // 최근 7일: 달력
+      '<path d="M3 20h18"/><rect x="5" y="11" width="3" height="7"/><rect x="10.5" y="6" width="3" height="12"/><rect x="16" y="13" width="3" height="5"/>',   // 최근 30일: 막대
+      '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/>',   // 이번 달: 체크 달력
+      '<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',   // 전월: 추세
+    ];
+    const cards = (k) => periods.map(([name, a, b, sub], ci) => {
       const rs = rankRows(k, a, b);
-      const max = Math.max(...rs.map((x) => x.v), 0.0001);
-      const body = !rs.length ? '<ol><li class="is-none">송출 없음</li></ol>'
-        : hasChart ? `<div class="pf-rank-chart"><ul class="pf-rank-names">${rs.map((x, i) => `<li><b class="pf-rank-no${i === 0 ? ' is-top' : ''}">${i + 1}위</b><span title="${esc(label(x.f))}">${esc(nameOf(x.f))}</span>${pvBtn(x.f)}</li>`).join('')}</ul><div class="pf-rank-bars" style="height:${rs.length * 40}px"><canvas></canvas></div></div>`
-          : `<ol>${rs.map((x, i) => `<li class="${i === 0 ? 'is-top' : ''}"><span>${i + 1}. ${esc(nameOf(x.f))}</span><i><u style="width:${(x.v / max) * 100}%"></u></i><em>${fmt.ctr(x.v)}</em><small>${short(x.imp)}</small></li>`).join('')}</ol>`;
-      return `<div class="pf-rank-card"><div class="pf-rank-top"><b>${name}</b><span>${sub}</span></div>${body}</div>`;
+      // 시상대: 가운데 1위 (제일 높게), 왼쪽 2위, 오른쪽 3위. 막대 위에 프레임 이름 · CTR · 송출 수
+      const pod = (i) => { const x = rs[i]; return x ? `<div class="pf-pod pf-pod--${i + 1}"><span class="pf-pod-name"><b title="${esc(label(x.f))}">${esc(nameOf(x.f))}</b>${pvBtn(x.f)}</span><em>${fmt.ctr(x.v)}</em><small>${short(x.imp)}</small>${lowIf(x)}<div class="pf-pod-bar">${i + 1}</div></div>` : `<div class="pf-pod pf-pod--${i + 1} is-empty" aria-hidden="true"><span class="pf-pod-name"><b>-</b></span><div class="pf-pod-bar">${i + 1}</div></div>`; };   // 프레임이 3개 안 되면 빈 자리는 점선 단상 (모양 유지)
+      const body = !rs.length ? '<p class="pf-pod-none">송출 없음</p>' : `<div class="pf-podium">${[1, 0, 2].map(pod).join('')}</div>`;
+      return `<div class="pf-rank-card pf-rank-card--${ci + 1}"><div class="pf-rank-top pc-kpi-head"><span class="pc-kpi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RANK_ICONS[ci % RANK_ICONS.length]}</svg></span><span class="pc-kpi-label">${name}<small>${sub}</small></span></div>${body}</div>`;
     }).join('');
     // 유형 탭
     const tabs = [...cats.map(([k, n]) => [k, n, FRAMES.filter((f) => catOf(f) === k).length])];
     $('[data-rank-tabs]').innerHTML = tabs.map(([k, n, c]) => `<button type="button" data-rank-tab="${k}" aria-pressed="${k === rankTab}">${n}<small>${c}</small></button>`).join('');
     $('[data-rank-grid]').innerHTML = cards(rankTab);
-    drawRankCharts(periods.map(([, a, b]) => rankRows(rankTab, a, b)), nameOf);
-    renderHours(nameOf);
-  };
-  // 시간대별 표: 고른 유형의 프레임(줄) × 시간(칸) CTR, 시간마다 1위 칸 남색. 오늘(지금 시간까지) · 어제
-  let hourDay = T;   // 시간대별 표 날짜 (DATES 칸 번호). 오늘 · 어제 탭 또는 달력
-  let hourView = 'frame';   // 시간대별 표 탭: type 유형별 · frame 프레임별 (한 번에 하나만)
-  // 시간대별 표 (오늘 지금 시간까지 · 어제). 칸마다 CTR · 송출 수
-  //   유형별 탭: 유형 × 시간 (시간마다 CTR 1위 유형)
-  //   프레임별 탭: 유형마다 묶은 프레임 × 시간 (같은 유형 안 CTR 1위)
-  const renderHours = (nameOf) => {
-    const day = hourDay;
-    const n = day === T ? NOW_H + 1 : 24;
-    const cell = (x) => ({ ctr: x && x.imp ? (x.clk / x.imp) * 100 : null, imp: x?.imp ?? 0 });
-    const hoursOf = (ids) => Array.from({ length: n }, (_, h) => cell(sum(ids.map((id) => hourly(id, day)[h]))));
-    // 시간마다 묶음 안 순위 (1 · 2 · 3위만 색, 하나뿐이면 1위)
-    const ranksOf = (rows) => {
-      const out = rows.map(() => Array(n).fill(0));
-      // 프레임이 하나뿐이면 그 프레임이 늘 1위
-      for (let c = 0; c < n; c += 1) {
-        rows.map((r, i) => [i, r[c].ctr]).filter(([, v]) => v != null).sort((a, b) => b[1] - a[1]).slice(0, 3).forEach(([i], k) => { out[i][c] = k + 1; });
-      }
-      return out;
-    };
-    const row = (name, title, vals, ranks, cls = '') => `<div class="pf-hn${cls}" title="${esc(title)}">${name}</div>${Array.from({ length: 24 }, (_, c) => {
-      if (c >= n) return '<div class="pf-hc is-future"></div>';   // 아직 안 온 시간
-      const v = vals[c];
-      const rk = ranks[c];
-      return `<div class="pf-hc${rk ? ` is-r${rk}` : ''}" title="${esc(title)} · ${c}시 · CTR ${fmt.ctr(v.ctr)} · 송출 ${n0(v.imp)}회${rk ? ` · ${rk}위` : ''}"><b>${v.ctr == null ? '-' : v.ctr.toFixed(2)}</b><small>${n0(v.imp)}</small></div>`;
-    }).join('')}`;
-    const hourHead = `<div class="pf-hh-blank"></div>${Array.from({ length: 24 }, (_, h) => `<div class="pf-hh">${h}시</div>`).join('')}`;   // 섹션마다 시간 머리
-    // 1) 유형별 (유형끼리 시간마다 순위)
-    const typeRows = cats.map(([k, name]) => ({ k, name, vals: hoursOf(FRAMES.filter((f) => catOf(f) === k).map((f) => f.id)) }));
-    const typeRanks = ranksOf(typeRows.map((r) => r.vals));
-    const html = hourView === 'type'
-      ? hourHead + typeRows.map((r, i) => row(r.name, r.name, r.vals, typeRanks[i])).join('')
-      // 2) 프레임별 (유형마다 묶어서, 같은 유형 안에서 시간마다 순위)
-      : cats.map(([k, name]) => {
-      const fs = FRAMES.filter((f) => catOf(f) === k);
-      const rows = fs.map((f) => ({ f, vals: hoursOf([f.id]) }));
-      const ranks = ranksOf(rows.map((r) => r.vals));
-      return `<div class="pf-hgroup">${name}</div>${hourHead}` + rows.map((r, i) => row(`<span>${esc(nameOf(r.f))}</span>${pvBtn(r.f)}`, label(r.f), r.vals, ranks[i], ' is-sub')).join('');
-    }).join('');
-    for (const b of $$('[data-hour-view] button')) b.setAttribute('aria-pressed', String(b.dataset.v === hourView));
-    for (const b of $$('[data-hour-day] button')) b.setAttribute('aria-pressed', String((b.dataset.v === 'today' ? T : Y) === day));
-    hourPicker?.setDate(DATES[day], false);
-    const wd = '일월화수목금토'[DATES[day].getDay()];
-    if ($('[data-hour-sub]')) $('[data-hour-sub]').textContent = day === T ? `${md(DATES[T])} (${wd}) · ${NOW_H}시까지` : `${md(DATES[day])} (${wd})`;
-    const grid = $('[data-hour-grid]');
-    grid.style.gridTemplateColumns = 'minmax(120px, 170px) repeat(24, minmax(0, 1fr))';
-    grid.innerHTML = html;
   };
   $('[data-rank-tabs]')?.addEventListener('click', (ev) => {
     const b = ev.target.closest('[data-rank-tab]');
@@ -662,38 +771,9 @@
     rankTab = b.dataset.rankTab;
     renderRank();
   });
-  // 달력으로 날짜 하나 고르기 (오늘부터 ${PICK_DAYS}일 전까지)
-  const hourDate = $('[data-hour-date]');
-  let hourPicker = null;
-  if (hourDate && typeof flatpickr === 'function') {
-    hourPicker = flatpickr(hourDate, {
-      locale: flatpickr.l10ns.ko ?? 'default',
-      dateFormat: 'Y.m.d',
-      minDate: DATES[T - PICK_DAYS + 1],
-      maxDate: DATES[T],
-      defaultDate: DATES[T],
-      disableMobile: true,
-      onChange: (sel) => { if (sel[0]) { hourDay = dayIndex(sel[0]); renderRank(); } },
-    });
-  } else if (hourDate) {
-    hourDate.disabled = true;
-    hourDate.title = '달력 도구(flatpickr)를 불러오지 못했습니다';
-  }
-  $('[data-hour-view]')?.addEventListener('click', (ev) => {   // 유형별 · 프레임별 탭
-    const b = ev.target.closest('button[data-v]');
-    if (!b) return;
-    hourView = b.dataset.v;
-    renderRank();
-  });
-  $('[data-hour-day]')?.addEventListener('click', (ev) => {
-    const b = ev.target.closest('button[data-v]');
-    if (!b) return;
-    hourDay = b.dataset.v === 'today' ? T : Y;
-    renderRank();
-  });
 
   /* ---------- 일별 추이 (프레임별 성과) ----------
-     유형 탭(상품 고정 · 오토 웹·모바일 · 오토 앱 · 비상품)마다 따로. 그 유형 프레임을 골라(최대 6개) 날짜별 CTR · 송출 수 · 클릭 수 꺾은선 + 아래 일별 숫자 표
+     유형 탭(상품 고정 · 오토 웹·모바일 · 오토 앱 · 비상품)마다 따로. 그 유형 프레임을 골라(개수 제한 없음) 날짜별 CTR · 송출 수 · 클릭 수 꺾은선 + 아래 일별 숫자 표
      전일까지 (당일은 하루가 안 끝나 뺌). 색은 고른 프레임에 붙어 다님 (빼기 전까지 안 바뀜) */
   const TREND_COLORS = ['#4F93F2', '#A994F2', '#3DBE9C', '#EC86B2', '#F2A93B', '#6B7A99'];
   const TREND_MAX = TREND_COLORS.length;
@@ -740,6 +820,8 @@
     const frames = FRAMES.filter((f) => pk.has(f.id));
     // 날짜: 지정 구간을 골랐으면 그 기간, 아니면 최근 N일 (전일까지)
     const [da, db] = trend.range ?? [Y - trend.days + 1, Y];
+    // 같은 판 아래 지면별 · 광고주별 · 카테고리별 표도 이 기간으로 (기간이 바뀔 때만 다시 그림)
+    if (DIM_ST.start !== da || DIM_ST.end !== db) { DIM_ST.start = da; DIM_ST.end = db; DIM_PANELS.forEach((p) => p.reset()); }
     const days = Array.from({ length: db - da + 1 }, (_, n) => da + n);
     const stats = frames.map((f) => days.map((i) => rate(dayTotal(f.id, i))));
     const isCtr = trend.metric === 'ctr';
@@ -758,9 +840,10 @@
     $('[data-trend-pick]').innerHTML = `<div class="pf-trend-group">${mine.filter(shown).map((f) => {
       const c = pk.get(f.id);
       return `<span class="pf-trend-chip${c ? ' is-on' : ''}"${c ? ` style="--c:${c}"` : ''}><button type="button" data-trend-frame="${f.id}" aria-pressed="${!!c}"><i aria-hidden="true"></i>${esc(f.type === 'auto' ? f.name : label(f))}${offTag(f)}</button>${pvBtn(f)}</span>`;
-    }).join('') || '<span class="pf-trend-none">기간 안에 송출된 프레임이 없어요</span>'}</div>${hiddenN ? `<label class="pf-trend-toggle"><input type="checkbox" data-trend-paused${trend.paused ? ' checked' : ''}><span aria-hidden="true"></span>송출 없는 프레임도 보기<small>${hiddenN}</small></label>` : ''}`;
+    }).join('') || '<span class="pf-trend-none">기간 안에 송출된 프레임이 없어요</span>'}${hiddenN ? `<label class="pf-trend-toggle"><input type="checkbox" data-trend-paused${trend.paused ? ' checked' : ''}><span aria-hidden="true"></span>송출 없는 프레임도 보기<small>${hiddenN}</small></label>` : ''}</div>`;
     for (const b of $$('[data-trend-metric] button')) b.setAttribute('aria-pressed', String(b.dataset.v === trend.metric));
-    for (const b of $$('[data-trend-days] button')) b.setAttribute('aria-pressed', String(!trend.range && Number(b.dataset.v) === trend.days));
+    const pre = !trend.range ? String(trend.days) : da === Y && db === Y ? 'yesterday' : da === MONTH_START && db === Y ? 'month' : da === PREV_MONTH.start && db === PREV_MONTH.end ? 'prev' : da === Y - 29 && db === Y ? '30' : da === Y - 6 && db === Y ? '7' : null;
+    for (const b of $$('[data-trend-days] button')) b.setAttribute('aria-pressed', String(b.dataset.v === pre));
     // 일별 숫자 표: 줄 = 날짜 (최근이 위), 칸 = 그날 송출 프레임 수 + 고른 프레임마다 송출 수 · 클릭 수 · ROAS · CTR. 날짜마다 CTR 1위 굵게
     const head = $('[data-trend-head]');
     const body = $('[data-trend-rows]');
@@ -768,16 +851,25 @@
       head.innerHTML = '';
       body.innerHTML = '<tr class="empty"><td>위에서 프레임을 고르세요.</td></tr>';
     } else {
-      head.innerHTML = `<tr><th scope="col" rowspan="2">날짜</th><th scope="col" rowspan="2" class="pf-trend-on-col">송출 프레임</th>${frames.map((f) => `<th scope="colgroup" colspan="4" class="pf-pg"><span class="pf-trend-th"><i style="background:${pk.get(f.id)}"></i>${esc(trendName(f))}</span></th>`).join('')}</tr>
-        <tr>${frames.map(() => '<th scope="col" class="ta-r pf-pg-sub">송출 수</th><th scope="col" class="ta-r pf-pg-sub">클릭 수</th><th scope="col" class="ta-r pf-pg-sub">세션 ROAS</th><th scope="col" class="ta-r pf-pg-sub">CTR</th>').join('')}</tr>`;
+      head.innerHTML = `<tr><th scope="col" rowspan="2">날짜</th><th scope="col" rowspan="2" class="pf-trend-on-col">송출 프레임</th><th scope="colgroup" colspan="4" class="pf-pg pf-trend-sum" data-sc="0">합산<small>고른 프레임 ${frames.length}개</small></th>${frames.map((f) => `<th scope="colgroup" colspan="4" class="pf-pg"><span class="pf-trend-th"><i style="background:${pk.get(f.id)}"></i>${esc(trendName(f))}</span></th>`).join('')}</tr>
+        <tr><th scope="col" class="ta-r pf-pg-sub pf-trend-sum" data-sc="0">송출 수</th><th scope="col" class="ta-r pf-pg-sub pf-trend-sum" data-sc="1">클릭 수</th><th scope="col" class="ta-r pf-pg-sub pf-trend-sum" data-sc="2">세션 ROAS</th><th scope="col" class="ta-r pf-pg-sub pf-trend-sum is-last" data-sc="3">CTR</th>${frames.map(() => '<th scope="col" class="ta-r pf-pg-sub">송출 수</th><th scope="col" class="ta-r pf-pg-sub">클릭 수</th><th scope="col" class="ta-r pf-pg-sub">세션 ROAS</th><th scope="col" class="ta-r pf-pg-sub">CTR</th>').join('')}</tr>`;
+      syncTh1(head.closest('table'));
       body.innerHTML = days.map((i, d) => ({ i, d })).reverse().map(({ i, d }) => {
-        const best = Math.max(...stats.map((s) => s[d].ctr ?? -1));
-        const bestK = best < 0 ? -1 : stats.findIndex((s) => s[d].ctr === best);   // 그날 CTR 1위 한 칸만 (같으면 앞 프레임)
+        const order = [...new Set(stats.map((s) => s[d].ctr).filter((v) => v != null && v > 0))].sort((a, b) => b - a);   // 그날 CTR 높은 순 (같은 값은 같은 순위)
+        const rkOf = (v) => (v != null && v > 0 ? order.indexOf(v) + 1 : 0);
+        const rkTag = (rk) => (rk ? `<span class="pc-ctr-rank${rk <= 3 ? ` is-${rk}` : ''}">${rk}위</span>` : '');   // 광고주 맞춤 · 프레임별 성과와 같은 배지
         const wd = '일월화수목금토'[DATES[i].getDay()];
         // 그날 송출된 프레임 수 (마우스 올리면 이름)
         const on = onDay(i);
-        return `<tr><td class="pf-trend-day${wd === '일' ? ' is-sun' : wd === '토' ? ' is-sat' : ''}">${md(DATES[i])} <small>(${wd})</small></td><td class="pf-trend-on-col"><button type="button" class="pf-trend-on" data-day-frames="${i}">${on.length}개</button></td>${stats.map((s, k) => `<td class="num pf-trend-imp">${n0(s[d].imp)}</td><td class="num">${n0(s[d].clk)}</td><td class="num">${fmt.roas(s[d].roas)}</td><td class="num${frames.length > 1 && k === bestK ? ' is-best' : ''}">${fmt.ctr(s[d].ctr)}</td>`).join('')}</tr>`;
+        return `<tr><td class="pf-trend-day${wd === '일' ? ' is-sun' : wd === '토' ? ' is-sat' : ''}">${md(DATES[i])} <small>(${wd})</small></td><td class="pf-trend-on-col"><button type="button" class="pf-trend-on" data-day-frames="${i}">${on.length}개</button></td>${((t) => `<td class="num pf-trend-sum" data-sc="0">${n0(t.imp)}</td><td class="num pf-trend-sum" data-sc="1">${n0(t.clk)}</td><td class="num pf-trend-sum" data-sc="2">${fmt.roas(t.roas)}</td><td class="num pf-trend-sum is-last is-sum" data-sc="3">${fmt.ctr(t.ctr)}</td>`)(rate(sum(stats.map((s) => s[d]))))}${stats.map((s, k) => `<td class="num pf-trend-imp">${n0(s[d].imp)}</td><td class="num">${n0(s[d].clk)}</td><td class="num">${fmt.roas(s[d].roas)}</td><td class="num${rkOf(s[d].ctr) === 1 ? ' is-best' : rkOf(s[d].ctr) && rkOf(s[d].ctr) <= 3 ? ' is-top3' : ''}${lowCls(s[d])}">${rkTag(rkOf(s[d].ctr))}${lowIf(s[d])}${fmt.ctr(s[d].ctr)}</td>`).join('')}</tr>`;   // 그날 송출 1만 회 미만 칸: 표본 적음
       }).join('');
+      // 합산 칸 왼쪽 고정 위치: 날짜 · 송출 프레임 칸 폭 다음부터 칸 폭만큼 더해 감
+      const r0 = body.rows[0];
+      if (r0) {
+        let x = r0.cells[0].offsetWidth + r0.cells[1].offsetWidth;
+        const lefts = [...r0.querySelectorAll('.pf-trend-sum')].map((c) => { const l = x; x += c.offsetWidth; return l; });
+        for (const c of head.closest('table').querySelectorAll('.pf-trend-sum')) c.style.left = `${lefts[Number(c.dataset.sc)]}px`;
+      }
     }
     if (typeof Chart === 'undefined') return;
     trendChart?.destroy();
@@ -791,7 +883,7 @@
           borderColor: pk.get(f.id),
           backgroundColor: pk.get(f.id),
           borderWidth: 2, tension: .3, spanGaps: true,
-          pointRadius: days.length > 14 ? 0 : 3, pointHoverRadius: 5, pointBorderColor: '#FFFFFF', pointBorderWidth: 2,
+          pointRadius: days.length === 1 ? 3 : 0, pointHoverRadius: 4, pointBorderColor: '#FFFFFF', pointBorderWidth: 2,   // 광고주 맞춤 그래프처럼 점 없이 (하루만이면 점)
         })),
       },
       options: {
@@ -806,7 +898,7 @@
         },
         scales: {
           x: { grid: { display: false }, border: { color: '#E6EBF2' }, ticks: { color: '#8A929E', font: { size: 11 }, maxRotation: 0, autoSkip: true, maxTicksLimit: 15 } },
-          y: { beginAtZero: !isCtr && !isRoas, grid: { color: '#F1F4F9' }, border: { display: false }, ticks: { color: '#8A929E', font: { size: 11 }, callback: (v) => (isCtr ? `${v.toFixed(2)}%` : isRoas ? `${n0(v)}%` : n0(v)) } },
+          y: { beginAtZero: !isCtr && !isRoas, grid: { color: '#EEF2F8' }, border: { display: false }, ticks: { color: '#8A929E', font: { size: 11 }, callback: (v) => (isCtr ? `${v.toFixed(2)}%` : isRoas ? `${n0(v)}%` : n0(v)) } },
         },
       },
       plugins: [{ id: 'trendHover', afterDatasetsDraw(c) {   // 호버한 날짜에 세로 선
@@ -828,9 +920,8 @@
     const pk = picked();
     if (pk.has(id)) pk.delete(id);
     else {
-      if (pk.size >= TREND_MAX) { b.title = `최대 ${TREND_MAX}개까지 비교할 수 있어요`; return; }
       const used = new Set(pk.values());
-      pk.set(id, TREND_COLORS.find((c) => !used.has(c)));
+      pk.set(id, nextPlaceColor(used));
     }
     renderTrend();
   });
@@ -848,9 +939,13 @@
   $('[data-trend-days]')?.addEventListener('click', (ev) => {
     const b = ev.target.closest('button[data-v]');
     if (!b) return;
-    trend.days = Number(b.dataset.v);
-    trend.range = null;
-    trendPicker?.setDate([DATES[Y - trend.days + 1], DATES[Y]], false);
+    const v = b.dataset.v;
+    if (v === 'yesterday') trend.range = [Y, Y];   // 전일 하루
+    else if (v === 'month') trend.range = [MONTH_START, Y];   // 이번 달 1일 ~ 전일
+    else if (v === 'prev') trend.range = [PREV_MONTH.start, PREV_MONTH.end];   // 전월 1일 ~ 말일
+    else { trend.days = Number(v); trend.range = null; }
+    const [a0, b0] = trend.range ?? [Y - trend.days + 1, Y];
+    trendPicker?.setDate([DATES[a0], DATES[b0]], false);
     renderTrend();
   });
   // 지정 구간 달력 (시작일 ~ 끝일, 전일까지). 고르면 위 기간 탭은 꺼짐
