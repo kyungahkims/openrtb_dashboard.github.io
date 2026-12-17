@@ -935,3 +935,12 @@ table:is(.pf-tbl, .pc-tbl, .pc-size-tbl) th.al-r.al-r.al-r.al-r.al-r .pf-sort { 
 .pf-tbl.pf-tbl td.pf-diff { font-size: 11.5px !important; font-weight: 700 !important; }   /* 차이 글자: 광고주 맞춤 성과와 같게 (11.5px 굵게) */
 .pf-tbl.pf-tbl.pf-tbl--place tbody tr.pf-total > td.pf-place-sum { background: var(--pf-total-bg, #E8F1FE) !important; }   /* 맨 위 합계 줄의 합산 숫자: 왼쪽 "합계" 칸과 같은 바탕 */
 .pf-tbl.pf-tbl.pf-tbl--place thead th.pf-place-sumh, .pf-tbl.pf-tbl.pf-tbl--place thead th.pf-place-sumh .pf-sort { color: var(--c-navy) !important; }   /* 합산 머리(합산 · 클릭 수 · CTR) 글자: 다른 머리 글자와 같은 남색 */
+
+/* ===== 일별 추이 · 사이즈별 비교 표: 합산(전체) 묶음과 프레임 묶음의 칸 폭을 같게 =====
+   칸 폭 힌트(송출 수 88 · 클릭 수 60 · 세션 ROAS 84 · CTR 90)를 모든 묶음에 똑같이 주면 남는 폭도 그 비율로 나눠 가져 묶음끼리 폭이 맞음.
+   (전에는 내용 긴 전체 송출 수 칸만 넓고 전체 CTR 칸은 좁아 여백이 들쭉날쭉). 좌우 여백 10 → 6px 로 줄여 처음 고른 3개가 가로 스크롤 없이 들어감 */
+.pf-trend-tbl .pf-tbl--trend :is(th.pf-pg-sub, td.num) { padding-left: 6px; padding-right: 6px; }
+.pf-trend-tbl .pf-tbl--trend thead tr:nth-child(2) th:nth-child(4n+1) { width: 88px; min-width: 0; }   /* 둘째 머리 줄 첫 칸(합산 송출 수)에 날짜 · 사이즈 칸용 tr > :nth-child(1) 110px 가 걸리던 것 풀기 */
+.pf-trend-tbl .pf-tbl--trend thead tr:nth-child(2) th:nth-child(4n+2) { width: 60px; }
+.pf-trend-tbl .pf-tbl--trend thead tr:nth-child(2) th:nth-child(4n+3) { width: 84px; }
+.pf-trend-tbl .pf-tbl--trend thead tr:nth-child(2) th:nth-child(4n+4) { width: 90px; }
