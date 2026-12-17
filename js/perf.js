@@ -360,7 +360,7 @@
         <td class="num${r.rank === 1 ? ' is-best' : r.rank <= 3 ? ' is-top3' : ''}">${lowIf(r)}${r.rank <= 3 ? `<span class="pc-ctr-rank is-${r.rank}">${r.rank}위</span>` : ''}${fmt.ctr(r.ctr)}</td>
       </tr>`).join('') || '<tr class="empty"><td colspan="7">송출이 없습니다.</td></tr>';
     // 2) 사이즈 × 프레임 (일별 추이 표처럼): 프레임 칩에서 골라 비교 (개수 제한 없음). 기본은 기간 안 송출된 프레임만 칩으로
-    const pk = sizeCmp.picked ??= new Map(fixed.filter((f) => f.state === 'live').slice(0, 4).map((f, i) => [f.id, SC_COLORS[i]]));
+    const pk = sizeCmp.picked ??= new Map(fixed.filter((f) => f.state === 'live').slice(0, 3).map((f, i) => [f.id, SC_COLORS[i]]));
     const sent = (f) => per.some((p) => p.byFrame.some((x) => x.f === f && x.imp > 0));
     const hiddenN = fixed.filter((f) => !sent(f)).length;
     $('[data-sc-pick]').innerHTML = `<div class="pf-trend-group">${fixed.filter((f) => sizeCmp.paused || sent(f) || pk.has(f.id)).map((f) => {
