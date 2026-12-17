@@ -907,11 +907,11 @@
     // 일별 숫자 표: 줄 = 날짜 (최근이 위), 칸 = 그날 송출 프레임 수 + 고른 프레임마다 송출 수 · 클릭 수 · ROAS · CTR. 날짜마다 CTR 1위 굵게
     const head = $('[data-trend-head]');
     const body = $('[data-trend-rows]');
-    if (!frames.length) {
-      head.innerHTML = '';
-      body.innerHTML = '<tr class="empty"><td>위에서 프레임을 고르세요.</td></tr>';
-    } else {
-      head.innerHTML = `<tr><th scope="col" rowspan="2">날짜</th><th scope="col" rowspan="2" class="pf-trend-on-col">송출 프레임</th><th scope="colgroup" colspan="4" class="pf-pg pf-trend-sum" data-sc="0">합산<small>고른 프레임 ${frames.length}개</small></th>${frames.map((f) => `<th scope="colgroup" colspan="4" class="pf-pg"><span class="pf-trend-th"><i style="background:${pk.get(f.id)}"></i>${esc(trendName(f))}</span></th>`).join('')}</tr>
+    // 합산: 고른 프레임을 더한 값, 하나도 안 골랐으면 그 유형 프레임 전체 (칩을 다 꺼도 날짜 줄 · 합산은 보이게, 지면별과 같게)
+    const sumStats = frames.length ? stats : mine.map((f) => days.map((i) => rate(dayTotal(f.id, i))));
+    const sumNote = frames.length ? `고른 프레임 ${frames.length}개` : `${cats.find(([k]) => k === trend.tab)?.[1] ?? ''} 전체 ${mine.length}개`;
+    {
+      head.innerHTML = `<tr><th scope="col" rowspan="2">날짜</th><th scope="col" rowspan="2" class="pf-trend-on-col">송출 프레임</th><th scope="colgroup" colspan="4" class="pf-pg pf-trend-sum" data-sc="0">합산<small>${sumNote}</small></th>${frames.map((f) => `<th scope="colgroup" colspan="4" class="pf-pg"><span class="pf-trend-th"><i style="background:${pk.get(f.id)}"></i>${esc(trendName(f))}</span></th>`).join('')}</tr>
         <tr><th scope="col" class="ta-r pf-pg-sub pf-trend-sum" data-sc="0">송출 수</th><th scope="col" class="ta-r pf-pg-sub pf-trend-sum" data-sc="1">클릭 수</th><th scope="col" class="ta-r pf-pg-sub pf-trend-sum" data-sc="2">세션 ROAS</th><th scope="col" class="ta-r pf-pg-sub pf-trend-sum is-last" data-sc="3">CTR</th>${frames.map(() => `<th scope="col" class="ta-r pf-pg-sub">송출 수</th><th scope="col" class="ta-r pf-pg-sub">클릭 수</th><th scope="col" class="ta-r pf-pg-sub">세션 ROAS</th><th scope="col" class="ta-r pf-pg-sub">CTR</th>`).join('')}</tr>`;
       syncTh1(head.closest('table'));
       body.innerHTML = days.map((i, d) => ({ i, d })).reverse().map(({ i, d }) => {
@@ -921,7 +921,7 @@
         const wd = '일월화수목금토'[DATES[i].getDay()];
         // 그날 송출된 프레임 수 (마우스 올리면 이름)
         const on = onDay(i);
-        return `<tr><td class="pf-trend-day${wd === '일' ? ' is-sun' : wd === '토' ? ' is-sat' : ''}">${md(DATES[i])} <small>(${wd})</small></td><td class="pf-trend-on-col"><button type="button" class="pf-trend-on" data-day-frames="${i}">${on.length}개</button></td>${((t) => `<td class="num pf-trend-sum" data-sc="0">${n0(t.imp)}</td><td class="num pf-trend-sum" data-sc="1">${n0(t.clk)}</td><td class="num pf-trend-sum" data-sc="2">${fmt.roas(t.roas)}</td><td class="num pf-trend-sum is-last is-sum" data-sc="3">${fmt.ctr(t.ctr)}</td>`)(rate(sum(stats.map((s) => s[d]))))}${stats.map((s, k) => `<td class="num pf-trend-imp">${n0(s[d].imp)}</td><td class="num">${n0(s[d].clk)}</td><td class="num">${fmt.roas(s[d].roas)}</td><td class="num${rkOf(s[d].ctr) === 1 ? ' is-best' : rkOf(s[d].ctr) && rkOf(s[d].ctr) <= 3 ? ' is-top3' : ''}${lowCls(s[d])}">${lowIf(s[d])}${rkTag(rkOf(s[d].ctr))}${fmt.ctr(s[d].ctr)}</td>`).join('')}</tr>`;   // 그날 송출 1만 회 미만 칸: 표본 적음
+        return `<tr><td class="pf-trend-day${wd === '일' ? ' is-sun' : wd === '토' ? ' is-sat' : ''}">${md(DATES[i])} <small>(${wd})</small></td><td class="pf-trend-on-col"><button type="button" class="pf-trend-on" data-day-frames="${i}">${on.length}개</button></td>${((t) => `<td class="num pf-trend-sum" data-sc="0">${n0(t.imp)}</td><td class="num pf-trend-sum" data-sc="1">${n0(t.clk)}</td><td class="num pf-trend-sum" data-sc="2">${fmt.roas(t.roas)}</td><td class="num pf-trend-sum is-last is-sum" data-sc="3">${fmt.ctr(t.ctr)}</td>`)(rate(sum(sumStats.map((s) => s[d]))))}${stats.map((s, k) => `<td class="num pf-trend-imp">${n0(s[d].imp)}</td><td class="num">${n0(s[d].clk)}</td><td class="num">${fmt.roas(s[d].roas)}</td><td class="num${rkOf(s[d].ctr) === 1 ? ' is-best' : rkOf(s[d].ctr) && rkOf(s[d].ctr) <= 3 ? ' is-top3' : ''}${lowCls(s[d])}">${lowIf(s[d])}${rkTag(rkOf(s[d].ctr))}${fmt.ctr(s[d].ctr)}</td>`).join('')}</tr>`;   // 그날 송출 1만 회 미만 칸: 표본 적음
       }).join('');
       // 합산 칸 왼쪽 고정 위치: 날짜 · 송출 프레임 칸 폭 다음부터 칸 폭만큼 더해 감
       // 프레임 묶음 색 구분 (프레임별 성과 표 기간 색처럼): 칸마다 그 프레임 색(--fc) · 묶음 첫 칸에 pf-pg-first
@@ -940,11 +940,12 @@
       type: 'line',
       data: {
         labels: days.map((i) => md(DATES[i])),
-        datasets: frames.map((f, k) => ({
-          label: trendName(f),
-          data: stats[k].map(val),
-          borderColor: pk.get(f.id),
-          backgroundColor: pk.get(f.id),
+        datasets: (frames.length ? frames.map((f, k) => ({ label: trendName(f), data: stats[k].map(val), color: pk.get(f.id) }))
+          : [{ label: `합산 (${sumNote})`, data: days.map((_, d) => val(rate(sum(sumStats.map((s) => s[d]))))), color: '#1C3A6B' }])   // 하나도 안 골랐으면 합산 선 하나 (표의 합산과 같은 값)
+          .map(({ label, data, color }) => ({
+          label, data,
+          borderColor: color,
+          backgroundColor: color,
           borderWidth: 2, tension: .3, spanGaps: true,
           pointRadius: days.length === 1 ? 3 : 0, pointHoverRadius: 4, pointBorderColor: '#FFFFFF', pointBorderWidth: 2,   // 광고주 맞춤 그래프처럼 점 없이 (하루만이면 점)
         })),
