@@ -515,9 +515,10 @@
       if (String(sizeSort[sg].key).startsWith('f:') && !list.some((fr) => String(sizeSort[sg].key).startsWith(`f:${fr.id}:`))) sizeSort[sg] = { key: null, dir: 'asc' };   // 다른 유형 프레임으로 정렬 중이었으면 기본으로
       // 지면 50곳: 전체 프레임(유형 · 칩과 상관없이) 송출 합이 많은 순
       const topItems = ITEMS.map((d) => ({ d, imp: sum(all.map((fr) => statOf(fr.id, d, start, end))).imp })).filter((x) => x.imp > 0).sort((a, b) => b.imp - a.imp).slice(0, PLACE_TOP).map((x) => x.d);
+      const sumList = list.length ? list : mine;   // 합산: 고른 프레임을 더한 값, 하나도 안 골랐으면 그 유형 프레임 전체 (칩을 다 꺼도 지면별 합산은 보이게)
       const rows = topItems.map((d) => {
         const cells = list.map((fr) => statOf(fr.id, d, start, end));
-        return { d, cells, all: rate(sum(cells)) };
+        return { d, cells, all: rate(sum(sumList.map((fr) => statOf(fr.id, d, start, end)))) };
       }).filter((r) => r.all.imp > 0);
       const bestOf = (cells) => {   // 지면마다 CTR 순위 (송출 없는 칸은 0, 같은 값은 같은 순위)
         const vals = [...new Set(cells.filter((c) => c.imp > 0 && c.ctr != null).map((c) => c.ctr))].sort((a, b) => b - a);
@@ -526,11 +527,11 @@
       for (const r of rows) r.best = bestOf(r.cells);
       const totCells = list.map((_, i) => rate(sum(rows.map((r) => r.cells[i]))));
       // 머리: 지면 · 프레임마다 (색 막대 · 이름 · 미리보기) 아래 클릭 수 · CTR 두 칸 (송출 많은 지면 50곳이라 송출 수는 없음)
-      box.querySelector('[data-dim-cols]').innerHTML = `<col class="c-dim">${list.length ? '<col class="c-pf c-pf-clk"><col class="c-pf-sumctr">' : ''}${list.map(() => '<col class="c-pf c-pf-clk"><col class="c-pf c-pf-ctr">').join('')}`;   // 클릭 수 칸은 좁게 고정, CTR 칸이 나머지
+      box.querySelector('[data-dim-cols]').innerHTML = `<col class="c-dim"><col class="c-pf c-pf-clk"><col class="c-pf-sumctr">${list.map(() => '<col class="c-pf c-pf-clk"><col class="c-pf c-pf-ctr">').join('')}`;   // 클릭 수 칸은 좁게 고정, CTR 칸이 나머지
       const anyLow = rows.some((r) => r.cells.some(isLow) || isLow(r.all));
       box.querySelector('table').style.minWidth = `${230 + 84 + 150 + list.length * (anyLow ? PLACE_COL_MIN_LOW : PLACE_COL_MIN)}px`;   // 프레임 칸은 폭을 나눠 갖다가, 하나가 최소 폭보다 좁아지면 가로 스크롤
-      box.querySelector('[data-dim-rank-head]').innerHTML = `<tr><th scope="col" rowspan="2">${sBtn(sg, 'name', '지면')}</th>${list.length ? '<th scope="colgroup" colspan="2" class="pf-place-th pf-place-sumh">합산</th>' : ''}${list.map((fr, i) => `<th scope="colgroup" colspan="2" class="pf-place-th"><span class="pf-place-fr"><i class="pf-dot" style="background:${color(i)}" aria-hidden="true"></i>${esc(fr.name)}${pvBtn(fr)}</span></th>`).join('')}</tr>
-        <tr>${list.length ? `<th scope="col" class="ta-r pf-place-sub pf-place-sumh">${sBtn(sg, 'all:clk', '클릭 수')}</th><th scope="col" class="ta-r pf-place-sub pf-place-ctr pf-place-sumh">${sBtn(sg, 'all:ctr', 'CTR')}</th>` : ''}${list.map((fr) => `<th scope="col" class="ta-r pf-place-sub">${sBtn(sg, `f:${fr.id}:clk`, '클릭 수')}</th><th scope="col" class="ta-r pf-place-sub pf-place-ctr">${sBtn(sg, `f:${fr.id}:ctr`, 'CTR')}</th>`).join('')}</tr>`;
+      box.querySelector('[data-dim-rank-head]').innerHTML = `<tr><th scope="col" rowspan="2">${sBtn(sg, 'name', '지면')}</th><th scope="colgroup" colspan="2" class="pf-place-th pf-place-sumh">합산</th>${list.map((fr, i) => `<th scope="colgroup" colspan="2" class="pf-place-th"><span class="pf-place-fr"><i class="pf-dot" style="background:${color(i)}" aria-hidden="true"></i>${esc(fr.name)}${pvBtn(fr)}</span></th>`).join('')}</tr>
+        <tr><th scope="col" class="ta-r pf-place-sub pf-place-sumh">${sBtn(sg, 'all:clk', '클릭 수')}</th><th scope="col" class="ta-r pf-place-sub pf-place-ctr pf-place-sumh">${sBtn(sg, 'all:ctr', 'CTR')}</th>${list.map((fr) => `<th scope="col" class="ta-r pf-place-sub">${sBtn(sg, `f:${fr.id}:clk`, '클릭 수')}</th><th scope="col" class="ta-r pf-place-sub pf-place-ctr">${sBtn(sg, `f:${fr.id}:ctr`, 'CTR')}</th>`).join('')}</tr>`;
       syncTh1(box.querySelector('table'));
       const order = list.map((_, i) => i);
       const sorted = sizeSort[sg].key ? sortBy(rows, sizeSort[sg], (r, k) => { if (k === 'name') return r.d.name; if (String(k).startsWith('all:')) return r.all[String(k).slice(4)] ?? null; const [, id, m] = String(k).split(':'); return r.cells[list.findIndex((fr) => fr.id === id)]?.[m] ?? null; })
@@ -544,10 +545,10 @@
       const sumTd = (c, low) => { const rk = 0;   // 합산 칸은 순위 배지 없음
          return c.imp > 0 ? `<td class="num pf-place-sum">${n0(c.clk)}</td><td class="num pf-place-ctr pf-place-sum${rk === 1 ? ' is-best' : rk && rk <= 3 ? ' is-top3' : ''}${low ? lowCls(c) : ''}">${low ? lowIf(c) : ''}${rk ? `<span class="pc-ctr-rank${rk <= 3 ? ` is-${rk}` : ''}">${rk}위</span>` : ''}${fmt.ctr(c.ctr)}</td>` : '<td class="num is-none pf-place-sum">−</td><td class="num is-none pf-place-ctr pf-place-sum">−</td>'; };
       const grand = rate(sum(rows.map((r) => r.all)));
-      const sumCol = (c, low) => (list.length ? sumTd(c, low) : '');
+      const sumCol = (c, low) => sumTd(c, low);
       rankBox.innerHTML = `<tr class="pf-total"><td><b>합계</b></td>${sumCol(grand, false)}${order.map((i) => td(totCells[i], i, [])).join('')}</tr>`
         + (sorted.map((r) => `<tr><td><div class="pf-name"><b>${esc(r.d.name)}</b></div></td>${sumCol(r.all, true)}${order.map((i) => td(r.cells[i], i, r.best)).join('')}</tr>`).join('')
-          || `<tr class="empty"><td colspan="${list.length * 2 + 3}">${list.length ? '송출이 없습니다.' : '위에서 프레임을 고르세요.'}</td></tr>`);
+          || `<tr class="empty"><td colspan="${list.length * 2 + 3}">송출이 없습니다.</td></tr>`);
       // 프레임 묶음 경계: 본문에만 묶음 첫 칸 표시 (회색 세로선, 머리는 원래대로)
       { const hd = box.querySelector('[data-dim-rank-head]'); const setFc = (c, j, first) => { c.dataset.fg = j; c.style.setProperty('--fc', color(j)); c.classList.toggle('pf-pg-first', first); };
         if (list.length) { for (const r of rankBox.rows) if (r.cells.length > 3) [...r.cells].slice(3).forEach((c, i) => setFc(c, i >> 1, i % 2 === 0)); } }
