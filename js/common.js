@@ -503,12 +503,12 @@ const initLayers = () => {
 };
 
 /* ---------- 왼쪽 메뉴: 매체 그룹 접기 / 펼치기 ----------
-   지금 보는 메뉴가 든 그룹만 펼치고 나머지는 접힌 채로 시작. 제목 줄을 누르면 펼치고 접어요(저장 안 함) */
+   처음엔 모든 그룹을 펼친 채로 시작. 제목 줄을 눌러 펼치고 접은 상태는 브라우저에 기억 (다른 화면에서도 그대로) */
 const setGroupOpen = (g, open) => {
   g.classList.toggle('is-open', open);
   $('.sb-group-head', g).setAttribute('aria-expanded', String(open));
 };
-const NAV_KEY = 'sbGroupsOpen';   // 묶음별 펼침 상태 저장 (다른 메뉴로 이동해도 펼쳐 둔 묶음이 닫히지 않도록)
+const NAV_KEY = 'sbGroupsOpen';   // 묶음별 펼침 상태 저장 (다른 화면으로 가도 누른 그대로)
 const readNavState = () => { try { return JSON.parse(localStorage.getItem(NAV_KEY)) || {}; } catch (e) { return {}; } };
 const saveNavState = () => {
   const state = {};
@@ -518,9 +518,8 @@ const saveNavState = () => {
 const initNav = () => {
   const saved = readNavState();
   for (const g of $$('.sb-group[data-group]')) {
-    const id = g.dataset.group;
-    // 지금 보는 메뉴가 든 묶음은 항상 펼침 · 나머지는 마지막으로 펼치고 접어 둔 대로 (처음이면 접힘)
-    setGroupOpen(g, !!$('.is-active', g) || saved[id] === true);
+    // 처음엔 모두 펼침 · 제목 줄을 눌러 접거나 펼치면 그 상태를 기억해서 다른 화면에서도 그대로
+    setGroupOpen(g, saved[g.dataset.group] !== false);
     $('.sb-group-head', g).addEventListener('click', () => { setGroupOpen(g, !g.classList.contains('is-open')); saveNavState(); });
   }
 };
@@ -650,4 +649,55 @@ initLayers();
       items[(i + (ev.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus();
     }
   });
+})();
+
+/* ---------- 성과 리포트 표 정렬 통일 ----------
+   머리 이름으로 칸마다 정렬을 정해 머리 · 본문에 같이 붙임 (표가 다시 그려질 때마다)
+   이름(프레임 · 지면 · 광고주 · 카테고리) = 왼쪽 / 날짜 · 사이즈 · 순위 · 번호 · 상태 · 송출 프레임 · CTR = 가운데 / 그 밖 숫자 · 금액 · % · 차이 = 오른쪽
+   여러 칸을 묶는 머리(기간 · 프레임 묶음)는 가운데 그대로 */
+(() => {
+  const SEL = 'table.pf-tbl, table.pc-tbl, table.pc-size-tbl';
+  if (!document.querySelector(SEL)) return;
+  const alignOf = (label) => {
+    const t = label.replace(/\s+/g, ' ').trim();
+    if (/차이/.test(t)) return 'r';   // CTR 차이도 금액처럼 오른쪽
+    if (/CTR/.test(t)) return 'c';
+    if (/ 수$|소진|금액|ROAS|차이|매출|수익률/.test(t)) return 'r';
+    if (/날짜|사이즈|순위|번호|상태|송출 프레임|유형|관리|보기/.test(t)) return 'c';
+    if (/^(프레임|지면|광고주|카테고리)/.test(t)) return 'l';
+    return 'r';
+  };
+  const labelOf = (th) => {
+    const b = th.querySelector('.pf-sort') || th;
+    let s = '';
+    for (const n of b.childNodes) if (n.nodeType === 3 || (n.nodeType === 1 && !n.matches('.pc-q, .pc-th-sub, small'))) s += n.textContent;
+    return s;
+  };
+  const CLS = ['al-l', 'al-c', 'al-r'];
+  const mark = (el, a) => { if (!el.classList.contains(`al-${a}`)) { el.classList.remove(...CLS); el.classList.add(`al-${a}`); } };
+  const alignTable = (t) => {
+    if (!t.tHead || !t.tBodies[0]) return;
+    // 머리 격자 (rowspan · colspan 펼침) → 칸 번호마다 마지막 줄 머리
+    const grid = [];
+    [...t.tHead.rows].forEach((r, ri) => {
+      let ci = 0;
+      for (const c of r.cells) {
+        while (grid[ri]?.[ci]) ci++;
+        for (let a = 0; a < c.rowSpan; a++) for (let b = 0; b < c.colSpan; b++) (grid[ri + a] ||= [])[ci + b] = c;
+        ci += c.colSpan;
+      }
+    });
+    const last = grid[grid.length - 1] || [];
+    const cols = last.map((th) => (th && th.colSpan === 1 ? alignOf(labelOf(th)) : null));
+    last.forEach((th, i) => { if (th && th.colSpan === 1 && cols[i]) mark(th, cols[i]); });
+    for (const tb of t.tBodies) for (const r of tb.rows) {
+      if ([...r.cells].some((c) => c.colSpan > 1)) continue;   // 빈 줄 · 묶음 줄은 건드리지 않음
+      [...r.cells].forEach((c, i) => { if (cols[i]) mark(c, cols[i]); });
+    }
+  };
+  let queued = false;
+  const run = () => { queued = false; document.querySelectorAll(SEL).forEach(alignTable); };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(run); } };
+  new MutationObserver(queue).observe(document.body, { childList: true, subtree: true });
+  queue();
 })();

@@ -3,8 +3,8 @@
    - 공통은 common.css
    ========================================================= */
 /* ---------- 거르기 줄 ---------- */
-/* 기간 줄은 내려가도 위에 붙어 따라옴 (상단 바 60px 아래). 아래 흐림 띠로 판과 겹치는 느낌 줄임 */
-.pf-filters { position: sticky; top: 60px; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; padding: 10px 0; background: var(--c-bg); }
+/* 기간 줄은 내려가도 위에 붙어 따라옴 (상단 바 50px 아래). 아래 흐림 띠로 판과 겹치는 느낌 줄임 */
+.pf-filters { position: sticky; top: 50px; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; padding: 10px 0; background: var(--c-bg); }
 .pf-filters::after { content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px; background: linear-gradient(var(--c-bg), rgba(244, 247, 251, 0)); pointer-events: none; }
 /* 맨 위 기간 탭이 안 미치는 판(TOP 3 · 프레임별 성과) 제목 옆 태그 */
 .pf-fixed-tag { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 9px; border: 1px solid var(--c-line-3); border-radius: 999px; color: var(--c-text-4); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
@@ -358,7 +358,7 @@ body[data-view="frame"] .pf-tbl--trend td.is-best::before { margin-right: 3px; p
 /* 광고주별: 줄을 누르면 그 광고주의 프레임별 효율 줄이 펼쳐짐 */
 .pf-dim.is-adv .pf-tbl--dim { min-width: 1240px; }
 .pf-dim.is-adv .pf-sizerank-wrap { max-height: none; scroll-snap-type: none; }   /* 광고주별: 스크롤 대신 10곳씩 페이지 */
-.pf-dim[data-dim="place"] .pf-sizerank-wrap { max-height: none; scroll-snap-type: none; }   /* 지면별: 20곳 세로 스크롤 없이 다 보임 (가로 스크롤만) */
+.pf-dim[data-dim="place"] .pf-sizerank-wrap { max-height: var(--place-h, 560px); scroll-snap-type: none; }   /* 지면별: 지면 10곳까지 보이고 나머지는 세로 스크롤 (높이는 perf.js 가 머리 · 합계 · 10줄 실제 높이로 맞춤) */
 .pf-dim-pager { margin-top: 10px; }
 .pf-tbl--dim .c-bar { width: 180px; }   /* CTR 막대 */
 .pf-tbl--dim .c-cnt { width: 90px; }
@@ -573,7 +573,7 @@ body[data-view="frame"] .pf-tbl--trend td.is-best::before { margin-right: 3px; p
 .pc-diff.is-down em { color: #E4486E; }   /* 하락: 위 카드와 같은 장미색 (와인색 X) */
 .pc-pager { margin-top: 10px; }
 /* 일별 추이 */
-.pc-trend, .pc-size { scroll-margin-top: 76px; }   /* [추이] · [사이즈] 눌러 올라올 때 위 막대(60px)에 안 가리게 */
+.pc-trend, .pc-size { scroll-margin-top: 66px; }   /* [추이] · [사이즈] 눌러 올라올 때 위 막대(50px)에 안 가리게 */
 .pc-trend { margin: 12px 0 18px; padding: 14px 18px 16px; border-radius: 12px; background: #F7F9FC; }   /* 프레임별 연회색 상자와 같게 */
 .pc-trend-head { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--c-navy); }
 .pc-trend-head small { font-size: 12px; font-weight: 500; color: var(--c-text-4); }
@@ -657,7 +657,7 @@ body[data-view="frame"] .pf-tbl--trend td.is-best::before { margin-right: 3px; p
 .pf-dim .pf-rank-tabs { margin-top: 12px; }
 /* 가로 스크롤: 프레임 칸은 폭 고정, 지면 · 구분 칸은 왼쪽에 붙음 (일별 추이 표와 같게) */
 .pf-tbl--place { width: 100%; border-collapse: separate; border-spacing: 0; }   /* 프레임 칸이 폭을 나눠 갖고, 최소 폭(JS min-width)보다 좁아지면 가로 스크롤 */
-.pf-tbl--place .c-dim { width: 170px; }
+.pf-tbl--place .c-dim { width: 230px; }
 .pf-tbl--place .c-pf-clk { width: 84px; }   /* 클릭 수 칸 좁게 고정 */
 .pf-tbl--place .c-pf-ctr { width: auto; }   /* CTR 칸이 나머지 (순위 배지 · 표본 적음 태그가 들어감) */
 .pf-tbl--place :is(thead tr:first-child, tbody tr) > :nth-child(1) { position: sticky; left: 0; z-index: 2; box-shadow: 6px 0 8px -6px rgba(20, 32, 58, .15); }
@@ -676,9 +676,9 @@ body[data-view="frame"] .pf-tbl--trend td.is-best::before { margin-right: 3px; p
 .pf-tbl--place td.pf-place-sum.pf-place-ctr { font-weight: 700; color: var(--c-navy); }
 .pf-tbl--place .c-pf-sumctr { width: 150px; }   /* 합계 CTR 칸 폭 고정 (표본 적음 태그 + 순위 + CTR 한 줄) */
 /* 합계 두 칸: 가로 스크롤 때 지면 칸 옆에 고정 (그림자는 합계 오른쪽으로) */
-.pf-tbl--place :is(td, th).pf-place-sum, .pf-tbl--place th.pf-place-sumh { position: sticky; left: var(--pl1, 170px); z-index: 2; }
+.pf-tbl--place :is(td, th).pf-place-sum, .pf-tbl--place th.pf-place-sumh { position: sticky; left: var(--pl1, 230px); z-index: 2; }
 .pf-tbl--place :is(td, th).pf-place-sum.pf-place-ctr, .pf-tbl--place th.pf-place-sumh.pf-place-ctr { left: var(--pl2, 254px); box-shadow: 6px 0 8px -6px rgba(20, 32, 58, .15); }
-.pf-tbl--place thead tr:first-child th.pf-place-sumh { left: var(--pl1, 170px); box-shadow: 6px 0 8px -6px rgba(20, 32, 58, .15); }
+.pf-tbl--place thead tr:first-child th.pf-place-sumh { left: var(--pl1, 230px); box-shadow: 6px 0 8px -6px rgba(20, 32, 58, .15); }
 .pf-tbl--place tr.pf-total td.pf-place-sum { z-index: 3; }
 .pf-sizerank-wrap .pf-tbl--place thead th.pf-place-sumh { z-index: 4; }
 .pf-tbl--place:has(.pf-place-sumh) :is(thead tr:first-child, tbody tr) > :nth-child(1) { box-shadow: none; }   /* 합계가 있으면 지면 칸 그림자는 뺌 */
@@ -892,3 +892,46 @@ body[data-view="frame"] .pf-tbl--trend td.is-best::before { margin-right: 3px; p
 .pf-pod-none { margin-top: 14px; font-size: 12px; color: var(--c-text-4); }
 
 .pf-dim-search .search-clear, .pc-size-pick .search-clear { width: 22px; height: 22px; font-size: 13px; line-height: 1; }   /* 광고주별 검색창 x (창이 낮아 작게) */
+
+/* ===== 성과 리포트 표 정렬 통일 (common.js 가 칸마다 al-l · al-c · al-r 를 붙임) =====
+   이름은 왼쪽 · 날짜 · 사이즈 · 순위 · 상태 · CTR 은 가운데 · 그 밖 숫자 · 금액은 오른쪽. 머리도 본문과 같은 정렬 */
+table:is(.pf-tbl, .pc-tbl, .pc-size-tbl) :is(th, td).al-l.al-l.al-l.al-l.al-l { text-align: left !important; }
+table:is(.pf-tbl, .pc-tbl, .pc-size-tbl) :is(th, td).al-c.al-c.al-c.al-c.al-c { text-align: center !important; }
+table:is(.pf-tbl, .pc-tbl, .pc-size-tbl) :is(th, td).al-r.al-r.al-r.al-r.al-r { text-align: right !important; }
+table:is(.pf-tbl, .pc-tbl, .pc-size-tbl) th.al-l.al-l.al-l.al-l.al-l .pf-sort { justify-content: flex-start !important; text-align: left !important; }
+table:is(.pf-tbl, .pc-tbl, .pc-size-tbl) th.al-c.al-c.al-c.al-c.al-c .pf-sort { justify-content: center !important; text-align: center !important; }
+table:is(.pf-tbl, .pc-tbl, .pc-size-tbl) th.al-r.al-r.al-r.al-r.al-r .pf-sort { justify-content: flex-end !important; text-align: right !important; }
+
+/* ===== 프레임별 성과 표: 기간 4묶음 색 구분 (perf.js tagPeriods 가 data-pg 0~3 · pf-pg-first 를 붙임)
+   머리 4색(전일 하늘 · 최근 7일 민트 · 최근 30일 피치 · 지정 구간 라벤더) + 합계 줄 연하게 + 묶음 경계에 그 색 세로선. 본문은 흰색 ===== */
+.pf-tbl.pf-tbl--frames { --pg0-h: #E3EEFD; --pg0-s: #EEF5FE; --pg0-t: #2463C9; --pg0-bar: #4F93F2;
+  --pg1-h: #DDF3EC; --pg1-s: #EAF8F3; --pg1-t: #1F8A6B; --pg1-bar: #3DBE9C;
+  --pg2-h: #FDEBD7; --pg2-s: #FEF3E7; --pg2-t: #B86E12; --pg2-bar: #F2A93B;
+  --pg3-h: #EAE5FC; --pg3-s: #F2EFFD; --pg3-t: #6B55C9; --pg3-bar: #A994F2; }
+.pf-tbl.pf-tbl--frames thead tr:first-child th[data-pg="0"] { background: var(--pg0-h) !important; color: var(--pg0-t) !important; }
+.pf-tbl.pf-tbl--frames thead tr:first-child th[data-pg="1"] { background: var(--pg1-h) !important; color: var(--pg1-t) !important; }
+.pf-tbl.pf-tbl--frames thead tr:first-child th[data-pg="2"] { background: var(--pg2-h) !important; color: var(--pg2-t) !important; }
+.pf-tbl.pf-tbl--frames thead tr:first-child th[data-pg="3"] { background: var(--pg3-h) !important; color: var(--pg3-t) !important; }
+.pf-tbl.pf-tbl--frames thead tr:nth-child(2) th[data-pg="0"], .pf-tbl.pf-tbl--frames tbody tr.pf-sum-top td[data-pg="0"] { background: var(--pg0-s) !important; }
+.pf-tbl.pf-tbl--frames thead tr:nth-child(2) th[data-pg="1"], .pf-tbl.pf-tbl--frames tbody tr.pf-sum-top td[data-pg="1"] { background: var(--pg1-s) !important; }
+.pf-tbl.pf-tbl--frames thead tr:nth-child(2) th[data-pg="2"], .pf-tbl.pf-tbl--frames tbody tr.pf-sum-top td[data-pg="2"] { background: var(--pg2-s) !important; }
+.pf-tbl.pf-tbl--frames thead tr:nth-child(2) th[data-pg="3"], .pf-tbl.pf-tbl--frames tbody tr.pf-sum-top td[data-pg="3"] { background: var(--pg3-s) !important; }
+.pf-tbl.pf-tbl--frames thead tr:first-child th[data-pg="0"], .pf-tbl.pf-tbl--frames [data-pg="0"].pf-pg-first { border-left: 2px solid var(--pg0-bar) !important; }
+.pf-tbl.pf-tbl--frames thead tr:first-child th[data-pg="1"], .pf-tbl.pf-tbl--frames [data-pg="1"].pf-pg-first { border-left: 2px solid var(--pg1-bar) !important; }
+.pf-tbl.pf-tbl--frames thead tr:first-child th[data-pg="2"], .pf-tbl.pf-tbl--frames [data-pg="2"].pf-pg-first { border-left: 2px solid var(--pg2-bar) !important; }
+.pf-tbl.pf-tbl--frames thead tr:first-child th[data-pg="3"], .pf-tbl.pf-tbl--frames [data-pg="3"].pf-pg-first { border-left: 2px solid var(--pg3-bar) !important; }
+
+/* ===== 프레임별 일별 추이 표: 프레임 묶음 색 구분 (perf.js 가 칸마다 --fc = 그 프레임 칩 색, 묶음 첫 칸 pf-pg-first)
+   머리는 그 색 연하게 · 칸 이름 줄은 더 연하게 · 묶음 경계에 그 색 세로선. 본문은 흰색. 합산 묶음은 하늘 그대로 ===== */
+.pf-tbl:is(.pf-tbl--trend, .pf-tbl--place) thead tr:first-child th[data-fg] { background: color-mix(in srgb, var(--fc) 16%, #FFFFFF) !important; color: color-mix(in srgb, var(--fc) 55%, #1C3A6B) !important; }
+.pf-tbl:is(.pf-tbl--trend, .pf-tbl--place) thead tr:nth-child(2) th[data-fg] { background: color-mix(in srgb, var(--fc) 8%, #FFFFFF) !important; }
+.pf-tbl.pf-tbl--trend [data-fg].pf-pg-first { border-left: 2px solid var(--fc) !important; }
+.pf-tbl.pf-tbl--place [data-fg].pf-pg-first { border-left: 1px solid #DCE3EC !important; }   /* 지면별: 프레임 묶음 경계 회색 세로선 */   /* 묶음 경계에 그 프레임 색 세로선 */
+
+/* 지면별: 세로 스크롤해도 합계 줄은 머리 아래 고정 (--thh = 머리 높이, perf.js). 왼쪽 고정 칸(지면 · 합계)은 그 위 */
+.pf-dim[data-dim="place"] .pf-tbl--place tbody tr.pf-total > td { position: sticky; top: var(--thh, 80px); z-index: 3; }
+.pf-dim[data-dim="place"] .pf-tbl--place tbody tr.pf-total > :is(td:first-child, td.pf-place-sum) { z-index: 4; }
+
+.pf-tbl.pf-tbl td.pf-diff { font-size: 11.5px !important; font-weight: 700 !important; }   /* 차이 글자: 광고주 맞춤 성과와 같게 (11.5px 굵게) */
+.pf-tbl.pf-tbl.pf-tbl--place tbody tr.pf-total > td.pf-place-sum { background: var(--pf-total-bg, #E8F1FE) !important; }   /* 맨 위 합계 줄의 합산 숫자: 왼쪽 "합계" 칸과 같은 바탕 */
+.pf-tbl.pf-tbl.pf-tbl--place thead th.pf-place-sumh, .pf-tbl.pf-tbl.pf-tbl--place thead th.pf-place-sumh .pf-sort { color: var(--c-navy) !important; }   /* 합산 머리(합산 · 클릭 수 · CTR) 글자: 다른 머리 글자와 같은 남색 */

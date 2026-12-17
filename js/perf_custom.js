@@ -96,6 +96,7 @@
   const rate = (t) => ({ ...t, ctr: t.imp ? (t.clk / t.imp) * 100 : null, roas: t.cost ? (t.rev / t.cost) * 100 : null });
   const statOf = (days, a, b) => rate(sum(days.slice(a, b + 1)));
   const n0 = (v) => Math.round(v).toLocaleString('ko-KR');
+  const won = (v) => (v == null ? '-' : `${n0(v)}원`);   // 소진 금액: 숫자 뒤에 원
   const fmt = { ctr: (v) => (v == null ? '-' : `${v.toFixed(2)}%`), roas: (v) => (v == null ? '-' : `${n0(v)}%`) };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   // 차이: CTR 은 % 소수 둘째, ROAS 는 % 정수 (p 안 붙임). 높으면 파랑 ▲, 낮으면 빨강 ▼
@@ -235,7 +236,7 @@
   const SIZE_GET = { frames: (o) => o.frames, imp: (o) => o.c.imp, clk: (o) => o.c.clk, cost: (o) => o.c.cost, ctr: (o) => o.c.ctr, dCtr: (o) => o.dCtr, dCtr2: (o) => o.dCtr2, roas: (o) => o.c.roas, dRoas: (o) => o.dRoas, dRoas2: (o) => o.dRoas2 };
   const sizePv = (c) => `<button type="button" class="pf-pv" data-preview-sizes="${SIZES.join(',')}" aria-label="${esc(c.name)} 미리보기" title="미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button>`;
   // [키, 헤더, 작은 글씨, 묶음 (CTR · 세션 ROAS 색)]
-  const SIZE_COLS = [['imp', '송출 수'], ['clk', '클릭 수'], ['cost', '소진 (원)'], ['ctr', 'CTR', '', 'ctr'], ['dCtr', '차이', 'vs 일반 고정 전체', 'ctr'], ['dCtr2', '차이', 'vs 맞춤 전체', 'ctr'],
+  const SIZE_COLS = [['imp', '송출 수'], ['clk', '클릭 수'], ['cost', '소진 금액'], ['ctr', 'CTR', '', 'ctr'], ['dCtr', '차이', 'vs 일반 고정 전체', 'ctr'], ['dCtr2', '차이', 'vs 맞춤 전체', 'ctr'],
     ['roas', '세션 ROAS', '', 'roas'], ['dRoas', '차이', 'vs 일반 고정 전체', 'roas'], ['dRoas2', '차이', 'vs 맞춤 전체', 'roas']];
   const SIZE_W = { imp: 'c-num', clk: 'c-num', cost: 'c-num', ctr: 'c-val', roas: 'c-rval', dRoas: 'c-rdiff', dRoas2: 'c-rdiff' };   // 세션 ROAS 는 천 자리까지라 좁게
   const renderSize = () => {
@@ -252,7 +253,7 @@
     const totalRow = (stat, frames, vsTot) => ({ c: stat, frames, g: gAll, t: tAll,
       dCtr: dOf(stat.ctr, gAll.ctr), dRoas: dOf(stat.roas, gAll.roas),
       dCtr2: vsTot ? dOf(stat.ctr, tAll.ctr) : null, dRoas2: vsTot ? dOf(stat.roas, tAll.roas) : null });
-    const nums = (o) => `<td class="num">${n0(o.c.imp)}</td><td class="num">${n0(o.c.clk)}</td><td class="num">${n0(o.c.cost)}</td>
+    const nums = (o) => `<td class="num">${n0(o.c.imp)}</td><td class="num">${n0(o.c.clk)}</td><td class="num">${won(o.c.cost)}</td>
           <td class="num${o.rk === 1 ? ' is-best' : o.rk && o.rk <= 3 ? ' is-top3' : ''}">${o.low ? lowTag : ''}${o.rk ? `<span class="pc-ctr-rank${o.rk <= 3 ? ` is-${o.rk}` : ''}">${o.rk}위</span>` : ''}<b>${fmt.ctr(o.c.ctr)}</b></td>${sd(o.dCtr, 'ctr', o.g.ctr)}${sd(o.dCtr2, 'ctr', o.t.ctr)}
           <td class="num"><b>${fmt.roas(o.c.roas)}</b></td>${sd(o.dRoas, 'roas', o.g.roas)}${sd(o.dRoas2, 'roas', o.t.roas)}`;
     // 표 하나 (cnt = 프레임 수 칸 있음: 전체 보기)
@@ -307,7 +308,7 @@
     const base = `<tr class="pc-base">
         <td class="pc-no">-</td><td colspan="3"><div class="pf-name"><span class="pc-toggle-gap" aria-hidden="true"></span><b>일반 상품 고정 전체</b><span class="pc-base-tag">기준${qMark('광고주 맞춤이 아닌 상품 고정 프레임 송출 합계. 아래 차이는 이 값과 비교해요')}</span></div></td>
         <td class="pf-state-col">-</td>
-        <td class="num">${n0(gen.imp)}</td><td class="num">${n0(gen.clk)}</td><td class="num">${n0(gen.cost)}</td>
+        <td class="num">${n0(gen.imp)}</td><td class="num">${n0(gen.clk)}</td><td class="num">${won(gen.cost)}</td>
         <td class="num"><b>${fmt.ctr(gen.ctr)}</b></td><td class="num">-</td><td class="num">-</td>
         <td class="num"><b>${fmt.roas(gen.roas)}</b></td><td class="num">-</td><td class="num">-</td>
       </tr>`;
@@ -316,11 +317,11 @@
     const total = `<tr class="pc-base pc-total">
         <td class="pc-no">-</td><td colspan="3"><div class="pf-name"><span class="pc-toggle-gap" aria-hidden="true"></span><b>광고주 맞춤 상품 고정 전체</b><span class="pc-base-tag">합계${qMark('광고주 맞춤 프레임 전체 합계. 검색 · 송출 중만과 상관없이 늘 전체예요')}</span></div></td>
         <td class="pf-state-col">-</td>
-        <td class="num">${n0(tot.s.imp)}</td><td class="num">${n0(tot.s.clk)}</td><td class="num">${n0(tot.s.cost)}</td>
+        <td class="num">${n0(tot.s.imp)}</td><td class="num">${n0(tot.s.clk)}</td><td class="num">${won(tot.s.cost)}</td>
         <td class="num"><b>${fmt.ctr(tot.s.ctr)}</b></td>${diffCell(tot.dCtr, 'ctr')}<td class="num">-</td>
         <td class="num"><b>${fmt.roas(tot.s.roas)}</b></td>${diffCell(tot.dRoas, 'roas')}<td class="num">-</td>
       </tr>`;
-    const nums = (o, rank = null) => `<td class="num">${n0(o.s.imp)}</td><td class="num">${n0(o.s.clk)}</td><td class="num">${n0(o.s.cost)}</td>
+    const nums = (o, rank = null) => `<td class="num">${n0(o.s.imp)}</td><td class="num">${n0(o.s.clk)}</td><td class="num">${won(o.s.cost)}</td>
         <td class="num pc-ctr-cell${rank === 1 ? ' is-best' : rank && rank <= 3 ? ' is-top3' : ''}"><b>${rank ? `<span class="pc-ctr-rank${rank <= 3 ? ` is-${rank}` : ''}">${rank}위</span>` : ''}${fmt.ctr(o.s.ctr)}</b></td>${diffCell(o.dCtr, 'ctr')}${diffCell(o.dCtr2, 'ctr')}
         <td class="num"><b>${fmt.roas(o.s.roas)}</b></td>${diffCell(o.dRoas, 'roas')}${diffCell(o.dRoas2, 'roas')}`;
     const q = normQ(tbl.q);
@@ -466,7 +467,7 @@
     if (!b) return;
     const v = b.dataset.v;
     if (v === 'yesterday') { st.start = Y; st.end = Y; }
-    else if (v === 'month') { st.start = Math.min(MONTH_START, Y); st.end = Y; }   // 이번 달 1일 ~ 전일 (1일이면 전일 하루)
+    else if (v === 'month') { st.start = Math.min(MONTH_START, Y); st.end = Y; }   // 당월 1일 ~ 전일 (1일이면 전일 하루)
     else if (v === 'prevMonth') { st.start = PREV_MONTH.start; st.end = PREV_MONTH.end; }
     else { st.end = Y; st.start = Y - Number(v) + 1; }
     render();
