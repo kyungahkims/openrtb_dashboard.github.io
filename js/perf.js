@@ -541,12 +541,12 @@
         : rows;   // 기본: 송출 많은 지면부터 (topItems 순)
       const td = (c, i, rks) => {   // 클릭 수 · CTR 두 칸. CTR 순위 배지는 프레임별 성과 · 일별 추이와 같음
         const rk = rks[i];
-        if (!(c.imp > 0)) return '<td class="num is-none">−</td><td class="num is-none pf-place-ctr">−</td>';
+        if (!(c.imp > 0)) return '<td class="num">0</td><td class="num is-none pf-place-ctr">-</td>';
         return `<td class="num">${n0(c.clk)}</td><td class="num pf-place-ctr${rk === 1 ? ' is-best' : rk && rk <= 3 ? ' is-top3' : ''}${rks.length ? lowCls(c) : ''}">${rks.length ? lowIf(c) : ''}${rk === 1 ? '<span class="pc-ctr-rank is-1">1위</span>' : ''}${fmt.ctr(c.ctr)}</td>`;   // 지면 칸 송출 1만 회 미만: 표본 적음 (합계 줄은 빼고)
       };
       // 지면 옆 합계: 고른 프레임을 합친 그 지면 숫자. 지면끼리 합계 CTR 순위 배지 (1위 칸 연노랑, 같은 값은 같은 순위). 합계 줄은 배지 · 표본 적음 없음
       const sumTd = (c, low) => { const rk = 0;   // 합산 칸은 순위 배지 없음
-         return c.imp > 0 ? `<td class="num pf-place-sum">${n0(c.clk)}</td><td class="num pf-place-ctr pf-place-sum${rk === 1 ? ' is-best' : rk && rk <= 3 ? ' is-top3' : ''}${low ? lowCls(c) : ''}">${low ? lowIf(c) : ''}${rk ? `<span class="pc-ctr-rank${rk <= 3 ? ` is-${rk}` : ''}">${rk}위</span>` : ''}${fmt.ctr(c.ctr)}</td>` : '<td class="num is-none pf-place-sum">−</td><td class="num is-none pf-place-ctr pf-place-sum">−</td>'; };
+         return c.imp > 0 ? `<td class="num pf-place-sum">${n0(c.clk)}</td><td class="num pf-place-ctr pf-place-sum${rk === 1 ? ' is-best' : rk && rk <= 3 ? ' is-top3' : ''}${low ? lowCls(c) : ''}">${low ? lowIf(c) : ''}${rk ? `<span class="pc-ctr-rank${rk <= 3 ? ` is-${rk}` : ''}">${rk}위</span>` : ''}${fmt.ctr(c.ctr)}</td>` : '<td class="num pf-place-sum">0</td><td class="num is-none pf-place-ctr pf-place-sum">-</td>'; };
       const grand = rate(sum(rows.map((r) => r.all)));
       const sumCol = (c, low) => sumTd(c, low);
       rankBox.innerHTML = `<tr class="pf-total"><td><b>합계</b></td>${sumCol(grand, false)}${order.map((i) => td(totCells[i], i, [])).join('')}</tr>`
