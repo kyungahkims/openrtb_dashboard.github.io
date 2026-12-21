@@ -16,7 +16,7 @@
    ========================================================= */
 {
   const MEDIA = document.body.dataset.media;
-  const PICK_DAYS = 60;
+  const PICK_DAYS = 730;      // 과거 날짜 제한 없음 (데모 데이터만 2년치)
   const PAGE = 10;   // 표 한 페이지 광고주 수
   const MIN_IMP = 10000;   // 이보다 송출이 적으면 표본 적음
   const SAME = 0.02;       // CTR 차이 ±0.02% 안이면 비슷

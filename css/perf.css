@@ -165,6 +165,8 @@
 .pf-pv { flex: none; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; color: #8D98AD; }   /* 미리보기 = 새 창 열기 아이콘 */
 .pf-pv:hover { background: #EEF4FE; color: var(--c-primary-dark); }
 .pf-pv:focus-visible { outline: 2px solid var(--c-primary); outline-offset: 1px; }
+.pf-used { font-style: normal; cursor: default; }   /* 삭제된 프레임: 미리보기 대신 달력 아이콘, 마우스를 올리면 사용 기간 */
+.pf-used:hover { background: #F1F3F6; color: var(--c-text-2); }
 /* 지표 꼬리표 색: CTR 하늘 · 송출 민트 · ROAS 라벤더 */
 /* 지표 색 = 위 카드 윗선 색 (송출 그레이블루 · CTR 파랑 · ROAS 보라 · 수익률 청록 · 소진 빨강) */
 /* 프레임별 성과 표: 줄 호버 (유형 묶음 줄 · 합계 제외) */

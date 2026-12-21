@@ -7,7 +7,7 @@
    - [개발] 지금은 화면 확인용 예시 숫자. 서버에서 시간별 { 송출 수, 클릭 수, 광고비, 세션 매출 } 을 받아 hourly() 자리에 넣으면 됩니다
    ========================================================= */
 {
-  const PICK_DAYS = 60;       // 달력으로 고를 수 있는 기간 (오늘부터 60일 전까지)
+  const PICK_DAYS = 730;      // 달력으로 고를 수 있는 과거 날짜는 제한 없음. 데모 데이터만 2년치를 만들어 둠 (그 앞은 데이터가 없어 막아 둠)
   const TYPE_NAME = { fixed: '상품 고정', auto: '상품 오토', np: '비상품' };
   // 나눠 보기: 상품 고정 · 상품 오토(웹·모바일) · 상품 오토(앱) · 비상품
   const CATS = [['fixed', '상품 고정'], ['auto-web', '상품 오토 · 웹·모바일'], ['auto-app', '상품 오토 · 앱'], ['np', '비상품']];
@@ -26,13 +26,13 @@
     { id: 'ga-app-mag', media: 'g', type: 'auto', sub: '앱', name: '매거진오토', code: 'GAA0040000', state: 'live' },
     { id: 'ga-app-magno', media: 'g', type: 'auto', sub: '앱', name: '매거진오토 (가격 숨김)', code: 'GAA0030000', state: 'live' },
     { id: 'gn-blackgold', media: 'g', type: 'np', name: '블랙골드', code: 'GN00040000', state: 'live' },
-    { id: 'gf-summer', media: 'g', type: 'fixed', name: '여름 특가', code: 'GF0004', state: 'deleted' },   // 삭제된 프레임: 파일은 없고 성과만 남음
+    { id: 'gf-summer', media: 'g', type: 'fixed', name: '여름 특가', code: 'GF0004', state: 'deleted', born: 220 },   // 삭제된 프레임: 파일은 없고 성과만 남음
     { id: 'kf-magazine', media: 'k', type: 'fixed', name: '매거진', code: 'KF0011', state: 'live' },
     { id: 'kf-tetris', media: 'k', type: 'fixed', name: '테트리스', code: 'KF0010', state: 'live' },
     { id: 'kf-accordion', media: 'k', type: 'fixed', name: '아코디언', code: 'KF0009', state: 'live' },
     { id: 'kf-verygoodtour', media: 'k', type: 'fixed', name: '베리굿투어', code: 'KF0008', state: 'paused' },
     { id: 'kn-blackgold', media: 'k', type: 'np', name: '블랙골드', code: 'KN00040000', state: 'live' },
-    { id: 'kf-chuseok', media: 'k', type: 'fixed', name: '추석 기획전', code: 'KF0007', state: 'deleted' },   // 삭제된 프레임
+    { id: 'kf-chuseok', media: 'k', type: 'fixed', name: '추석 기획전', code: 'KF0007', state: 'deleted', born: 160 },   // 삭제된 프레임
   ].filter((f) => f.media === MEDIA);
   { const n = 10 - FRAMES.filter((f) => f.type === 'fixed').length; for (let i = 1; i <= n; i++) FRAMES.push({ id: (MEDIA === 'g' ? 'gf' : 'kf') + '-demo' + i, media: MEDIA, type: 'fixed', name: '데모 프레임 ' + i, code: (MEDIA === 'g' ? 'GF00' : 'KF00') + (20 + i), state: 'live', tiny: i === n }); }   // [데모] 상품 고정은 데모 프레임을 채워 10개로 (표 · 스크롤 모양 확인용). 마지막 하나는 송출이 아주 적음 (표본 적음 예시)
   const label = (f) => `${f.name}${f.sub ? ` · ${f.sub}` : ''}`;   // 이름 (오토는 웹·모바일 / 앱 구분)
@@ -73,6 +73,7 @@
     FULL[f.id] = DATES.map((d, i) => {
       if (f.state === 'paused' && i >= T - 6) return ZERO;   // 송출 중지: 최근 7일 송출 없음
       if (f.state === 'deleted' && i >= T - 13) return ZERO;  // 삭제됨: 최근 14일 송출 없음 (그 전 성과는 남음)
+      if (f.born && i < T - f.born) return ZERO;              // 등록 전에는 송출 없음 (born = 며칠 전에 등록)
       const week = [0.82, 1.04, 1.06, 1.05, 1.03, 1.0, 0.86][d.getDay()];
       const imp = Math.round(baseImp * week * (1 + trend * (i - T / 2)) * (0.88 + r() * 0.24));
       const clk = Math.round(imp * baseCtr * (0.8 + r() * 0.4));
@@ -159,7 +160,10 @@
     ['range', '지정 구간', state.start, state.end, state.start === state.end ? md(DATES[state.start]) : `${md(DATES[state.start])}~${md(DATES[state.end])}`],
   ];
   // 프레임 미리보기 눈 아이콘 (누르면 common.js 미리보기 모달) — 상품 오토 · 비상품은 사이즈 직접 넣기도
-  const pvBtn = (f) => f.state === 'deleted' ? '' : `<button type="button" class="pf-pv" data-preview-sizes="${SIZES.join(',')}"${f.type === 'fixed' ? '' : ' data-preview-custom'} aria-label="${esc(label(f))} 미리보기" title="미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button>`;
+  // 삭제된 프레임: 미리보기 대신 달력 아이콘. 마우스를 올리면 사용 기간(등록일 ~ 삭제일) — 같은 이름의 새 프레임과 구분
+  const ymd = (d) => `${d.getFullYear()}. ${String(d.getMonth() + 1).padStart(2, '0')}. ${String(d.getDate()).padStart(2, '0')}`;
+  const usedTip = (f) => `사용 기간 ${ymd(DATES[Math.max(0, T - (f.born ?? T))])} ~ ${ymd(DATES[T - 14])}`;
+  const pvBtn = (f) => f.state === 'deleted' ? `<i class="pf-pv pf-used" tabindex="0" data-tip="${usedTip(f)}" aria-label="${esc(label(f))} ${usedTip(f)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></i>` : `<button type="button" class="pf-pv" data-preview-sizes="${SIZES.join(',')}"${f.type === 'fixed' ? '' : ' data-preview-custom'} aria-label="${esc(label(f))} 미리보기" title="미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button>`;
   const statOf = (id, a, b) => rate(sum(Array.from({ length: b - a + 1 }, (_, n) => dayTotal(id, a + n))));
   const dateInput = $('[data-date]');   // 지정 구간 달력이 붙는 입력칸 (프레임별: 안 보이고 표 머리 날짜 버튼으로 엶)
   const tblTabsBox = $('[data-tbl-tabs]');
