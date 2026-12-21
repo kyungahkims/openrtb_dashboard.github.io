@@ -7,8 +7,7 @@
 	<link rel="stylesheet" href="css/common.css">
 	<style>
 		body { background: #F4F7FB; color: #1B1F24; }
-		.doc { max-width: none; margin: 0; padding: 0 24px 64px; }   /* 머리 · 정보 줄 · 목차는 화면 폭 100% */
-		.d-sec { max-width: 1200px; margin-left: auto; margin-right: auto; }   /* 본문 내용은 최대 1200px, 가운데 */
+		.doc { max-width: none; margin: 0; padding: 0 24px 64px; }
 
 		/* 머리 */
 		.d-head { display: flex; align-items: flex-end; gap: 24px; margin: 0 0 20px; padding: 36px 0 24px; border-bottom: 1px solid #E2E6EC; }
@@ -22,7 +21,7 @@
 		.d-info em { font-style: normal; color: #1B1F24; font-weight: 700; }
 
 		/* 위에 붙는 목차 */
-		.toc { position: sticky; top: 0; z-index: 40; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; margin: 0 -24px 24px; padding: 6px 24px; border-bottom: 1px solid #E2E6EC; background: rgba(255,255,255,.97); backdrop-filter: blur(6px); list-style: none; box-shadow: 0 2px 10px rgba(28,58,107,.06); }
+		.toc { position: sticky; top: 0; z-index: 40; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; margin: 0 -24px 24px; padding: 6px max(24px, calc(50% - 576px)); border-bottom: 1px solid #E2E6EC; background: rgba(255,255,255,.97); backdrop-filter: blur(6px); list-style: none; box-shadow: 0 2px 10px rgba(28,58,107,.06); }
 		.toc a { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 7px; color: #3D4550; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
 		.toc a i { font-style: normal; font-size: 11px; font-weight: 800; color: #8A929E; font-variant-numeric: tabular-nums; }
 		.toc a:hover { background: #F5F9FF; color: #2463C9; }
@@ -95,6 +94,9 @@
 		/* 용어 두 칸 */
 		.d-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 
+		/* 머리 · 정보 줄 · 본문은 최대 1200px, 가운데 (목차 띠만 화면 끝까지). 각 margin 뒤에 둬야 먹음 */
+		.d-head, .d-info, .d-sec { max-width: 1200px; margin-left: auto; margin-right: auto; }
+
 		@media (max-width: 1100px) { .keys { grid-template-columns: repeat(2, minmax(0, 1fr)); } .d-cols { grid-template-columns: 1fr; } }
 		@media (max-width: 860px) {
 			.doc { padding: 0 12px 40px; }
@@ -110,7 +112,7 @@
 	<main class="doc">
 		<header class="d-head">
 			<div><span class="d-tag">정책서</span><h1>프레임 어드민 정책서</h1></div>
-			<div class="d-meta"><nav class="doc-nav" aria-label="문서 바로가기"><a href="dashboard.html">화면 목록</a><a href="openrtb_admin_spec.html">화면 기획서</a><a href="openrtb_admin_policy.html" class="is-active" aria-current="page">정책서</a></nav><span class="doc-owner">담당 <b>RTB 스쿼드 김경아</b></span></div>
+			<div class="d-meta"><nav class="doc-nav" aria-label="문서 바로가기"><a href="dashboard.html">화면 목록</a><a href="openrtb_admin_policy.html" class="is-active" aria-current="page">정책서</a><a href="openrtb_admin_spec.html">화면 기획서</a></nav><span class="doc-owner">담당 <b>RTB 스쿼드 김경아</b></span></div>
 		</header>
 		<div class="d-info">
 			<div><b>문서 버전</b><em>v1.0</em></div>
