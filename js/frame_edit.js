@@ -129,14 +129,27 @@
       : (!hasMemo ? '변경 메모를 입력해 주세요.' : '');
   };
   // 상품 수를 바꾸면 그 줄에 "수정됨" (파일을 취소해도 상품 수 변경은 남도록 따로 표시)
+  // 원래 값으로 되돌리면 "수정됨"을 지움 (새 파일 · 소스 고침이 있으면 줄 표시는 남김)
+  const prodKey = (box) => {
+    const mode = $('select', box)?.value ?? '';
+    const a = $('.prod-a', box)?.value ?? '';
+    const b = mode === 'range' ? ($('.prod-b', box)?.value ?? '') : '';
+    return `${mode}|${a}|${b}`;
+  };
   function watchProd(box) {
-    box.addEventListener('change', () => {
+    const orig = prodKey(box);
+    const update = () => {
       const tr = box.closest('tr');
-      tr?.classList.add('is-changed', 'is-prod-changed');
+      const changed = prodKey(box) !== orig;
+      tr?.classList.toggle('is-prod-changed', changed);
+      if (changed) tr?.classList.add('is-changed');
+      else if (!tr?.querySelector('.file-name.is-new')) tr?.classList.remove('is-changed');
       const tag = tr?.querySelector('[data-prod-tag]');
-      if (tag) tag.hidden = false;
+      if (tag) tag.hidden = !changed;
       syncSave();
-    });
+    };
+    box.addEventListener('change', update);
+    box.addEventListener('input', update);
   }
   $$('.prod', form).forEach(watchProd);
   form.addEventListener('filechange', syncSave);
