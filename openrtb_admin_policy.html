@@ -61,12 +61,14 @@
 		.d-tbl--grid th:last-child, .d-tbl--grid td:last-child { border-right: 0; }
 
 		/* 작은 표시들 */
-		.chip { display: inline-flex; align-items: center; height: 20px; padding: 0 9px; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 20px; vertical-align: middle; white-space: nowrap; }
+		.chip { display: inline-block; height: 22px; margin: 0 1px; padding: 0 9px; border: 0; min-height: 0; background: #EEF0F3; font-family: inherit; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 22px; vertical-align: 1px; white-space: nowrap; }   /* 글자 줄에 맞춰 inline-block */
 		.chip--g { background: #E8F1FE; color: #2463C9; }
 		.chip--k { background: #FFF1C2; color: #7A5C00; }
-		.chip--on { background: #E8F1FE; color: #2463C9; }
-		.chip--off { background: #FDEDEE; color: #C9353A; }
-		.chip--del { background: #FDEDEE; color: #C9353A; }
+		.chip--on, .chip--off, .chip--del { padding-left: 8px; }
+		.chip--on::before, .chip--off::before, .chip--del::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 5px; border-radius: 50%; background: currentColor; vertical-align: 1px; }   /* 상태 칩: 앞에 점 */
+		.chip--on { background: #E3F6EF; color: #0E8A64; }   /* 리포트 화면 상태 칸과 같은 색 */
+		.chip--off { background: #EEF0F3; color: #5B6470; }
+		.chip--del { background: #FFEEF2; color: #D6466A; }
 		.chip--gray { background: #EEF0F3; color: #5B6470; }
 		.ok { color: #2463C9; font-weight: 800; }
 		.no-x { color: #B3BAC5; font-weight: 800; }
