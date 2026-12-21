@@ -301,7 +301,7 @@
   const placeHue = (i) => { const h = Math.round((i * 137.508 + 20) % 360); return h >= 255 && h <= 320 ? (h + 75) % 360 : h; };
   const placeColor = (i) => PLACE_COLORS[i] ?? `hsl(${placeHue(i)} 62% ${66 + (i % 3) * 4}%)`;
   const nextPlaceColor = (used) => { let i = 0; while (used.has(placeColor(i))) i++; return placeColor(i); };
-  const sizeCmp = { picked: null, paused: false };
+  const sizeCmp = { picked: null };
   const sizeOn = new Map();   // 사이즈 → 기간 안 그 사이즈로 송출된 프레임 (송출 프레임 칸 툴팁용)
   // 머리 정렬 (위아래): rank 사이즈 순위 표 (기본 순위 = CTR 높은 순) · grid 사이즈 × 프레임 표 (기본 사이즈 목록 순)
   const sizeSort = { rank: { key: 'rank', dir: 'asc' }, grid: { key: null, dir: 'asc' } };   // 지면별 · 광고주별 판은 dplace · dadv 를 판마다 넣음
@@ -325,7 +325,7 @@
     g.key = key;
     render();
   });
-  // 사이즈 × 프레임: 고른 프레임 (id → 색) · 송출 없는 프레임도 보기
+  // 사이즈 × 프레임: 고른 프레임 (id → 색). 칩은 고른 기간에 송출된 프레임만
   $('[data-sc-pick]')?.addEventListener('click', (ev) => {
     const b = ev.target.closest('[data-sc-frame]');
     if (!b) return;
@@ -336,9 +336,6 @@
       pk.set(id, nextPlaceColor(new Set(pk.values())));
     }
     render();
-  });
-  $('[data-sc-pick]')?.addEventListener('change', (ev) => {
-    if (ev.target.matches('[data-sc-paused]')) { sizeCmp.paused = ev.target.checked; render(); }
   });
   const renderSizes = (list) => {
     const fixed = list.filter((f) => f.type === 'fixed');
@@ -363,15 +360,14 @@
         <td class="num">${fmt.roas(r.roas)}</td>
         <td class="num${r.rank === 1 ? ' is-best' : r.rank <= 3 ? ' is-top3' : ''}">${lowIf(r)}${r.rank <= 3 ? `<span class="pc-ctr-rank is-${r.rank}">${r.rank}위</span>` : ''}${fmt.ctr(r.ctr)}</td>
       </tr>`).join('') || '<tr class="empty"><td colspan="7">송출이 없습니다.</td></tr>';
-    // 2) 사이즈 × 프레임 (일별 추이 표처럼): 프레임 칩에서 골라 비교 (개수 제한 없음). 기본은 기간 안 송출된 프레임만 칩으로
+    // 2) 사이즈 × 프레임 (일별 추이 표처럼): 프레임 칩에서 골라 비교 (개수 제한 없음). 칩은 기간 안 송출된 프레임만 (고른 프레임도 송출 없으면 숨김, 기간을 바꾸면 다시 보임)
     const pk = sizeCmp.picked ??= new Map(fixed.filter((f) => f.state === 'live').slice(0, 3).map((f, i) => [f.id, SC_COLORS[i]]));
     const sent = (f) => per.some((p) => p.byFrame.some((x) => x.f === f && x.imp > 0));
-    const hiddenN = fixed.filter((f) => !sent(f)).length;
-    $('[data-sc-pick]').innerHTML = `<div class="pf-trend-group">${fixed.filter((f) => sizeCmp.paused || sent(f) || pk.has(f.id)).map((f) => {
+    $('[data-sc-pick]').innerHTML = `<div class="pf-trend-group">${fixed.filter(sent).map((f) => {
       const c = pk.get(f.id);
       return `<span class="pf-trend-chip${c ? ' is-on' : ''}"${c ? ` style="--c:${c}"` : ''}><button type="button" data-sc-frame="${f.id}" aria-pressed="${!!c}"><i aria-hidden="true"></i>${esc(nameOf(f))}${f.state === 'live' ? '' : `<em class="pf-trend-off${f.state === 'deleted' ? ' is-deleted' : ''}">${offName(f)}</em>`}</button>${pvBtn(f)}</span>`;
-    }).join('') || '<span class="pf-trend-none">기간 안에 송출된 프레임이 없어요</span>'}${hiddenN ? `<label class="pf-trend-toggle"><input type="checkbox" data-sc-paused${sizeCmp.paused ? ' checked' : ''}><span aria-hidden="true"></span>송출 없는 프레임도 보기<small>${hiddenN}</small></label>` : ''}</div>`;
-    const frames = fixed.filter((f) => pk.has(f.id));
+    }).join('') || '<span class="pf-trend-none">기간 안에 송출된 프레임이 없어요</span>'}</div>`;
+    const frames = fixed.filter((f) => pk.has(f.id) && sent(f));
     // 고른 프레임을 빼서 그 칸으로 정렬할 수 없으면 기본 순서로
     if (sizeSort.grid.key && !/^(size|on|all:)/.test(sizeSort.grid.key) && !pk.has(sizeSort.grid.key.split(':')[0])) sizeSort.grid = { key: null, dir: 'asc' };
     const sub = (id) => { const all = id === 'all'; const c = `ta-r pf-pg-sub${all ? ' is-range pf-trend-sum' : ''}`; const sc = (n) => (all ? ` data-sc="${n}"` : ''); return `<th scope="col" class="${c}"${sc(0)}>${sBtn('grid', `${id}:imp`, '송출 수')}</th><th scope="col" class="${c}"${sc(1)}>${sBtn('grid', `${id}:clk`, '클릭 수')}</th><th scope="col" class="${c}"${sc(2)}>${sBtn('grid', `${id}:roas`, '세션 ROAS')}</th><th scope="col" class="${c}${all ? ' is-last' : ''}"${sc(3)}>${sBtn('grid', `${id}:ctr`, 'CTR')}</th>`; };   // 전체 칸은 하늘 바탕 (is-range) + 왼쪽 고정 (pf-trend-sum)   // 전체 칸은 하늘 바탕 (is-range)
@@ -503,6 +499,9 @@
     const renderPlace = (all) => {
       const { start, end } = st;
       // 유형 탭 (프레임 수): 고른 유형 프레임만 칸으로
+      // 고른 기간에 송출된 프레임만 (탭 숫자 · 칩 · 칸 모두)
+      const sentP = (fr) => { for (let i = start; i <= end; i += 1) if (dayOf(fr.id, i).imp > 0) return true; return false; };
+      all = all.filter(sentP);
       const tabs = CATS.map(([k, n]) => [k, n, all.filter((fr) => catOf(fr) === k).length]).filter((x) => x[2]);
       if (!tabs.some(([k]) => k === ptype)) ptype = tabs[0]?.[0] ?? null;
       box.querySelector('[data-place-tabs]').innerHTML = tabs.map(([k, n, c]) => `<button type="button" data-place-tab="${k}" aria-pressed="${k === ptype}">${n}<small>${c}</small></button>`).join('');
@@ -827,8 +826,8 @@
      전일까지 (당일은 하루가 안 끝나 뺌). 색은 고른 프레임에 붙어 다님 (빼기 전까지 안 바뀜) */
   const TREND_COLORS = ['#4F93F2', '#A994F2', '#3DBE9C', '#EC86B2', '#F2A93B', '#6B7A99'];
   const TREND_FIRST = 2;   // 처음 골라 두는 프레임 수 2개
-  // tab: 유형 · pickedBy: 유형마다 고른 프레임 (id → 색, 탭 바꿔도 기억) · paused: 기간 안 송출 없는 프레임도 칩으로 보이기
-  const trend = { tab: cats[0]?.[0], pickedBy: {}, metric: 'ctr', days: 30, paused: false };   // 처음 기간: 최근 30일 (리포트 3개 같음)
+  // tab: 유형 · pickedBy: 유형마다 고른 프레임 (id → 색, 탭 바꿔도 기억). 칩은 고른 기간에 송출된 프레임만
+  const trend = { tab: cats[0]?.[0], pickedBy: {}, metric: 'ctr', days: 30 };   // 처음 기간: 최근 30일 (리포트 3개 같음)
   const picked = () => {   // 처음 여는 유형은 그 유형 송출 중 프레임을 앞에서부터 골라 둠
     if (!trend.pickedBy[trend.tab]) trend.pickedBy[trend.tab] = new Map(FRAMES.filter((f) => catOf(f) === trend.tab && f.state === 'live').slice(0, TREND_FIRST).map((f, i) => [f.id, TREND_COLORS[i]]));
     return trend.pickedBy[trend.tab];
@@ -881,30 +880,28 @@
     const box = $('[data-trend-chart]');
     if (!box) return;
     const pk = picked();
-    const frames = FRAMES.filter((f) => pk.has(f.id));
     // 날짜: 지정 구간을 골랐으면 그 기간, 아니면 최근 N일 (전일까지)
     const [da, db] = trend.range ?? [Y - trend.days + 1, Y];
     // 같은 판 아래 지면별 · 광고주별 · 카테고리별 표도 이 기간으로 (기간이 바뀔 때만 다시 그림)
     if (DIM_ST.start !== da || DIM_ST.end !== db) { DIM_ST.start = da; DIM_ST.end = db; DIM_PANELS.forEach((p) => p.reset()); }
     const days = Array.from({ length: db - da + 1 }, (_, n) => da + n);
+    // 칩 · 칸은 고른 기간에 송출이 있던 프레임만 (지금 중지여도 기간 안에 송출했으면 보임). 중지 프레임은 마지막 송출일 표시
+    const lastDay = (f) => { for (let i = Y; i >= 0; i -= 1) if (dayTotal(f.id, i).imp > 0) return i; return -1; };
+    const last = new Map(FRAMES.map((f) => [f.id, lastDay(f)]));
+    const sent = (f) => last.get(f.id) >= days[0] && days.some((i) => dayTotal(f.id, i).imp > 0);
+    const frames = FRAMES.filter((f) => pk.has(f.id) && sent(f));
     const stats = frames.map((f) => days.map((i) => rate(dayTotal(f.id, i))));
     const isCtr = trend.metric === 'ctr';
     const isRoas = trend.metric === 'roas';
     const val = (t) => (isCtr ? (t.ctr == null ? null : Number(t.ctr.toFixed(2))) : isRoas ? (t.roas == null ? null : Math.round(t.roas)) : t[trend.metric]);   // imp 송출 수 · clk 클릭 수 · roas 세션 ROAS(%)
     // 유형 탭 + 그 유형 프레임 칩, 고른 칩은 선 색 점
-    // 기본은 고른 기간에 송출이 있던 프레임 (지금 중지여도 기간 안에 송출했으면 보임). 중지 프레임은 마지막 송출일 표시
-    const lastDay = (f) => { for (let i = Y; i >= 0; i -= 1) if (dayTotal(f.id, i).imp > 0) return i; return -1; };
-    const last = new Map(FRAMES.map((f) => [f.id, lastDay(f)]));
-    const sent = (f) => last.get(f.id) >= days[0];
-    const mine = FRAMES.filter((f) => catOf(f) === trend.tab);
-    const shown = (f) => trend.paused || sent(f) || pk.has(f.id);
-    const hiddenN = mine.filter((f) => !sent(f)).length;
+    const mine = FRAMES.filter((f) => catOf(f) === trend.tab && sent(f));
     const offTag = (f) => (f.state === 'live' ? '' : `<em class="pf-trend-off${f.state === 'deleted' ? ' is-deleted' : ''}">${f.state === 'deleted' ? '삭제됨' : last.get(f.id) < 0 ? '송출 없음' : `${md(DATES[last.get(f.id)])}까지`}</em>`);
-    $('[data-trend-tabs]').innerHTML = cats.map(([k, n]) => `<button type="button" data-trend-tab="${k}" aria-pressed="${k === trend.tab}">${n}<small>${FRAMES.filter((f) => catOf(f) === k).length}</small></button>`).join('');
-    $('[data-trend-pick]').innerHTML = `<div class="pf-trend-group">${mine.filter(shown).map((f) => {
+    $('[data-trend-tabs]').innerHTML = cats.map(([k, n]) => `<button type="button" data-trend-tab="${k}" aria-pressed="${k === trend.tab}">${n}<small>${FRAMES.filter((f) => catOf(f) === k && sent(f)).length}</small></button>`).join('');
+    $('[data-trend-pick]').innerHTML = `<div class="pf-trend-group">${mine.map((f) => {
       const c = pk.get(f.id);
       return `<span class="pf-trend-chip${c ? ' is-on' : ''}"${c ? ` style="--c:${c}"` : ''}><button type="button" data-trend-frame="${f.id}" aria-pressed="${!!c}"><i aria-hidden="true"></i>${esc(f.type === 'auto' ? f.name : label(f))}${offTag(f)}</button>${pvBtn(f)}</span>`;
-    }).join('') || '<span class="pf-trend-none">기간 안에 송출된 프레임이 없어요</span>'}${hiddenN ? `<label class="pf-trend-toggle"><input type="checkbox" data-trend-paused${trend.paused ? ' checked' : ''}><span aria-hidden="true"></span>송출 없는 프레임도 보기<small>${hiddenN}</small></label>` : ''}</div>`;
+    }).join('') || '<span class="pf-trend-none">기간 안에 송출된 프레임이 없어요</span>'}</div>`;
     for (const b of $$('[data-trend-metric] button')) b.setAttribute('aria-pressed', String(b.dataset.v === trend.metric));
     const pre = !trend.range ? String(trend.days) : da === Y && db === Y ? 'yesterday' : da === MONTH_START && db === Y ? 'month' : da === PREV_MONTH.start && db === PREV_MONTH.end ? 'prev' : da === Y - 29 && db === Y ? '30' : da === Y - 6 && db === Y ? '7' : null;
     for (const b of $$('[data-trend-days] button')) b.setAttribute('aria-pressed', String(b.dataset.v === pre));
@@ -996,9 +993,6 @@
   $('[data-trend-tabs]')?.addEventListener('click', (ev) => {
     const b = ev.target.closest('[data-trend-tab]');
     if (b) { trend.tab = b.dataset.trendTab; renderTrend(); }
-  });
-  $('[data-trend-pick]')?.addEventListener('change', (ev) => {
-    if (ev.target.matches('[data-trend-paused]')) { trend.paused = ev.target.checked; renderTrend(); }
   });
   $('[data-trend-metric]')?.addEventListener('click', (ev) => {
     const b = ev.target.closest('button[data-v]');

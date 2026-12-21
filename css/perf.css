@@ -217,16 +217,6 @@
 .pf-tbl--trend td.num:nth-child(even) { border-left: 0; }
 .pf-tbl--trend td.pf-trend-imp { border-left: 1px solid var(--c-line-2); }
 /* 일별 추이: 송출 중지 포함 토글 · 중지 표시 */
-.pf-trend-toggle { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; min-height: 32px; margin-bottom: 2px; padding: 0 12px 0 10px; border: 1px solid var(--c-line-3); border-radius: 999px; background: #FFFFFF; font-size: 12px; font-weight: 600; color: var(--c-text-2); cursor: pointer; }   /* 프레임 칩과 같은 모양 */
-.pf-trend-toggle:hover { border-color: var(--c-hover-line); }
-.pf-trend-toggle:has(input:checked) { border-color: #F7C6B5; background: #FFF0EB; font-weight: 700; color: var(--c-navy); }
-.pf-trend-toggle input { position: absolute; opacity: 0; pointer-events: none; }
-.pf-trend-toggle span { position: relative; width: 32px; height: 18px; border-radius: 999px; background: #D5DAE2; transition: background-color .15s; }
-.pf-trend-toggle span::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #FFFFFF; transition: left .15s; }
-.pf-trend-toggle input:checked + span { background: #F0A58A; }
-.pf-trend-toggle input:checked + span::after { left: 16px; }
-.pf-trend-toggle input:focus-visible + span { box-shadow: 0 0 0 3px #FAD9CC; }
-.pf-trend-toggle small { font-size: 12px; font-weight: 600; line-height: 18px; color: var(--c-text-4); }   /* 숫자: 글자와 같은 크기라 높이 맞음 */
 .pf-trend-off { margin-left: 2px; padding: 0 5px; border-radius: 999px; background: var(--c-fill); font-size: 10px; font-style: normal; font-weight: 600; color: var(--c-text-4); }
 /* 일별 숫자 표: 그날 송출 프레임 수 (+ 전날 대비) · 마우스 올리면 이름 목록 */
 .pf-tbl--trend .pf-trend-on-col { white-space: nowrap; border-left: 1px solid var(--c-line-2); }
@@ -243,8 +233,6 @@
 /* 일별 추이: 유형 탭 아래 그 유형 칩 한 줄 */
 .pf-trend .pf-rank-tabs + .pf-trend-pick, .pf-dim .pf-rank-tabs + .pf-trend-pick { margin-top: 10px; }
 .pf-trend-pick { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
-.pf-trend-pick .pf-trend-toggle { order: -1; position: relative; margin: 0 8px 0 0; align-self: center; }   /* 프레임 칩 줄 맨 앞 + 오른쪽 세로 구분선 */
-.pf-trend-pick .pf-trend-toggle::after { content: ''; position: absolute; right: -9px; top: 7px; bottom: 7px; width: 1px; background: #D8DDE5; }
 .pf-trend-none { font-size: 12px; color: var(--c-text-3); }
 /* 일별 숫자 표: 프레임 많으면 가로 스크롤, 날짜 · 송출 프레임 칸은 왼쪽에 고정 */
 .pf-tbl--trend { width: max-content; min-width: 100%; }
