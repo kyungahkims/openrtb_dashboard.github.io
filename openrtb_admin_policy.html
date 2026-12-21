@@ -17,13 +17,14 @@
 
 
 		/* 위에 붙는 목차 */
-		.toc { position: sticky; top: 0; z-index: 40; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; margin: 0 -24px 24px; padding: 6px max(24px, calc(50% - 576px)); border-bottom: 1px solid #E2E6EC; background: rgba(255,255,255,.97); backdrop-filter: blur(6px); list-style: none; box-shadow: 0 2px 10px rgba(28,58,107,.06); }
-		.toc a { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 7px; color: #3D4550; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+		.toc { position: sticky; top: 0; z-index: 40; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 0; margin: 0 -24px 24px; padding: 6px max(24px, calc(50% - 576px)); border-bottom: 1px solid #E2E6EC; background: rgba(255,255,255,.97); backdrop-filter: blur(6px); list-style: none; box-shadow: 0 2px 10px rgba(28,58,107,.06); }
+		.toc a { display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 7px; border-radius: 7px; color: #3D4550; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
 		.toc a i { font-style: normal; font-size: 11px; font-weight: 800; color: #8A929E; font-variant-numeric: tabular-nums; }
 		.toc a:hover { background: #F5F9FF; color: #2463C9; }
 		.toc a.is-active { background: #1C3A6B; color: #FFFFFF; }
 		.toc a.is-active i { color: #BFD3F5; }
 		:root { --toc-h: 44px; }
+		.toc li { flex: none; }   /* 1200px 안에 한 줄로: 칸 여백을 줄이고 양끝 맞춤, 좁으면 줄바꿈 */
 
 		/* 절(섹션) */
 		.d-sec { margin-bottom: 20px; padding: 24px 24px 20px; border: 1px solid #E2E6EC; border-radius: 16px; background: #FFFFFF; scroll-margin-top: calc(var(--toc-h) + 12px); }
