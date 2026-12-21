@@ -651,8 +651,15 @@ input[type="search"]::-ms-clear { display: none; }
 .user-menu-item.is-out:hover, .user-menu-item.is-out:focus-visible { background: #FFF1F4; color: #D6466A; }
 .user-menu-item.is-out:hover svg, .user-menu-item.is-out:focus-visible svg { color: #E4486E; }
 
-/* ---------- 문서 바로가기 (화면 목록 · 화면 기획서 · 정책서): 세 페이지 오른쪽 위 한 줄, 지금 페이지는 진한 칸 ---------- */
-.doc-nav { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid #E2E6EC; border-radius: 10px; background: #F4F7FB; }
-.doc-nav a { display: inline-flex; align-items: center; height: 30px; padding: 0 14px; border-radius: 7px; color: #5B6470; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; }
-.doc-nav a:hover { background: #FFFFFF; color: #2463C9; }
-.doc-nav a.is-active { background: #1C3A6B; color: #FFFFFF; }
+/* ---------- 문서 바로가기 (화면 목록 · 화면 기획서 · 정책서): 세 페이지 오른쪽 위 한 줄. 번호 동그라미, 지금 페이지는 연하늘 + 그라데이션 번호 ---------- */
+.doc-nav { counter-reset: dn; display: inline-flex; gap: 4px; }
+.doc-nav a { counter-increment: dn; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px 0 6px; border-radius: 999px; color: #5B6470; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.doc-nav a::before { content: counter(dn); display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #EEF0F3; color: #8A929E; font-size: 11px; font-weight: 800; }
+.doc-nav a:hover { background: #F5F9FF; color: #2463C9; }
+.doc-nav a.is-active { background: #E8F1FE; color: #2463C9; }
+.doc-nav a.is-active::before { background: linear-gradient(135deg, #4F93F2, #A994F2); color: #FFFFFF; }
+
+/* ---------- 담당 표시 (세 페이지 오른쪽 위, 바로가기 아래) ---------- */
+.doc-owner { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; padding: 5px 12px 5px 5px; border: 1px solid #CFE0FB; border-radius: 999px; background: #E8F1FE; font-size: 13px; color: #5B7AA8; }   /* 연하늘 알약, 바로가기와 10px 더 띄움 */
+.doc-owner::before { content: "김"; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #4F93F2; color: #FFFFFF; font-size: 12px; font-weight: 800; }
+.doc-owner b { font-size: 14px; color: #1C3A6B; }
