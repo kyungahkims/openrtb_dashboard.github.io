@@ -197,9 +197,9 @@
 			<h2><i>3</i>프레임 코드 정책</h2>
 			<div class="d-tbl-wrap"><table class="d-tbl">
 				<thead><tr><th>번호</th><th>항목</th><th>정책</th></tr></thead>
-				<tr id="p3-1"><td class="no">3-1</td><td class="key">상품 고정 프레임</td><td><code>GF0007</code> / Kakao <code>KF0007</code><br>구성: 매체(G 또는 K) + F + 일련번호</td></tr>
-				<tr id="p3-2"><td class="no">3-2</td><td class="key">상품 고정 사이즈</td><td><code>GF0007S001</code><br>구성: 프레임 코드 + S + 사이즈 일련번호. <b>송출과 성과 집계의 최소 단위</b>다.</td></tr>
-				<tr id="p3-3"><td class="no">3-3</td><td class="key">광고주 맞춤</td><td>상품 고정과 같은 체계(<code>GF0103</code>, <code>GF0103S001</code>)에 광고주ID(<code>adv_car01</code>)가 붙는다.</td></tr>
+				<tr id="p3-1"><td class="no">3-1</td><td class="key">상품 고정 프레임</td><td><ul><li><code>GF0007</code> / Kakao <code>KF0007</code></li><li>구성: 매체(G 또는 K) + F + 일련번호</li></ul></td></tr>
+				<tr id="p3-2"><td class="no">3-2</td><td class="key">상품 고정 사이즈</td><td><ul><li><code>GF0007S001</code></li><li>구성: 프레임 코드 + S + 사이즈 일련번호. <b>송출과 성과 집계의 최소 단위</b>다.</li></ul></td></tr>
+				<tr id="p3-3"><td class="no">3-3</td><td class="key">광고주 맞춤</td><td><ul><li>상품 고정과 같은 체계(<code>GF0103</code>, <code>GF0103S001</code>)에 광고주ID(<code>adv_car01</code>)가 붙는다.</li></ul></td></tr>
 				<tr id="p3-4"><td class="no">3-4</td><td class="key">상품 오토 · 비상품</td><td><ul><li>상품 오토: <code>GAW0050000</code>(웹 · 모바일), <code>GAA0050000</code>(앱).</li><li>웹 · 모바일과 앱은 코드가 따로 있다.</li><li>비상품: <code>GN00040000</code> / Kakao <code>KN00040000</code></li><li>두 유형 모두 사이즈 코드는 없다.</li></ul></td></tr>
 				<tr id="p3-5"><td class="no">3-5</td><td class="key">발급</td><td><ul><li>모든 코드는 <b>서버가 저장(등록)할 때 한 번</b> 발급한다.</li><li>화면에서 미리 만들지 않는다.</li><li>수정 화면에서 추가한 사이즈는 "저장 후 생성"으로 보여주고, 저장할 때 발급한다.</li></ul></td></tr>
 				<tr id="p3-6"><td class="no">3-6</td><td class="key">불변</td><td><ul><li>코드는 처음 등록한 그대로다.</li><li>이름, 파일, 소스, 상품 수가 바뀌어도 코드는 그대로이고 <b>버전만 올라간다</b>.</li><li>상품 수처럼 바뀌는 값은 코드에 넣지 않는다.</li></ul></td></tr>
@@ -276,7 +276,7 @@
 				<tr id="p7-6"><td class="no">7-6</td><td class="key">버전 생성 · 보관</td><td><ul><li>저장하거나 되돌릴 때마다 새 버전이 생긴다(v1 → v2 …).</li><li>버전마다 남기는 것: 변경 메모, 바뀐 사이즈, 바뀐 종류(파일, 소스, 상품 수, 등록), 시각</li><li><b>이력은 전부 남기고, 파일은 최근 3개 버전만 보관한다.</b> 4번째로 밀리면 그 버전의 파일을 지운다.</li><li>그래서 되돌리기와 전체 소스 파일 받기는 파일이 남은 3개(현재, 전, 전전) 안에서만 된다.</li><li>더 오래된 버전은 이력만 보인다.</li></ul></td></tr>
 				<tr id="p7-7"><td class="no">7-7</td><td class="key">되돌리기</td><td><ul><li>이전 버전을 <b>복사한 새 버전</b>을 만든다.</li><li>예: v5 로 되돌리면 v5 내용의 v7 이 생긴다.</li><li>기록은 지워지지 않고 쌓인다.</li><li>확인 창을 거쳐 바로 반영된다.</li><li>송출 중이면 바로 송출된다.</li></ul></td></tr>
 				<tr id="p7-8"><td class="no">7-8</td><td class="key">송출 반영</td><td><ul><li>송출 중인 프레임은 저장하는 즉시 새 버전이 나간다(<a class="ref" href="#p4-7">4-7</a>).</li><li>확인 창 문구: "변경 내용을 저장하고 바로 송출에 반영하시겠습니까? 새 버전(v7)이 만들어집니다."</li></ul></td></tr>
-				<tr id="p7-9"><td class="no">7-9</td><td class="key">하지 않는 것</td><td>동시 수정 잠금, 버전별 담당자 표시<em class="sub">담당자가 적어서 하지 않는다.</em></td></tr>
+				<tr id="p7-9"><td class="no">7-9</td><td class="key">하지 않는 것</td><td><ul><li>동시 수정 잠금, 버전별 담당자 표시<em class="sub">담당자가 적어서 하지 않는다.</em></li></ul></td></tr>
 				<tr id="p7-10"><td class="no">7-10</td><td class="key">수정 중 나가기</td><td><ul><li>저장하지 않은 변경이 있는데 나가면 빨간 확인 창 "수정 취소"를 띄운다.</li><li>메모만 쓴 경우도 포함한다.</li><li>버튼: [계속 수정] / [나가기]</li><li>저장이나 삭제로 나갈 때는 묻지 않는다.</li></ul></td></tr>
 			</table></div>
 		</section>
@@ -300,9 +300,9 @@
 			<p class="d-lead">권한이 없는 기능은 <b>영역 자체를 숨긴다</b>. 해당하는 곳은 등록, 수정 버튼, 송출 스위치, 서랍의 삭제 영역이다.</p>
 			<div class="d-tbl-wrap"><table class="d-tbl">
 				<thead><tr><th>번호</th><th>역할</th><th>할 수 있는 것</th><th>권한이 없으면</th></tr></thead>
-				<tr id="p9-1"><td class="no">9-1</td><td class="key">RTB 스쿼드 · 프레임 제작 및 송출 담당자 + 관련 업무 담당자</td><td>등록, 수정, 송출 온/오프</td><td>등록, 수정 버튼과 송출 스위치를 숨긴다.</td></tr>
-				<tr id="p9-2"><td class="no">9-2</td><td class="key">팀장 · 관리자급</td><td>모든 기능<em class="sub">삭제(사이즈 삭제, 프레임 삭제)는 팀장 · 관리자급만 할 수 있다.</em></td><td>서랍의 삭제 영역을 숨긴다.</td></tr>
-				<tr id="p9-3"><td class="no">9-3</td><td class="key">인라이플 직원</td><td><ul><li>성과 리포트 열람<em class="sub">엑셀 다운로드는 없다.</em></li><li>프레임 목록, 미리보기 보기<em class="sub">등록, 수정, 송출 온/오프, 삭제는 할 수 없다.</em></li></ul></td><td>등록, 수정 버튼, 송출 스위치, 서랍의 삭제 영역을 숨긴다.</td></tr>
+				<tr id="p9-1"><td class="no">9-1</td><td class="key">RTB 스쿼드 · 프레임 제작 및 송출 담당자 + 관련 업무 담당자</td><td>등록, 수정, 송출 온/오프</td><td><ul><li>등록, 수정 버튼과 송출 스위치를 숨긴다.</li></ul></td></tr>
+				<tr id="p9-2"><td class="no">9-2</td><td class="key">팀장 · 관리자급</td><td><ul><li>모든 기능<em class="sub">삭제(사이즈 삭제, 프레임 삭제)는 팀장 · 관리자급만 할 수 있다.</em></li></ul></td><td><ul><li>서랍의 삭제 영역을 숨긴다.</li></ul></td></tr>
+				<tr id="p9-3"><td class="no">9-3</td><td class="key">인라이플 직원</td><td><ul><li>성과 리포트 열람<em class="sub">엑셀 다운로드는 없다.</em></li><li>프레임 목록, 미리보기 보기<em class="sub">등록, 수정, 송출 온/오프, 삭제는 할 수 없다.</em></li></ul></td><td><ul><li>등록, 수정 버튼, 송출 스위치, 서랍의 삭제 영역을 숨긴다.</li></ul></td></tr>
 			</table></div>
 		</section>
 
@@ -395,7 +395,7 @@
 				<thead><tr><th>번호</th><th>항목</th><th>내용</th><th>관련</th></tr></thead>
 				<tr id="p14-1"><td class="no">14-1</td><td class="key">광고주 맞춤 송출 대체 규칙</td><td><ul><li>전체 중지하면 일반 상품 고정으로 대체한다.</li><li>없는 사이즈나, 특정 사이즈를 송출 중지하면 그 사이즈는 일반 상품 고정으로 대체한다.</li><li><b>송출 서버 동작과 같은지</b> 확인해야 한다.</li></ul></td><td><a class="ref" href="#p4-6">4-6</a></td></tr>
 				<tr id="p14-2"><td class="no">14-2</td><td class="key">광고주 카테고리</td><td><ul><li>광고주 카테고리(업종)를 데이터에서 가져올 수 있는지 확인해야 한다.</li><li>카테고리별 표를 만들기 위한 전제 조건이다.</li></ul></td><td><a class="ref" href="#p11-10">11-10</a></td></tr>
-				<tr id="p14-3"><td class="no">14-3</td><td class="key">프레임별 세션 ROAS</td><td>세션 ROAS 를 프레임별로 가져올 수 있는지 확인해야 한다.<em class="sub">지면별 표를 뺀 성과 리포트 표가 모두 세션 ROAS 칸을 쓴다.</em></td><td><a class="ref" href="#p11-roas">11 지표</a></td></tr>
+				<tr id="p14-3"><td class="no">14-3</td><td class="key">프레임별 세션 ROAS</td><td><ul><li>세션 ROAS 를 프레임별로 가져올 수 있는지 확인해야 한다.<em class="sub">지면별 표를 뺀 성과 리포트 표가 모두 세션 ROAS 칸을 쓴다.</em></li></ul></td><td><a class="ref" href="#p11-roas">11 지표</a></td></tr>
 			</table></div>
 		</section>
 
