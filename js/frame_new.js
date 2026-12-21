@@ -20,13 +20,15 @@
     const count = rows.filter(hasFile).length;
     const uses = $$('input[data-use]', form);   // 사용처 (상품 오토만): 하나도 안 고르면 등록 못 함
     const useOk = !uses.length || uses.some((c) => c.checked);
-    $('[data-reg-submit]', form).disabled = !(advOk && nameOk && useOk && left === 0 && count > 0);
+    const badProd = badProdCount(form);   // 상품 수 범위가 3~2 처럼 잘못되면 등록 못 함
+    $('[data-reg-submit]', form).disabled = !(advOk && nameOk && useOk && !badProd && left === 0 && count > 0);
     const total = $('[data-file-count]', form);
     if (total) total.innerHTML = `올린 파일 <b>${count}</b> / ${rows.length}개`;
     $('[data-reg-note]', form).textContent = !advOk ? '광고주를 골라 주세요.'
       : dup ? '이미 같은 유형에 있는 프레임 이름입니다.'
       : !nameOk ? '프레임 이름을 입력해 주세요.'
       : !useOk ? '사용처를 하나 이상 골라 주세요.'
+      : badProd ? BAD_PROD_NOTE
       : left ? `파일 ${left}개를 더 올려 주세요.`
         : count === 0 ? '파일을 1개 이상 올려 주세요.' : '';
   };

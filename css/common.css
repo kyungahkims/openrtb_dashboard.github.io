@@ -381,6 +381,7 @@ body {
 .prod-unit { color: var(--c-text-2); white-space: nowrap; }
 .form-tbl td:has(> .prod), .form-tbl td:has(> .prod-line) { white-space: nowrap; }   /* 상품 수 칸: [수정됨] 까지 한 줄 */
 .form-tbl .prod { flex-wrap: nowrap; }
+.prod.is-bad input { border-color: #E5484D; background: #FFF5F6; color: #C9353A; }   /* 상품 수 범위 잘못됨 (최대 ≤ 최소) */
 .prod:not(.is-range) .prod-sep,
 .prod:not(.is-range) .prod-b { display: none; }
 

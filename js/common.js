@@ -67,13 +67,20 @@ const syncProd = (box) => {
   $('.prod-unit', box).textContent = mode === 'min' ? '개 이상' : '개';
   const a = $('.prod-a', box);
   const b = $('.prod-b', box);
-  if (mode === 'range' && Number(b.value) <= Number(a.value)) b.value = Number(a.value) + 1;
+  // 범위는 최대(m)가 최소(n)보다 커야 함. 고쳐 주지 않고 빨갛게 표시 → 등록 · 수정 버튼에서 막음 (3~2, 3~3 은 안 됨)
+  box.classList.toggle('is-bad', mode === 'range' && Number(b.value) <= Number(a.value));
 };
 const bindProd = (box) => {
   syncProd(box);
-  $('select', box).addEventListener('change', () => syncProd(box));
-  $('.prod-a', box).addEventListener('change', () => syncProd(box));
+  for (const el of $$('select, input', box)) {
+    el.addEventListener('change', () => syncProd(box));
+    el.addEventListener('input', () => syncProd(box));
+  }
 };
+// 범위가 잘못된 상품 수 칸 수 (숨긴 줄 · "한 번에 바꾸기" 칸은 빼고)
+const badProdCount = (scope) => $$('.prod.is-bad', scope)
+  .filter((box) => !box.closest('[data-bulk-prod]') && !box.closest('tr[hidden]') && box.offsetParent !== null).length;
+const BAD_PROD_NOTE = '상품 수 범위를 확인해 주세요. 최대 개수가 최소보다 커야 합니다.';
 
 /* 상품 수 한 번에 바꾸기: data-bulk-prod 줄의 값을 보이는 [data-prod-row] 에 복사 */
 const bindBulkProd = (bar) => {
