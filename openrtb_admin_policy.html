@@ -217,7 +217,7 @@
 				<tr id="p4-3"><td class="no">4-3</td><td class="key">스위치 단위</td><td><ul><li>프레임 스위치를 끄면 모든 사이즈가 같이 꺼진다.</li><li>사이즈 스위치는 하나씩 켜고 끈다.</li><li>사이즈 줄이 없는 상품 오토와 비상품은 프레임 스위치만 있다.</li><li>상품 오토는 웹 · 모바일, 앱 프레임이 따로라, 한쪽을 꺼도 다른 쪽은 그대로다.</li></ul></td></tr>
 				<tr id="p4-4"><td class="no">4-4</td><td class="key">확인 · 반영</td><td><ul><li>스위치를 바꾸기 전에 반드시 확인 창을 거친다.</li><li>끌 때는 빨간 창이다.</li><li>확인하면 <b>바로 반영</b>된다.</li><li>완료 알림은 없다.</li><li>[취소]나 Esc 를 누르면 아무것도 바뀌지 않는다.</li></ul></td></tr>
 				<tr id="p4-5"><td class="no">4-5</td><td class="key">권한</td><td><ul><li>송출을 켜고 끄는 것은 <b>RTB 스쿼드 · 프레임 제작 및 송출 담당자 + 관련 업무 담당자</b>가 한다.</li><li>권한이 없으면 스위치를 숨긴다(<a class="ref" href="#s9">9</a>).</li></ul></td></tr>
-				<tr id="p4-6"><td class="no">4-6</td><td class="key">광고주 맞춤 중지 때</td><td><ul><li>프레임 전체를 중지하면 그 광고주 광고는 <b>일반 상품 고정 프레임</b>으로 나간다.</li><li>사이즈 하나만 중지하면 그 광고주 광고는 <b>그 사이즈로 나가지 않는다</b>.</li><li>확인 창에서 이 내용을 미리 알려준다.</li><li><span class="todo">확인 필요</span> 송출 서버 동작과 같은지(<a class="ref" href="#p14-1">14-1</a>)</li></ul></td></tr>
+				<tr id="p4-6"><td class="no">4-6</td><td class="key">광고주 맞춤 중지 때</td><td><ul><li>프레임 전체를 중지하면 그 광고주 광고는 <b>일반 상품 고정 프레임</b>으로 나간다.</li><li>사이즈 하나만 중지하면 그 사이즈는 <b>일반 상품 고정 프레임</b>으로 대체한다.</li><li>확인 창에서 이 내용을 미리 알려준다.</li><li><span class="todo">확인 필요</span> 송출 서버 동작과 같은지(<a class="ref" href="#p14-1">14-1</a>)</li></ul></td></tr>
 				<tr id="p4-7"><td class="no">4-7</td><td class="key">수정 저장과 송출</td><td><ul><li>송출 중인 프레임을 수정해 저장하면 <b>새 버전이 바로 송출</b>된다.</li><li>송출 중지 상태에서 저장하면 버전만 올라간다.</li><li>나중에 켜면 최신 버전이 나간다.</li></ul></td></tr>
 				<tr id="p4-8"><td class="no">4-8</td><td class="key">목록 정렬</td><td><ul><li>송출 중이 위, 송출 중지가 아래다.</li><li>같은 상태끼리는 등록 순이다.</li><li>스위치를 바꾸면 줄 위치와 상태 요약 숫자가 바로 바뀐다.</li><li>상태 요약 숫자는 프레임 수다.</li><li>사이즈 줄은 세지 않는다.</li></ul></td></tr>
 			</table></div>
@@ -393,7 +393,7 @@
 			<h2><i>14</i>미결 사항 <span>개발 전에 확인할 것</span></h2>
 			<div class="d-tbl-wrap"><table class="d-tbl">
 				<thead><tr><th>번호</th><th>항목</th><th>내용</th><th>관련</th></tr></thead>
-				<tr id="p14-1"><td class="no">14-1</td><td class="key">광고주 맞춤 송출 대체 규칙</td><td><ul><li>전체 중지하면 일반 상품 고정으로 대체한다.</li><li>사이즈를 중지하면 그 사이즈로는 내보내지 않는다.</li><li><b>송출 서버 동작과 같은지</b> 확인해야 한다.</li></ul></td><td><a class="ref" href="#p4-6">4-6</a></td></tr>
+				<tr id="p14-1"><td class="no">14-1</td><td class="key">광고주 맞춤 송출 대체 규칙</td><td><ul><li>전체 중지하면 일반 상품 고정으로 대체한다.</li><li>사이즈를 중지하면 그 사이즈는 일반 상품 고정으로 대체한다.</li><li><b>송출 서버 동작과 같은지</b> 확인해야 한다.</li></ul></td><td><a class="ref" href="#p4-6">4-6</a></td></tr>
 				<tr id="p14-2"><td class="no">14-2</td><td class="key">광고주 카테고리</td><td><ul><li>광고주 카테고리(업종)를 데이터에서 가져올 수 있는지 확인해야 한다.</li><li>카테고리별 표를 만들기 위한 전제 조건이다.</li></ul></td><td><a class="ref" href="#p11-10">11-10</a></td></tr>
 				<tr id="p14-3"><td class="no">14-3</td><td class="key">프레임별 세션 ROAS</td><td>세션 ROAS 를 프레임별로 가져올 수 있는지 확인해야 한다.<em class="sub">지면별 표를 뺀 성과 리포트 표가 모두 세션 ROAS 칸을 쓴다.</em></td><td><a class="ref" href="#p11-roas">11 지표</a></td></tr>
 			</table></div>
