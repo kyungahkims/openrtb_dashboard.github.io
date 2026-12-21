@@ -347,9 +347,9 @@
 				<thead><tr><th>지표</th><th>정의</th><th>표기</th></tr></thead>
 				<tr><td class="key">송출 수</td><td>프레임이 노출된 횟수</td><td><ul><li>회</li><li>카드에서는 1.2만처럼 줄인다.</li></ul></td></tr>
 				<tr><td class="key">클릭 수</td><td>클릭 횟수</td><td><ul><li>회</li></ul></td></tr>
-				<tr><td class="key">CTR</td><td>클릭 수 ÷ 송출 수 × 100</td><td><ul><li>%, 소수 둘째 자리</li></ul></td></tr>
+				<tr><td class="key">CTR</td><td>클릭 수 ÷ 송출 수 × 100</td><td><ul><li>%, 소수 둘째 자리</li><li>송출이 없으면 계산할 수 없어 "-"로 표시한다(송출 수, 클릭 수는 0).</li></ul></td></tr>
 				<tr><td class="key">소진 금액</td><td>광고비</td><td><ul><li>숫자 뒤에 "원"(예: 842,789원).</li><li>광고주 맞춤 성과, 광고주별, 카테고리별 표에만 나온다.</li></ul></td></tr>
-				<tr id="p11-roas"><td class="key">세션 ROAS</td><td>세션 매출 ÷ 소진 × 100<br>세션 매출 = <b>클릭 후 24시간 안</b>에 일어난 구매 매출<br><span class="todo">확인 필요</span> 프레임별로 가져올 수 있는지(<a class="ref" href="#p14-3">14-3</a>)</td><td><ul><li>%</li></ul></td></tr>
+				<tr id="p11-roas"><td class="key">세션 ROAS</td><td>세션 매출 ÷ 소진 × 100<br>세션 매출 = <b>클릭 후 24시간 안</b>에 일어난 구매 매출<br><span class="todo">확인 필요</span> 프레임별로 가져올 수 있는지(<a class="ref" href="#p14-3">14-3</a>)</td><td><ul><li>%</li><li>소진 금액이 없으면 "-"로 표시한다.</li></ul></td></tr>
 				<tr><td class="key">차이</td><td>비교 대상 값을 뺀 값</td><td><ul><li>%. 오르면 ▲ 파랑, 내리면 ▼ 빨강.</li><li>0 이면 "0.00%"</li></ul></td></tr>
 			</table></div>
 			<h3>집계 · 순위 · 표본</h3>
