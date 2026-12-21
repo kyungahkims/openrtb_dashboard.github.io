@@ -264,7 +264,7 @@
 				<tr id="p6-6"><td class="no">6-6</td><td class="key">HTML 깨짐 기준</td><td><span class="dev"><b>개발</b><strong>① 파일 자체가 잘못된 것</strong>: 빈 파일, HTML 이 아닌 파일(이미지, 바이너리, html 이 없는 zip), UTF-8 이 아닌 파일<br><strong>② 안 닫혀서 뒤가 먹히는 것</strong>: 꺾쇠(<code>&lt;div</code>), <code>&lt;script&gt;</code>, <code>&lt;style&gt;</code>, 주석(<code>&lt;!--</code> 뒤에 <code>--&gt;</code> 없음), 스크립트 안 주석, 문자열<br>태그 짝이 안 맞는 것(div 안 닫음)은 브라우저가 고치므로 막지 않는다.</span><br>
 					<span class="dev"><b>개발</b>검사는 문자열이나 정규식이 아니라 <strong>HTML5 파서</strong>로 한다. 브라우저가 그리는 파일은 통과시킨다.<br>주석 안 글자(<code>--</code>, <code>&lt;</code>, <code>&gt;</code>, <code>{{</code>, 따옴표, 한글, 이모지)로는 절대 막지 않는다. 치환도 주석 안은 건드리지 않는다. 실제로 이 문제로 송출이 막힌 적이 있다.<br>외부 스크립트, 치환 변수, 용량은 검사하지 않는다. 헤드리스 렌더 검사는 나중에 한다.</span></td></tr>
 				<tr id="p6-7"><td class="no">6-7</td><td class="key">치환 변수</td><td><ul><li>중괄호 두 개로 감싼 자리가 치환 변수다.</li><li>예: <code>{{product[0].image}}</code>, <code>{{product[0].name}}</code>, <code>{{product[0].price}}</code></li><li>송출 때 상품 데이터로 바뀐다.</li><li>주석 안의 중괄호는 치환하지 않는다.</li><li>변수 이름이 맞는지는 검사하지 않는다.</li><li>미리보기로 확인한다.</li></ul></td></tr>
-				<tr id="p6-8"><td class="no">6-8</td><td class="key">보관</td><td><span class="dev"><b>개발</b>파일은 저장소(S3 등)에 둔다. DB 에는 경로와 버전 정보만 저장한다. 파일을 얼마나 남길지는 버전 정책(<a class="ref" href="#p7-6">7-6</a>)을 따른다.</span></td></tr>
+				<tr id="p6-8"><td class="no">6-8</td><td class="key">보관</td><td><ul><li>올린 파일은 최근 3개 버전만 보관한다(<a class="ref" href="#p7-6">7-6</a>).</li><li><span class="dev"><b>개발</b>저장 방식(저장소, DB 구조)은 개발에서 정한다.</span></li></ul></td></tr>
 			</table></div>
 		</section>
 
