@@ -85,7 +85,7 @@
 		.keys { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
 		a.key { display: flex; flex-direction: column; padding: 16px 18px; border: 1px solid #E6ECF4; border-radius: 12px; overflow: hidden; background: linear-gradient(var(--kc), var(--kc)) top / 100% 3px no-repeat, #FFFFFF; color: inherit; text-decoration: none; transition: border-color .15s, background .15s; }
 		a.key:hover { border-color: #CFE0FB; background: linear-gradient(var(--kc), var(--kc)) top / 100% 3px no-repeat, #FAFCFF; }
-		a.key b { display: block; margin-bottom: 8px; font-size: 15px; line-height: 1.4; color: #1B1F24; }
+		a.key b { display: block; margin-bottom: 8px; font-size: 15px; line-height: 1.4; color: #1B1F24; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* 제목은 한 줄 */
 		a.key b::before { content: attr(data-tag); display: inline-block; margin-right: 8px; padding: 1px 8px; border-radius: 999px; background: var(--kb); color: var(--kc); font-size: 11px; font-weight: 800; vertical-align: 2px; }
 		a.key p { display: flex; flex-direction: column; flex: 1; gap: 10px; margin: 0; font-size: 13.5px; line-height: 1.65; color: #3D4550; }
 		a.key .sub { margin-top: auto; padding-top: 10px; border-top: 1px solid #EEF0F3; font-size: 12.5px; color: #7A8391; }
@@ -144,14 +144,14 @@
 
 			<h3>핵심 정책 한눈에</h3>
 			<div class="keys">
-				<a class="key" href="#p4-2" style="--kc:#1F9C84;--kb:#E3F6EF"><b data-tag="송출">새 프레임은 바로 나가지 않는다</b><p>등록하면 "송출 중지" 상태로 시작한다. 목록에서 송출 스위치를 켜야 나간다.</p></a>
-				<a class="key" href="#p7-6" style="--kc:#7A5AF5;--kb:#F1EDFF"><b data-tag="버전">수정할 때마다 버전이 하나씩 쌓인다</b><p>언제 무엇을 바꿨는지는 모두 남는다. 파일은 최근 3개 버전 것만 남는다.<em class="sub">그래서 되돌리기와 소스 받기는 최근 3개 버전까지만 된다.</em></p></a>
-				<a class="key" href="#p6-5" style="--kc:#D97B1E;--kb:#FFF2E3"><b data-tag="파일">프레임 파일을 못 올리는 경우는 두 가지</b><p>프레임을 등록하거나 수정할 때, HTML이 깨졌거나 업로드에 실패한 파일은 저장할 수 없다.<em class="sub">파일 사이즈가 달라도 경고만 하고 저장은 된다. 용량은 제한하지 않는다.</em></p></a>
+				<a class="key" href="#p4-2" style="--kc:#1F9C84;--kb:#E3F6EF"><b data-tag="송출">새 프레임은 바로 나가지 않는다</b><p>등록하면 "송출 중지" 상태로 시작한다.<br>목록에서 송출 스위치를 켜야 나간다.</p></a>
+				<a class="key" href="#p7-6" style="--kc:#7A5AF5;--kb:#F1EDFF"><b data-tag="버전">수정하면 버전이 쌓인다</b><p>언제 무엇을 바꿨는지는 모두 남는다.<br>파일은 최근 3개 버전 것만 남는다.<em class="sub">그래서 되돌리기와 소스 받기는 최근 3개 버전까지만 된다.</em></p></a>
+				<a class="key" href="#p6-5" style="--kc:#D97B1E;--kb:#FFF2E3"><b data-tag="파일">파일을 못 올리는 경우 두 가지</b><p>프레임을 등록하거나 수정할 때, HTML이 깨졌거나 업로드에 실패한 파일은 저장할 수 없다.<em class="sub">파일 사이즈가 달라도 경고만 하고 저장은 된다.<br>용량은 제한하지 않는다.</em></p></a>
 				<a class="key" href="#p8-4" style="--kc:#D6466A;--kb:#FFEEF2"><b data-tag="삭제">삭제해도 성과는 남는다</b><p>프레임을 지워도 이름, 코드, 지난 성과는 리포트에 "삭제됨"으로 남는다.<em class="sub">파일과 버전은 모두 지워져 미리보기는 안 된다.</em></p></a>
 				<a class="key" href="#p3-6" style="--kc:#2463C9;--kb:#E8F1FE"><b data-tag="코드">프레임 코드는 바뀌지 않는다</b><p>이름, 파일, 상품 수를 바꿔도 처음 받은 코드 그대로다.<em class="sub">바뀐 내용은 버전 번호로 구분한다.</em></p></a>
-				<a class="key" href="#p9-1" style="--kc:#5B6470;--kb:#EEF0F3"><b data-tag="권한">누가 무엇을 할 수 있나</b><p>등록, 수정, 송출 온/오프는 담당자가, 삭제는 팀장 · 관리자급만 한다.<em class="sub">권한이 없으면 그 버튼이 아예 보이지 않는다. 인라이플 직원은 보기만 한다.</em></p></a>
-				<a class="key" href="#p11-2" style="--kc:#2E86C9;--kb:#E6F3FC"><b data-tag="리포트">리포트는 전일까지만 보여준다</b><p>오늘 숫자는 없다. 처음 열면 최근 30일이 보인다.<em class="sub">하루가 끝나지 않으면 숫자가 계속 바뀌기 때문이다.</em></p></a>
-				<a class="key" href="#p11-6" style="--kc:#A07A00;--kb:#FFF4CC"><b data-tag="표본">송출이 적으면 "표본 적음" 표시</b><p>기간 안 송출이 1만 회가 안 되면 태그를 달고 흐리게 보여준다.<em class="sub">숫자가 크게 튈 수 있다는 뜻이고, 계산에서 빼지는 않는다.</em></p></a>
+				<a class="key" href="#p9-1" style="--kc:#5B6470;--kb:#EEF0F3"><b data-tag="권한">누가 무엇을 할 수 있나</b><p>등록, 수정, 송출 온/오프는 담당자가, 삭제는 팀장 · 관리자급만 한다.<em class="sub">권한이 없으면 그 버튼이 아예 보이지 않는다.<br>인라이플 직원은 보기만 한다.</em></p></a>
+				<a class="key" href="#p11-2" style="--kc:#2E86C9;--kb:#E6F3FC"><b data-tag="리포트">리포트는 전일까지만</b><p>오늘 숫자는 없다.<br>처음 열면 최근 30일이 보인다.<em class="sub">하루가 끝나지 않으면 숫자가 계속 바뀌기 때문이다.</em></p></a>
+				<a class="key" href="#p11-6" style="--kc:#A07A00;--kb:#FFF4CC"><b data-tag="표본">송출이 적으면 "표본 적음"</b><p>기간 안 송출이 1만 회가 안 되면 태그를 달고 흐리게 보여준다.<em class="sub">숫자가 크게 튈 수 있다는 뜻이고, 계산에서 빼지는 않는다.</em></p></a>
 			</div>
 
 			<h3>용어</h3>
