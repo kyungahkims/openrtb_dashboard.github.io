@@ -13,7 +13,7 @@
 		}
 
 		.hub {
-			max-width: none;   /* 화면 폭 100% (기획서 · 정책서와 같게) */
+			max-width: none;   /* 머리는 화면 폭 100% */
 			margin: 0;
 			padding: 0 24px 48px;
 		}
@@ -61,6 +61,8 @@
 
 		/* 본문: Google | Kakao 두 칸, 카드 안은 왼쪽 묶음 이름 · 오른쪽 페이지 */
 		.v-cols {
+			max-width: 1200px;   /* 본문 내용은 최대 1200px, 가운데 */
+			margin: 0 auto;
 			display: grid;
 			grid-template-columns: 1fr 1fr;
 			gap: 20px;
