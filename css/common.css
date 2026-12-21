@@ -650,3 +650,9 @@ input[type="search"]::-ms-clear { display: none; }
 .user-menu-item:hover svg, .user-menu-item:focus-visible svg { color: var(--c-primary-dark); }
 .user-menu-item.is-out:hover, .user-menu-item.is-out:focus-visible { background: #FFF1F4; color: #D6466A; }
 .user-menu-item.is-out:hover svg, .user-menu-item.is-out:focus-visible svg { color: #E4486E; }
+
+/* ---------- 문서 바로가기 (화면 목록 · 화면 기획서 · 정책서): 세 페이지 오른쪽 위 한 줄, 지금 페이지는 진한 칸 ---------- */
+.doc-nav { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid #E2E6EC; border-radius: 10px; background: #F4F7FB; }
+.doc-nav a { display: inline-flex; align-items: center; height: 30px; padding: 0 14px; border-radius: 7px; color: #5B6470; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.doc-nav a:hover { background: #FFFFFF; color: #2463C9; }
+.doc-nav a.is-active { background: #1C3A6B; color: #FFFFFF; }

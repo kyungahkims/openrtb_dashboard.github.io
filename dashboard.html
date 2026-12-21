@@ -46,32 +46,9 @@
 			font-weight: 700;
 		}
 
-		.v-spec {
-			display: inline-flex;
-			align-items: center;
-			height: 36px;
+		.v-head .doc-nav {
 			margin-left: auto;
-			padding: 0 16px;
-			border-radius: 9px;
-			background: #4F93F2;
-			color: #FFFFFF;
-			font-size: 14px;
-			font-weight: 700;
-			text-decoration: none;
-		}
-
-		.v-spec:hover {
-			background: #3D84EE;
-		}
-
-		.v-spec--sub {
-			margin-left: 8px;
-			background: #E8F1FE;
-			color: #2463C9;
-		}
-
-		.v-spec--sub:hover {
-			background: #DCE8FB;
+			align-self: center;
 		}
 
 		.v-owner {
@@ -290,7 +267,7 @@
 			<div><span class="v-tag">기획 데모</span>
 				<h1>프레임 어드민 화면 목록</h1>
 			</div>
-			<a class="v-spec" href="openrtb_admin_spec.html">기획서 보기 ›</a><a class="v-spec v-spec--sub" href="openrtb_admin_policy.html">정책서 보기 ›</a><span class="v-owner">담당<b>RTB 스쿼드
+			<nav class="doc-nav" aria-label="문서 바로가기"><a href="dashboard.html" class="is-active" aria-current="page">화면 목록</a><a href="openrtb_admin_spec.html">화면 기획서</a><a href="openrtb_admin_policy.html">정책서</a></nav><span class="v-owner">담당<b>RTB 스쿼드
 					김경아</b></span>
 		</header>
 		<div class="v-cols">

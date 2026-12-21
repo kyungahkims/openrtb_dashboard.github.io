@@ -17,9 +17,6 @@
 		.d-meta b { font-size: 14px; color: #1B1F24; }
 		.d-meta span { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 5px; border: 1px solid #E2E6EC; border-radius: 999px; background: #F4F7FB; }
 		.d-meta span::before { content: "김"; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg, #4F93F2, #A994F2); color: #FFFFFF; font-size: 12px; font-weight: 800; }
-		.d-links { display: flex; gap: 2px; }
-		.d-back { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: #2463C9; font-size: 13px; font-weight: 700; text-decoration: none; }
-		.d-back:hover { background: #E8F1FE; }
 
 		/* 문서 정보 줄 */
 		.d-info { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: -6px 0 22px; font-size: 13px; color: #5B6470; }
@@ -115,7 +112,7 @@
 	<main class="doc">
 		<header class="d-head">
 			<div><span class="d-tag">정책서</span><h1>프레임 어드민 정책서</h1></div>
-			<div class="d-meta"><div class="d-links"><a class="d-back" href="dashboard.html">‹ 화면 목록</a><a class="d-back" href="openrtb_admin_spec.html">화면 기획서 ›</a></div><span>담당 <b>RTB 스쿼드 김경아</b></span></div>
+			<div class="d-meta"><nav class="doc-nav" aria-label="문서 바로가기"><a href="dashboard.html">화면 목록</a><a href="openrtb_admin_spec.html">화면 기획서</a><a href="openrtb_admin_policy.html" class="is-active" aria-current="page">정책서</a></nav><span>담당 <b>RTB 스쿼드 김경아</b></span></div>
 		</header>
 		<div class="d-info">
 			<div><b>문서 버전</b><em>v1.0</em></div>
