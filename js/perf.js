@@ -75,7 +75,7 @@
       if (f.state === 'deleted' && i >= T - 13) return ZERO;  // 삭제됨: 최근 14일 송출 없음 (그 전 성과는 남음)
       if (f.born && i < T - f.born) return ZERO;              // 등록 전에는 송출 없음 (born = 며칠 전에 등록)
       const week = [0.82, 1.04, 1.06, 1.05, 1.03, 1.0, 0.86][d.getDay()];
-      const imp = Math.round(baseImp * week * (1 + trend * (i - T / 2)) * (0.88 + r() * 0.24));
+      const imp = Math.round(baseImp * week * (1 + trend * Math.max(-60, i - (T - 60))) * (0.88 + r() * 0.24));   // 추세는 최근 120일만 (2년치로 늘려도 숫자가 음수로 가지 않게, 그 앞은 평평)
       const clk = Math.round(imp * baseCtr * (0.8 + r() * 0.4));
       const cost = Math.round((imp / 1000) * cpm);
       const fee = Math.round(cost * feeRate * (0.95 + r() * 0.1));

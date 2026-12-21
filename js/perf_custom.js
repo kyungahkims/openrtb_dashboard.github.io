@@ -74,7 +74,7 @@
       if (offFrom != null && i >= offFrom) return { imp: 0, clk: 0, cost: 0, rev: 0 };
       const week = [0.82, 1.04, 1.06, 1.05, 1.03, 1.0, 0.86][d.getDay()];
       const part = i === T ? new Date().getHours() / 24 : 1;
-      const im = Math.round(imp * week * part * (1 + trend * (i - T / 2)) * (0.88 + r() * 0.24));
+      const im = Math.round(imp * week * part * (1 + trend * Math.max(-60, i - (T - 60))) * (0.88 + r() * 0.24));
       const clk = Math.round(im * ctr * (0.8 + r() * 0.4));
       const cost = Math.round((im / 1000) * cpm);
       return { imp: im, clk, cost, rev: Math.round(cost * roas * (0.75 + r() * 0.5)) };
