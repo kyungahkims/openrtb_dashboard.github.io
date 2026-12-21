@@ -87,7 +87,10 @@
 		a.key:hover { border-color: #CFE0FB; background: linear-gradient(var(--kc), var(--kc)) top / 100% 3px no-repeat, #FAFCFF; }
 		a.key b { display: block; margin-bottom: 8px; font-size: 15px; line-height: 1.4; color: #1B1F24; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* 제목은 한 줄 */
 		a.key b::before { content: attr(data-tag); display: inline-block; margin-right: 8px; padding: 1px 8px; border-radius: 999px; background: var(--kb); color: var(--kc); font-size: 11px; font-weight: 800; vertical-align: 2px; }
-		a.key p { margin: 0; font-size: 13.5px; line-height: 1.65; color: #3D4550; }
+		a.key ul { margin: 0; padding: 0; list-style: none; font-size: 13.5px; line-height: 1.6; color: #3D4550; }
+		a.key li { position: relative; padding-left: 13px; }
+		a.key li + li { margin-top: 4px; }
+		a.key li::before { content: "-"; position: absolute; left: 0; top: 0; color: #8A929E; font-weight: 700; }   /* 문장마다 - 표시 (표와 같게) */
 
 		/* 용어 두 칸 */
 		.d-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -143,14 +146,14 @@
 
 			<h3>핵심 정책 한눈에</h3>
 			<div class="keys">
-				<a class="key" href="#p4-2" style="--kc:#1F9C84;--kb:#E3F6EF"><b data-tag="송출">새 프레임은 바로 나가지 않는다</b><p>등록하면 "송출 중지" 상태로 시작한다.<br>목록에서 송출 스위치를 켜야 송출된다.</p></a>
-				<a class="key" href="#p7-6" style="--kc:#7A5AF5;--kb:#F1EDFF"><b data-tag="버전">수정하면 버전이 쌓인다</b><p>수정하거나 되돌릴 때마다 새 버전이 생기고, 바꾼 내용은 모두 기록된다.<br>파일은 최근 3개 버전만 보관해서, 되돌리기와 소스 받기도 그 안에서만 된다.</p></a>
-				<a class="key" href="#p6-5" style="--kc:#D97B1E;--kb:#FFF2E3"><b data-tag="파일">파일을 못 올리는 경우 두 가지</b><p>등록, 수정 때 HTML이 깨졌거나 업로드에 실패한 파일은 저장되지 않는다.<br>파일 사이즈가 다른 건 경고만 하고 저장된다.<br>용량 제한은 없다.</p></a>
-				<a class="key" href="#p8-4" style="--kc:#D6466A;--kb:#FFEEF2"><b data-tag="삭제">삭제해도 성과는 남는다</b><p>프레임을 지워도 이름, 코드, 지난 성과는 리포트에 "삭제됨"으로 남는다.<br>파일과 버전은 모두 지워져 미리보기는 볼 수 없다.</p></a>
-				<a class="key" href="#p3-6" style="--kc:#2463C9;--kb:#E8F1FE"><b data-tag="코드">프레임 코드는 바뀌지 않는다</b><p>이름, 파일, 상품 수를 바꿔도 처음 발급된 코드를 그대로 쓴다.<br>바뀐 내용은 버전으로 구분한다.</p></a>
-				<a class="key" href="#p9-1" style="--kc:#5B6470;--kb:#EEF0F3"><b data-tag="권한">누가 무엇을 할 수 있나</b><p>등록, 수정, 송출 온/오프는 담당자가 한다.<br>삭제는 팀장 · 관리자급만 할 수 있다.<br>권한이 없으면 해당 버튼이 보이지 않는다(인라이플 직원은 보기만).</p></a>
-				<a class="key" href="#p11-2" style="--kc:#2E86C9;--kb:#E6F3FC"><b data-tag="리포트">리포트는 전일까지만</b><p>하루가 끝나야 숫자가 확정되므로 오늘 데이터는 보여주지 않는다.<br>처음 열면 최근 30일 기준으로 보인다.</p></a>
-				<a class="key" href="#p11-6" style="--kc:#A07A00;--kb:#FFF4CC"><b data-tag="표본">송출이 적으면 "표본 적음"</b><p>기간 내 송출이 1만 회 미만이면 숫자가 크게 튈 수 있어 "표본 적음" 태그를 달고 흐리게 표시한다.<br>계산에서는 빼지 않는다.</p></a>
+				<a class="key" href="#p4-2" style="--kc:#1F9C84;--kb:#E3F6EF"><b data-tag="송출">새 프레임은 바로 나가지 않는다</b><ul><li>등록하면 "송출 중지" 상태로 시작한다.</li><li>목록에서 송출 스위치를 켜야 송출된다.</li></ul></a>
+				<a class="key" href="#p7-6" style="--kc:#7A5AF5;--kb:#F1EDFF"><b data-tag="버전">수정하면 버전이 쌓인다</b><ul><li>수정하거나 되돌릴 때마다 새 버전이 생기고, 바꾼 내용은 모두 기록된다.</li><li>파일은 최근 3개 버전만 보관해서, 되돌리기와 소스 받기도 그 안에서만 된다.</li></ul></a>
+				<a class="key" href="#p6-5" style="--kc:#D97B1E;--kb:#FFF2E3"><b data-tag="파일">파일을 못 올리는 경우 두 가지</b><ul><li>등록, 수정 때 HTML이 깨졌거나 업로드에 실패한 파일은 저장되지 않는다.</li><li>파일 사이즈가 다른 건 경고만 하고 저장된다.</li><li>용량 제한은 없다.</li></ul></a>
+				<a class="key" href="#p8-4" style="--kc:#D6466A;--kb:#FFEEF2"><b data-tag="삭제">삭제해도 성과는 남는다</b><ul><li>프레임을 지워도 이름, 코드, 지난 성과는 리포트에 "삭제됨"으로 남는다.</li><li>파일과 버전은 모두 지워져 미리보기는 볼 수 없다.</li></ul></a>
+				<a class="key" href="#p3-6" style="--kc:#2463C9;--kb:#E8F1FE"><b data-tag="코드">프레임 코드는 바뀌지 않는다</b><ul><li>이름, 파일, 상품 수를 바꿔도 처음 발급된 코드를 그대로 쓴다.</li><li>바뀐 내용은 버전으로 구분한다.</li></ul></a>
+				<a class="key" href="#p9-1" style="--kc:#5B6470;--kb:#EEF0F3"><b data-tag="권한">누가 무엇을 할 수 있나</b><ul><li>등록, 수정, 송출 온/오프는 담당자가 한다.</li><li>삭제는 팀장 · 관리자급만 할 수 있다.</li><li>권한이 없으면 해당 버튼이 보이지 않는다(인라이플 직원은 보기만).</li></ul></a>
+				<a class="key" href="#p11-2" style="--kc:#2E86C9;--kb:#E6F3FC"><b data-tag="리포트">리포트는 전일까지만</b><ul><li>하루가 끝나야 숫자가 확정되므로 오늘 데이터는 보여주지 않는다.</li><li>처음 열면 최근 30일 기준으로 보인다.</li></ul></a>
+				<a class="key" href="#p11-6" style="--kc:#A07A00;--kb:#FFF4CC"><b data-tag="표본">송출이 적으면 "표본 적음"</b><ul><li>기간 내 송출이 1만 회 미만이면 숫자가 크게 튈 수 있어 "표본 적음" 태그를 달고 흐리게 표시한다.</li><li>계산에서는 빼지 않는다.</li></ul></a>
 			</div>
 
 			<h3>용어</h3>
