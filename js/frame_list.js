@@ -14,13 +14,12 @@
       const open = btn.getAttribute('aria-expanded') !== 'true';
       btn.setAttribute('aria-expanded', String(open));
       for (const tr of $$(`tr[data-frame="${id}"]`)) {
-        if (tr.hasAttribute('data-more-row')) { tr.hidden = true; continue; }
-        tr.hidden = !open || tr.classList.contains('is-filtered');
+        tr.hidden = !open || tr.classList.contains('is_filtered');
       }
     });
     // 상품 고정: 프레임 줄 아무 곳이나 눌러도 펼치기 / 접기 (버튼 · 링크 · 토글은 제외)
     const row = btn.closest('tr[data-frame-row]');
-    row?.classList.add('is-toggle-row');
+    row?.classList.add('is_toggle_row');
     row?.addEventListener('click', (ev) => {
       if (ev.target.closest('button, a, input, label, select')) return;
       btn.click();
@@ -34,7 +33,8 @@
     for (const r of rows) n[r.dataset.state] += 1;
     for (const el of $$('[data-count]')) el.textContent = n[el.dataset.count];
     for (const el of $$('[data-group-sum]')) {
-      const rs = $$(`tr[data-frame-row][data-group="${el.dataset.groupSum}"]`);
+      const rs = $$(`tr[data-frame-row][data-group="${el.dataset.groupSum}"]`)
+        .filter((r) => !el.dataset.platSum || r.dataset.plat === el.dataset.platSum);   // 전체 보기 상품 오토: 웹 · 모바일 / 앱 표마다 숫자
       const live = rs.filter((r) => r.dataset.state === 'live').length;
       const nums = { all: rs.length, live, paused: rs.length - live };
       const slots = $$('[data-n]', el);
@@ -56,8 +56,8 @@
       main.checked = on > 0;
       const sum = $('[data-size-sum]', row);
       // 송출 중 (파랑) · 송출 중지 (빨강)
-      if (sum) sum.innerHTML = on > 0 ? `<span class="sum-on">송출 중 ${on}</span> · <span class="sum-off">송출 중지 ${sw.length - on}</span>` : '<span class="sum-off">전체 송출 중지</span>';
-      for (const i of sw) i.closest('tr').classList.toggle('is-off', !i.checked);
+      if (sum) sum.innerHTML = on > 0 ? `<span class="sum_on">송출 중 ${on}</span> · <span class="sum_off">송출 중지 ${sw.length - on}</span>` : '<span class="sum_off">전체 송출 중지</span>';
+      for (const i of sw) i.closest('tr').classList.toggle('is_off', !i.checked);
     }
     row.dataset.state = main.checked ? 'live' : 'paused';
     updateCounts();
@@ -67,14 +67,14 @@
      프레임은 송출 중 → 송출 중지 순, 펼친 사이즈도 송출 중 → 송출 중지 순 (같은 상태끼리는 원래 순서 그대로)
      프레임을 옮길 때 딸린 사이즈 줄 · "나머지 보기" 줄도 같이 옮김. 빈 표 안내 줄은 맨 아래 */
   const origin = new Map();   // 줄 → 처음 순서
-  $$('.list-tbl tbody tr').forEach((tr, i) => origin.set(tr, i));
+  $$('.list_tbl tbody tr').forEach((tr, i) => origin.set(tr, i));
   const byLive = (isLive) => (a, b) => (isLive(b) - isLive(a)) || (origin.get(a) - origin.get(b));
   const sortRows = () => {
-    for (const tbody of $$('.list-tbl tbody')) {
+    for (const tbody of $$('.list_tbl tbody')) {
       const frames = $$('tr[data-frame-row]', tbody).sort(byLive((r) => r.dataset.state === 'live'));
       for (const f of frames) {
-        const kids = $$(`tr[data-size-row][data-frame="${f.dataset.id}"]`, tbody).sort(byLive((r) => !r.classList.contains('is-off')));
-        tbody.append(f, ...kids, ...$$(`tr[data-more-row][data-frame="${f.dataset.id}"]`, tbody));
+        const kids = $$(`tr[data-size-row][data-frame="${f.dataset.id}"]`, tbody).sort(byLive((r) => !r.classList.contains('is_off')));
+        tbody.append(f, ...kids);
       }
       for (const e of $$('tr[data-empty-row]', tbody)) tbody.append(e);
     }
@@ -84,7 +84,7 @@
   //   제목에는 이름을 넣지 않음(이름이 길면 잘림): "이 프레임의 / 이 사이즈의 송출을 중지할까요?" — 이름은 본문 첫 줄에
   // 광고주 맞춤 (커스텀) 프레임: 프레임 중지 → 그 광고주 광고는 일반 상품 고정 프레임으로 나감 / 사이즈 하나 중지 → 그 사이즈도 일반 상품 고정 프레임으로 나감
   const fallbackNote = (row, on, what) => {
-    const adv = $('.adv-chip', row)?.textContent.trim();
+    const adv = $('.adv_chip', row)?.textContent.trim();
     if (!adv || on) return '';
     return what ? `중지하는 동안 ${adv} 광고의 ${what} 사이즈는 일반 상품 고정 프레임으로 나갑니다.` : `중지하는 동안 ${adv} 광고는 일반 상품 고정 프레임으로 나갑니다.`;
   };
@@ -110,7 +110,7 @@
   // 상품 오토: 사용처(웹 · 모바일 / 앱)가 따로라 어느 쪽인지 본문에 넣음
   const USES = ['웹 · 모바일', '앱'];
   const useOf = (row) => {
-    const tag = $('.tag--web, .tag--app', row)?.textContent.trim();
+    const tag = $('.tag__web, .tag__app', row)?.textContent.trim();
     if (tag) return tag;
     const grp = row.closest('section.grp')?.getAttribute('aria-label');
     return USES.includes(grp) ? grp : '';
@@ -120,7 +120,7 @@
       const row = input.closest('tr');
       const id = row.dataset.id;
       const sizes = $$(`input[data-size-switch][data-frame="${id}"]`);
-      const name = $('.frame-name', row)?.textContent.trim() ?? '';
+      const name = $('.frame_name', row)?.textContent.trim() ?? '';
       const on = input.checked;
       const act = on ? '송출' : '송출 중지';
       const use = useOf(row);
@@ -138,8 +138,8 @@
   }
   for (const input of $$('input[data-size-switch]')) {
     input.addEventListener('change', async () => {
-      const frame = $(`tr[data-frame-row][data-id="${input.dataset.frame}"] .frame-name`)?.textContent.trim() ?? '';
-      const size = $('.size-name', input.closest('tr'))?.textContent.trim() ?? '';
+      const frame = $(`tr[data-frame-row][data-id="${input.dataset.frame}"] .frame_name`)?.textContent.trim() ?? '';
+      const size = $('.size_name', input.closest('tr'))?.textContent.trim() ?? '';
       const frameRow = $(`tr[data-frame-row][data-id="${input.dataset.frame}"]`);
       const lines = [`${frame} ${size} 사이즈를 ${input.checked ? '송출' : '송출 중지'}합니다.`, '다른 사이즈는 바뀌지 않습니다.', fallbackNote(frameRow, input.checked, size)];
       if (!(await confirmSwitch(input, '사이즈', lines))) return;
@@ -156,16 +156,16 @@
   const searchResult = $('[data-search-result]');
   const otherHint = $('[data-other-hint]');
 
-  /* ---------- 페이지네이션 (표마다 PAGE_SIZE개씩) ----------
+  /* ---------- 페이지네이션 (표마다 PAGE_SIZE개씩, 표에 data-page-size 가 있으면 그 수) ----------
      검색 · 상태 필터에 걸린 프레임만 세어서 나눔. 필터가 바뀌면 1페이지로.
      [개발] 서버에서 나눠 받으면 page · total 만 넘겨 renderPager 로 그리면 됩니다 */
   const PAGE_SIZE = 10;
   const pageOf = new Map();   // tbody → 지금 페이지
   const renderPager = (nav, page, pages) => {
-    const btn = (to, label, off) => `<button type="button" class="pg-btn pg-nav" data-page="${to}"${off ? ' disabled' : ''}>${label}</button>`;
+    const btn = (to, label, off) => `<button type="button" class="pg_btn pg_nav" data-page="${to}"${off ? ' disabled' : ''}>${label}</button>`;
     let nums = '';
     for (let i = 1; i <= pages; i += 1) {
-      nums += `<button type="button" class="pg-btn pg-num" data-page="${i}"${i === page ? ' aria-current="page"' : ''}>${i}</button>`;
+      nums += `<button type="button" class="pg_btn pg_num" data-page="${i}"${i === page ? ' aria-current="page"' : ''}>${i}</button>`;
     }
     nav.innerHTML = btn(page - 1, '‹ 이전', page === 1) + nums + btn(page + 1, '다음 ›', page === pages);
   };
@@ -173,11 +173,12 @@
     const next = tbody.closest('.panel').nextElementSibling;   // 표 박스 바로 아래
     const nav = next?.matches('[data-pager]') ? next : null;
     const matched = $$('tr[data-frame-row]', tbody).filter((r) => r.dataset.match === '1');
-    const pages = Math.max(1, Math.ceil(matched.length / PAGE_SIZE));
+    const size = Number(tbody.closest('table').dataset.pageSize) || PAGE_SIZE;
+    const pages = Math.max(1, Math.ceil(matched.length / size));
     const page = Math.min(pageOf.get(tbody) || 1, pages);
     pageOf.set(tbody, page);
     matched.forEach((r, i) => {
-      if (Math.floor(i / PAGE_SIZE) + 1 === page) return;
+      if (Math.floor(i / size) + 1 === page) return;
       r.hidden = true;   // 다른 페이지: 프레임 줄과 사이즈 줄 모두 숨김
       for (const k of $$(`tr[data-frame="${r.dataset.id}"]`, tbody)) k.hidden = true;
     });
@@ -202,7 +203,6 @@
     for (const row of $$('tr[data-frame-row]')) {
       const id = row.dataset.id;
       const kids = sizeRows(id);
-      const more = $(`tr[data-more-row][data-frame="${id}"]`);
       const btn = $(`[data-expand="${id}"]`, row);
       const frameHit = !q || norm(row.dataset.search).includes(q);
       const hits = q && !frameHit ? kids.filter((k) => norm(k.dataset.search).includes(q)) : [];
@@ -213,19 +213,12 @@
       if (visible) shown += 1;
 
       for (const k of kids) {
-        const isHit = hits.includes(k);
-        k.classList.toggle('is-hit', isHit);
-        k.classList.toggle('is-filtered', hits.length > 0 && !isHit);
+        k.classList.toggle('is_filtered', hits.length > 0 && !hits.includes(k));   // 사이즈로 검색하면 걸린 사이즈 줄만 보임
       }
       if (!kids.length) continue;
       if (hits.length) btn?.setAttribute('aria-expanded', 'true');
       const open = btn ? btn.getAttribute('aria-expanded') === 'true' : true;
-      for (const k of kids) k.hidden = !visible || !open || k.classList.contains('is-filtered');
-      if (more) {
-        const rest = kids.length - hits.length;
-        more.hidden = !visible || !hits.length || rest <= 0;
-        $('[data-more-text]', more).textContent = `나머지 ${rest}개 사이즈 보기`;
-      }
+      for (const k of kids) k.hidden = !visible || !open || k.classList.contains('is_filtered');
     }
 
     for (const tr of $$('[data-empty-row]')) {
@@ -234,7 +227,7 @@
       const msg = $('[data-empty-text]', tr);
       if (msg) msg.textContent = q ? '검색 결과가 없습니다.' : '프레임이 없습니다.';
     }
-    for (const tbody of $$('.list-tbl tbody')) paginate(tbody);
+    for (const tbody of $$('.list_tbl tbody')) paginate(tbody);
     if (searchClear) searchClear.hidden = !q;
     if (searchResult) {
       searchResult.hidden = !q;
@@ -243,31 +236,34 @@
     if (otherHint) otherHint.hidden = !(q && q[0] === otherHint.dataset.otherPrefix.toLowerCase());
   };
 
+  // 위 카드(전체 · 송출 중 · 송출 중지): 검색 중에는 상태와 상관없이 걸러서 카드가 안 먹히므로 선택 표시를 빼고, 검색어를 지우면 전체로 돌아감
+  const syncCards = () => {
+    const searching = !!norm(searchInput?.value);
+    for (const c of cards) {
+      const on = !searching && c.dataset.filter === filterState;
+      c.classList.toggle('is_active', on);
+      c.setAttribute('aria-pressed', String(on));
+      c.classList.toggle('is_idle', searching);
+    }
+  };
   for (const card of cards) {
     card.addEventListener('click', () => {
+      if (norm(searchInput?.value)) return;
       filterState = card.dataset.filter;
-      for (const c of cards) {
-        c.classList.toggle('is-active', c === card);
-        c.setAttribute('aria-pressed', String(c === card));
-      }
+      syncCards();
       applyFilter();
     });
   }
-  searchInput?.addEventListener('input', applyFilter);
+  searchInput?.addEventListener('input', () => { if (!norm(searchInput.value)) filterState = 'all'; syncCards(); applyFilter(); });
   searchInput?.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') applyFilter(); });
   $('[data-search-go]')?.addEventListener('click', () => { applyFilter(); searchInput.focus(); });
   searchClear?.addEventListener('click', () => {
     searchInput.value = '';
+    filterState = 'all';
+    syncCards();
     applyFilter();
     searchInput.focus();
   });
-  for (const b of $$('[data-more-row] button')) {
-    b.addEventListener('click', () => {
-      const tr = b.closest('tr');
-      for (const k of sizeRows(tr.dataset.frame)) { k.classList.remove('is-filtered'); k.hidden = false; }
-      tr.hidden = true;
-    });
-  }
 
   $$('tr[data-frame-row]').forEach((r) => syncFrame(r.dataset.id));
   sortRows();

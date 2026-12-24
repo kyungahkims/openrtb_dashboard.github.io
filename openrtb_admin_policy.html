@@ -4,118 +4,14 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>프레임 어드민 정책서</title>
-	<link rel="stylesheet" href="css/common.css">
-	<style>
-		body { background: #F4F7FB; color: #1B1F24; }
-		.doc { max-width: none; margin: 0; padding: 0 24px 64px; }
-
-		/* 머리 */
-		.d-head { display: flex; align-items: flex-end; gap: 24px; margin: 0 0 20px; padding: 36px 0 24px; border-bottom: 1px solid #E2E6EC; }
-		.d-head h1 { margin: 8px 0 0; font-size: 32px; font-weight: 800; letter-spacing: -.6px; background: linear-gradient(90deg, #2463C9, #7A5AF5); -webkit-background-clip: text; background-clip: text; color: transparent; }
-		.d-tag { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #E8F1FE; color: #2463C9; font-size: 13px; font-weight: 700; }
-		.d-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; margin-left: auto; font-size: 13px; color: #8A929E; }
-
-
-		/* 위에 붙는 목차 */
-		.toc { position: sticky; top: 0; z-index: 40; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 0; max-width: 1200px; margin: 0 auto 24px; padding: 6px 0; border-bottom: 1px solid #E2E6EC; background: rgba(255,255,255,.97); backdrop-filter: blur(6px); list-style: none; box-shadow: 0 2px 10px rgba(28,58,107,.06); }
-		.toc a { display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 7px; border-radius: 7px; color: #3D4550; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
-		.toc a i { font-style: normal; font-size: 11px; font-weight: 800; color: #8A929E; font-variant-numeric: tabular-nums; }
-		.toc a:hover { background: #F5F9FF; color: #2463C9; }
-		.toc a.is-active { background: #1C3A6B; color: #FFFFFF; }
-		.toc a.is-active i { color: #BFD3F5; }
-		:root { --toc-h: 44px; }
-		.toc li { flex: none; }   /* 1200px 안에 한 줄로: 칸 여백을 줄이고 양끝 맞춤, 좁으면 줄바꿈 */
-
-		/* 절(섹션) */
-		.d-sec { margin-bottom: 20px; padding: 24px 24px 20px; border: 1px solid #E2E6EC; border-radius: 16px; background: #FFFFFF; scroll-margin-top: calc(var(--toc-h) + 12px); }
-		.d-sec h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; font-size: 21px; font-weight: 800; color: #1C3A6B; }
-		.d-sec h2 i { display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 8px; border-radius: 9px; background: #E8F1FE; color: #2463C9; font-size: 14px; font-style: normal; font-weight: 800; font-variant-numeric: tabular-nums; }
-		.d-sec h2 span { font-size: 13px; font-weight: 500; color: #8A929E; }
-		.d-sec h3 { margin: 22px 0 8px; padding-top: 18px; border-top: 1px solid #EEF0F3; font-size: 14px; font-weight: 800; color: #3D4550; scroll-margin-top: calc(var(--toc-h) + 12px); }
-		.d-sec h3:first-of-type { margin-top: 14px; padding-top: 0; border-top: 0; }
-		.d-lead { margin: 0 0 14px; font-size: 14px; line-height: 1.65; color: #5B6470; }
-		.d-lead a { color: #2463C9; font-weight: 700; text-decoration: none; }
-		.d-lead a:hover { text-decoration: underline; }
-
-		/* 정책 표 */
-		.d-tbl-wrap { overflow-x: auto; border: 1px solid #E2E6EC; border-radius: 10px; }   /* 표 바깥 줄 */
-		.d-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
-		.d-tbl th { padding: 9px 14px; background: #EEF4FE; border-bottom: 1px solid #DCE8FB; color: #1C3A6B; font-size: 13px; font-weight: 700; line-height: 20px; text-align: left; white-space: nowrap; vertical-align: middle; }
-		.d-tbl td { padding: 10px 14px; border-bottom: 1px solid #E9EDF2; vertical-align: top; line-height: 1.6; color: #3D4550; }
-		.d-tbl th, .d-tbl td { border-right: 1px solid #E9EDF2; }   /* 칸마다 세로줄 */
-		.d-tbl th:last-child, .d-tbl td:last-child { border-right: 0; }
-		.d-tbl tr:last-child td { border-bottom: 0; }
-		.d-tbl td.no, .d-tbl td.key { background: #FAFBFC; }
-		.d-tbl tr[id] { scroll-margin-top: calc(var(--toc-h) + 12px); }
-		.d-tbl tr:target td { background: #FFFBEA; }
-		.d-tbl td.no { width: 52px; white-space: nowrap; color: #8A929E; font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
-		.d-tbl td.key { width: 180px; color: #1B1F24; font-weight: 700; }
-		.d-tbl td b { color: #1B1F24; }
-		.d-tbl code { padding: 1px 6px; border-radius: 4px; background: #F1F3F6; font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; color: #1B1F24; }
-		.d-tbl ul { margin: 0; padding: 0; list-style: none; }
-		.d-tbl li { position: relative; margin: 0 0 3px; padding-left: 13px; }
-		.d-tbl li::before { content: "-"; position: absolute; left: 0; top: 0; color: #8A929E; font-weight: 700; }   /* 문장마다 - 표시 */
-		.d-tbl li:last-child { margin-bottom: 0; }
-		.d-tbl td.c { text-align: center; }
-		.d-tbl--grid th, .d-tbl--grid td { border-right: 1px solid #EEF0F3; }
-		.d-tbl--grid th:last-child, .d-tbl--grid td:last-child { border-right: 0; }
-
-		/* 작은 표시들 */
-		.chip { display: inline-block; height: 22px; margin: 0 1px; padding: 0 9px; border: 0; min-height: 0; background: #EEF0F3; font-family: inherit; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 22px; vertical-align: 1px; white-space: nowrap; }   /* 글자 줄에 맞춰 inline-block */
-		.chip--g { background: #E8F1FE; color: #2463C9; }
-		.chip--k { background: #FFF1C2; color: #7A5C00; }
-		.chip--on, .chip--off, .chip--del { padding-left: 8px; }
-		.chip--on::before, .chip--off::before, .chip--del::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 5px; border-radius: 50%; background: currentColor; vertical-align: 1px; }   /* 상태 칩: 앞에 점 */
-		.chip--on { background: #E3F6EF; color: #0E8A64; }   /* 리포트 화면 상태 칸과 같은 색 */
-		.chip--off { background: #EEF0F3; color: #5B6470; }
-		.chip--del { background: #FFEEF2; color: #D6466A; }
-		.chip--gray { background: #EEF0F3; color: #5B6470; }
-		.ok { color: #2463C9; font-weight: 800; }
-		.no-x { color: #B3BAC5; font-weight: 800; }
-		.dev { display: inline-block; margin: 6px 0 0; padding: 5px 9px; border-radius: 7px; background: #F0F6FF; color: #2E4F85; font-size: 12.5px; line-height: 1.55; }
-		.dev b { margin-right: 6px; padding: 1px 6px; border-radius: 4px; background: #2463C9; color: #FFFFFF; font-size: 10.5px; font-weight: 800; vertical-align: 1px; }
-		.dev strong { color: #1C3A6B; font-weight: 800; }
-		.todo { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 4px; background: #FFF1C2; color: #7A5C00; font-size: 11px; font-weight: 800; vertical-align: 1px; }
-		.sub { display: block; margin-top: 2px; font-style: italic; color: #6B7480; font-size: .95em; }   /* 덧붙이는 설명: 다음 줄 기울임 */
-		.d-tbl td > ul > li { margin-bottom: 5px; }
-		.d-tbl li > .dev:first-child { margin-top: 0; }   /* 줄 맨 앞 개발 · 확인 필요 표시는 - 와 같은 줄에 */
-		.d-tbl li > .todo:first-child { margin-left: 0; }
-		.ref { color: #2463C9; font-weight: 700; text-decoration: none; }
-		.ref:hover { text-decoration: underline; }
-
-		/* 핵심 정책 카드: 주제 꼬리표 + 위쪽 색 줄 (색은 카드마다 --kc 글자 · --kb 바탕) */
-		.keys { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
-		a.key { display: flex; flex-direction: column; padding: 12px 14px; border: 1px solid #E6ECF4; border-radius: 12px; overflow: hidden; background: linear-gradient(var(--kc), var(--kc)) top / 100% 3px no-repeat, #FFFFFF; color: inherit; text-decoration: none; transition: border-color .15s, background .15s; }
-		a.key:hover { border-color: #CFE0FB; background: linear-gradient(var(--kc), var(--kc)) top / 100% 3px no-repeat, #FAFCFF; }
-		a.key b { display: block; margin-bottom: 12px; font-size: 15px; line-height: 1.4; color: #1B1F24; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* 제목은 한 줄 */
-		a.key b::before { content: attr(data-tag); display: inline-block; margin-right: 8px; padding: 1px 8px; border-radius: 999px; background: var(--kb); color: var(--kc); font-size: 11px; font-weight: 800; vertical-align: 2px; }
-		a.key ul { margin: 0; padding: 0; list-style: none; font-size: 13.5px; line-height: 1.6; color: #3D4550; }
-		a.key li { position: relative; padding-left: 13px; }
-		a.key li + li { margin-top: 8px; }
-		a.key li::before { content: "-"; position: absolute; left: 0; top: 0; color: #8A929E; font-weight: 700; }   /* 문장마다 - 표시 (표와 같게) */
-
-		/* 용어 두 칸 */
-		.d-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-
-		/* 머리 · 목차 · 본문 모두 최대 1200px, 가운데. 각 margin 뒤에 둬야 먹음 */
-		.d-head, .d-sec { max-width: 1200px; margin-left: auto; margin-right: auto; }
-
-		@media (max-width: 1100px) { .keys { grid-template-columns: repeat(2, minmax(0, 1fr)); } .d-cols { grid-template-columns: 1fr; } }
-		@media (max-width: 860px) {
-			.doc { padding: 0 12px 40px; }
-			.d-head { flex-wrap: wrap; }
-			.d-meta { align-items: flex-start; margin-left: 0; }
-			.d-sec { padding: 20px 12px 16px; }
-			.keys { grid-template-columns: 1fr; }
-			.d-tbl td.key { width: 110px; }
-		}
-	</style>
+	<link rel="stylesheet" href="css/openrtb_admin_docs.css">
+	<link rel="stylesheet" href="css/openrtb_admin_policy.css">
 </head>
 <body>
 	<main class="doc">
-		<header class="d-head">
-			<div><span class="d-tag">정책서</span><h1>프레임 어드민 정책서</h1></div>
-			<div class="d-meta"><nav class="doc-nav" aria-label="문서 바로가기"><a href="dashboard.html">화면 목록</a><a href="openrtb_admin_policy.html" class="is-active" aria-current="page">정책서</a><a href="openrtb_admin_spec.html">화면 기획서</a></nav><span class="doc-owner">담당 <b>RTB 스쿼드 김경아</b></span></div>
+		<header class="d_head">
+			<div><span class="d_tag">정책서</span><h1>프레임 어드민 정책서</h1></div>
+			<div class="d_meta"><nav class="doc_nav" aria-label="문서 바로가기"><a href="dashboard.html">화면 목록</a><a href="openrtb_admin_policy.html" class="is_active" aria-current="page">정책서</a><a href="openrtb_admin_spec.html">화면 기획서</a></nav><span class="doc_owner">담당 <b>RTB 스쿼드 김경아</b></span></div>
 		</header>
 
 		<ul class="toc">
@@ -137,9 +33,9 @@
 		</ul>
 
 		<!-- 1. 개요 -->
-		<section class="d-sec" id="s1">
+		<section class="d_sec" id="s1">
 			<h2><i>1</i>문서 개요 · 용어</h2>
-			<div class="d-tbl-wrap"><table class="d-tbl">
+			<div class="d_tbl_wrap"><table class="d_tbl">
 				<tr><td class="key">목적</td><td><ul><li>구글, 카카오 RTB 지면에 나가는 프레임(HTML 템플릿)을 한곳에서 관리한다.</li><li>어떤 프레임이 잘 되는지 성과로 확인할 수 있게 한다.</li></ul></td></tr>
 				<tr><td class="key">사용자</td><td><ul><li>RTB 스쿼드 · 프레임 제작 및 송출 담당자 + 관련 업무 담당자 (등록, 수정, 송출 온/오프)</li><li>팀장 · 관리자급 (모든 기능, 삭제는 팀장 · 관리자급만)</li><li>인라이플 직원 (성과 리포트, 프레임 목록, 미리보기 열람만)</li></ul></td></tr>
 				<tr><td class="key">관련 문서</td><td><ul><li><a class="ref" href="openrtb_admin_spec.html">프레임 어드민 화면 기획서</a>: 화면별 영역 설명, 공통 화면 영역, 확인 창 문구 모음</li><li><a class="ref" href="dashboard.html">화면 데모 목록</a></li></ul></td></tr>
@@ -151,7 +47,7 @@
 				<a class="key" href="#p4-2" style="--kc:#1F9C84;--kb:#E3F6EF"><b data-tag="송출">새 프레임은 바로 나가지 않는다</b><ul><li>등록하면 "송출 중지" 상태로 시작한다.</li><li>목록에서 송출 스위치를 켜야 송출된다.</li></ul></a>
 				<a class="key" href="#p7-6" style="--kc:#7A5AF5;--kb:#F1EDFF"><b data-tag="버전">수정하면 버전이 쌓인다</b><ul><li>수정하거나 되돌릴 때마다 새 버전이 생기고, 바꾼 내용은 모두 기록된다.</li><li>파일은 최근 3개 버전만 보관해서, 되돌리기와 소스 받기도 그 안에서만 된다.</li></ul></a>
 				<a class="key" href="#p6-5" style="--kc:#D97B1E;--kb:#FFF2E3"><b data-tag="파일">파일을 못 올리는 경우 두 가지</b><ul><li>등록, 수정 때 HTML이 깨졌거나 업로드에 실패한 파일은 저장되지 않는다.</li><li>파일 사이즈가 다른 건 경고만 하고 저장된다.</li><li>용량 제한은 없다.</li></ul></a>
-				<a class="key" href="#p8-4" style="--kc:#D6466A;--kb:#FFEEF2"><b data-tag="삭제">삭제해도 성과는 남는다</b><ul><li>프레임을 지워도 이름, 코드, 지난 성과는 리포트에 "삭제됨"으로 남는다.</li><li>파일과 버전은 모두 지워져 미리보기는 볼 수 없다.</li></ul></a>
+				<a class="key" href="#p8-4" style="--kc:#D6466A;--kb:#FFEEF2"><b data-tag="삭제">삭제하면 리포트에서도 사라진다</b><ul><li>프레임을 지우면 목록, 수정 화면, 리포트 어디에도 남지 않는다.</li><li>파일과 버전, 지난 성과까지 모두 지운다.</li></ul></a>
 				<a class="key" href="#p3-6" style="--kc:#2463C9;--kb:#E8F1FE"><b data-tag="코드">프레임 코드는 바뀌지 않는다</b><ul><li>이름, 파일, 상품 수를 바꿔도 처음 발급된 코드를 그대로 쓴다.</li><li>바뀐 내용은 버전으로 구분한다.</li></ul></a>
 				<a class="key" href="#p9-1" style="--kc:#5B6470;--kb:#EEF0F3"><b data-tag="권한">누가 무엇을 할 수 있나</b><ul><li>등록, 수정, 송출 온/오프는 담당자가 한다.</li><li>삭제는 팀장 · 관리자급만 할 수 있다.</li><li>권한이 없으면 해당 버튼이 보이지 않는다(인라이플 직원은 보기만).</li></ul></a>
 				<a class="key" href="#p11-2" style="--kc:#2E86C9;--kb:#E6F3FC"><b data-tag="리포트">리포트는 전일까지만</b><ul><li>하루가 끝나야 숫자가 확정되므로 오늘 데이터는 보여주지 않는다.</li><li>처음 열면 최근 30일 기준으로 보인다.</li></ul></a>
@@ -159,15 +55,16 @@
 			</div>
 
 			<h3>용어</h3>
-			<div class="d-cols">
-				<div class="d-tbl-wrap"><table class="d-tbl">
+			<div class="d_cols">
+				<div class="d_tbl_wrap"><table class="d_tbl">
 					<tr><td class="key">프레임</td><td><ul><li>상품 이미지, 이름, 가격이 들어갈 자리를 정해 둔 HTML 템플릿.</li><li>송출 때 상품 데이터가 치환되어 나간다.</li></ul></td></tr>
 					<tr><td class="key">사이즈</td><td><ul><li>가로x세로 픽셀(예: 300x250).</li><li>상품 고정과 광고주 맞춤은 사이즈마다 파일이 따로 있다.</li><li>송출과 성과 집계의 최소 단위다.</li></ul></td></tr>
 					<tr><td class="key">기본 사이즈</td><td><ul><li>등록 화면에 미리 줄이 만들어져 있는 사이즈 목록.</li><li>Google 14개, Kakao 3개(<a class="ref" href="#s12">12</a>).</li><li>목록에 없는 사이즈는 직접 추가한다.</li></ul></td></tr>
 					<tr><td class="key">사용처</td><td><ul><li>상품 오토 프레임이 나가는 곳.</li><li>두 가지다: <b>웹 · 모바일</b>, <b>앱</b>. 둘은 프레임(코드)이 따로 있다.</li></ul></td></tr>
+					<tr><td class="key">가격 표시</td><td><ul><li>배너에 상품 가격이 보이는지: <b>가격 있음</b>, <b>가격 없음</b>.</li><li>상품 고정과 상품 오토만 등록할 때 정한다. 광고주별 제외 배너(<a class="ref" href="#p4-9">4-9</a>)에 쓴다.</li></ul></td></tr>
 					<tr><td class="key">송출</td><td><ul><li>프레임이 지면에 노출되는 것.</li><li>어드민에서 송출 스위치가 켜진 프레임과 사이즈만 나간다.</li></ul></td></tr>
 				</table></div>
-				<div class="d-tbl-wrap"><table class="d-tbl">
+				<div class="d_tbl_wrap"><table class="d_tbl">
 					<tr><td class="key">버전</td><td><ul><li>프레임을 저장할 때마다 올라가는 번호(v1, v2 …).</li><li>지금 송출 중인 버전을 "현재 버전"이라 한다.</li></ul></td></tr>
 					<tr><td class="key">변경 메모</td><td><ul><li>수정할 때 무엇을 바꿨는지 적는 한 줄.</li><li>버전 목록에 그대로 남는다.</li></ul></td></tr>
 					<tr><td class="key">치환 변수</td><td><ul><li><code>{{product[0].image}}</code>처럼 중괄호 두 개로 감싼 자리.</li><li>송출 때 상품 데이터로 바뀐다.</li></ul></td></tr>
@@ -178,18 +75,18 @@
 		</section>
 
 		<!-- 2. 프레임 유형 -->
-		<section class="d-sec" id="s2">
+		<section class="d_sec" id="s2">
 			<h2><i>2</i>프레임 유형 정책</h2>
-			<p class="d-lead">프레임은 네 유형 중 하나로 등록한다. 유형은 <b>등록할 때 정하고 이후 바꿀 수 없다</b>. 다른 유형이 필요하면 새로 등록한다.</p>
-			<div class="d-tbl-wrap"><table class="d-tbl d-tbl--grid">
+			<p class="d_lead">프레임은 네 유형 중 하나로 등록한다. 유형은 <b>등록할 때 정하고 이후 바꿀 수 없다</b>. 다른 유형이 필요하면 새로 등록한다.</p>
+			<div class="d_tbl_wrap"><table class="d_tbl d_tbl__grid">
 				<thead><tr><th>유형</th><th>파일 단위</th><th>상품 수</th><th>추가 조건</th><th>코드</th><th class="c">Google</th><th class="c">Kakao</th></tr></thead>
-				<tr id="p2-types"><td class="key">상품 고정</td><td>사이즈마다 파일 1개</td><td style="white-space:nowrap">사이즈마다 있음</td><td>—</td><td><code>GF0007</code> / <code>KF0007</code></td><td class="c"><span class="ok">O</span></td><td class="c"><span class="ok">O</span></td></tr>
-				<tr><td class="key">상품 오토</td><td>파일 1개로 모든 사이즈</td><td>유동적<em class="sub">사이즈에 따라 자동이거나 범위로 정함</em></td><td>웹 · 모바일, 앱 프레임 따로<em class="sub">같은 파일이라도 둘은 다른 프레임</em></td><td><code>GAW0050000</code> 웹 · 모바일<br><code>GAA0050000</code> 앱</td><td class="c"><span class="ok">O</span></td><td class="c"><span class="no-x">—</span></td></tr>
+				<tr id="p2-types"><td class="key">상품 고정</td><td>사이즈마다 파일 1개</td><td class="nowrap">사이즈마다 있음</td><td>—</td><td><code>GF0007</code> / <code>KF0007</code></td><td class="c"><span class="ok">O</span></td><td class="c"><span class="ok">O</span></td></tr>
+				<tr><td class="key">상품 오토</td><td>파일 1개로 모든 사이즈</td><td>유동적<em class="sub">사이즈에 따라 자동이거나 범위로 정함</em></td><td>웹 · 모바일, 앱 프레임 따로<em class="sub">같은 파일이라도 둘은 다른 프레임</em></td><td><code>GAW0050000</code> 웹 · 모바일<br><code>GAA0050000</code> 앱</td><td class="c"><span class="ok">O</span></td><td class="c"><span class="no_x">—</span></td></tr>
 				<tr><td class="key">비상품</td><td>파일 1개로 모든 사이즈</td><td>없음</td><td>—</td><td><code>GN00040000</code> / <code>KN00040000</code></td><td class="c"><span class="ok">O</span></td><td class="c"><span class="ok">O</span></td></tr>
-				<tr><td class="key">광고주 맞춤 상품 고정</td><td>사이즈마다 파일 1개</td><td style="white-space:nowrap">사이즈마다 있음</td><td><ul><li>광고주 한 명 전용.</li><li>그 광고주가 쓰는 사이즈만 등록</li></ul></td><td>상품 고정 체계 + 광고주ID<br>(<code>GF0103</code>, <code>adv_car01</code>)</td><td class="c"><span class="ok">O</span></td><td class="c"><span class="no-x">—</span></td></tr>
+				<tr><td class="key">광고주 맞춤 상품 고정</td><td>사이즈마다 파일 1개</td><td class="nowrap">사이즈마다 있음</td><td><ul><li>광고주 한 명 전용.</li><li>그 광고주가 쓰는 사이즈만 등록</li></ul></td><td>상품 고정 체계 + 광고주ID<br>(<code>GF0103</code>, <code>adv_car01</code>)</td><td class="c"><span class="ok">O</span></td><td class="c"><span class="no_x">—</span></td></tr>
 			</table></div>
 			<h3>세부 규칙</h3>
-			<div class="d-tbl-wrap"><table class="d-tbl">
+			<div class="d_tbl_wrap"><table class="d_tbl">
 				<tr id="p2-1"><td class="no">2-1</td><td class="key">유형 변경</td><td><ul><li>등록 뒤에는 유형을 바꿀 수 없다.</li><li>상품 오토의 사용처, 광고주 맞춤의 광고주도 코드에 묶여 있어 수정 화면에서 바꿀 수 없다.</li><li>다른 사용처나 다른 광고주가 필요하면 새로 등록한다.</li></ul></td></tr>
 				<tr id="p2-2"><td class="no">2-2</td><td class="key">사이즈</td><td><ul><li>기본 사이즈 밖의 사이즈도 등록, 수정 화면에서 추가할 수 있다.</li><li>가로x세로 크기 제한은 없다.</li><li>한 프레임 안에서 같은 사이즈는 하나만 둔다.</li></ul></td></tr>
 				<tr id="p2-3"><td class="no">2-3</td><td class="key">광고주 맞춤 · 여러 시안</td><td><ul><li>같은 광고주, 같은 사이즈에 디자인이 여러 개(a, b, c)면 <b>프레임을 나눠 등록</b>한다.</li><li>예: kcar A, kcar B, kcar C. 시안이 없는 사이즈는 비워 둔다(그 사이즈는 일반 상품 고정으로 나간다, <a class="ref" href="#p4-6">4-6</a>).</li><li>같은 광고주, 같은 사이즈에 송출 중인 프레임이 여러 개면 <b>고르게 번갈아</b> 나간다.</li></ul></td></tr>
@@ -199,9 +96,9 @@
 		</section>
 
 		<!-- 3. 코드 -->
-		<section class="d-sec" id="s3">
+		<section class="d_sec" id="s3">
 			<h2><i>3</i>프레임 코드 정책</h2>
-			<div class="d-tbl-wrap"><table class="d-tbl">
+			<div class="d_tbl_wrap"><table class="d_tbl">
 				<thead><tr><th>번호</th><th>항목</th><th>정책</th></tr></thead>
 				<tr id="p3-1"><td class="no">3-1</td><td class="key">상품 고정 프레임</td><td><ul><li><code>GF0007</code> / Kakao <code>KF0007</code></li><li>구성: 매체(G 또는 K) + F + 일련번호</li></ul></td></tr>
 				<tr id="p3-2"><td class="no">3-2</td><td class="key">상품 고정 사이즈</td><td><ul><li><code>GF0007S001</code></li><li>구성: 프레임 코드 + S + 사이즈 일련번호. <b>송출과 성과 집계의 최소 단위</b>다.</li></ul></td></tr>
@@ -214,11 +111,11 @@
 		</section>
 
 		<!-- 4. 상태 · 송출 -->
-		<section class="d-sec" id="s4">
+		<section class="d_sec" id="s4">
 			<h2><i>4</i>상태 · 송출 정책</h2>
-			<div class="d-tbl-wrap"><table class="d-tbl">
+			<div class="d_tbl_wrap"><table class="d_tbl">
 				<thead><tr><th>번호</th><th>항목</th><th>정책</th></tr></thead>
-				<tr id="p4-1"><td class="no">4-1</td><td class="key">상태</td><td><ul><li>상태는 <span class="chip chip--on">송출 중</span>과 <span class="chip chip--off">송출 중지</span> 두 가지다.</li><li><b>프레임과 사이즈가 각각</b> 상태를 가진다.</li><li>사이즈가 하나라도 켜져 있으면 프레임은 송출 중이다.</li><li>삭제된 프레임은 리포트에서만 <span class="chip chip--del">삭제됨</span>으로 보인다(<a class="ref" href="#s8">8</a>).</li></ul></td></tr>
+				<tr id="p4-1"><td class="no">4-1</td><td class="key">상태</td><td><ul><li>상태는 <span class="chip chip__on">송출 중</span>과 <span class="chip chip__off">송출 중지</span> 두 가지다.</li><li><b>프레임과 사이즈가 각각</b> 상태를 가진다.</li><li>사이즈가 하나라도 켜져 있으면 프레임은 송출 중이다.</li><li>삭제된 프레임은 리포트에도 나오지 않는다(<a class="ref" href="#s8">8</a>).</li></ul></td></tr>
 				<tr id="p4-2"><td class="no">4-2</td><td class="key">처음 상태</td><td><ul><li><b>새 프레임은 송출 중지로 시작한다.</b></li><li>등록만으로는 나가지 않는다.</li><li>목록에서 스위치를 켜야 송출된다.</li></ul></td></tr>
 				<tr id="p4-3"><td class="no">4-3</td><td class="key">스위치 단위</td><td><ul><li>프레임 스위치를 끄면 모든 사이즈가 같이 꺼진다.</li><li>사이즈 스위치는 하나씩 켜고 끈다.</li><li>사이즈 줄이 없는 상품 오토와 비상품은 프레임 스위치만 있다.</li><li>상품 오토는 웹 · 모바일, 앱 프레임이 따로라, 한쪽을 꺼도 다른 쪽은 그대로다.</li></ul></td></tr>
 				<tr id="p4-4"><td class="no">4-4</td><td class="key">확인 · 반영</td><td><ul><li>스위치를 바꾸기 전에 반드시 확인 창을 거친다.</li><li>끌 때는 빨간 창이다.</li><li>확인하면 <b>바로 반영</b>된다.</li><li>완료 알림은 없다.</li><li>[취소]나 Esc 를 누르면 아무것도 바뀌지 않는다.</li></ul></td></tr>
@@ -226,20 +123,21 @@
 				<tr id="p4-6"><td class="no">4-6</td><td class="key">광고주 맞춤 중지 때</td><td><ul><li>프레임 전체를 중지하면 그 광고주 광고는 <b>일반 상품 고정 프레임</b>으로 나간다.</li><li>프레임에 없는 사이즈나, 특정 사이즈를 송출 중지하면 그 사이즈는 <b>일반 상품 고정 프레임</b>으로 대체한다.</li><li>확인 창에서 이 내용을 미리 알려준다.</li><li><span class="todo">확인 필요</span> 송출 서버 동작과 같은지(<a class="ref" href="#p14-1">14-1</a>)</li></ul></td></tr>
 				<tr id="p4-7"><td class="no">4-7</td><td class="key">수정 저장과 송출</td><td><ul><li>송출 중인 프레임을 수정해 저장하면 <b>새 버전이 바로 송출</b>된다.</li><li>송출 중지 상태에서 저장하면 버전만 올라간다.</li><li>나중에 켜면 최신 버전이 나간다.</li></ul></td></tr>
 				<tr id="p4-8"><td class="no">4-8</td><td class="key">목록 정렬</td><td><ul><li>송출 중이 위, 송출 중지가 아래다.</li><li>같은 상태끼리는 등록 순이다.</li><li>스위치를 바꾸면 줄 위치와 상태 요약 숫자가 바로 바뀐다.</li><li>상태 요약 숫자는 프레임 수다.</li><li>사이즈 줄은 세지 않는다.</li></ul></td></tr>
+				<tr id="p4-9"><td class="no">4-9</td><td class="key">광고주별 제외 배너</td><td><ul><li><b>상품 고정 · 상품 오토</b>에서 광고주마다 내보내지 않을 배너를 정할 수 있다. 매체(Google, Kakao)마다 따로 관리하고, Kakao 는 상품 고정만 있다.</li><li>제외한 배너로는 그 광고주의 광고가 <b>나가지 않는다.</b> 제외하지 않은 다른 배너로는 그대로 나간다.</li><li>고르는 방법은 <b>가격 있는 배너 전체, 가격 없는 배너 전체, 특정 배너</b>다. 가격 조건은 하나만 고르고, 특정 배너와 같이 쓸 수 있다.<em class="sub">예: 가격 노출을 원하지 않는 광고주는 "가격 있는 배너"를 제외한다.</em></li><li>가격 조건은 배너를 등록할 때 정한 가격 표시(<a class="ref" href="#p5-1">5-1</a>)를 따른다. 나중에 등록한 배너에도 자동으로 적용된다.</li><li>광고주 하나에 제외 설정은 하나다. 이미 있는 광고주를 고르면 새로 만들지 않고 수정한다. 광고주는 검색 목록에서만 고르고 직접 입력은 막는다(<a class="ref" href="#p2-4">2-4</a>와 같은 이유). 사유는 선택이다.</li><li>저장과 삭제는 확인 창을 거쳐 <b>바로 반영</b>된다. 완료 알림은 없다. 삭제하면 제외했던 배너로 다시 나간다.</li><li>광고주 맞춤은 광고주가 정해져 있고 비상품은 상품 광고가 아니므로 대상이 아니다.</li><li>권한은 송출 켜고 끄기와 같다(<a class="ref" href="#p4-5">4-5</a>).</li></ul></td></tr>
 			</table></div>
 		</section>
 
 		<!-- 5. 등록 -->
-		<section class="d-sec" id="s5">
+		<section class="d_sec" id="s5">
 			<h2><i>5</i>등록 정책</h2>
-			<p class="d-lead">순서: 1. 기본 정보 → 2. 파일 → [등록하기] → 확인 창 → 목록.<br>조건이 다 맞을 때만 [등록하기]가 켜진다. 모자란 것은 아래 띠에 빨간 글씨로 하나씩 알려준다.</p>
-			<div class="d-tbl-wrap"><table class="d-tbl">
+			<p class="d_lead">순서: 1. 기본 정보 → 2. 파일 → [등록하기] → 확인 창 → 목록.<br>조건이 다 맞을 때만 [등록하기]가 켜진다. 모자란 것은 아래 띠에 빨간 글씨로 하나씩 알려준다.</p>
+			<div class="d_tbl_wrap"><table class="d_tbl">
 				<thead><tr><th>번호</th><th>항목</th><th>정책</th></tr></thead>
-				<tr id="p5-1"><td class="no">5-1</td><td class="key">필수 조건</td><td><ul><li>모든 유형: 프레임 이름, 파일 1개 이상</li><li>상품 오토: <b>사용처(웹 · 모바일, 앱) 1개 이상</b> 추가</li><li>광고주 맞춤: <b>광고주</b> 추가</li><li>안내 순서: 광고주(또는 사용처) → 이름 → 파일</li></ul></td></tr>
-				<tr id="p5-2"><td class="no">5-2</td><td class="key">프레임 이름</td><td><ul><li><b>같은 매체, 같은 유형 안에서는 중복할 수 없다.</b> 유형이나 매체가 다르면 같은 이름을 써도 된다.</li><li>삭제된 프레임의 이름은 다시 쓸 수 있다.<em class="sub">리포트에서 삭제된 옛 프레임은 이름 옆 달력 아이콘에 마우스를 올리면 사용 기간이 보인다(<a class="ref" href="#p8-5">8-5</a>).</em></li><li>입력하는 중에 바로 검사한다.</li><li>중복이면 칸을 빨갛게 표시하고 등록, 수정 버튼을 끈다.</li><li>수정 화면에서 자기 자신의 이름은 중복으로 보지 않는다.</li></ul></td></tr>
+				<tr id="p5-1"><td class="no">5-1</td><td class="key">필수 조건</td><td><ul><li>모든 유형: 프레임 이름, 파일 1개 이상</li><li>상품 고정, 상품 오토: <b>가격 표시(가격 있음, 가격 없음)</b> 추가. 광고주별 제외 배너(<a class="ref" href="#p4-9">4-9</a>)에 쓴다.</li><li>상품 오토: <b>사용처(웹 · 모바일, 앱) 1개 이상</b> 추가</li><li>광고주 맞춤: <b>광고주</b> 추가</li><li>안내 순서: 광고주 → 이름 → 사용처 → 가격 표시 → 파일 (해당하는 것만)</li></ul></td></tr>
+				<tr id="p5-2"><td class="no">5-2</td><td class="key">프레임 이름</td><td><ul><li><b>같은 매체, 같은 유형 안에서는 중복할 수 없다.</b> 유형이나 매체가 다르면 같은 이름을 써도 된다.</li><li>삭제된 프레임의 이름은 다시 쓸 수 있다.<em class="sub">삭제된 프레임은 리포트에도 남지 않아 새 프레임과 섞이지 않는다(<a class="ref" href="#p8-5">8-5</a>).</em></li><li>입력하는 중에 바로 검사한다.</li><li>중복이면 칸을 빨갛게 표시하고 등록, 수정 버튼을 끈다.</li><li>수정 화면에서 자기 자신의 이름은 중복으로 보지 않는다.</li></ul></td></tr>
 				<tr id="p5-3"><td class="no">5-3</td><td class="key">등록되는 사이즈</td><td><ul><li>상품 고정과 광고주 맞춤은 <b>파일을 올린 사이즈만</b> 등록된다.</li><li>파일이 없는 사이즈는 등록되지 않는다.</li><li>확인 창에서 "파일이 없는 사이즈 M개는 등록되지 않습니다."로 알린다.</li><li>상품 오토와 비상품은 파일 하나가 모든 사이즈에 쓰인다.</li></ul></td></tr>
 				<tr id="p5-4"><td class="no">5-4</td><td class="key">사이즈 추가</td><td><ul><li>가로x세로를 입력해 추가한다.</li><li><code>300_300</code>, <code>300-300</code>, <code>300×300</code> 도 300x300 으로 읽는다.</li><li>크기 제한은 없다.</li><li>형식이 틀리면 "형식: 300x300", 이미 있으면 "이미 있는 사이즈입니다."를 보여준다.</li><li>추가한 사이즈는 표 맨 위에 생긴다.</li><li>상품 수는 고정 2개로 시작한다.</li><li>파일을 올려야 등록된다.</li></ul></td></tr>
-				<tr id="p5-5"><td class="no">5-5</td><td class="key">상품 수</td><td><ul><li>방식은 세 가지다.<br><b>고정</b>: n개 / <b>범위</b>: n~m개 / <b>이상</b>: n개 이상</li><li>범위에서 m 은 n 보다 커야 한다.</li><li>3~2개, 3~3개처럼 잘못 넣으면 칸이 빨갛게 바뀌고 등록, 수정 버튼이 꺼진다. 아래에 "상품 수 범위를 확인해 주세요. 최대 개수가 최소보다 커야 합니다."를 보여준다.</li><li>상품 고정과 광고주 맞춤은 사이즈마다 따로 정한다.</li><li>"한 번에 바꾸기"로 보이는 줄 전체에 같은 값을 넣을 수 있다.</li><li>상품 오토는 유동적이다.</li><li>사이즈에 따라 자동으로 정해지기도 하고, 범위로 정하기도 한다.</li><li>비상품은 상품 수가 없다.</li></ul></td></tr>
+				<tr id="p5-5"><td class="no">5-5</td><td class="key">상품 수</td><td><ul><li>방식은 세 가지다.<br><b>고정</b>: n개 / <b>범위</b>: n~m개 / <b>이상</b>: n개 이상</li><li>범위에서 m 은 n 보다 커야 한다.</li><li>3~2개, 3~3개처럼 잘못 넣으면 칸이 빨갛게 바뀌고 등록, 수정 버튼이 꺼진다. 아래에 "상품 수 범위를 확인해 주세요. 최대 개수가 최소보다 커야 합니다."를 보여준다.</li><li>상품 고정과 광고주 맞춤은 사이즈마다 따로 정한다.</li><li>"상품 수 한 번에 바꾸기"로 보이는 줄 전체에 같은 값을 넣을 수 있다.</li><li>상품 오토는 유동적이다.</li><li>사이즈에 따라 자동으로 정해지기도 하고, 범위로 정하기도 한다.</li><li>비상품은 상품 수가 없다.</li></ul></td></tr>
 				<tr id="p5-6"><td class="no">5-6</td><td class="key">상품 수 기본값</td><td><ul><li>사이즈마다 다르다.</li><li>예: 300x250 은 고정 3개, 250x250 은 범위 1~2개.</li><li>추가한 사이즈는 고정 2개.</li></ul></td></tr>
 				<tr id="p5-7"><td class="no">5-7</td><td class="key">등록 결과</td><td><ul><li>확인 창에서 [등록]을 누르면 바로 목록으로 간다.</li><li>완료 알림은 없다.</li><li>새 프레임은 송출 중지 상태(<a class="ref" href="#p4-2">4-2</a>), 버전 v1 이다.</li><li>코드는 이때 발급된다(<a class="ref" href="#p3-5">3-5</a>).</li></ul></td></tr>
 				<tr id="p5-8"><td class="no">5-8</td><td class="key">입력 중 나가기</td><td><ul><li>입력한 것이 있는데 [취소], 메뉴, 위치 링크, 뒤로 가기로 나가면 빨간 확인 창 "등록 취소"를 띄운다.</li><li>버튼: [계속 입력] / [나가기]</li><li>새로 고침과 창 닫기는 브라우저 기본 창에 맡긴다.</li></ul></td></tr>
@@ -247,9 +145,9 @@
 		</section>
 
 		<!-- 6. 파일 -->
-		<section class="d-sec" id="s6">
+		<section class="d_sec" id="s6">
 			<h2><i>6</i>파일 정책</h2>
-			<div class="d-tbl-wrap"><table class="d-tbl">
+			<div class="d_tbl_wrap"><table class="d_tbl">
 				<thead><tr><th>번호</th><th>항목</th><th>정책</th></tr></thead>
 				<tr id="p6-1"><td class="no">6-1</td><td class="key">형식 · 용량</td><td><ul><li>받는 형식: <code>.html</code>, <code>.zip</code></li><li><b>용량 제한 없음</b><em class="sub">용량은 검사하지 않는다.</em></li><li>끌어다 놓기와 [파일 고르기] 둘 다 된다.</li></ul></td></tr>
 				<tr id="p6-2"><td class="no">6-2</td><td class="key">파일 수</td><td><ul><li>상품 고정, 광고주 맞춤: 여러 개를 한 번에 올린다.</li><li>파일 이름의 사이즈로 칸을 찾는다.</li><li>상품 오토, 비상품: 이름과 상관없이 1개만 올린다.</li><li>1개만 받는 칸에 여러 개를 놓으면 하나를 고르게 한다.</li></ul></td></tr>
@@ -258,8 +156,7 @@
 					<li><b>이름에 사이즈가 없거나 맞는 칸이 없을 때</b>: 안내 창 "넣지 못한 파일 — 맞는 사이즈 칸이 없습니다."와 파일 이름 목록을 보여준다.</li>
 					<li><b>같은 사이즈 파일이 2개 이상일 때</b>: "같은 사이즈 파일이 있습니다" 창에서 사이즈마다 하나를 고른다.</li><li>취소하면 그 사이즈는 넣지 않는다.</li>
 					<li><b>등록 화면에서 목록에 없는 사이즈일 때</b>(예: 300x300): 표 맨 위에 그 사이즈 줄을 새로 만들어 넣는다.</li>
-					<li><b>사이즈 하나만 고치는 수정(<code>?size=</code>)일 때</b>: 다른 사이즈 이름의 파일은 넣을 수 없다.</li><li>"파일을 확인해 주세요"를 보여준다.</li>
-				</ul></td></tr>
+									</ul></td></tr>
 				<tr id="p6-5"><td class="no">6-5</td><td class="key">파일 점검 · 막는 것</td><td><ul><li>프레임을 등록하거나 수정할 때 올린 파일을 점검해 표시한다.</li><li><b>막는 것</b>: HTML 깨짐, 업로드 실패<em class="sub">빨갛게 표시하고, 다시 올려야 등록, 수정을 완료할 수 있다.</em></li><li><b>표시만 하는 것</b>: 그대로(회색), 새 파일, 소스 고침, 파일 사이즈 다름(빨간 경고)<em class="sub">파일 사이즈 다름은 경고만 하고 막지 않는다.</em></li><li>여러 개가 겹치면 "새 파일, 소스 고침"처럼 함께 표시한다.</li></ul></td></tr>
 				<tr id="p6-6"><td class="no">6-6</td><td class="key">HTML 깨짐 기준</td><td><span class="dev"><b>개발</b><strong>① 파일 자체가 잘못된 것</strong>: 빈 파일, HTML 이 아닌 파일(이미지, 바이너리, html 이 없는 zip), UTF-8 이 아닌 파일<br><strong>② 안 닫혀서 뒤가 먹히는 것</strong>: 꺾쇠(<code>&lt;div</code>), <code>&lt;script&gt;</code>, <code>&lt;style&gt;</code>, 주석(<code>&lt;!--</code> 뒤에 <code>--&gt;</code> 없음), 스크립트 안 주석, 문자열<br>태그 짝이 안 맞는 것(div 안 닫음)은 브라우저가 고치므로 막지 않는다.</span><br>
 					<span class="dev"><b>개발</b>검사는 문자열이나 정규식이 아니라 <strong>HTML5 파서</strong>로 한다. 브라우저가 그리는 파일은 통과시킨다.<br>주석 안 글자(<code>--</code>, <code>&lt;</code>, <code>&gt;</code>, <code>{{</code>, 따옴표, 한글, 이모지)로는 절대 막지 않는다. 치환도 주석 안은 건드리지 않는다. 실제로 이 문제로 송출이 막힌 적이 있다.<br>외부 스크립트, 치환 변수, 용량은 검사하지 않는다. 헤드리스 렌더 검사는 나중에 한다.</span></td></tr>
@@ -269,15 +166,15 @@
 		</section>
 
 		<!-- 7. 수정 · 버전 -->
-		<section class="d-sec" id="s7">
+		<section class="d_sec" id="s7">
 			<h2><i>7</i>수정 · 버전 정책</h2>
-			<p class="d-lead">순서: 1. 기본 정보 → 2. 파일 → 3. 변경 메모(필수) → [수정 완료] → 확인 창 → 목록.<br>저장할 때마다 새 버전이 만들어진다.</p>
-			<div class="d-tbl-wrap"><table class="d-tbl">
+			<p class="d_lead">순서: 1. 기본 정보 → 2. 파일 → 3. 변경 메모(필수) → [수정 완료] → 확인 창 → 목록.<br>저장할 때마다 새 버전이 만들어진다.</p>
+			<div class="d_tbl_wrap"><table class="d_tbl">
 				<thead><tr><th>번호</th><th>항목</th><th>정책</th></tr></thead>
-				<tr id="p7-1"><td class="no">7-1</td><td class="key">저장 조건</td><td><ul><li><b>바뀐 것</b>과 <b>변경 메모</b>가 모두 있을 때만 [수정 완료]가 켜진다.<br>바뀐 것으로 치는 것: 이름, 파일, 소스, 상품 수, 사이즈 추가</li><li>바뀐 게 없으면 "변경 사항이 없습니다."를 보여준다.</li><li>메모가 없으면 "변경 메모를 입력해 주세요."를 보여준다.</li><li>이름을 비우면 저장할 수 없다.</li></ul></td></tr>
+				<tr id="p7-1"><td class="no">7-1</td><td class="key">저장 조건</td><td><ul><li><b>바뀐 것</b>과 <b>변경 메모</b>가 모두 있을 때만 [수정 완료]가 켜진다.<br>바뀐 것으로 치는 것: 이름, 가격 표시, 파일, 소스, 상품 수, 사이즈 추가</li><li>바뀐 게 없으면 "변경 사항이 없습니다."를 보여준다.</li><li>메모가 없으면 "변경 메모를 입력해 주세요."를 보여준다.</li><li>이름을 비우면 저장할 수 없다.</li></ul></td></tr>
 				<tr id="p7-2"><td class="no">7-2</td><td class="key">변경 메모</td><td><ul><li>한 줄 필수다.</li><li>무엇을 바꿨는지 적는다.</li><li>버전 목록에 그대로 남는다.</li><li>예: "블프 문구 교체"</li></ul></td></tr>
 				<tr id="p7-3"><td class="no">7-3</td><td class="key">바꿀 수 없는 것</td><td><ul><li>유형, 코드, 상품 오토의 사용처, 광고주 맞춤의 광고주.</li><li>화면에서는 읽기만 된다.</li><li>바꾸려면 새로 등록한다(<a class="ref" href="#p2-1">2-1</a>).</li></ul></td></tr>
-				<tr id="p7-4"><td class="no">7-4</td><td class="key">사이즈 추가 · 일부 수정</td><td><ul><li>수정 화면에서 추가한 사이즈는 파일이 필수다.</li><li>코드는 저장 후 생성된다.</li><li>파일이 없으면 저장하기 전에 "파일을 올려 주세요"를 띄운다.</li><li>사이즈 줄의 [수정](<code>?size=</code>)으로 들어오면 그 사이즈만 고친다.</li><li>제목에 사이즈와 사이즈 코드를 붙인다.</li></ul></td></tr>
+				<tr id="p7-4"><td class="no">7-4</td><td class="key">사이즈 추가 · 일부 수정</td><td><ul><li>수정 화면에서 추가한 사이즈는 파일이 필수다.</li><li>코드는 저장 후 생성된다.</li><li>파일이 없으면 저장하기 전에 "파일을 올려 주세요"를 띄운다.</li><li>사이즈 줄의 [수정](<code>?size=</code>)으로 들어와도 전체 수정과 같은 화면이다.</li><li>왼쪽 사이즈 목록에 그 사이즈만 미리 골라져 있다.</li></ul></td></tr>
 				<tr id="p7-5"><td class="no">7-5</td><td class="key">소스 수정</td><td><ul><li>소스보기 팝업에서 파일 내용을 바로 고칠 수 있다.</li><li>[적용]을 누르면 확인 창을 거쳐 그 사이즈 파일에 반영한다.</li><li>파일 점검에 "소스 고침"이 붙는다.</li><li><b>실제 저장은 [수정 완료] 때</b> 한다.</li><li>적용하지 않고 닫으면 "적용하지 않은 수정 내용이 있습니다."로 한 번 더 묻는다.</li></ul></td></tr>
 				<tr id="p7-6"><td class="no">7-6</td><td class="key">버전 생성 · 보관</td><td><ul><li>저장하거나 되돌릴 때마다 새 버전이 생긴다(v1 → v2 …).</li><li>버전마다 남기는 것: 변경 메모, 바뀐 사이즈, 바뀐 종류(파일, 소스, 상품 수, 등록), 시각</li><li><b>버전 기록(메모, 바뀐 것, 시각)은 모두 남기고, 파일은 최근 3개 버전만 보관한다.</b></li><li>새 버전이 생겨 4번째로 밀린 버전은 파일을 지운다.</li><li>그래서 되돌리기와 전체 소스 파일 받기는 파일이 남은 3개(현재, 전, 전전) 안에서만 된다.</li><li>더 오래된 버전은 기록만 보이고 파일은 없다.</li></ul></td></tr>
 				<tr id="p7-7"><td class="no">7-7</td><td class="key">되돌리기</td><td><ul><li>이전 버전을 <b>복사한 새 버전</b>을 만든다.</li><li>예: v5 로 되돌리면 v5 내용의 v7 이 생긴다.</li><li>기록은 지워지지 않고 쌓인다.</li><li>확인 창을 거쳐 바로 반영된다.</li><li>송출 중이면 바로 송출된다.</li></ul></td></tr>
@@ -288,62 +185,62 @@
 		</section>
 
 		<!-- 8. 삭제 -->
-		<section class="d-sec" id="s8">
+		<section class="d_sec" id="s8">
 			<h2><i>8</i>삭제 정책</h2>
-			<div class="d-tbl-wrap"><table class="d-tbl">
+			<div class="d_tbl_wrap"><table class="d_tbl">
 				<thead><tr><th>번호</th><th>항목</th><th>정책</th></tr></thead>
 				<tr id="p8-1"><td class="no">8-1</td><td class="key">권한 · 위치</td><td><ul><li><b>팀장 · 관리자급만</b> 삭제할 수 있다.</li><li>권한이 없으면 삭제 영역 자체를 숨긴다.</li><li>삭제는 수정 화면의 [버전 관리 / 삭제] 서랍에서만 할 수 있다.</li><li>빨간 확인 창을 거친다.</li></ul></td></tr>
 				<tr id="p8-2"><td class="no">8-2</td><td class="key">사이즈 삭제</td><td><ul><li>고른 사이즈만 지운다.</li><li>그 사이즈는 바로 송출 중지되고 목록에서 빠진다.</li><li><b>모든 사이즈를 한꺼번에 지울 수는 없다.</b> 전부 고르면 [프레임 삭제]로 안내한다.</li><li>상품 오토와 비상품은 사이즈가 없어 사이즈 삭제도 없다.</li></ul></td></tr>
 				<tr id="p8-3"><td class="no">8-3</td><td class="key">프레임 삭제</td><td><ul><li>확인하면 바로 <b>송출 중지</b>되고 목록으로 돌아간다.</li><li>완료 알림은 없다.</li><li>되돌릴 수 없다.</li></ul></td></tr>
-				<tr id="p8-4"><td class="no">8-4</td><td class="key">남기는 것 · 지우는 것</td><td><ul><li><b>파일은 지우고 성과 이력만 남긴다.</b></li><li>목록과 수정 화면에서 사라진다.</li><li>모든 버전의 파일을 지운다.</li><li>리포트에는 삭제 전 성과가 <span class="chip chip--del">삭제됨</span>으로 남는다.</li><li>미리보기는 없다.</li></ul><span class="dev"><b>개발</b>이름, 코드, 삭제 시각, 성과 집계는 남기고 상태만 삭제로 바꾼다.</span></td></tr>
-				<tr id="p8-5"><td class="no">8-5</td><td class="key">이름 재사용</td><td><ul><li>삭제된 프레임의 이름은 새 프레임에 다시 쓸 수 있다(<a class="ref" href="#p5-2">5-2</a>).</li><li>리포트에서 삭제된 옛 프레임은 미리보기 자리에 달력 아이콘이 있다.</li><li>마우스를 올리면 사용 기간(등록일 ~ 삭제일)이 보인다.</li><li>예: 2026. 11. 01 ~ 2026. 12. 10<em class="sub">같은 이름의 새 프레임과 구분하기 위해서다.</em></li></ul></td></tr>
+				<tr id="p8-4"><td class="no">8-4</td><td class="key">남기는 것 · 지우는 것</td><td><ul><li><b>파일과 성과 이력을 모두 지운다.</b></li><li>목록과 수정 화면에서 사라진다.</li><li>모든 버전의 파일을 지운다.</li><li>리포트에서도 사라진다. 삭제 전 성과도 보이지 않는다.</li></ul><span class="dev"><b>개발</b>상태를 삭제로 바꾸고 목록 · 수정 · 리포트 조회에서 모두 뺀다. 성과 집계도 리포트에 내보내지 않는다. 이름, 코드, 삭제 시각은 기록으로만 남긴다.</span></td></tr>
+				<tr id="p8-5"><td class="no">8-5</td><td class="key">이름 재사용</td><td><ul><li>삭제된 프레임의 이름은 새 프레임에 다시 쓸 수 있다(<a class="ref" href="#p5-2">5-2</a>).</li><li>삭제된 프레임은 리포트에도 없으므로 같은 이름의 새 프레임과 섞일 일이 없다.</li></ul></td></tr>
 			</table></div>
 		</section>
 
 		<!-- 9. 권한 -->
-		<section class="d-sec" id="s9">
+		<section class="d_sec" id="s9">
 			<h2><i>9</i>권한 정책</h2>
-			<p class="d-lead">권한이 없는 기능은 <b>영역 자체를 숨긴다</b>. 해당하는 곳은 등록, 수정 버튼, 송출 스위치, 서랍의 삭제 영역이다.</p>
-			<div class="d-tbl-wrap"><table class="d-tbl">
+			<p class="d_lead">권한이 없는 기능은 <b>영역 자체를 숨긴다</b>. 해당하는 곳은 등록, 수정 버튼, 송출 스위치, 서랍의 삭제 영역이다.</p>
+			<div class="d_tbl_wrap"><table class="d_tbl">
 				<thead><tr><th>번호</th><th>역할</th><th>할 수 있는 것</th><th>권한이 없으면</th></tr></thead>
-				<tr id="p9-1"><td class="no">9-1</td><td class="key">RTB 스쿼드 · 프레임 제작 및 송출 담당자 + 관련 업무 담당자</td><td><ul><li>등록, 수정, 송출 온/오프</li></ul></td><td><ul><li>등록, 수정 버튼과 송출 스위치를 숨긴다.</li></ul></td></tr>
+				<tr id="p9-1"><td class="no">9-1</td><td class="key">RTB 스쿼드 · 프레임 제작 및 송출 담당자 + 관련 업무 담당자</td><td><ul><li>등록, 수정, 송출 온/오프, 광고주별 제외 배너</li></ul></td><td><ul><li>등록, 수정, 광고주별 제외 배너 버튼과 송출 스위치를 숨긴다.</li></ul></td></tr>
 				<tr id="p9-2"><td class="no">9-2</td><td class="key">팀장 · 관리자급</td><td><ul><li>모든 기능<em class="sub">삭제(사이즈 삭제, 프레임 삭제)는 팀장 · 관리자급만 할 수 있다.</em></li></ul></td><td><ul><li>서랍의 삭제 영역을 숨긴다.</li></ul></td></tr>
-				<tr id="p9-3"><td class="no">9-3</td><td class="key">인라이플 직원</td><td><ul><li>성과 리포트 열람<em class="sub">엑셀 다운로드는 없다.</em></li><li>프레임 목록, 미리보기<em class="sub">등록, 수정, 송출 온/오프, 삭제는 할 수 없다.</em></li></ul></td><td><ul><li>등록, 수정 버튼, 송출 스위치, 서랍의 삭제 영역을 숨긴다.</li></ul></td></tr>
+				<tr id="p9-3"><td class="no">9-3</td><td class="key">인라이플 직원</td><td><ul><li>성과 리포트 열람<em class="sub">엑셀 다운로드는 없다.</em></li><li>프레임 목록, 미리보기<em class="sub">등록, 수정, 송출 온/오프, 광고주별 제외 배너, 삭제는 할 수 없다.</em></li></ul></td><td><ul><li>등록, 수정, 광고주별 제외 배너 버튼, 송출 스위치, 서랍의 삭제 영역을 숨긴다.</li></ul></td></tr>
 			</table></div>
 		</section>
 
 		<!-- 10. 미리보기 · 소스 -->
-		<section class="d-sec" id="s10">
+		<section class="d_sec" id="s10">
 			<h2><i>10</i>미리보기 · 소스보기 정책</h2>
-			<div class="d-tbl-wrap"><table class="d-tbl">
+			<div class="d_tbl_wrap"><table class="d_tbl">
 				<thead><tr><th>번호</th><th>항목</th><th>정책</th></tr></thead>
 				<tr id="p10-1"><td class="no">10-1</td><td class="key">미리보기 = 실제 송출 화면</td><td><ul><li>미리보기는 샘플이 아니라 <b>송출될 때 보이는 실제 화면</b>이다.</li><li>지금 상품 데이터를 그대로 치환해 보여준다.</li><li>광고주 맞춤은 그 광고주의 상품으로 보여준다.</li></ul></td></tr>
 				<tr id="p10-2"><td class="no">10-2</td><td class="key">크기 · 배경</td><td><ul><li>사이즈마다 <b>실제 픽셀 크기</b> 상자를 체크무늬 바탕 위에 보여준다.</li><li>전체 보기면 모든 사이즈를 세로로 나열한다.</li></ul></td></tr>
 				<tr id="p10-3"><td class="no">10-3</td><td class="key">사이즈 칩</td><td><ul><li>프레임에 <b>등록한 사이즈마다 칩이 생긴다.</b> 칩을 누르면 그 사이즈만 보이고, [전체 보기]를 누르면 모두 보인다.<em class="sub">상품 고정은 등록, 수정 때 추가한 사이즈도 칩이 생긴다.</em></li><li>상품 오토와 비상품은 등록한 사이즈가 없어 <b>기본 사이즈를 칩으로</b> 보여준다.</li><li><b>가로x세로를 직접 입력</b>해 어떤 크기든 볼 수 있다.<em class="sub">직접 입력한 사이즈는 보기만 하고 칩은 생기지 않는다.</em></li></ul></td></tr>
 				<tr id="p10-4"><td class="no">10-4</td><td class="key">어디서든 같은 팝업</td><td><ul><li>목록, 등록, 수정, 리포트 어디서 열어도 같은 미리보기 팝업이다.</li><li>프레임 줄에서 열면 전체 보기로, 사이즈 줄에서 열면 그 사이즈가 눌린 채로 열린다.</li></ul></td></tr>
-				<tr id="p10-5"><td class="no">10-5</td><td class="key">삭제된 프레임</td><td><ul><li>파일이 없어 미리보기가 없다.</li><li>리포트에는 "삭제됨"으로 표시한다.</li><li>미리보기 자리에 달력 아이콘을 두고, 마우스를 올리면 사용 기간을 보여준다(<a class="ref" href="#p8-5">8-5</a>).</li></ul></td></tr>
+				<tr id="p10-5"><td class="no">10-5</td><td class="key">삭제된 프레임</td><td><ul><li>리포트에 나오지 않으므로 미리보기도 없다(<a class="ref" href="#p8-4">8-4</a>).</li></ul></td></tr>
 				<tr id="p10-6"><td class="no">10-6</td><td class="key">소스보기</td><td><ul><li>탭은 두 개다.</li><li>[소스]: 파일 내용 전체(고정폭 글꼴) / [라이브]: 그 사이즈 크기로 실제 모습</li><li>소스보기는 등록, 수정 화면에만 있고, 고쳐서 적용할 수 있다(<a class="ref" href="#p7-5">7-5</a>).</li></ul></td></tr>
 			</table></div>
 		</section>
 
 		<!-- 11. 성과 리포트 -->
-		<section class="d-sec" id="s11">
+		<section class="d_sec" id="s11">
 			<h2><i>11</i>성과 리포트 정책</h2>
 			<h3>구성 · 열람</h3>
-			<div class="d-tbl-wrap"><table class="d-tbl">
+			<div class="d_tbl_wrap"><table class="d_tbl">
 				<thead><tr><th>번호</th><th>항목</th><th>정책</th></tr></thead>
 				<tr id="p11-1"><td class="no">11-1</td><td class="key">구성</td><td><ul><li>Google RTB 3종: <b>프레임별 성과</b>, <b>사이즈별 성과</b>(상품 고정), <b>광고주 맞춤 성과</b></li><li>Kakao RTB 2종: <b>프레임별 성과</b>, <b>사이즈별 성과</b>(상품 고정)</li><li>지면별, 광고주별, 카테고리별 효율은 프레임별 성과 안에 둔다.</li><li>인라이플 직원 누구나 볼 수 있다.</li><li>엑셀 다운로드는 없다.</li></ul></td></tr>
 			</table></div>
 			<h3>기간</h3>
-			<div class="d-tbl-wrap"><table class="d-tbl">
+			<div class="d_tbl_wrap"><table class="d_tbl">
 				<tr id="p11-2"><td class="no">11-2</td><td class="key">기간 선택</td><td><ul><li>고를 수 있는 기간: 전일 / 최근 7일 / <b>최근 30일(기본)</b> / 당월 / 전월 / 지정 구간</li><li>지정 구간은 달력에서 고른다.</li><li>하루만 눌러도 그날 하루가 된다.</li><li>리포트 3개 모두 같다.</li></ul></td></tr>
 				<tr id="p11-3"><td class="no">11-3</td><td class="key">당일 제외</td><td><ul><li><b>당일은 없고 모두 전일까지</b>다.<em class="sub">하루가 끝나지 않아 숫자가 튀기 때문이다.</em></li><li>당월은 1일 ~ 전일이다.</li><li>오늘이 1일이면 전일 하루다.</li><li>전월은 1일 ~ 말일이다.</li><li>하루는 한국 시간 0시 ~ 24시 기준이다.</li></ul></td></tr>
 				<tr id="p11-4"><td class="no">11-4</td><td class="key">지정 구간 범위</td><td><ul><li>고를 수 있는 과거 날짜에 제한을 두지 않는다.<em class="sub">끝일은 전일까지다(<a class="ref" href="#p11-3">11-3</a>).</em></li><li>프레임별 성과 표의 지정 구간은 당월 1일 ~ 전일로 시작한다.</li></ul></td></tr>
 				<tr id="p11-5"><td class="no">11-5</td><td class="key">기간 고정 영역</td><td><ul><li>아래 두 영역은 기간이 정해져 있어 맨 위 기간 선택을 따르지 않는다.</li><li>"기간 고정" 태그를 단다.</li><li>프레임 CTR 순위 TOP 3: 전일, 최근 7일, 최근 30일, 당월, 전월 카드 5장</li><li>프레임별 성과 표: 전일, 최근 7일, 최근 30일, 지정 구간</li></ul></td></tr>
 			</table></div>
 			<h3>지표 정의</h3>
-			<p class="d-lead">CTR 을 뺀 숫자는 모두 천 단위 쉼표를 쓴다(예: 12,345회, 842,789원, 1,234%).</p>
-			<div class="d-tbl-wrap"><table class="d-tbl d-tbl--grid">
+			<p class="d_lead">CTR 을 뺀 숫자는 모두 천 단위 쉼표를 쓴다(예: 12,345회, 842,789원, 1,234%).</p>
+			<div class="d_tbl_wrap"><table class="d_tbl d_tbl__grid">
 				<thead><tr><th>지표</th><th>정의</th><th>표기</th></tr></thead>
 				<tr><td class="key">송출 수</td><td>프레임이 노출된 횟수</td><td><ul><li>회</li><li>카드에서는 1.2만처럼 줄인다.</li></ul></td></tr>
 				<tr><td class="key">클릭 수</td><td>클릭 횟수</td><td><ul><li>회</li></ul></td></tr>
@@ -353,11 +250,11 @@
 				<tr><td class="key">차이</td><td>비교 대상 값을 뺀 값</td><td><ul><li>%. 오르면 ▲ 파랑, 내리면 ▼ 빨강.</li><li>0 이면 "0.00%"</li></ul></td></tr>
 			</table></div>
 			<h3>집계 · 순위 · 표본</h3>
-			<div class="d-tbl-wrap"><table class="d-tbl">
+			<div class="d_tbl_wrap"><table class="d_tbl">
 				<tr id="p11-6"><td class="no">11-6</td><td class="key">표본 적음</td><td><ul><li>기간 안 송출이 <b>1만 회 미만</b>이면 회색 "표본 적음" 태그를 단다.</li><li><b>빼지 않고 똑같이 계산</b>한다.<em class="sub">CTR 이 크게 튈 수 있다는 표시일 뿐이다.</em></li><li>흐리게 하는 범위: 줄 단위 항목(광고주, 사이즈 조합)은 줄 전체, 칸 단위 항목(기간, 지면, 사이즈, 날짜 칸)은 그 칸만</li><li>합계 줄에는 달지 않는다.</li><li>리포트 3개 모두 같다.</li></ul></td></tr>
 				<tr id="p11-7"><td class="no">11-7</td><td class="key">합계 계산</td><td><ul><li>합계 CTR = 클릭 수 합계 ÷ 송출 수 합계 × 100</li><li>합계 세션 ROAS = 세션 매출 합계 ÷ 소진 금액 합계 × 100</li><li>광고주 줄은 그 광고주 프레임을 모두 더한 값이다.</li><li>카테고리 줄은 그 업종 광고주를 모두 더한 값이다.</li></ul></td></tr>
 				<tr id="p11-8"><td class="no">11-8</td><td class="key">순위</td><td><ul><li>같은 묶음(유형, 사이즈, 날짜, 지면, 광고주) 안에서 CTR 높은 순이다.</li><li>같은 값은 같은 순위다.</li><li>클릭이 0 이면 순위가 없다.</li><li>지면별 합산 칸도 순위가 없다.</li><li>배지는 표마다 다르다.<br>1~3위만: 프레임별 성과, 일별 추이, 카테고리별, 사이즈별 두 표<br>1위만: 지면별<br>1~3위 색 배지 + 나머지 n위 글자: 광고주별, 광고주 맞춤 성과</li><li>1위 칸은 연노랑 바탕이다.</li></ul></td></tr>
-				<tr id="p11-9"><td class="no">11-9</td><td class="key">송출 중지 · 삭제 프레임</td><td><ul><li>기간 안에 송출이 있었으면 <b>순위와 표에 넣는다</b>. 이름 옆에 "송출 중지" 또는 "삭제됨"을 표시한다.</li><li>송출이 전혀 없는 프레임, 사이즈, 광고주는 표에서 뺀다.</li><li>프레임을 고르는 칩(일별 추이, 지면별, 사이즈 × 프레임)도 고른 기간에 송출된 프레임만 보여준다.</li></ul></td></tr>
+				<tr id="p11-9"><td class="no">11-9</td><td class="key">송출 중지 · 삭제 프레임</td><td><ul><li>송출 중지 프레임은 기간 안에 송출이 있었으면 <b>순위와 표에 넣는다</b>. 이름 옆에 "송출 중지"를 표시한다.</li><li>삭제된 프레임은 기간 안에 송출이 있었어도 표, 순위, 칩 어디에도 넣지 않는다(<a class="ref" href="#p8-4">8-4</a>).</li><li>송출이 전혀 없는 프레임, 사이즈, 광고주는 표에서 뺀다.</li><li>프레임을 고르는 칩(일별 추이, 지면별, 사이즈 × 프레임)도 고른 기간에 송출된 프레임만 보여준다.</li></ul></td></tr>
 				<tr id="p11-10"><td class="no">11-10</td><td class="key">집계 단위</td><td><span class="dev"><b>개발</b>성과는 다음 단위로 쌓아야 한다.<br>상품 고정, 광고주 맞춤: 프레임 × 사이즈<br>지면별: 프레임 × 지면<br>광고주별, 카테고리별: 프레임 × 광고주 (카테고리는 광고주 업종으로 묶음)<br>광고주 맞춤 성과: 프레임 × 광고주 × 사이즈</span><br><span class="todo">확인 필요</span> 광고주 카테고리(업종) 데이터가 있는지(<a class="ref" href="#p14-2">14-2</a>)</td></tr>
 				<tr id="p11-11"><td class="no">11-11</td><td class="key">광고주 맞춤 비교 기준</td><td><ul><li>비교 대상은 <b>일반 상품 고정 전체</b>다.</li><li>광고주 맞춤이 아닌 상품 고정 프레임의 송출 합계를 말한다.</li><li>광고주별이 아니라 전체 평균과 비교한다.<em class="sub">광고주 맞춤을 쓰는 광고주는 보통 일반 프레임으로 같이 나가지 않기 때문이다.</em></li><li>CTR 차이 분포의 "비슷"은 일반 대비 ±0.02% 안이다.</li><li>일별 추이에 광고주 선은 최대 5곳까지 넣는다.</li></ul></td></tr>
 				<tr id="p11-12"><td class="no">11-12</td><td class="key">표시 범위</td><td><ul><li>지면별: 기간 안 송출 합이 많은 <b>지면 50곳</b>. 10곳이 보이고 나머지는 스크롤한다.</li><li>광고주별, 카테고리별, 광고주 맞춤 광고주 표: <b>10개씩 페이지</b>로 나눈다.</li><li>순위 번호는 전체 순위 그대로다.</li><li>프레임별 성과 표, 사이즈별 CTR 순위: 10줄이 보이고 넘으면 표 안에서 스크롤한다.</li></ul></td></tr>
@@ -367,10 +264,10 @@
 		</section>
 
 		<!-- 12. 매체 차이 -->
-		<section class="d-sec" id="s12">
+		<section class="d_sec" id="s12">
 			<h2><i>12</i>매체별 차이 <span>Google · Kakao</span></h2>
-			<div class="d-tbl-wrap"><table class="d-tbl d-tbl--grid">
-				<thead><tr><th>항목</th><th><span class="chip chip--g">Google RTB</span></th><th><span class="chip chip--k">Kakao RTB</span></th></tr></thead>
+			<div class="d_tbl_wrap"><table class="d_tbl d_tbl__grid">
+				<thead><tr><th>항목</th><th><span class="chip chip__g">Google RTB</span></th><th><span class="chip chip__k">Kakao RTB</span></th></tr></thead>
 				<tr><td class="key">화면 수</td><td>16</td><td>9</td></tr>
 				<tr><td class="key">프레임 유형</td><td>상품 고정, 상품 오토(웹 · 모바일 / 앱), 비상품, 광고주 맞춤</td><td>상품 고정, 비상품<br>(상품 오토와 광고주 맞춤이 없어 등록 팝업도 2개다.)</td></tr>
 				<tr><td class="key">상품 고정 기본 사이즈</td><td>14개<br>300x250, 336x280, 250x250, 200x200, 160x600, 120x600, 300x600, 728x90, 970x250, 468x60, 234x60, 320x50, 320x100, 300x100</td><td>3개<br>300x250, 250x250, 728x90</td></tr>
@@ -381,9 +278,9 @@
 		</section>
 
 		<!-- 13. 안내 · 확인 원칙 -->
-		<section class="d-sec" id="s13">
+		<section class="d_sec" id="s13">
 			<h2><i>13</i>안내 · 확인 원칙</h2>
-			<div class="d-tbl-wrap"><table class="d-tbl">
+			<div class="d_tbl_wrap"><table class="d_tbl">
 				<thead><tr><th>번호</th><th>항목</th><th>정책</th></tr></thead>
 				<tr id="p13-1"><td class="no">13-1</td><td class="key">위험한 동작은 빨강</td><td><ul><li>중지, 삭제, 나가기처럼 되돌리기 어려운 동작의 확인 창은 머리 띠와 아이콘(!)이 빨강이다.</li><li>실행 버튼도 빨강이다.</li><li>일반 확인 창은 하늘 띠와 i 아이콘이다.</li></ul></td></tr>
 				<tr id="p13-2"><td class="no">13-2</td><td class="key">확인 창 동작</td><td><ul><li>열릴 때 포커스는 확인 버튼에 둔다.</li><li>확인 창은 바깥을 눌러도 닫히지 않는다.</li><li>팝업과 서랍은 ×, Esc, 바깥 클릭으로 닫힌다.</li><li>[취소]나 Esc 는 아무것도 바꾸지 않는다.</li></ul></td></tr>
@@ -396,20 +293,21 @@
 		</section>
 
 		<!-- 14. 미결 -->
-		<section class="d-sec" id="s14">
+		<section class="d_sec" id="s14">
 			<h2><i>14</i>미결 사항 <span>개발 전에 확인할 것</span></h2>
-			<div class="d-tbl-wrap"><table class="d-tbl">
+			<div class="d_tbl_wrap"><table class="d_tbl">
 				<thead><tr><th>번호</th><th>항목</th><th>내용</th><th>관련</th></tr></thead>
 				<tr id="p14-1"><td class="no">14-1</td><td class="key">광고주 맞춤 송출 대체 규칙</td><td><ul><li>전체 중지하면 일반 상품 고정으로 대체한다.</li><li>없는 사이즈나, 특정 사이즈를 송출 중지하면 그 사이즈는 일반 상품 고정으로 대체한다.</li><li><b>송출 서버 동작과 같은지</b> 확인해야 한다.</li></ul></td><td><a class="ref" href="#p4-6">4-6</a></td></tr>
 				<tr id="p14-2"><td class="no">14-2</td><td class="key">광고주 카테고리</td><td><ul><li>광고주 카테고리(업종)를 데이터에서 가져올 수 있는지 확인해야 한다.</li><li>카테고리별 표를 만들기 위한 전제 조건이다.</li></ul></td><td><a class="ref" href="#p11-10">11-10</a></td></tr>
 				<tr id="p14-3"><td class="no">14-3</td><td class="key">프레임별 세션 ROAS</td><td><ul><li>세션 ROAS 를 프레임별로 가져올 수 있는지 확인해야 한다.<em class="sub">지면별 표를 뺀 성과 리포트 표가 모두 세션 ROAS 칸을 쓴다.</em></li></ul></td><td><a class="ref" href="#p11-roas">11 지표</a></td></tr>
+				<tr id="p14-4"><td class="no">14-4</td><td class="key">광고주별 제외 배너</td><td><ul><li>송출 서버에서 광고주별로 배너를 제외할 수 있는지 확인해야 한다.</li><li>모든 배너가 제외된 광고주는 어떻게 할지 정해야 한다.</li><li>이미 등록된 프레임의 가격 표시(가격 있음, 가격 없음)를 처음에 어떻게 채울지 정해야 한다.</li></ul></td><td><a class="ref" href="#p4-9">4-9</a></td></tr>
 			</table></div>
 		</section>
 
 		<!-- 15. 변경 이력 -->
-		<section class="d-sec" id="s15">
+		<section class="d_sec" id="s15">
 			<h2><i>15</i>변경 이력</h2>
-			<div class="d-tbl-wrap"><table class="d-tbl d-tbl--grid">
+			<div class="d_tbl_wrap"><table class="d_tbl d_tbl__grid">
 				<thead><tr><th>버전</th><th>일자</th><th>내용</th><th>담당</th></tr></thead>
 				<tr><td class="key">v1.0</td><td>2026. 12. 18</td><td><ul><li>화면 기획서(12/18, 25페이지, 팝업 18개)의 공통 규칙, 용어, 정한 것을 정책 항목으로 정리</li></ul></td><td>RTB 스쿼드 김경아</td></tr>
 			</table></div>
@@ -423,7 +321,7 @@
 			var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
 			function setH() { document.documentElement.style.setProperty('--toc-h', toc.offsetHeight + 'px'); }
 			var picked = -1;
-			function paint(cur) { links.forEach(function (a, i) { a.classList.toggle('is-active', i === cur); }); }
+			function paint(cur) { links.forEach(function (a, i) { a.classList.toggle('is_active', i === cur); }); }
 			function mark() {
 				if (picked > -1) return paint(picked);
 				/* 페이지 끝 한 화면 안에서는 기준선을 화면 아래로 내려, 짧은 마지막 절(14 · 15)도 차례로 켜지게 */

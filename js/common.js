@@ -7,6 +7,20 @@
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const norm = (s) => String(s ?? '').toLowerCase().replace(/\.html$/g, '').replace(/[^a-z0-9가-힣]/g, '');
+// 광고주 목록 (광고주 맞춤 프레임 고르기 · 광고주별 제외 배너) · [개발] 광고주 검색 API 로 바꾸면 됨 (지금은 예시 값)
+const ADVS = [
+  ['adv_car01', '예시 자동차 A'], ['adv_car02', '예시 자동차 B'], ['adv_fashion02', '예시 패션몰'],
+  ['adv_travel03', '예시 여행사'], ['adv_mall04', '예시 종합몰'], ['adv_beauty05', '예시 뷰티'],
+  ['adv_shop06', '예시 생활용품'], ['adv_food07', '예시 식품'], ['adv_kids08', '예시 유아용품'],
+  ['adv_home09', '예시 가구'], ['adv_sports10', '예시 스포츠'], ['adv_book11', '예시 서점'],
+].map(([id, name]) => ({ id, name }));
+
+/* ---------- 검색 결과 글자: 검색어와 같은 부분을 <mark> 로 (광고주 고르기 · 제외 목록 검색) ---------- */
+const markText = (s, k) => {
+  const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const i = k ? s.toLowerCase().indexOf(k.toLowerCase()) : -1;
+  return i < 0 ? esc(s) : `${esc(s.slice(0, i))}<mark>${esc(s.slice(i, i + k.length))}</mark>${esc(s.slice(i + k.length))}`;
+};
 
 /* ---------- 알림 · 확인 모달 ----------
    await openAlert({ title, message })                                            → 확인만
@@ -17,14 +31,14 @@ const openAlert = ({ title = '알림', message = '', ok = '확인', cancel = nul
   let box = $('#alertModal');
   if (!box) {
     document.body.insertAdjacentHTML('beforeend', `
-      <div class="modal modal--alert" id="alertModal" role="alertdialog" aria-modal="true" aria-labelledby="alertTitle" aria-describedby="alertMsg" hidden>
-        <div class="alert-box">
-          <span class="alert-ic" aria-hidden="true"></span>
-          <h2 class="alert-title" id="alertTitle"></h2>
-          <div class="alert-msg" id="alertMsg"></div>
-          <div class="alert-actions">
-            <button type="button" class="btn btn-gray" data-alert-cancel></button>
-            <button type="button" class="btn btn-primary" data-alert-ok></button>
+      <div class="modal modal__alert" id="alertModal" role="alertdialog" aria-modal="true" aria-labelledby="alertTitle" aria-describedby="alertMsg" hidden>
+        <div class="alert_box">
+          <span class="alert_ic" aria-hidden="true"></span>
+          <h2 class="alert_title" id="alertTitle"></h2>
+          <div class="alert_msg" id="alertMsg"></div>
+          <div class="alert_actions">
+            <button type="button" class="btn btn_gray" data-alert-cancel></button>
+            <button type="button" class="btn btn_primary" data-alert-ok></button>
           </div>
         </div>
       </div>`);
@@ -37,10 +51,10 @@ const openAlert = ({ title = '알림', message = '', ok = '확인', cancel = nul
   const lines = String(message).split('\n').map((l) => l.trim()).filter(Boolean);
   const escText = (t) => t.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
   const isInfo = (l) => /^중지하는 동안|등록되지 않습니다|되돌릴 수 없/.test(l);   // 덧붙임 안내 줄 → 하늘 상자
-  $('#alertMsg', box).innerHTML = `<p class="alert-lead">${escText(lines[0] ?? '')}</p>${lines.length > 1 ? `<ul class="alert-notes">${lines.slice(1).map((l) => `<li${isInfo(l) ? ' class="is-info"' : ''}>${escText(l)}</li>`).join('')}</ul>` : ''}`;
-  $('.alert-box', box).classList.toggle('is-danger', danger);
+  $('#alertMsg', box).innerHTML = `<p class="alert_lead">${escText(lines[0] ?? '')}</p>${lines.length > 1 ? `<ul class="alert_notes">${lines.slice(1).map((l) => `<li${isInfo(l) ? ' class="is_info"' : ''}>${escText(l)}</li>`).join('')}</ul>` : ''}`;
+  $('.alert_box', box).classList.toggle('is_danger', danger);
   okBtn.textContent = ok;
-  okBtn.className = `btn ${danger ? 'btn-danger-fill' : 'btn-primary'}`;
+  okBtn.className = `btn ${danger ? 'btn_danger_fill' : 'btn_primary'}`;
   cancelBtn.textContent = cancel ?? '';
   cancelBtn.hidden = !cancel;
   const done = (result) => {
@@ -63,12 +77,12 @@ const openAlert = ({ title = '알림', message = '', ok = '확인', cancel = nul
 /* ---------- 상품 수 (고정 · 범위 · 이상) ---------- */
 const syncProd = (box) => {
   const mode = $('select', box).value;
-  box.classList.toggle('is-range', mode === 'range');
-  $('.prod-unit', box).textContent = mode === 'min' ? '개 이상' : '개';
-  const a = $('.prod-a', box);
-  const b = $('.prod-b', box);
+  box.classList.toggle('is_range', mode === 'range');
+  $('.prod_unit', box).textContent = mode === 'min' ? '개 이상' : '개';
+  const a = $('.prod_a', box);
+  const b = $('.prod_b', box);
   // 범위는 최대(m)가 최소(n)보다 커야 함. 고쳐 주지 않고 빨갛게 표시 → 등록 · 수정 버튼에서 막음 (3~2, 3~3 은 안 됨)
-  box.classList.toggle('is-bad', mode === 'range' && Number(b.value) <= Number(a.value));
+  box.classList.toggle('is_bad', mode === 'range' && Number(b.value) <= Number(a.value));
 };
 const bindProd = (box) => {
   syncProd(box);
@@ -78,7 +92,7 @@ const bindProd = (box) => {
   }
 };
 // 범위가 잘못된 상품 수 칸 수 (숨긴 줄 · "한 번에 바꾸기" 칸은 빼고)
-const badProdCount = (scope) => $$('.prod.is-bad', scope)
+const badProdCount = (scope) => $$('.prod.is_bad', scope)
   .filter((box) => !box.closest('[data-bulk-prod]') && !box.closest('tr[hidden]') && box.offsetParent !== null).length;
 const BAD_PROD_NOTE = '상품 수 범위를 확인해 주세요. 최대 개수가 최소보다 커야 합니다.';
 
@@ -90,8 +104,8 @@ const bindBulkProd = (bar) => {
     for (const tr of targets) {
       const box = $('.prod', tr);
       $('select', box).value = $('select', src).value;
-      $('.prod-a', box).value = $('.prod-a', src).value;
-      $('.prod-b', box).value = $('.prod-b', src).value;
+      $('.prod_a', box).value = $('.prod_a', src).value;
+      $('.prod_b', box).value = $('.prod_b', src).value;
       syncProd(box);
       box.dispatchEvent(new Event('change', { bubbles: true }));
     }
@@ -117,11 +131,11 @@ const sizeFromName = (fileName) => {
    - 등록: [＋ 파일 등록] → 파일 이름 + ×
    - 수정(data-current 있음): [파일 올리기] → 새 파일 이름 + × (×는 지금 파일로 되돌림) */
 const setFile = (cell, file) => {
-  const name = $('.file-name', cell);
-  const meta = $('.file-meta', cell);
-  const add = $('.file-add', cell);
-  const up = $('.file-up', cell);
-  const x = $('.icon-x', cell);
+  const name = $('.file_name', cell);
+  const meta = $('.file_meta', cell);
+  const add = $('.file_add', cell);
+  const up = $('.file_up', cell);
+  const x = $('.icon_x', cell);
   const row = cell.closest('tr');
   const check = row?.querySelector('[data-check]');
   const isEdit = cell.hasAttribute('data-current');
@@ -129,13 +143,13 @@ const setFile = (cell, file) => {
   if (file) {
     name.textContent = file.name;
     name.hidden = false;
-    name.classList.toggle('is-new', isEdit);
+    name.classList.toggle('is_new', isEdit);
     if (meta) meta.textContent = isEdit ? '새 파일' : `${Math.max(1, Math.round(file.size / 1024))}KB`;
     if (add) add.hidden = true;
     if (up) up.hidden = true;
     if (x) x.hidden = false;
-    row?.classList.remove('is-missing');
-    row?.classList.toggle('is-changed', isEdit);
+    row?.classList.remove('is_missing');
+    row?.classList.toggle('is_changed', isEdit);
     const srcBtn = row?.querySelector('[data-source]');
     if (srcBtn) srcBtn.dataset.file = file.name;   // 소스보기는 올린 파일 이름으로
     if (check) {
@@ -143,37 +157,32 @@ const setFile = (cell, file) => {
       const size = row.dataset.size;
       const bad = size && fileSize && fileSize !== size;
       check.textContent = bad ? '파일 사이즈 다름' : (isEdit ? '새 파일' : '');
-      check.className = `check-text${bad ? ' check-text--warn' : ''}`;
+      check.className = `check_text${bad ? ' check_text__warn' : ''}`;
     }
   } else {
     const input = $('input[type=file]', cell);
     if (input) input.value = '';
     if (isEdit) {
       name.textContent = cell.dataset.current;
-      name.classList.remove('is-new');
+      name.classList.remove('is_new');
       if (meta) meta.textContent = cell.dataset.currentMeta ?? '';
       if (up) up.hidden = false;
-      row?.classList.remove('is-changed');
+      row?.classList.remove('is_changed');
     } else {
       name.textContent = '';
       name.hidden = true;
       if (meta) meta.textContent = '';
       if (add) add.hidden = false;
-      if (row?.hasAttribute('data-required')) row.classList.add('is-missing');
+      if (row?.hasAttribute('data-required')) row.classList.add('is_missing');
     }
     if (x) x.hidden = true;
     if (check) {   // 수정: 새 파일을 취소하면 다시 '그대로'
       check.textContent = isEdit ? '그대로' : '';
-      check.className = `check-text${isEdit ? ' check-text--same' : ''}`;
+      check.className = `check_text${isEdit ? ' check_text__same' : ''}`;
     }
   }
   cell.dispatchEvent(new Event('filechange', { bubbles: true }));
 };
-/* 사이즈 하나만 고치는 수정(?size=)에서 다른 사이즈 파일을 놓았을 때 알림. 보통 칸은 다른 사이즈 파일도 넣되 빨간 "파일 사이즈 다름" 경고만 (막지 않음) */
-const alertWrongSize = (size, names) => openAlert({
-  title: '파일을 확인해 주세요',
-  message: `${size} 사이즈에 다른 사이즈 파일은 넣을 수 없습니다.\n${names.join('\n')}`,
-});
 const bindFileCell = (cell) => {
   for (const input of $$('input[type=file]', cell)) {
     input.addEventListener('change', () => {
@@ -181,14 +190,14 @@ const bindFileCell = (cell) => {
       setFile(cell, file);
     });
   }
-  $('.icon-x', cell)?.addEventListener('click', () => setFile(cell, null));
+  $('.icon_x', cell)?.addEventListener('click', () => setFile(cell, null));
 };
 
 /* 끌어 놓기 / 여러 파일 한 번에
    - 상품 고정 (사이즈 칸): 파일 이름의 사이즈(300x250)로 칸을 찾음
    - 상품 오토 · 비상품 (사이즈 칸 없음): 파일 이름 상관없이 칸마다 1개, 위 칸부터 차례로 */
 const putFile = (row, f) => {
-  const cell = $('.file-cell', row);
+  const cell = $('.file_cell', row);
   const input = $('input[type=file]', cell);
   try {
     const dt = new DataTransfer();
@@ -209,13 +218,13 @@ const nameDup = (input) => {
   let msg = input.parentElement.querySelector('[data-name-dup]');
   if (!msg) {
     msg = document.createElement('span');
-    msg.className = 'field-err';
+    msg.className = 'field_err';
     msg.dataset.nameDup = '';
     msg.textContent = '이미 같은 유형에 있는 프레임 이름입니다.';
     input.insertAdjacentElement('afterend', msg);
   }
   msg.hidden = !dup;
-  input.classList.toggle('is-invalid', dup);
+  input.classList.toggle('is_invalid', dup);
   return dup;
 };
 
@@ -226,29 +235,29 @@ const openPickFiles = (groups, text = {}) => new Promise((resolve) => {
   let box = $('#pickFileModal');
   if (!box) {
     document.body.insertAdjacentHTML('beforeend', `
-      <div class="modal modal--alert" id="pickFileModal" role="dialog" aria-modal="true" aria-labelledby="pickFileTitle" hidden>
-        <div class="alert-box pick-file-box">
-          <span class="alert-ic" aria-hidden="true"></span>
-          <h2 class="alert-title pick-file-title" id="pickFileTitle">같은 사이즈 파일이 있습니다</h2>
-          <p class="alert-msg">사이즈별로 파일을 하나씩 골라 주세요.</p>
-          <div class="pick-file-list" data-pick-list></div>
-          <div class="alert-actions">
-            <button type="button" class="btn btn-gray" data-pick-cancel>취소</button>
-            <button type="button" class="btn btn-primary" data-pick-ok>선택 완료</button>
+      <div class="modal modal__alert" id="pickFileModal" role="dialog" aria-modal="true" aria-labelledby="pickFileTitle" hidden>
+        <div class="alert_box pick_file_box">
+          <span class="alert_ic" aria-hidden="true"></span>
+          <h2 class="alert_title pick_file_title" id="pickFileTitle">같은 사이즈 파일이 있습니다</h2>
+          <p class="alert_msg">사이즈별로 파일을 하나씩 골라 주세요.</p>
+          <div class="pick_file_list" data-pick-list></div>
+          <div class="alert_actions">
+            <button type="button" class="btn btn_gray" data-pick-cancel>취소</button>
+            <button type="button" class="btn btn_primary" data-pick-ok>선택 완료</button>
           </div>
         </div>
       </div>`);
     box = $('#pickFileModal');
   }
   $('#pickFileTitle', box).textContent = text.title ?? '같은 사이즈 파일이 있습니다';
-  $('.alert-msg', box).textContent = text.message ?? '사이즈별로 파일을 하나씩 골라 주세요.';
+  $('.alert_msg', box).textContent = text.message ?? '사이즈별로 파일을 하나씩 골라 주세요.';
   const list = $('[data-pick-list]', box);
   list.innerHTML = '';
   groups.forEach(([size, files], gi) => {
     const row = document.createElement('label');
-    row.className = 'pick-file-row';
+    row.className = 'pick_file_row';
     const name = document.createElement('span');
-    name.className = 'pick-file-size';
+    name.className = 'pick_file_size';
     name.textContent = size;
     const sel = document.createElement('select');
     sel.dataset.g = String(gi);
@@ -296,14 +305,10 @@ const routeFiles = async (files) => {
     return;
   }
   const missed = [];
-  const wrong = [];
-  // 사이즈 하나만 고치는 수정 화면(?size=) 이면 그 사이즈 파일만 받음
-  const onlySize = document.body.classList.contains('is-single') ? $('input[data-pick]:checked')?.dataset.pick : null;
   // 사이즈별로 묶기 (끌어 놓은 순서 그대로)
   const bySize = new Map();
   for (const f of files) {
     const size = sizeFromName(f.name);
-    if (onlySize && size !== onlySize) { wrong.push(f.name); continue; }
     if (!size) { missed.push(f.name); continue; }   // 사이즈가 없는 이름은 사이즈 칸에 넣지 않음
     if (!bySize.has(size)) bySize.set(size, []);
     bySize.get(size).push(f);
@@ -325,19 +330,18 @@ const routeFiles = async (files) => {
     if (!row || row.hidden) { missed.push(...list.map((x) => x.name)); continue; }
     putFile(row, f);
   }
-  if (wrong.length) alertWrongSize(onlySize, wrong);
-  else if (missed.length) {
+  if (missed.length) {
     openAlert({ title: '넣지 못한 파일', message: `맞는 사이즈 칸이 없습니다.\n${missed.join('\n')}` });
   }
 };
 const bindDropzone = (zone) => {
   const input = $('input[type=file]', zone);
   input?.addEventListener('change', () => { routeFiles(input.files); input.value = ''; });
-  zone.addEventListener('dragover', (ev) => { ev.preventDefault(); zone.classList.add('is-over'); });
-  zone.addEventListener('dragleave', () => zone.classList.remove('is-over'));
+  zone.addEventListener('dragover', (ev) => { ev.preventDefault(); zone.classList.add('is_over'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('is_over'));
   zone.addEventListener('drop', (ev) => {
     ev.preventDefault();
-    zone.classList.remove('is-over');
+    zone.classList.remove('is_over');
     routeFiles(ev.dataTransfer.files);
   });
 };
@@ -364,7 +368,7 @@ const initPreview = () => {
   const title = $('[data-pv-title]', pv);
   const frameBox = (size) => {
     const [w, h] = size.split('x');
-    return `<div class="pv-item"><div class="pv-frame" style="width:${w}px;height:${h}px"></div><span>${size}</span></div>`;
+    return `<div class="pv_item"><div class="pv_frame" style="width:${w}px;height:${h}px"></div><span>${size}</span></div>`;
   };
   /* 사이즈 모양 나누기: 모바일(가로 320) · 정방형(가로세로 비 1.2 이하) · 세로형 · 가로형 */
   const SHAPES = [['square'], ['tall'], ['wide'], ['mobile']];   // 정방형 · 세로형 · 가로형 · 모바일형
@@ -402,10 +406,10 @@ const initPreview = () => {
     const render = (sel) => {
       chips.innerHTML = (sizes.length > 1 ? '<button type="button" class="chip" data-size="all">전체 보기</button>' : '')
         + sizes.map((s) => `<button type="button" class="chip" data-size="${s}">${s}</button>`).join('')
-        + (custom ? `<form class="pv-custom" data-pv-custom novalidate>
-            <input type="text" class="pv-custom-input" placeholder="예: 300x300" aria-label="보고 싶은 사이즈 (가로x세로)" autocomplete="off">
-            <button type="submit" class="btn btn-gray btn-xs">사이즈 보기</button>
-            <span class="pv-custom-msg" data-pv-msg role="status"></span>
+        + (custom ? `<form class="pv_custom" data-pv-custom novalidate>
+            <input type="text" class="pv_custom_input" placeholder="예: 300x300" aria-label="보고 싶은 사이즈 (가로x세로)" autocomplete="off">
+            <button type="submit" class="btn btn_gray btn_xs">사이즈 보기</button>
+            <span class="pv_custom_msg" data-pv-msg role="status"></span>
           </form>` : '');
       chips.hidden = sizes.length < 2 && !custom;
       for (const c of $$('.chip', chips)) c.addEventListener('click', () => show(sizes, c.dataset.size));
@@ -426,7 +430,7 @@ const initPreview = () => {
     };
     render(size);
     pv.hidden = false;
-    $('.modal-close', pv).focus();
+    $('.modal_close', pv).focus();
   });
 };
 
@@ -446,7 +450,7 @@ const initSource = () => {
     const [w, h] = /^\d+x\d+$/.test(size) ? size.split('x') : ['300', '250'];
     $('[data-src-title]', sm).textContent = `프레임 소스보기 · ${size}`;
     $('[data-src-file]', sm).textContent = b.dataset.file ?? '';
-    live.innerHTML = `<div class="pv-stage"><div class="pv-frame" style="width:${w}px;height:${h}px"></div></div>`;
+    live.innerHTML = `<div class="pv_stage"><div class="pv_frame" style="width:${w}px;height:${h}px"></div></div>`;
     sm.hidden = false;
     code.focus();
   });
@@ -458,16 +462,16 @@ const initSource = () => {
       if (!ok) return;
     }
     if (source.dirty && row) {
-      row.classList.add('is-changed');
+      row.classList.add('is_changed');
       const chk = row.querySelector('[data-check]');
       if (chk) {   // 앞선 점검(새 파일 · 파일 사이즈 다름)은 남기고 '소스 고침'을 덧붙임
         const keep = ['파일 사이즈 다름', '새 파일'].filter((t) => chk.textContent.includes(t));
         chk.textContent = [...keep, '소스 고침'].join(', ');
         const warn = keep.includes('파일 사이즈 다름');
-        chk.className = `check-text${warn ? ' check-text--warn' : ''}`;
+        chk.className = `check_text${warn ? ' check_text__warn' : ''}`;
       }
-      row.querySelector('.file-name')?.classList.add('is-new');
-      const mt = row.querySelector('.file-meta');
+      row.querySelector('.file_name')?.classList.add('is_new');
+      const mt = row.querySelector('.file_meta');
       if (mt) mt.textContent = '소스 수정';
       row.closest('form')?.dispatchEvent(new Event('filechange'));
     }
@@ -484,6 +488,7 @@ const closeLayer = async (layer) => {
     if (!ok) return;
     source.dirty = false;
   }
+  if (layer.canClose && !await layer.canClose()) return;   // 광고주별 제외 배너: 저장하지 않은 내용이 있으면 묻기
   layer.hidden = true;
 };
 const initLayers = () => {
@@ -505,29 +510,29 @@ const initLayers = () => {
     if (ev.persisted) for (const l of $$('.modal, .drawer')) l.hidden = true;
   });
   document.addEventListener('keydown', (ev) => {
-    if (ev.key === 'Escape') $$('.modal:not(.modal--alert), .drawer').filter((l) => !l.hidden).forEach(closeLayer);
+    if (ev.key === 'Escape') $$('.modal:not(.modal__alert), .drawer').filter((l) => !l.hidden).forEach(closeLayer);
   });
 };
 
 /* ---------- 왼쪽 메뉴: 매체 그룹 접기 / 펼치기 ----------
    처음엔 모든 그룹을 펼친 채로 시작. 제목 줄을 눌러 펼치고 접은 상태는 브라우저에 기억 (다른 화면에서도 그대로) */
 const setGroupOpen = (g, open) => {
-  g.classList.toggle('is-open', open);
-  $('.sb-group-head', g).setAttribute('aria-expanded', String(open));
+  g.classList.toggle('is_open', open);
+  $('.sb_group_head', g).setAttribute('aria-expanded', String(open));
 };
 const NAV_KEY = 'sbGroupsOpen';   // 묶음별 펼침 상태 저장 (다른 화면으로 가도 누른 그대로)
 const readNavState = () => { try { return JSON.parse(localStorage.getItem(NAV_KEY)) || {}; } catch (e) { return {}; } };
 const saveNavState = () => {
   const state = {};
-  for (const g of $$('.sb-group[data-group]')) state[g.dataset.group] = g.classList.contains('is-open');
+  for (const g of $$('.sb_group[data-group]')) state[g.dataset.group] = g.classList.contains('is_open');
   try { localStorage.setItem(NAV_KEY, JSON.stringify(state)); } catch (e) {}
 };
 const initNav = () => {
   const saved = readNavState();
-  for (const g of $$('.sb-group[data-group]')) {
+  for (const g of $$('.sb_group[data-group]')) {
     // 처음엔 모두 펼침 · 제목 줄을 눌러 접거나 펼치면 그 상태를 기억해서 다른 화면에서도 그대로
     setGroupOpen(g, saved[g.dataset.group] !== false);
-    $('.sb-group-head', g).addEventListener('click', () => { setGroupOpen(g, !g.classList.contains('is-open')); saveNavState(); });
+    $('.sb_group_head', g).addEventListener('click', () => { setGroupOpen(g, !g.classList.contains('is_open')); saveNavState(); });
   }
 };
 
@@ -579,17 +584,17 @@ const guardLeave = (isDirty, { title = '수정 취소', cancel = '계속 수정'
 initNav();
 $$('.prod').forEach(bindProd);
 $$('[data-bulk-prod]').forEach(bindBulkProd);
-$$('.file-cell').forEach(bindFileCell);
+$$('.file_cell').forEach(bindFileCell);
 $$('[data-dropzone]').forEach(bindDropzone);
 $$('[data-tabs]').forEach(bindTabs);
 initPreview();
 initSource();
 initLayers();
 
-/* ---------- 설명 툴팁: [data-tip] (? 동그라미 .pc-q · 태그) 에 마우스 · 포커스 → 흰 카드 .pc-tip (perf.css). 위 막대에 안 가리게, 위 공간 없으면 아래 ---------- */
+/* ---------- 설명 툴팁: [data-tip] (? 동그라미 .pc_q · 태그) 에 마우스 · 포커스 → 흰 카드 .pc_tip (common.css). 위 막대에 안 가리게, 위 공간 없으면 아래 ---------- */
 (() => {
   const tip = document.createElement('div');
-  tip.className = 'pc-tip';
+  tip.className = 'pc_tip';
   tip.setAttribute('role', 'tooltip');
   tip.hidden = true;
   document.body.appendChild(tip);
@@ -604,7 +609,7 @@ initLayers();
     tip.style.top = `${y}px`;
   };
   const onTip = (ev) => { const el = ev.target.closest?.('[data-tip]'); if (el) showTip(el); else tip.hidden = true; };
-  document.addEventListener('click', (ev) => { if (ev.target.closest?.('.pc-q')) { ev.stopPropagation(); ev.preventDefault(); } }, true);   // ? 는 정렬 안 함
+  document.addEventListener('click', (ev) => { if (ev.target.closest?.('.pc_q')) { ev.stopPropagation(); ev.preventDefault(); } }, true);   // ? 는 정렬 안 함
   document.addEventListener('mouseover', onTip);
   document.addEventListener('focusin', onTip);
   document.addEventListener('focusout', () => { tip.hidden = true; });
@@ -620,8 +625,8 @@ initLayers();
 /* ---------- 상단 담당자 메뉴: 이름을 누르면 정보 수정 · 로그아웃 ----------
    [개발] OpenRTB통계 · 정보 수정 · 로그아웃 주소 연결 */
 (() => {
-  const user = $('.topbar-user');
-  if (!user || user.closest('.user-menu')) return;
+  const user = $('.topbar_user');
+  if (!user || user.closest('.user_menu')) return;
   const txt = user.textContent.trim();
   const sp = txt.lastIndexOf(' ');
   const dept = sp > 0 ? txt.slice(0, sp) : '';
@@ -632,26 +637,26 @@ initLayers();
     out: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4M6 12h10"/></svg>',
   };
   const wrap = document.createElement('div');
-  wrap.className = 'user-menu';
-  wrap.innerHTML = `<button type="button" class="topbar-user user-menu-btn" aria-haspopup="menu" aria-expanded="false">${user.innerHTML}<svg class="user-menu-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-    <div class="user-menu-pop" role="menu" hidden>
-      <div class="user-menu-head"><span class="user-menu-av" aria-hidden="true">${name.slice(0, 1)}</span><span><b>${name}</b><small>${dept}</small></span></div>
-      <a href="#" role="menuitem" class="user-menu-item">${ic.admin}OpenRTB통계</a>
-      <a href="#" role="menuitem" class="user-menu-item">${ic.edit}정보 수정</a>
-      <a href="#" role="menuitem" class="user-menu-item is-out">${ic.out}로그아웃</a>
+  wrap.className = 'user_menu';
+  wrap.innerHTML = `<button type="button" class="topbar_user user_menu_btn" aria-haspopup="menu" aria-expanded="false">${user.innerHTML}<svg class="user_menu_caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="user_menu_pop" role="menu" hidden>
+      <div class="user_menu_head"><span class="user_menu_av" aria-hidden="true">${name.slice(0, 1)}</span><span><b>${name}</b><small>${dept}</small></span></div>
+      <a href="#" role="menuitem" class="user_menu_item">${ic.admin}OpenRTB통계</a>
+      <a href="#" role="menuitem" class="user_menu_item">${ic.edit}정보 수정</a>
+      <a href="#" role="menuitem" class="user_menu_item is_out">${ic.out}로그아웃</a>
     </div>`;
   user.replaceWith(wrap);
-  const btn = $('.user-menu-btn', wrap);
-  const pop = $('.user-menu-pop', wrap);
-  const set = (open) => { pop.hidden = !open; btn.setAttribute('aria-expanded', String(open)); wrap.classList.toggle('is-open', open); };
+  const btn = $('.user_menu_btn', wrap);
+  const pop = $('.user_menu_pop', wrap);
+  const set = (open) => { pop.hidden = !open; btn.setAttribute('aria-expanded', String(open)); wrap.classList.toggle('is_open', open); };
   btn.addEventListener('click', () => { set(pop.hidden); });
-  pop.addEventListener('click', (ev) => { if (ev.target.closest('.user-menu-item')) { ev.preventDefault(); set(false); } });   // [개발] 각 주소로 이동
+  pop.addEventListener('click', (ev) => { if (ev.target.closest('.user_menu_item')) { ev.preventDefault(); set(false); } });   // [개발] 각 주소로 이동
   document.addEventListener('click', (ev) => { if (!wrap.contains(ev.target)) set(false); });
   wrap.addEventListener('keydown', (ev) => {
     if (ev.key === 'Escape' && !pop.hidden) { set(false); btn.focus(); }
     if ((ev.key === 'ArrowDown' || ev.key === 'ArrowUp') && !pop.hidden) {
       ev.preventDefault();
-      const items = $$('.user-menu-item', pop);
+      const items = $$('.user_menu_item', pop);
       const i = items.indexOf(document.activeElement);
       items[(i + (ev.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus();
     }
@@ -663,7 +668,7 @@ initLayers();
    이름(프레임 · 지면 · 광고주 · 카테고리) = 왼쪽 / 날짜 · 사이즈 · 순위 · 번호 · 상태 · 송출 프레임 · CTR = 가운데 / 그 밖 숫자 · 금액 · % · 차이 = 오른쪽
    여러 칸을 묶는 머리(기간 · 프레임 묶음)는 가운데 그대로 */
 (() => {
-  const SEL = 'table.pf-tbl, table.pc-tbl, table.pc-size-tbl';
+  const SEL = 'table.pf_tbl, table.pc_tbl, table.pc_size_tbl';
   if (!document.querySelector(SEL)) return;
   const alignOf = (label) => {
     const t = label.replace(/\s+/g, ' ').trim();
@@ -675,13 +680,13 @@ initLayers();
     return 'r';
   };
   const labelOf = (th) => {
-    const b = th.querySelector('.pf-sort') || th;
+    const b = th.querySelector('.pf_sort') || th;
     let s = '';
-    for (const n of b.childNodes) if (n.nodeType === 3 || (n.nodeType === 1 && !n.matches('.pc-q, .pc-th-sub, small'))) s += n.textContent;
+    for (const n of b.childNodes) if (n.nodeType === 3 || (n.nodeType === 1 && !n.matches('.pc_q, .pc_th_sub, small'))) s += n.textContent;
     return s;
   };
-  const CLS = ['al-l', 'al-c', 'al-r'];
-  const mark = (el, a) => { if (!el.classList.contains(`al-${a}`)) { el.classList.remove(...CLS); el.classList.add(`al-${a}`); } };
+  const CLS = ['al_l', 'al_c', 'al_r'];
+  const mark = (el, a) => { if (!el.classList.contains(`al_${a}`)) { el.classList.remove(...CLS); el.classList.add(`al_${a}`); } };
   const alignTable = (t) => {
     if (!t.tHead || !t.tBodies[0]) return;
     // 머리 격자 (rowspan · colspan 펼침) → 칸 번호마다 마지막 줄 머리
