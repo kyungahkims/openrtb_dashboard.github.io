@@ -20,11 +20,25 @@
     let list = modal.dataset.media === 'k' ? [
       { id: 'adv_car01', price: 'yes', ids: [], memo: '가격 노출 원하지 않음' },
       { id: 'adv_travel03', price: '', ids: ['kf-tetris'], memo: '글자가 작아 보임' },
+      { id: 'adv_mall04', price: '', ids: ['kf-magazine', 'kf-accordion'], memo: '브랜드 색과 안 맞음' },
+      { id: 'adv_beauty05', price: '', ids: ['kf-verygoodtour'], memo: '여행 상품 전용 배너' },
+      { id: 'adv_fashion02', price: 'yes', ids: [], memo: '할인 전 가격 노출 우려' },
+      { id: 'adv_shop06', price: '', ids: ['kf-accordion'], memo: '상품 사진이 잘려 보임' },
+      { id: 'adv_food07', price: '', ids: ['kf-tetris', 'kf-magazine'], memo: '상품명이 다 안 보임' },
+      { id: 'adv_kids08', price: 'yes', ids: [], memo: '가격 노출 원하지 않음' },
+      { id: 'adv_home09', price: '', ids: ['kf-tetris'], memo: '상품 사진이 작아 보임' },
+      { id: 'adv_sports10', price: '', ids: ['kf-magazine'], memo: '광고주 요청' },
     ] : [
       { id: 'adv_car01', price: 'yes', ids: [], memo: '가격 노출 원하지 않음' },
       { id: 'adv_mall04', price: '', ids: ['gf-magazine', 'gf-bb', 'ga-web-red', 'ga-web-mag', 'ga-app-red'], memo: '브랜드 색과 안 맞음' },
       { id: 'adv_beauty05', price: 'no', ids: ['gf-bb'], memo: '할인가 강조 요청' },
       { id: 'adv_travel03', price: '', ids: ['ga-app-mag'], memo: '글자가 작아 보임' },
+      { id: 'adv_fashion02', price: 'yes', ids: [], memo: '할인 전 가격 노출 우려' },
+      { id: 'adv_shop06', price: '', ids: ['gf-magazine'], memo: '상품 사진이 잘려 보임' },
+      { id: 'adv_food07', price: '', ids: ['ga-web-red', 'ga-app-red'], memo: '빨간 배경 원하지 않음' },
+      { id: 'adv_kids08', price: 'yes', ids: [], memo: '가격 노출 원하지 않음' },
+      { id: 'adv_home09', price: '', ids: ['gf-bb'], memo: '상품 사진이 작아 보임' },
+      { id: 'adv_sports10', price: 'no', ids: [], memo: '가격이 꼭 보이게 요청' },
     ];
 
     const PRICE = { yes: '가격 있는 배너', no: '가격 없는 배너' };
@@ -43,7 +57,7 @@
     let type = 0;         // 배너 고르는 창의 유형
     let cur = -1;         // 검색 목록에서 ↑ ↓ 로 고른 줄
 
-    /* ---------- 왼쪽: 제외할 배너 선택 ---------- */
+    /* ---------- 왼쪽: 제외 등록 · 수정 ---------- */
     const picked = (x) => ALL.filter((b) => b.price !== x.price && x.ids.includes(b.id)).map((b) => b.name);   // 가격으로 이미 빠진 배너는 뺌
     const drawBans = () => {
       el('types').innerHTML = BANNERS.map((t, i) => `<button type="button" data-type="${i}" aria-pressed="${i === type}">${t.type}${t.use ? ` <span class="tag ${t.tag}">${t.use}</span>` : ''}</button>`).join('');
@@ -65,6 +79,7 @@
       advId.value = x.id;
       advBox.refresh();
       memo.value = x.memo;
+      el('title').textContent = isEdit ? '제외 수정' : '제외 등록';
       cancelBtn.hidden = !isEdit;
       openBans(false);
       drawForm();
@@ -125,7 +140,7 @@
       drawRows();
     });
 
-    /* ---------- 오른쪽: 제외 목록 ---------- */
+    /* ---------- 오른쪽: 제외 중인 광고주 ---------- */
     const found = () => list.filter((x) => norm(`${x.id} ${nameOf(x.id)}`).includes(norm(q.value)));
     const bansHtml = (x) => {
       const names = [...(x.price ? [`<b>${PRICE[x.price]}</b>`] : []), ...picked(x)];

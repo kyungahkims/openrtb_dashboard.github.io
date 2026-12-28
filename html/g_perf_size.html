@@ -91,7 +91,7 @@
 				</div>
 			</section>
 
-			<!-- 사이즈 × 프레임: 프레임 칩에서 골라(개수 제한 없음, 처음 4개) 같은 사이즈에서 송출 수 · 클릭 수 · ROAS · CTR 비교 (줄마다 1위) -->
+			<!-- 사이즈 × 프레임: 프레임 칩에서 골라(개수 제한 없음, 처음 3개) 같은 사이즈에서 송출 수 · 클릭 수 · ROAS · CTR 비교 (줄마다 1위) -->
 			<section class="pf_panel pf_sizecmp" aria-labelledby="pfSizeGridTitle">
 				<div class="pf_panel_head">
 					<h2 class="pf_panel_title" id="pfSizeGridTitle">상품 고정 프레임 사이즈별 비교<i class="pc_q" data-tip="줄 = 사이즈. 전체 칸은 상품 고정 프레임을 모두 더한 값, 그 옆은 고른 프레임마다. 프레임을 2개 이상 고르면 사이즈마다 고른 프레임끼리 CTR 1 · 2 · 3위 배지 (1위 칸은 연노랑). 송출 1만 회 미만 칸은 표본 적음" aria-label="줄 = 사이즈. 전체 칸은 상품 고정 프레임을 모두 더한 값, 그 옆은 고른 프레임마다. 프레임을 2개 이상 고르면 사이즈마다 고른 프레임끼리 CTR 1 · 2 · 3위 배지 (1위 칸은 연노랑). 송출 1만 회 미만 칸은 표본 적음">?</i></h2>
@@ -102,6 +102,16 @@
 						<thead data-size-head></thead>
 						<tbody data-size-grid></tbody>
 					</table>
+				</div>
+				<!-- 사이즈별 나간 지면: 위 표에서 사이즈 줄을 누르면 그 사이즈가 어느 지면에 얼마나 나갔는지 (송출 많은 순). 비교할 프레임은 위 칩과 같음 -->
+				<div class="pf_sizeplace" data-sp hidden>
+					<div class="pf_sp_head"><h3><b data-sp-size></b>나간 지면<small data-sp-count></small></h3><button type="button" data-sp-close>닫기</button></div>
+					<div class="pf_tbl_wrap pf_trend_tbl">
+						<table class="pf_tbl pf_tbl__periods pf_tbl__trend">
+							<thead data-sp-head></thead>
+							<tbody data-sp-rows></tbody>
+						</table>
+					</div>
 				</div>
 			</section>
 			</main>

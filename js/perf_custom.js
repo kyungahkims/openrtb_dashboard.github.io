@@ -293,7 +293,7 @@
   let picks = [];
 
   /* ---------- 비교 표 ---------- */
-  const tbl = { q: '', live: false, sort: { key: 'dCtr', dir: 'desc' }, page: 1, open: new Set() };
+  const tbl = { q: '', adv: null, frame: null, live: false, sort: { key: 'dCtr', dir: 'desc' }, page: 1, open: new Set() };
   const SORT_GET = { imp: (o) => o.s.imp, clk: (o) => o.s.clk, cost: (o) => o.s.cost, ctr: (o) => o.s.ctr, dCtr: (o) => o.dCtr, dCtr2: (o) => o.dCtr2, roas: (o) => o.s.roas, dRoas: (o) => o.dRoas, dRoas2: (o) => o.dRoas2 };
   const sorted = (rows) => {
     const get = SORT_GET[tbl.sort.key];
@@ -302,6 +302,7 @@
   };
   const diffCell = (v, key) => `<td class="num pc_diff ${diffCls(v, key)}"><em>${diffTxt(v, key)}</em></td>`;   // 차이: 글자만 (▲ 파랑 · ▼ 빨강)
   const renderTable = (gs) => {
+    tbl.gs = gs;   // 검색 목록도 같은 기간의 광고주 · 프레임으로
     for (const b of $$('.pc_tbl .pf_sort')) b.dataset.dir = b.dataset.key === tbl.sort.key ? tbl.sort.dir : '';
     const all = gs.flatMap((g) => g.items);
     const gen = genStat();
@@ -325,7 +326,8 @@
         <td class="num pc_ctr_cell${rank === 1 ? ' is_best' : rank && rank <= 3 ? ' is_top3' : ''}"><b>${rank ? `<span class="pc_ctr_rank${rank <= 3 ? ` is_${rank}` : ''}">${rank}위</span>` : ''}${fmt.ctr(o.s.ctr)}</b></td>${diffCell(o.dCtr, 'ctr')}${diffCell(o.dCtr2, 'ctr')}
         <td class="num"><b>${fmt.roas(o.s.roas)}</b></td>${diffCell(o.dRoas, 'roas')}${diffCell(o.dRoas2, 'roas')}`;
     const q = normQ(tbl.q);
-    const hit = (x) => !q || normQ(x.c.adv).includes(q) || normQ(x.c.name).includes(q);
+    // 목록에서 고르면 그 광고주 (또는 프레임) 만, 치는 중이면 이름이 맞는 것
+    const hit = (x) => (tbl.adv ? x.c.adv === tbl.adv && (!tbl.frame || x.c.id === tbl.frame) : !q || normQ(x.c.adv).includes(q) || normQ(x.c.name).includes(q));
     // CTR 순위 (같은 값은 같은 순위, 표본 적음 포함): 광고주 줄 = 광고주끼리 (광고주 프레임 합계 CTR), 펼친 프레임 줄 = 그 광고주 안 프레임끼리
     const rankBy = (list) => { const v = [...new Set(list.filter((o) => o.s.ctr > 0).map((o) => o.s.ctr))].sort((a, b) => b - a); return (o) => (o.s.ctr > 0 ? v.indexOf(o.s.ctr) + 1 : null); };   // 클릭 0 (CTR 0) 은 순위 없음
     const advRank = rankBy(gs);
@@ -336,11 +338,11 @@
     const trendBtn = (adv) => { const on = picks.includes(adv); return `<button type="button" class="pc_trend_btn" data-pc-trend-add="${esc(adv)}" aria-pressed="${on}"${!on && picks.length >= PICK_MAX ? ' disabled' : ''} title="${on ? '일별 추이에서 빼기' : '일별 추이에 선 추가'}"><svg class="pc_btn_ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>추이</span></button>`; };
     const chev = (g, open) => `<button type="button" class="pf_dim_toggle" aria-expanded="${open}" aria-label="${esc(g.adv)} 프레임 보기"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`;
     const gap = '<span class="pc_toggle_gap" aria-hidden="true"></span>';
-    const rows = sorted(gs).filter((g) => g.items.some(hit) && (!tbl.live || g.live > 0));
+    const rows = sorted(gs).filter((g) => g.items.some((x) => hit(x) && (!tbl.live || x.c.state === 'live')));
     const draw = (g, i) => {
       const no = (tbl.page - 1) * PAGE + i + 1;   // 번호 = 지금 정렬 순위 (페이지 이어서)
       const multi = g.items.length > 1;
-      const open = multi && (tbl.open.has(g.adv) || (q && !normQ(g.adv).includes(q)));   // 프레임 이름으로 찾으면 펼쳐서 보임
+      const open = multi && (tbl.open.has(g.adv) || (!tbl.adv && q && !normQ(g.adv).includes(q)));   // 프레임 이름으로 찾으면 펼쳐서 보임
       const one = g.items[0];
       const head = `<tr class="pc_adv_row${multi ? ' is_multi' : ''}${open ? ' is_open' : ''}${g.low ? ' is_low' : ''}"${multi ? ` data-pc-open="${esc(g.adv)}"` : ''}>
           <td class="pc_no">${no}</td>
@@ -349,7 +351,7 @@
           <td><div class="pf_name pc_frame">${multi ? `<small class="pc_code pc_n">프레임 ${g.items.length}개</small>` : `<b title="${esc(one.c.name)}">${esc(one.c.name)}</b>${pvBtn(one.c)}`}</div></td>
           <td class="pf_state_col">${multi ? `<span class="pc_live_n">송출 중 <b>${g.live}</b> / ${g.items.length}</span>` : stateTag(one.c)}</td>${nums(g, advRank(g))}</tr>`;
       const inRank = rankBy(g.items);
-      const subs = open ? g.items.filter((x) => !tbl.live || x.c.state === 'live').map((x) => `<tr class="pc_sub${x.low ? ' is_low' : ''}">
+      const subs = open ? g.items.filter((x) => (!tbl.live || x.c.state === 'live') && (!tbl.frame || x.c.id === tbl.frame)).map((x) => `<tr class="pc_sub${x.low ? ' is_low' : ''}">
           <td class="pc_no"></td><td></td><td class="pc_act"></td>
           <td><div class="pf_name pc_frame pc_sub_name"><b title="${esc(x.c.name)}">${esc(x.c.name)}</b>${x.low ? lowTag : ''}${pvBtn(x.c)}</div></td>
           <td class="pf_state_col">${stateTag(x.c)}</td>${nums(x, inRank(x))}</tr>`).join('') : '';
@@ -358,8 +360,8 @@
     const pages = Math.max(1, Math.ceil(rows.length / PAGE));
     tbl.page = Math.min(tbl.page, pages);
     const shown = rows.slice((tbl.page - 1) * PAGE, tbl.page * PAGE);
-    $('[data-pc-rows]').innerHTML = base + total + (shown.map(draw).join('') || `<tr class="empty"><td colspan="14">${q ? '검색 결과가 없습니다.' : '송출이 없습니다.'}</td></tr>`);
-    $('[data-pc-count]').innerHTML = `<span>광고주 <b>${rows.length}곳</b></span><span>프레임 <b>${rows.reduce((a, g) => a + g.items.length, 0)}개</b></span>`;
+    $('[data-pc-rows]').innerHTML = base + total + (shown.map(draw).join('') || `<tr class="empty"><td colspan="14">${q || tbl.adv ? '검색 결과가 없습니다.' : '송출이 없습니다.'}</td></tr>`);
+    $('[data-pc-count]').innerHTML = `<span>광고주 <b>${rows.length}곳</b></span><span>프레임 <b>${tbl.frame ? rows.length : rows.reduce((a, g) => a + g.items.length, 0)}개</b></span>`;
     const pager = $('[data-pc-pager]');
     pager.hidden = pages < 2;
     const btn = (to, label, off) => `<button type="button" class="pg_btn pg_nav" data-page="${to}"${off ? ' disabled' : ''}>${label}</button>`;
@@ -496,45 +498,79 @@
     Object.assign(sizeSort, { key: k, dir: sizeSort.key === k && sizeSort.dir === 'desc' ? 'asc' : 'desc' });
     renderSize();
   });
-  // 사이즈별: 광고주 고르기 (일별 추이 메뉴와 같은 방식 · 높이 제한 · 위아래 키 · Enter · Esc)
-  const sInput = $('[data-pc-size-adv]');
-  const sMenu = $('[data-pc-size-adv-list]');
-  let sOpen = false;
-  let sIdx = 0;
-  const sClear = $('[data-pc-size-clear]');   // 검색창 x: 글자나 고른 광고주가 있을 때만
-  const syncSizeClear = () => { sClear.hidden = !sInput.value; };
-  const sItems = () => { const q = sizeAdv && sInput.value === sizeAdv ? '' : normQ(sInput.value);   /* 고른 광고주 이름이 창에 있으면 목록은 전체 */ return ADVS.filter((a) => !q || normQ(a).includes(q)); };
-  const renderSizeMenu = () => {
-    const items = sItems();
-    sMenu.hidden = !sOpen;
-    sInput.setAttribute('aria-expanded', String(sOpen));
-    if (!sOpen) return;
-    sIdx = Math.min(sIdx, Math.max(items.length - 1, 0));
-    sMenu.innerHTML = items.length
-      ? items.map((a, i) => `<li role="option" aria-selected="${a === sizeAdv}" data-pc-adv="${esc(a)}" class="${[i === sIdx ? 'is_active' : '', a === sizeAdv ? 'is_picked' : ''].filter(Boolean).join(' ')}">${esc(a)}${a === sizeAdv ? '<span class="pc_adv_on">✓ 보는 중</span>' : ''}</li>`).join('')
-      : '<li class="pc_adv_empty">맞는 광고주가 없어요</li>';
-    sMenu.querySelector('.is_active')?.scrollIntoView({ block: 'nearest' });
+  // 검색창 아래 목록: 위아래 키 · Enter · Esc · x (표 검색 · 사이즈별 광고주 고르기 같이 씀)
+  //   items() 목록, html(항목) → { cls, on, body }, typed() 글자를 칠 때, pick(항목 | null) 고를 때 / 지울 때, first: 처음 짚는 줄 (-1 = 없음)
+  const searchMenu = ({ input, menu, clear, items, html, typed, pick, first }) => {
+    let open = false;
+    let idx = first;
+    const render = () => {
+      menu.hidden = !open;
+      input.setAttribute('aria-expanded', String(open));
+      clear.hidden = !input.value;
+      if (!open) return;
+      const list = items();
+      idx = Math.min(idx, list.length - 1);
+      menu.innerHTML = list.map((x, i) => { const { cls = '', on = false, body } = html(x); return `<li role="option" aria-selected="${on}" data-i="${i}" class="${cls}${i === idx ? ' is_active' : ''}">${body}</li>`; }).join('')
+        || '<li class="pc_adv_empty">검색 결과가 없습니다.</li>';
+      menu.querySelector('.is_active')?.scrollIntoView({ block: 'nearest' });
+    };
+    const show = (on) => { open = on; idx = first; render(); };
+    const choose = (x) => { pick(x); show(false); };
+    input.addEventListener('focus', () => show(true));
+    input.addEventListener('click', () => { if (!open) show(true); });
+    input.addEventListener('input', () => { typed(); show(true); });
+    input.addEventListener('blur', () => setTimeout(() => show(false), 120));
+    input.addEventListener('keydown', (ev) => {
+      if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+        ev.preventDefault();
+        open = true;
+        idx = ev.key === 'ArrowDown' ? idx + 1 : Math.max(idx - 1, 0);
+        render();
+      } else if (ev.key === 'Enter') {
+        ev.preventDefault();
+        const x = open && items()[idx];
+        if (x) choose(x); else show(false);
+      } else if (ev.key === 'Escape') { ev.preventDefault(); show(false); }   // 브라우저가 글자까지 지우지 않게
+    });
+    for (const el of [menu, clear]) el.addEventListener('mousedown', (ev) => ev.preventDefault());   // 눌러도 검색창 포커스 유지
+    menu.addEventListener('click', (ev) => { const li = ev.target.closest('[data-i]'); if (li) choose(items()[li.dataset.i]); });
+    clear.addEventListener('click', () => { pick(null); input.focus(); show(true); });
+    return () => show(false);
   };
-  const pickSizeAdv = (ad) => { sizeAdv = ad || null; sInput.value = sizeAdv || ''; sOpen = false; syncSizeClear(); renderSizeMenu(); renderSize(); redrawTable(); };   // 고른 광고주는 검색창에 그대로 남김 (지우면 전체)   // 표 [사이즈] 버튼도 같이
-  sInput.addEventListener('focus', () => { sOpen = true; sIdx = 0; renderSizeMenu(); });
-  sInput.addEventListener('input', () => {
-    syncSizeClear();
-    if (sizeAdv && sInput.value !== sizeAdv) { sizeAdv = null; renderSize(); redrawTable(); }   // 고친 글자면 고른 것 풀림 → 전체
-    sOpen = true; sIdx = 0; renderSizeMenu();
+  // 사이즈별: 광고주 고르기. 고른 광고주는 검색창에 그대로 남김 (지우면 전체)
+  const sInput = $('[data-pc-size-adv]');
+  const setSizeAdv = (ad) => { sizeAdv = ad; renderSize(); redrawTable(); };   // 표 [사이즈] 버튼도 같이
+  const closeSizeMenu = searchMenu({
+    input: sInput, menu: $('[data-pc-size-adv-list]'), clear: $('[data-pc-size-clear]'), first: 0,
+    items: () => { const q = sizeAdv ? '' : normQ(sInput.value); return ADVS.filter((a) => !q || normQ(a).includes(q)); },   // 고른 광고주 이름이 창에 있으면 목록은 전체
+    html: (a) => ({ on: a === sizeAdv, cls: a === sizeAdv ? 'is_picked' : '', body: `${esc(a)}${a === sizeAdv ? '<span class="pc_adv_on">✓ 보는 중</span>' : ''}` }),
+    typed: () => { if (sizeAdv) setSizeAdv(null); },   // 고친 글자면 고른 것 풀림 → 전체
+    pick: (a) => { sInput.value = a ?? ''; setSizeAdv(a); },
   });
-  sClear.addEventListener('click', () => { pickSizeAdv(null); sInput.focus(); });
-  sInput.addEventListener('blur', () => setTimeout(() => { sOpen = false; renderSizeMenu(); }, 120));
-  sInput.addEventListener('keydown', (ev) => {
-    const items = sItems();
-    if (ev.key === 'ArrowDown') { ev.preventDefault(); sOpen = true; sIdx = Math.min(sIdx + 1, items.length - 1); renderSizeMenu(); }
-    else if (ev.key === 'ArrowUp') { ev.preventDefault(); sIdx = Math.max(sIdx - 1, 0); renderSizeMenu(); }
-    else if (ev.key === 'Enter') { ev.preventDefault(); if (sOpen && items[sIdx]) pickSizeAdv(items[sIdx]); }
-    else if (ev.key === 'Escape') { sOpen = false; renderSizeMenu(); }
+  const pickSizeAdv = (ad) => { sInput.value = ad ?? ''; setSizeAdv(ad); closeSizeMenu(); };
+  // 표 검색: 광고주ID · 프레임 이름. 목록은 광고주 아래에 그 광고주 프레임 (프레임 이름으로 찾으면 맞는 프레임만)
+  const tInput = $('[data-pc-search]');
+  const setTbl = (v) => { Object.assign(tbl, { q: '', adv: null, frame: null, page: 1 }, v); redrawTable(); };
+  searchMenu({
+    input: tInput, menu: $('[data-pc-search-list]'), clear: $('[data-pc-search-clear]'), first: -1,
+    items: () => {
+      const q = normQ(tbl.q);
+      return tbl.gs.flatMap((g) => {
+        const all = normQ(g.adv).includes(q);
+        const frames = CUSTOM.filter((c) => g.items.some((x) => x.c === c) && (!tbl.live || c.state === 'live') && (all || normQ(c.name).includes(q)));
+        return frames.length ? [{ adv: g.adv, n: g.items.length }, ...frames.map((c) => ({ adv: g.adv, c }))] : [];
+      });
+    },
+    html: ({ adv, n, c }) => (c
+      ? { cls: 'pc_adv_frame', on: tbl.frame === c.id, body: markText(c.name, tbl.q.trim()) }
+      : { cls: 'pc_adv_id', on: tbl.adv === adv && !tbl.frame, body: `<b>${markText(adv, tbl.q.trim())}</b><small>프레임 ${n}개</small>` }),
+    typed: () => setTbl({ q: tInput.value }),
+    pick: (x) => {
+      tInput.value = x ? x.adv + (x.c ? ` · ${x.c.name}` : '') : '';
+      if (x) tbl.open.add(x.adv);
+      setTbl(x ? { adv: x.adv, frame: x.c?.id ?? null } : {});
+    },
   });
-  sMenu.addEventListener('mousedown', (ev) => ev.preventDefault());
-  sMenu.addEventListener('click', (ev) => { const li = ev.target.closest('[data-pc-adv]'); if (li) pickSizeAdv(li.dataset.pcAdv); });
-  // 표
-  $('[data-pc-search]').addEventListener('input', (ev) => { tbl.q = ev.target.value; tbl.page = 1; redrawTable(); });
   $('[data-pc-live]').addEventListener('change', (ev) => { tbl.live = ev.target.checked; tbl.page = 1; redrawTable(); });
   $('.pc_tbl thead').addEventListener('click', (ev) => {
     const b = ev.target.closest('.pf_sort');
@@ -612,7 +648,7 @@
         const dot = on ? `<i style="--c:${PICK_COLORS[picks.indexOf(a)]}" aria-hidden="true"></i>` : '';
         return `<li role="option" aria-selected="${i === menuIdx}" aria-checked="${on}"${off ? ' aria-disabled="true"' : ''} data-pc-adv="${esc(a)}"${cls ? ` class="${cls}"` : ''}>${dot}${esc(a)}${on ? '<span class="pc_adv_on">✓ 추가됨</span>' : ''}</li>`;
       }).join('')
-      : '<li class="pc_adv_empty">맞는 광고주가 없어요</li>';
+      : '<li class="pc_adv_empty">검색 결과가 없습니다.</li>';
     advMenu.querySelector('.is_active')?.scrollIntoView({ block: 'nearest' });
   }
   advInput.addEventListener('focus', () => { menuOpen = true; menuIdx = 0; renderAdvMenu(); });

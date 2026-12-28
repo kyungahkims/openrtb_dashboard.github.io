@@ -887,9 +887,9 @@
 		<div class="modal_box">
 			<div class="modal_head"><h2 class="modal_title" id="exclTitle">광고주별 제외 배너<small>상품 고정 · 상품 오토 프레임에 공통 적용</small></h2><button type="button" class="modal_close" aria-label="닫기" data-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 			<div class="modal_body">
-				<!-- 왼쪽: 제외할 배너 선택 -->
+				<!-- 왼쪽: 제외 등록 · 수정 -->
 				<form class="excl_form" data-excl-form>
-					<h3 class="excl_title"><i>1</i>제외할 배너 선택</h3>
+					<h3 class="excl_title" data-excl-title>제외 등록</h3>
 					<div class="excl_field"><span id="exclAdvLabel">광고주ID</span>
 						<div class="adv_pick" data-adv-pick>
 							<input type="hidden" value="" data-adv-id>
@@ -916,15 +916,16 @@
 					<label class="excl_field"><span>사유</span><textarea class="input" data-excl-memo></textarea></label>
 					<div class="excl_btns"><button type="button" class="btn btn_gray" data-excl-cancel hidden>취소</button><button type="submit" class="btn btn_primary" data-excl-save>저장</button></div>
 				</form>
-				<!-- 오른쪽: 제외 목록 -->
+				<!-- 오른쪽: 제외 중인 광고주 -->
 				<section class="excl_list" aria-labelledby="exclListTitle">
 					<div class="excl_list_head">
-						<h3 class="excl_title" id="exclListTitle"><i>2</i>제외 목록 <b data-excl-count></b></h3>
+						<h3 class="excl_title" id="exclListTitle">제외 중인 광고주</h3>
 						<div class="adv_pick">
-							<div class="search_field"><span class="search_ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input type="search" placeholder="광고주ID, 광고주 이름 검색" aria-label="제외 목록에서 광고주 검색" autocomplete="off" data-excl-q><button type="button" class="search_clear" aria-label="검색어 지우기" data-excl-q-clear hidden>×</button></div>
-							<div class="adv_pick_pop" hidden><ul class="adv_pick_list" role="listbox" aria-label="제외 목록의 광고주" data-excl-drop></ul></div>
+							<div class="search_field"><span class="search_ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input type="search" placeholder="광고주ID, 광고주 이름 검색" aria-label="제외 중인 광고주 검색" autocomplete="off" data-excl-q><button type="button" class="search_clear" aria-label="검색어 지우기" data-excl-q-clear hidden>×</button></div>
+							<div class="adv_pick_pop" hidden><ul class="adv_pick_list" role="listbox" aria-label="제외 중인 광고주" data-excl-drop></ul></div>
 						</div>
 					</div>
+					<p class="excl_total">전체 <b data-excl-count></b></p>
 					<div class="excl_tbl_wrap">
 						<table class="excl_tbl">
 							<colgroup><col class="col_adv"><col><col class="col_memo"><col class="col_manage"></colgroup>

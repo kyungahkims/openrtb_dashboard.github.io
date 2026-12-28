@@ -270,10 +270,10 @@
     const k = splitOf(id)[size];
     return rate({ imp: Math.round(t.imp * k.imp), clk: Math.round(t.clk * k.clk), cost: Math.round(t.cost * k.imp), fee: Math.round(t.fee * k.imp), rev: Math.round(t.rev * k.rev) });
   };
+  const chevBtn = (open, name) => `<button type="button" class="pf_dim_toggle" aria-expanded="${open}" aria-label="${name}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`;
   const sizeRankBox = $('[data-size-rank]');
   const sizeGrid = $('[data-size-grid]');
-  // 사이즈별 비교 전체 칸 왼쪽 고정 위치: 사이즈 · 송출 프레임 칸 다음부터 실제 칸 폭만큼 더해 감 (표 폭이 바뀌면 다시 잼)
-  // 앞 두 칸 다음 합계 칸들 왼쪽 고정 위치 (사이즈별 비교 · 일별 추이 같이 씀). 표 폭이 바뀌면 다시 잼
+  // 앞 두 칸 다음 합계 칸들 왼쪽 고정 위치 (사이즈별 비교 · 나간 지면 · 일별 추이 같이 씀). 칸 폭이 바뀌면 다시 잼 (글꼴이 늦게 뜨면 표 폭은 그대로여도 칸 폭이 달라져 합계 앞에 틈이 생김)
   // 둘째 칸(송출 프레임)의 고정 위치도 첫 칸 실제 폭으로 맞춤: CSS 의 110px 은 첫 칸 기본 폭이라, 글꼴 때문에 첫 칸이 더 넓어지면 가로 스크롤 때 둘째 칸이 첫 칸에 겹치고 합산 앞에 그만큼 빈 칸이 생김
   const stickSum = (tbody) => {
     const r0 = tbody?.rows[0];
@@ -287,10 +287,12 @@
     let x = w0 + r0.cells[1].getBoundingClientRect().width;
     cells.forEach((c) => { lefts.push(x); x += c.getBoundingClientRect().width; });
     for (const c of tbl.querySelectorAll('.pf_trend_sum')) c.style.left = `${lefts[Number(c.dataset.sc)]}px`;
+    // 표를 다시 그리면 칸도 새로 생기므로 새 칸을 지켜봄
+    if (!stickWatch.has(tbody)) stickWatch.set(tbody, new ResizeObserver(() => stickSum(tbody)));
+    const ro = stickWatch.get(tbody), now = [r0.cells[0], r0.cells[1], ...cells];
+    if (ro.first !== now[0]) { ro.disconnect(); ro.first = now[0]; now.forEach((c) => ro.observe(c)); }
   };
-  const stickOnResize = (tbody) => { if (tbody && window.ResizeObserver) new ResizeObserver(() => stickSum(tbody)).observe(tbody.closest('table')); };
-  const stickSizeSum = () => stickSum(sizeGrid);
-  stickOnResize(sizeGrid);
+  const stickWatch = new WeakMap();   // 표 본문 → 칸 폭을 지켜보는 ResizeObserver
   const SC_COLORS = ['#4F93F2', '#A994F2', '#3DBE9C', '#EC86B2', '#F2A93B', '#6B7A99'];   // 일별 추이와 같은 색
   // 프레임 칩 색: 앞 20개는 정해 둔 색 (앞 6개 = 일별 추이 색), 그 뒤는 알아서 만듦 (색상환을 황금각만큼 돌려 겹치지 않게, 파스텔 · 보라 쪽은 건너뜀). 고르는 개수 제한 없음
   const PLACE_COLORS = [...SC_COLORS, '#5BB8E8', '#F08A8A', '#8CC665', '#9C7BE0', '#E3B94A', '#4DB6AC', '#F39BC4', '#7F8FD6', '#FFA866', '#6FA8DC', '#B07CC6', '#A8927F', '#93A9B8', '#C9C35A'];
@@ -300,7 +302,7 @@
   const sizeCmp = { picked: null };
   const sizeOn = new Map();   // 사이즈 → 기간 안 그 사이즈로 송출된 프레임 (송출 프레임 칸 툴팁용)
   // 머리 정렬 (위아래): rank 사이즈 순위 표 (기본 순위 = CTR 높은 순) · grid 사이즈 × 프레임 표 (기본 사이즈 목록 순)
-  const sizeSort = { rank: { key: 'rank', dir: 'asc' }, grid: { key: null, dir: 'asc' } };   // 지면별 · 광고주별 판은 dplace · dadv 를 판마다 넣음
+  const sizeSort = { rank: { key: 'rank', dir: 'asc' }, grid: { key: null, dir: 'asc' }, splace: { key: 'all:imp', dir: 'desc' } };   // 지면별 · 광고주별 판은 dplace · dadv 를 판마다 넣음
   const TEXT_KEYS = ['rank', 'size', 'frame', 'name', 'tag'];   // 처음 누르면 오름차순 (나머지 숫자는 큰 순부터)
   const sBtn = (g, key, text) => `<button type="button" class="pf_sort" data-ssort="${g}" data-key="${key}" data-dir="${sizeSort[g].key === key ? sizeSort[g].dir : ''}">${text}</button>`;
   const sortBy = (rows, { key, dir }, get) => {
@@ -333,7 +335,81 @@
     }
     render();
   });
+  /* 사이즈별 비교 표 · 나간 지면 표가 같이 쓰는 칸 (송출 수 · 클릭 수 · 세션 ROAS · CTR) */
+  const SIZE_COLS = [['imp', '송출 수'], ['clk', '클릭 수'], ['roas', '세션 ROAS'], ['ctr', 'CTR']];
+  // 전체 칸은 하늘 바탕 (is_range) · 왼쪽 고정 (pf_trend_sum, 위치는 stickSum 이 넣음)
+  const allCls = (i) => ` is_range pf_trend_sum${i === 3 ? ' is_last' : ''}`;
+  const subThs = (g, id) => SIZE_COLS.map(([k, t], i) => `<th scope="col" class="ta_r pf_pg_sub${id === 'all' ? `${allCls(i)}" data-sc="${i}` : ''}">${sBtn(g, `${id}:${k}`, t)}</th>`).join('');
+  const frameThs = (frames, pk) => frames.map((f) => `<th scope="colgroup" colspan="4" class="pf_pg"><span class="pf_trend_th"><i style="background:${pk.get(f.id)}"></i>${esc(label(f))}</span></th>`).join('');
+  // 머리 두 줄: 앞 두 칸(first, second)은 표마다 다름
+  const sizeHead = (g, first, second, frames, pk) => `<tr><th scope="col" rowspan="2">${first}</th>${second}<th scope="colgroup" colspan="4" class="pf_pg is_range pf_trend_sum is_last" data-sc="0">전체 (상품 고정 합계)</th>${frameThs(frames, pk)}</tr>
+      <tr>${subThs(g, 'all')}${frames.map((f) => subThs(g, f.id)).join('')}</tr>`;
+  const allTds = (x) => SIZE_COLS.map(([k], i) => `<td class="num${i === 0 ? ' pf_trend_imp' : ''}${i === 3 ? ` is_sum${lowCls(x)}` : ''}${allCls(i)}" data-sc="${i}">${i === 3 ? lowIf(x) : ''}${fmt[k](x[k])}</td>`).join('');
+  // 고른 프레임끼리 CTR 순위 (같은 값은 같은 순위, 송출 없는 칸은 0). 프레임이 2개 이상일 때만 배지 — 프레임별 성과 표와 같은 모양
+  const frameTds = (xs) => {
+    const ranked = (x) => x.imp > 0 && x.ctr > 0;
+    const order = [...new Set(xs.filter(ranked).map((x) => x.ctr))].sort((a, b) => b - a);
+    return xs.map((x) => {
+      const rk = xs.length > 1 && ranked(x) ? order.indexOf(x.ctr) + 1 : 0;
+      return `<td class="num pf_trend_imp">${fmt.imp(x.imp)}</td><td class="num">${fmt.clk(x.clk)}</td><td class="num">${fmt.roas(x.roas)}</td><td class="num${rk === 1 ? ' is_best' : rk && rk <= 3 ? ' is_top3' : ''}${lowCls(x)}">${lowIf(x)}${rk && rk <= 3 ? `<span class="pc_ctr_rank is_${rk}">${rk}위</span>` : ''}${fmt.ctr(x.ctr)}</td>`;
+    }).join('');
+  };
+  const statTds = (x, frames) => allTds(x.all) + frameTds(frames.map((f) => x.byFrame.find((b) => b.f === f)));
+  // 고른 프레임을 빼서 그 칸으로 정렬할 수 없으면 처음 순서로
+  const keepSort = (g, pk, first) => { const id = sizeSort[g].key?.split(':'); if (id?.[1] && id[0] !== 'all' && !pk.has(id[0])) sizeSort[g] = first; };
+
+  /* 사이즈별 나간 지면: 고른 사이즈 하나가 어느 지면에 얼마나 나갔는지. 비교할 프레임은 위 비교 표와 같음
+     [개발] 프레임 × 사이즈 × 지면 단위 숫자가 필요함. splitPlaces 를 API 값으로 바꾸면 됨 (지금은 사이즈 숫자를 지면으로 나눈 예시, 합은 사이즈 숫자와 같음) */
+  const MOBILE_SIZES = ['300x250', '336x280', '250x250', '200x200', '320x50', '320x100', '300x100'];
+  const splitPlaces = (p) => {
+    const rows = DIMS.place.items.filter(([name, tag]) => (tag === 'PC 웹' || MOBILE_SIZES.includes(p.s)) && seeded(`${p.s}:${name}`)() < 0.62)
+      .map(([name, tag]) => ({ name, tag, w: 0.08 + seeded(`${name}:${p.s}`)() ** 3, byFrame: [] }));
+    for (const x of p.byFrame) {
+      const part = rows.map((d) => { const r = seeded(`${x.f.id}:${p.s}:${d.name}`); const imp = r() < 0.12 ? 0 : d.w * (0.6 + r() * 0.8); return { imp, clk: imp * (0.55 + r() * 0.9), rev: imp * (0.7 + r() * 0.6) }; });
+      const t = part.reduce((a, v) => ({ imp: a.imp + v.imp, clk: a.clk + v.clk, rev: a.rev + v.rev }), { imp: 0, clk: 0, rev: 0 });
+      rows.forEach((d, i) => { const v = part[i]; d.byFrame.push({ f: x.f, ...rate({ ...ZERO, imp: Math.round(x.imp * v.imp / t.imp), clk: Math.round(x.clk * v.clk / t.clk), cost: Math.round(x.cost * v.imp / t.imp), rev: Math.round(x.rev * v.rev / t.rev) }) }); });
+    }
+    return rows.map((d) => { const all = rate(sum(d.byFrame)); return { ...d, all, share: (all.imp / p.all.imp) * 100 }; }).filter((d) => d.all.imp > 0);
+  };
+  const placeBox = $('[data-sp-rows]');
+  let placeSize = null;   // 비교 표에서 누른 사이즈 (처음엔 없음 → 지면 표 숨김)
+  const renderSizePlace = ({ per, frames, pk }) => {
+    const p = per.find((x) => x.s === placeSize && x.all.imp > 0);
+    $('[data-sp]').hidden = !p;
+    if (!p) return;
+    keepSort('splace', pk, { key: 'all:imp', dir: 'desc' });
+    const places = splitPlaces(p);
+    const max = Math.max(...places.map((d) => d.share));
+    $('[data-sp-size]').textContent = p.s;
+    $('[data-sp-count]').textContent = `${places.length}곳`;
+    const head = $('[data-sp-head]');
+    head.innerHTML = sizeHead('splace', sBtn('splace', 'name', '지면'), `<th scope="col" rowspan="2" class="pf_sp_share pf_trend_on_col">${sBtn('splace', 'share', '송출 비중')}</th>`, frames, pk);
+    syncTh1(head.closest('table'));
+    const rows = sortBy(places, sizeSort.splace, (d, k) => {
+      const [id, m] = k.split(':');
+      return !m ? d[k] : id === 'all' ? d.all[m] : d.byFrame.find((x) => x.f.id === id)[m];
+    });
+    placeBox.innerHTML = rows.map((d) => `<tr><td><b>${esc(d.name)}</b><small>${d.tag}</small></td><td class="pf_sp_share pf_trend_on_col"><div><i><i style="width:${(d.share / max) * 100}%"></i></i>${d.share.toFixed(1)}%</div></td>${statTds(d, frames)}</tr>`).join('');
+    stickSum(placeBox);
+  };
+  // 비교 표의 사이즈 줄을 누르면 (줄 전체) 아래에 그 사이즈 지면 표. 다시 누르거나 닫기면 숨김
+  const openPlace = (size) => {
+    placeSize = size;
+    renderSizes(sizeList);
+    if (!size) return;
+    placeBox.closest('.pf_tbl_wrap').scrollTop = 0;
+    $('[data-sp]').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  sizeGrid?.addEventListener('click', (ev) => {
+    const size = ev.target.closest('[data-size-frames]') ? null : ev.target.closest('[data-sp-open]')?.dataset.spOpen;
+    if (!size) return;
+    openPlace(size === placeSize ? null : size);
+    sizeGrid.querySelector(`[data-sp-open="${size}"] .pf_dim_toggle`).focus({ preventScroll: true });
+  });
+  $('[data-sp-close]')?.addEventListener('click', () => openPlace(null));
+  let sizeList = null;   // 사이즈 줄을 누르면 같은 프레임으로 다시 그림
   const renderSizes = (list) => {
+    sizeList = list;
     const fixed = list.filter((f) => f.type === 'fixed');
     const nameOf = (f) => label(f);
     const per = SIZES.map((s) => {
@@ -364,12 +440,10 @@
       return `<span class="pf_trend_chip${c ? ' is_on' : ''}"${c ? ` style="--c:${c}"` : ''}><button type="button" data-sc-frame="${f.id}" aria-pressed="${!!c}"><i aria-hidden="true"></i>${esc(nameOf(f))}${f.state === 'live' ? '' : '<em class="pf_trend_off">송출 중지</em>'}</button>${pvBtn(f)}</span>`;
     }).join('') || '<span class="pf_trend_none">기간 안에 송출된 프레임이 없어요</span>'}</div>`;
     const frames = fixed.filter((f) => pk.has(f.id) && sent(f));
-    // 고른 프레임을 빼서 그 칸으로 정렬할 수 없으면 기본 순서로
-    if (sizeSort.grid.key && !/^(size|on|all:)/.test(sizeSort.grid.key) && !pk.has(sizeSort.grid.key.split(':')[0])) sizeSort.grid = { key: null, dir: 'asc' };
-    const sub = (id) => { const all = id === 'all'; const c = `ta_r pf_pg_sub${all ? ' is_range pf_trend_sum' : ''}`; const sc = (n) => (all ? ` data-sc="${n}"` : ''); return `<th scope="col" class="${c}"${sc(0)}>${sBtn('grid', `${id}:imp`, '송출 수')}</th><th scope="col" class="${c}"${sc(1)}>${sBtn('grid', `${id}:clk`, '클릭 수')}</th><th scope="col" class="${c}"${sc(2)}>${sBtn('grid', `${id}:roas`, '세션 ROAS')}</th><th scope="col" class="${c}${all ? ' is_last' : ''}"${sc(3)}>${sBtn('grid', `${id}:ctr`, 'CTR')}</th>`; };   // 전체 칸은 하늘 바탕 (is_range) + 왼쪽 고정 (pf_trend_sum)   // 전체 칸은 하늘 바탕 (is_range)
-    $('[data-size-head]').innerHTML = `<tr><th scope="col" rowspan="2">${sBtn('grid', 'size', '사이즈')}</th><th scope="col" rowspan="2" class="pf_trend_on_col">${sBtn('grid', 'on', '송출 프레임')}</th><th scope="colgroup" colspan="4" class="pf_pg is_range pf_trend_sum is_last" data-sc="0">전체 (상품 고정 합계)</th>${frames.map((f) => `<th scope="colgroup" colspan="4" class="pf_pg"><span class="pf_trend_th"><i style="background:${pk.get(f.id)}"></i>${esc(nameOf(f))}</span></th>`).join('')}</tr>
-      <tr>${sub('all')}${frames.map((f) => sub(f.id)).join('')}</tr>`;
-    syncTh1($('[data-size-head]').closest('table'));
+    keepSort('grid', pk, { key: null, dir: 'asc' });
+    const head = $('[data-size-head]');
+    head.innerHTML = sizeHead('grid', sBtn('grid', 'size', '사이즈'), `<th scope="col" rowspan="2" class="pf_trend_on_col">${sBtn('grid', 'on', '송출 프레임')}</th>`, frames, pk);
+    syncTh1(head.closest('table'));
     const gridRows = sortBy(per, sizeSort.grid, (p, k) => {
       if (k === 'size') return p.s;
       if (k === 'on') return p.byFrame.filter((x) => x.imp > 0).length;
@@ -377,16 +451,16 @@
       return id === 'all' ? p.all[m] : p.byFrame.find((x) => x.f.id === id)?.[m];
     });
     sizeGrid.innerHTML = gridRows.map((p) => {
-      const xs = frames.map((f) => p.byFrame.find((x) => x.f === f));
-      // 그 사이즈 안 고른 프레임끼리 CTR 순위 (같은 값은 같은 순위, 송출 없는 칸은 0). 프레임이 2개 이상일 때만 배지 — 프레임별 성과 표와 같은 모양
-      const order = [...new Set(xs.filter((x) => x.imp > 0 && x.ctr != null && x.ctr > 0).map((x) => x.ctr))].sort((a, b) => b - a);
-      const rkOf = (x) => (frames.length > 1 && x.imp > 0 && x.ctr != null && x.ctr > 0 ? order.indexOf(x.ctr) + 1 : 0);
       const onList = p.byFrame.filter((x) => x.imp > 0).sort((a, b) => b.imp - a.imp);
       sizeOn.set(p.s, onList);
       const on = onList.length;
-      return `<tr><td><span class="pf_size">${p.s}</span></td><td class="pf_trend_on_col"><button type="button" class="pf_trend_on" data-size-frames="${p.s}">${on}개</button></td><td class="num pf_trend_imp is_range pf_trend_sum" data-sc="0">${fmt.imp(p.all.imp)}</td><td class="num is_range pf_trend_sum" data-sc="1">${fmt.clk(p.all.clk)}</td><td class="num is_range pf_trend_sum" data-sc="2">${fmt.roas(p.all.roas)}</td><td class="num is_range is_sum pf_trend_sum is_last${lowCls(p.all)}" data-sc="3">${lowIf(p.all)}${fmt.ctr(p.all.ctr)}</td>${xs.map((x, k) => `<td class="num pf_trend_imp">${fmt.imp(x.imp)}</td><td class="num">${fmt.clk(x.clk)}</td><td class="num">${fmt.roas(x.roas)}</td><td class="num${rkOf(x) === 1 ? ' is_best' : rkOf(x) && rkOf(x) <= 3 ? ' is_top3' : ''}${lowCls(x)}">${lowIf(x)}${rkOf(x) && rkOf(x) <= 3 ? `<span class="pc_ctr_rank is_${rkOf(x)}">${rkOf(x)}위</span>` : ''}${fmt.ctr(x.ctr)}</td>`).join('')}</tr>`;   // 사이즈 칸 송출 1만 회 미만: 표본 적음
+      const sent = p.all.imp > 0;   // 송출 없는 사이즈는 지면도 없어 누를 수 없음
+      const open = sent && p.s === placeSize;
+      const chev = sent ? chevBtn(open, `${p.s} 나간 지면 보기`) : '<span class="pc_toggle_gap" aria-hidden="true"></span>';
+      return `<tr${sent ? ` class="pf_size_row${open ? ' is_open' : ''}" data-sp-open="${p.s}"` : ''}><td><div class="pf_size_cell">${chev}<span class="pf_size">${p.s}</span></div></td><td class="pf_trend_on_col"><button type="button" class="pf_trend_on" data-size-frames="${p.s}">${on}개</button></td>${statTds(p, frames)}</tr>`;   // 사이즈 칸 송출 1만 회 미만: 표본 적음
     }).join('');
-    stickSizeSum();
+    stickSum(sizeGrid);
+    renderSizePlace({ per, frames, pk });
   };
 
   /* ---------- 지면별 프레임 비교 · 광고주별 프레임 효율 · 카테고리별 프레임 효율 (전체 프레임, 판 세 개 · 기간은 판마다 따로) ----------
@@ -621,7 +695,7 @@
       }
       rankBox.innerHTML = totalRow + shown.map((p) => `<tr class="pf_dim_row${open.has(p.d.id) ? ' is_open' : ''}${lowCls(p.all)}" data-dim-row="${p.d.id}">
           <td class="ta_c">${p.rank}</td>
-          <td><div class="pf_name"><button type="button" class="pf_dim_toggle" aria-expanded="${open.has(p.d.id)}" aria-label="${esc(p.d.name)} 프레임별 보기"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><b>${esc(p.d.name)}</b>${lowIf(p.all)}</div></td>
+          <td><div class="pf_name">${chevBtn(open.has(p.d.id), `${esc(p.d.name)} 프레임별 보기`)}<b>${esc(p.d.name)}</b>${lowIf(p.all)}</div></td>
           ${stateCol ? '<td class="pf_state_col">-</td>' : ''}
           ${COLS.map(([k, , f]) => (k === rk
             ? `<td class="num${k === 'ctr' ? (p.rank === 1 ? ' is_best' : p.rank <= 3 ? ' is_top3' : '') : ''}"><b>${k === 'ctr' && (!isCat || p.rank <= 3) ? `<span class="pc_ctr_rank${p.rank <= 3 ? ` is_${p.rank}` : ''}">${p.rank}위</span>` : ''}${f(p.all[k])}</b></td>`   // 광고주 · 카테고리 줄 CTR 칸에도 순위 배지
@@ -675,7 +749,7 @@
         sIdx = Math.min(sIdx, Math.max(items.length - 1, 0));
         sMenu.innerHTML = items.length
           ? items.map((d, i) => `<li role="option" aria-selected="${d.id === pickedAdv}" data-adv-id="${d.id}" class="${[i === sIdx ? 'is_active' : '', d.id === pickedAdv ? 'is_picked' : ''].filter(Boolean).join(' ')}">${esc(d.name)}${d.id === pickedAdv ? '<span class="pc_adv_on">✓ 보는 중</span>' : ''}</li>`).join('')
-          : '<li class="pc_adv_empty">맞는 광고주가 없어요</li>';
+          : '<li class="pc_adv_empty">검색 결과가 없습니다.</li>';
         sMenu.querySelector('.is_active')?.scrollIntoView({ block: 'nearest' });
       };
       const pickAdv = (id) => {
@@ -929,7 +1003,6 @@
       [...h2.cells].forEach((c, i) => { if (i >= 4) setFc(c, Math.floor((i - 4) / 4), (i - 4) % 4 === 0); });
       for (const r of body.rows) [...r.cells].forEach((c, i) => { if (i >= 6) setFc(c, Math.floor((i - 6) / 4), (i - 6) % 4 === 0); });
       stickSum(body);
-      if (!body.dataset.stick) { body.dataset.stick = '1'; stickOnResize(body); }
     }
     if (typeof Chart === 'undefined') return;
     trendChart?.destroy();

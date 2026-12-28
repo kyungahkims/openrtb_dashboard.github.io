@@ -1583,7 +1583,8 @@
 
 /********** 광고주 맞춤 (리스트 · 등록 · 수정) **********/
 .adv_chip {
-  flex: none;
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: 13px;
   font-weight: 700;
   color: var(--c-text);
@@ -1594,15 +1595,23 @@ tr[data-state="paused"] .adv_chip {
 }
 
 .list_tbl__adv {
-  min-width: 1280px;
+  min-width: 1460px;
 }
 
-.list_tbl__adv .col_frame {
-  width: 24%;
+.list_tbl.list_tbl__adv .col_frame {
+  width: 420px;
 }
 
 .list_tbl__adv .col_adv {
-  width: 180px;
+  width: 400px;
+}
+
+.list_tbl.list_tbl__adv .col_code {
+  width: 120px;
+}
+
+.list_tbl.list_tbl__adv .col_prod {
+  width: 60px;
 }
 
 .list_tbl.list_tbl__adv th:nth-child(n),
@@ -1620,6 +1629,12 @@ tr[data-state="paused"] .adv_chip {
 .list_tbl.list_tbl__adv th:nth-child(2),
 .list_tbl.list_tbl__adv td:nth-child(2) {
   text-align: left;
+}
+
+.list_tbl.list_tbl__adv th:nth-child(5),
+.list_tbl.list_tbl__adv td:nth-child(5) {
+  padding-right: 4px;
+  padding-left: 4px;
 }
 
 .list_tbl.list_tbl__adv th:nth-child(6),
@@ -1779,14 +1794,6 @@ tr[data-state="paused"] .adv_chip {
 }
 
 @media (max-width: 1600px) {
-  .list_tbl__adv .col_code {
-    width: 170px;
-  }
-
-  .list_tbl__adv .col_prod {
-    width: 130px;
-  }
-
   .list_tbl.list_tbl__adv th:nth-child(6),
   .list_tbl.list_tbl__adv td:nth-child(6) {
     padding-left: 24px;
@@ -1827,14 +1834,13 @@ tr[data-state="paused"] .adv_chip {
 }
 
 .excl_form {
-  gap: 20px;
+  gap: 10px;
   background: var(--c-head-bg);
 }
 
 .excl_title {
   display: flex;
   align-items: center;
-  gap: 10px;
   min-height: 36px;
   font-size: 16px;
   color: var(--c-navy);
@@ -1843,22 +1849,6 @@ tr[data-state="paused"] .adv_chip {
 /* 광고주ID 글자를 오른쪽 표 머리줄과 같은 높이로 */
 .excl_form .excl_title {
   margin-bottom: 4px;
-}
-
-.excl_title i {
-  width: 22px;
-  border-radius: 50%;
-  background: var(--c-navy);
-  font-size: 12px;
-  font-style: normal;
-  line-height: 22px;
-  text-align: center;
-  color: #FFFFFF;
-}
-
-.excl_title b {
-  margin-left: -4px;
-  color: var(--c-primary-dark);
 }
 
 .excl_field {
@@ -2004,7 +1994,20 @@ tr[data-state="paused"] .adv_chip {
   margin-top: 0;
 }
 
+.excl_total {
+  margin: -4px 2px;
+  font-size: 13px;
+  text-align: right;
+  color: var(--c-text-2);
+}
+
+.excl_total b {
+  margin-left: 1px;
+  color: var(--c-primary-dark);
+}
+
 .excl_tbl_wrap {
+  flex: 1;
   min-height: 0;
   overflow: auto;
   border: 1px solid var(--c-line);
@@ -2052,10 +2055,6 @@ tr[data-state="paused"] .adv_chip {
   overflow-wrap: anywhere;
 }
 
-.excl_tbl tr:last-child td {
-  border-bottom: 0;
-}
-
 .excl_tbl :is(th, td):first-child {
   padding-left: 20px;
 }
@@ -2097,6 +2096,7 @@ tr[data-state="paused"] .adv_chip {
 
 .excl_tbl .excl_empty {
   padding: 60px 0;
+  border-bottom: 0;
   text-align: center;
   color: var(--c-text-3);
 }
