@@ -913,7 +913,7 @@
   width: 52px;
 }
 
-.form_tbl__pick.form_tbl :is(.col_size, .col_code) {
+.form_tbl__pick .col_code {
   width: 110px;
 }
 
