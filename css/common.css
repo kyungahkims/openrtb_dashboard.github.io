@@ -310,6 +310,11 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+.sb_sub li:first-child a {
+  font-weight: 700;
+  color: var(--c-text);
+}
+
 .sb_sub li a.is_active {
   background: var(--c-grad);
   color: #FFFFFF;
@@ -320,11 +325,6 @@ body {
 .sb_sub a.is_active .sb_count {
   color: #FFFFFF;
   font-weight: 700;
-}
-
-.sb_sub li:first-child a {
-  font-weight: 700;
-  color: var(--c-text);
 }
 
 .sb_sublabel {
@@ -1042,10 +1042,18 @@ input[type="search"]::-ms-clear {
 }
 
 .pv_frame {
-  box-sizing: border-box;
+  display: block;
+  border: 0;
   background: #FFFFFF;
-  border: 1px solid var(--c-line);
-  box-shadow: 0 1px 3px rgba(20, 24, 31, .12);
+  box-shadow: 0 0 0 1px var(--c-line), 0 1px 3px rgba(20, 24, 31, .12);
+}
+
+.pv_frame__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--c-text-2);
 }
 
 .modal_foot {
@@ -1094,7 +1102,7 @@ input[type="search"]::-ms-clear {
   background: var(--c-navy);
   color: #DCE3EC;
   overflow: auto;
-  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-family: ui-monospace, Menlo, Consolas, 'Pretendard', monospace;
   font-size: 13px;
   line-height: 1.6;
   tab-size: 2;
@@ -1187,7 +1195,6 @@ input[type="search"]::-ms-clear {
   height: 18px;
   background: #FFFFFF;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cpath d='M12 11v6' stroke-width='2.4'/%3E%3Cpath d='M12 7.3h.01' stroke-width='3'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cpath d='M12 11v6' stroke-width='2.4'/%3E%3Cpath d='M12 7.3h.01' stroke-width='3'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 .alert_box.is_danger .alert_ic {
@@ -1196,7 +1203,6 @@ input[type="search"]::-ms-clear {
 
 .alert_box.is_danger .alert_ic::before {
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cpath d='M12 6.5v7' stroke-width='2.4'/%3E%3Cpath d='M12 17.5h.01' stroke-width='3.2'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cpath d='M12 6.5v7' stroke-width='2.4'/%3E%3Cpath d='M12 17.5h.01' stroke-width='3.2'/%3E%3C/svg%3E");
 }
 
 .alert_title {

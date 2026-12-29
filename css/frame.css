@@ -485,10 +485,6 @@
 }
 
 @media (max-width: 1600px) {
-  table.list_tbl .col_frame {
-    width: 24%;
-  }
-
   table.list_tbl .col_code {
     width: 170px;
   }
@@ -502,6 +498,7 @@
 .switch {
   position: relative;
   display: inline-block;
+  vertical-align: middle;
   width: 44px;
   height: 26px;
   cursor: pointer;
@@ -682,8 +679,7 @@
   color: var(--c-text-3);
 }
 
-.input,
-.select {
+.input {
   min-height: 44px;
   padding: 0 12px;
   border: 1px solid var(--c-line-3);
@@ -923,6 +919,62 @@
 
 .form_tbl__pick .col_check {
   width: 120px;
+}
+
+@media (max-width: 1600px) {
+  .form_tbl__pick {
+    min-width: 820px;
+  }
+
+  .form_tbl__pick :is(th, td) {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .form_tbl__pick :is(.col_no, .col_icon2) {
+    width: 46px;
+  }
+
+  .form_tbl.form_tbl__pick .col_size {
+    width: 122px;
+  }
+
+  .form_tbl__pick .col_code {
+    width: 94px;
+  }
+
+  .form_tbl__pick .col_prod {
+    width: 194px;
+  }
+
+  .form_tbl__pick .col_check {
+    width: 84px;
+  }
+
+  .form_tbl__pick .col_icon {
+    width: 62px;
+  }
+
+  .form_tbl__pick :is(.prod_line, .file_line) {
+    flex-wrap: wrap;
+  }
+
+  .form_tbl__pick .file_line {
+    column-gap: 10px;
+  }
+
+  .form_tbl__pick .file_up {
+    margin-left: 0;
+  }
+
+  .form_tbl__pick .file_name {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .form_tbl__pick .file_meta {
+    margin-top: 4px;
+  }
 }
 
 .form_tbl tbody {
@@ -1184,6 +1236,15 @@
   height: 6px;
   border-radius: 50%;
   background: var(--c-primary);
+}
+
+.live_badge.is_off {
+  background: #FDEDEE;
+  color: #E5484D;
+}
+
+.is_off .live_dot {
+  background: currentColor;
 }
 
 .edit_now .mono {
@@ -1487,6 +1548,10 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+}
+
+.ver_item.is_archived {
+  margin-left: 13px;   /* 위 보관 상자 안쪽 여백만큼: 점 · 글자 줄 맞춤 */
 }
 
 .ver_item.is_archived .ver_dot {
@@ -1794,6 +1859,18 @@ tr[data-state="paused"] .adv_chip {
 }
 
 @media (max-width: 1600px) {
+  .list_tbl__adv {
+    min-width: 1040px;
+  }
+
+  .list_tbl.list_tbl__adv .col_adv {
+    width: 190px;
+  }
+
+  .list_tbl.list_tbl__adv .col_frame {
+    width: 270px;
+  }
+
   .list_tbl.list_tbl__adv th:nth-child(6),
   .list_tbl.list_tbl__adv td:nth-child(6) {
     padding-left: 24px;

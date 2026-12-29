@@ -47,43 +47,11 @@
     c.addEventListener('change', syncUse);   // 둘 다 풀 수 있음 — 등록 버튼에서 막음
   }
 
-  /* ---------- 목록에 없는 사이즈 추가 (상품 고정) ---------- */
-  const addInput = $('[data-add-size-input]', form);
-  if (addInput) {
-    const msg = $('[data-add-size-msg]', form);
-    const tbody = $('[data-size-tbody]', form);
-    const tpl = $('#sizeRowTpl');
-    const say = (text, cls = '') => { msg.textContent = text; msg.className = `add_msg ${cls}`; };
-    // 사이즈 줄 만들기 (표 맨 위에) — 여러 파일을 한 번에 올릴 때 목록에 없는 사이즈도 여기로
-    const addRow = (v) => {
-      const row = tpl.content.firstElementChild.cloneNode(true);
-      row.dataset.size = v;
-      row.dataset.fileKey = v;
-      for (const el of $$('[data-fill-size]', row)) el.textContent = v;
-      const pv = $('[data-preview]', row);
-      if (pv) { pv.dataset.preview = v; pv.setAttribute('aria-label', `${v} 미리보기`); }
-      const src = $('[data-source]', row);
-      if (src) { src.dataset.source = v; src.dataset.file = `newTheme_${v}.html`; src.setAttribute('aria-label', `${v} 소스보기`); }
-      tbody.prepend(row);
-      $$('.prod', row).forEach(bindProd);
-      $$('.file_cell', row).forEach(bindFileCell);
-      checkReady();
-      return row;
-    };
-    window.addSizeRow = addRow;
-    const add = () => {
-      const v = addInput.value.replace(/\s+/g, '').replace(/[×*X_-]/g, 'x');   // 300_300 · 300-300 · 300×300 도 됨
-      if (!/^\d+x\d+$/.test(v)) return say('형식: 300x300', 'is_err');
-      if ($(`tr[data-size="${v}"]`, tbody)) return say('이미 있는 사이즈입니다.', 'is_err');
-      addRow(v);
-      addInput.value = '';
-      say('');
-    };
-    $('[data-add-size-btn]', form).addEventListener('click', add);
-    addInput.addEventListener('keydown', (ev) => {
-      if (ev.key === 'Enter') { ev.preventDefault(); add(); }
-    });
-  }
+  /* ---------- 목록에 없는 사이즈 추가 (상품 고정): 표 맨 위에 ---------- */
+  bindAddSize(form, (row) => {
+    $('[data-size-tbody]', form).prepend(row);
+    checkReady();
+  });
 
   form.addEventListener('input', checkReady);
   form.addEventListener('filechange', checkReady);

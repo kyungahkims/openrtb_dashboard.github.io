@@ -2,7 +2,7 @@
    광고주 고르기 (커스텀 프레임 등록 · 수정, 광고주별 제외 배너)
    - 직접 입력 없이 목록에서만 고름 (오타로 다른 광고주에 걸리는 일 막기)
    - 광고주ID · 광고주 이름으로 검색, ↑ ↓ Enter · Esc
-   - 광고주 목록은 common.js 의 ADVS
+   - 광고주 목록은 PHP 가 넘겨 준 PAGE_DATA.advs
    - 밖에서 쓰는 것: box.refresh() 는 값을 바꾼 뒤 다시 그리기
    - common.js 다음, frame_new.js · frame_edit.js 앞에 불러옵니다
    ========================================================= */
@@ -17,16 +17,15 @@
     let shown = [];
     let cur = 0;
 
-    const esc = (s) => markText(s, '');
     const showPicked = () => {
-      const a = ADVS.find((x) => x.id === value.value);
+      const a = PAGE_DATA.advs.find((x) => x.id === value.value);
       picked.innerHTML = a ? `<b>${esc(a.id)}</b><small>${esc(a.name)}</small>` : '<span class="adv_pick_ph">광고주 선택</span>';
       box.classList.toggle('is_picked', !!a);
     };
     const draw = () => {
       const k = q.value.trim();
       const nk = norm(k);
-      shown = ADVS.filter((a) => !nk || norm(`${a.id} ${a.name}`).includes(nk));
+      shown = PAGE_DATA.advs.filter((a) => !nk || norm(`${a.id} ${a.name}`).includes(nk));
       cur = Math.max(0, shown.findIndex((a) => a.id === value.value));
       list.innerHTML = shown.length
         ? shown.map((a, i) => `<li role="option" id="advOpt${i}" data-i="${i}" aria-selected="${a.id === value.value}" class="${i === cur ? 'is_cur' : ''}"><b>${markText(a.id, k)}</b><small>${markText(a.name, k)}</small></li>`).join('')

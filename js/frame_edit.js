@@ -29,66 +29,28 @@
     });
     // 목록의 사이즈 [수정] 으로 들어오면 (?size=300x250) 같은 화면에 그 사이즈만 미리 체크
     const one = new URLSearchParams(location.search).get('size');
-    if (one && $(`input[data-pick="${one}"]`, form)) for (const p of picks) p.checked = p.dataset.pick === one;
+    if (picks.some((p) => p.dataset.pick === one)) for (const p of picks) p.checked = p.dataset.pick === one;
     syncPick();
   }
 
   /* ---------- 목록에 없는 사이즈 추가 (상품 고정 전체 수정) ----------
      왼쪽 목록(체크된 채로) · 사이즈 표에 줄을 만듦. 새 사이즈는 파일을 꼭 올려야 저장됨
-     파일을 끌어 놓았는데 목록에 없는 사이즈면 여기서 줄을 만들어 줌 (common.js routeFiles) */
-  const addInput = $('[data-add-size-input]', form);
-  if (addInput) {
-    const msg = $('[data-add-size-msg]', form);
-    const say = (text, cls = '') => { msg.textContent = text; msg.className = `add_msg ${cls}`; };
-    const fileBody = $('tr[data-file-key]', form)?.closest('tbody');
-    const pickList = $('.size_pick', form);
-    const svgX = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-    const addRow = (v) => {
-      // 왼쪽 목록: 맨 아래(추가 칸 위)에 체크된 채로
-      const item = document.createElement('label');
-      item.className = 'size_pick_item';
-      item.innerHTML = `<input type="checkbox" data-pick="${v}" checked><span class="size_name">${v}</span><span class="tag tag__added">추가</span>`;
-      $('.size_pick_add', pickList).before(item);
-      // 사이즈 표: 번호 · 사이즈 · 프레임 코드 · 상품 수 · 파일 · 점검 · 미리보기 · 소스
-      fileBody.insertAdjacentHTML('beforeend', `
-        <tr data-pick-row="${v}" data-size="${v}" data-file-key="${v}" data-prod-row data-required class="is_added is_missing">
-          <td class="no ta_c"></td>
-          <td><span class="cell_size"><span class="size_name">${v}</span><span class="tag tag__added">추가</span></span></td>
-          <td><span class="code_pending">저장 후 생성</span></td>
-          <td><div class="prod_line"><span class="prod"><select aria-label="${v} 상품 수 방식"><option value="fixed" selected>고정</option><option value="range">범위</option><option value="min">이상</option></select><input type="number" min="1" class="prod_a" value="2" aria-label="${v} 상품 수"><span class="prod_sep" aria-hidden="true">~</span><input type="number" min="1" class="prod_b" value="3" aria-label="${v} 최대 상품 수"><span class="prod_unit">개</span></span></div><span class="opt">새 사이즈</span></td>
-          <td><div class="file_cell"><div class="file_line"><label class="file_add"><input type="file" accept=".html,.zip">＋ 파일 등록<span class="sr_only"> (${v})</span></label><span class="file_name" hidden></span><button type="button" class="icon_x" aria-label="${v} 파일 삭제" hidden>${svgX}</button></div><span class="file_meta"></span></div></td>
-          <td><span class="check_text" data-check></span></td>
-          <td class="ta_c"><button type="button" class="icon_btn icon_btn__preview" data-preview="${v}" aria-label="${v} 미리보기">미리보기</button></td>
-          <td class="ta_c"><button type="button" class="icon_btn" data-source="${v}" data-file="" aria-label="${v} 소스보기">소스</button></td>
-        </tr>`);
-      const fileRow = $(`tr[data-file-key="${v}"]`, fileBody);
-      $$('.file_cell', fileRow).forEach(bindFileCell);
-      $$('.prod', fileRow).forEach(bindProd);
-      $$('.prod', fileRow).forEach(watchProd);
-      // [개발] 프레임 코드는 저장할 때 서버에서 만들어짐
-      const box = $('input', item);
-      box.addEventListener('change', syncPick);
-      picks = $$('input[data-pick]', form);
-      const allText = $('[data-pick-all]', form)?.nextSibling;
-      if (allText && allText.nodeType === 3) allText.textContent = `전체 ${picks.length}개`;
-      syncPick();
-      syncSave();
-      return fileRow;
-    };
-    window.addSizeRow = addRow;
-    const add = () => {
-      const v = addInput.value.replace(/\s+/g, '').replace(/[×*X_-]/g, 'x');   // 300_300 · 300-300 · 300×300 도 됨
-      if (!/^\d+x\d+$/.test(v)) return say('형식: 300x300', 'is_err');
-      if ($(`input[data-pick="${v}"]`, form)) return say('이미 있는 사이즈입니다.', 'is_err');
-      addRow(v);
-      addInput.value = '';
-      say('');
-    };
-    $('[data-add-size-btn]', form).addEventListener('click', add);
-    addInput.addEventListener('keydown', (ev) => {
-      if (ev.key === 'Enter') { ev.preventDefault(); add(); }
-    });
-  }
+     [개발] 프레임 코드는 저장할 때 서버에서 만들어짐 */
+  const syncAllCount = () => { $('[data-pick-all]', form).nextSibling.textContent = `전체 ${picks.length}개`; };
+  bindAddSize(form, (row, size) => {
+    const item = document.createElement('label');
+    item.className = 'size_pick_item';
+    item.innerHTML = `<input type="checkbox" data-pick="${size}" checked><span class="size_name">${size}</span><span class="tag tag__added">추가</span>`;
+    $('.size_pick_add', form).before(item);
+    $('input', item).addEventListener('change', syncPick);
+    row.dataset.pickRow = size;
+    $('.form_tbl__pick tbody', form).append(row);
+    watchProd($('.prod', row));
+    picks = $$('input[data-pick]', form);
+    syncAllCount();
+    syncPick();
+    syncSave();
+  });
 
   /* ---------- 수정 완료 (저장 · 송출 반영): 바뀐 것(이름 · 가격 표시 · 파일 · 소스 · 상품 수 · 사이즈 추가) + 변경 메모 ---------- */
   const saveBtn = $('[data-save]', form);
@@ -217,8 +179,7 @@
           for (const tr of $$(`tr[data-pick-row="${size}"]`, form)) tr.remove();
         }
         picks = $$('input[data-pick]', form);
-        const allText = $('[data-pick-all]', form)?.nextSibling;
-        if (allText && allText.nodeType === 3) allText.textContent = `전체 ${picks.length}개`;
+        syncAllCount();
         syncPick();
         syncDel();
       });

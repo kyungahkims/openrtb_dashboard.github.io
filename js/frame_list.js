@@ -37,9 +37,7 @@
         .filter((r) => !el.dataset.platSum || r.dataset.plat === el.dataset.platSum);   // 전체 보기 상품 오토: 웹 · 모바일 / 앱 표마다 숫자
       const live = rs.filter((r) => r.dataset.state === 'live').length;
       const nums = { all: rs.length, live, paused: rs.length - live };
-      const slots = $$('[data-n]', el);
-      if (slots.length) for (const b of slots) b.textContent = nums[b.dataset.n];   // 그룹 제목: 전체 | 송출 중 | 송출 중지
-      else el.textContent = `${nums.all}개 · 송출 중 ${nums.live} · 송출 중지 ${nums.paused}`;
+      for (const b of $$('[data-n]', el)) b.textContent = nums[b.dataset.n];
     }
   };
 
@@ -108,13 +106,7 @@
     }).then((ok) => { if (ok) input.checked = on; return ok; });
   };
   // 상품 오토: 사용처(웹 · 모바일 / 앱)가 따로라 어느 쪽인지 본문에 넣음
-  const USES = ['웹 · 모바일', '앱'];
-  const useOf = (row) => {
-    const tag = $('.tag__web, .tag__app', row)?.textContent.trim();
-    if (tag) return tag;
-    const grp = row.closest('section.grp')?.getAttribute('aria-label');
-    return USES.includes(grp) ? grp : '';
-  };
+  const USES = { web: '웹 · 모바일', app: '앱' };
   for (const input of $$('input[data-frame-switch]')) {
     input.addEventListener('change', async () => {
       const row = input.closest('tr');
@@ -123,11 +115,11 @@
       const name = $('.frame_name', row)?.textContent.trim() ?? '';
       const on = input.checked;
       const act = on ? '송출' : '송출 중지';
-      const use = useOf(row);
+      const use = USES[row.dataset.plat];
       // 예: 웹 · 모바일에서 레드오토를 송출 중지합니다. / 앱 레드오토는 바뀌지 않습니다.
       //     매거진을 송출 중지합니다. / 사이즈 15개가 모두 송출 중지됩니다.
       const lines = use
-        ? [`${use}에서 ${josa(name, '을', '를')} ${act}합니다.`, `${USES.find((u) => u !== use)} ${josa(name, '은', '는')} 바뀌지 않습니다.`]
+        ? [`${use}에서 ${josa(name, '을', '를')} ${act}합니다.`, `${Object.values(USES).find((u) => u !== use)} ${josa(name, '은', '는')} 바뀌지 않습니다.`]
         : [`${josa(name, '을', '를')} ${act}합니다.`, sizes.length ? `사이즈 ${sizes.length}개가 모두 ${on ? '송출됩니다' : '송출 중지됩니다'}.` : '', fallbackNote(row, on, '')];
       if (!(await confirmSwitch(input, '프레임', lines))) return;
       for (const i of sizes) i.checked = input.checked;
@@ -156,16 +148,15 @@
   const searchResult = $('[data-search-result]');
   const otherHint = $('[data-other-hint]');
 
-  /* ---------- 페이지네이션 (표마다 PAGE_SIZE개씩, 표에 data-page-size 가 있으면 그 수) ----------
+  /* ---------- 페이지네이션 (표의 data-page-size 개씩) ----------
      검색 · 상태 필터에 걸린 프레임만 세어서 나눔. 필터가 바뀌면 1페이지로.
      [개발] 서버에서 나눠 받으면 page · total 만 넘겨 renderPager 로 그리면 됩니다 */
-  const PAGE_SIZE = 10;
   const pageOf = new Map();   // tbody → 지금 페이지
   const renderPager = (nav, page, pages) => {
     const btn = (to, label, off) => `<button type="button" class="pg_btn pg_nav" data-page="${to}"${off ? ' disabled' : ''}>${label}</button>`;
     let nums = '';
     for (let i = 1; i <= pages; i += 1) {
-      nums += `<button type="button" class="pg_btn pg_num" data-page="${i}"${i === page ? ' aria-current="page"' : ''}>${i}</button>`;
+      nums += `<button type="button" class="pg_btn" data-page="${i}"${i === page ? ' aria-current="page"' : ''}>${i}</button>`;
     }
     nav.innerHTML = btn(page - 1, '‹ 이전', page === 1) + nums + btn(page + 1, '다음 ›', page === pages);
   };
@@ -173,7 +164,7 @@
     const next = tbody.closest('.panel').nextElementSibling;   // 표 박스 바로 아래
     const nav = next?.matches('[data-pager]') ? next : null;
     const matched = $$('tr[data-frame-row]', tbody).filter((r) => r.dataset.match === '1');
-    const size = Number(tbody.closest('table').dataset.pageSize) || PAGE_SIZE;
+    const size = Number(tbody.closest('table').dataset.pageSize);
     const pages = Math.max(1, Math.ceil(matched.length / size));
     const page = Math.min(pageOf.get(tbody) || 1, pages);
     pageOf.set(tbody, page);

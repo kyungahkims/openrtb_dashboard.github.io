@@ -1,0 +1,2 @@
+// 화면 예시 데이터 (g_adv_new)
+const PAGE_DATA = {"advs":[{"id":"adv_car01","name":"예시 자동차 A"},{"id":"adv_car02","name":"예시 자동차 B"},{"id":"adv_fashion02","name":"예시 패션몰"},{"id":"adv_travel03","name":"예시 여행사"},{"id":"adv_mall04","name":"예시 종합몰"},{"id":"adv_beauty05","name":"예시 뷰티"},{"id":"adv_shop06","name":"예시 생활용품"},{"id":"adv_food07","name":"예시 식품"},{"id":"adv_kids08","name":"예시 유아용품"},{"id":"adv_home09","name":"예시 가구"},{"id":"adv_sports10","name":"예시 스포츠"},{"id":"adv_book11","name":"예시 서점"}]};

@@ -1,23 +1,17 @@
 /* =========================================================
    프레임 어드민 · 공통 동작
-   - 알림 모달 · 상품 수 · 파일 칸 · 끌어 놓기 · 탭 · 미리보기 / 소스보기 모달
+   - 알림 모달 · 상품 수 · 파일 칸 · 끌어 놓기 · 탭
    - 페이지 JS 보다 먼저 불러옵니다
    - [개발] : 서버 연결 위치
    ========================================================= */
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const norm = (s) => String(s ?? '').toLowerCase().replace(/\.html$/g, '').replace(/[^a-z0-9가-힣]/g, '');
-// 광고주 목록 (광고주 맞춤 프레임 고르기 · 광고주별 제외 배너) · [개발] 광고주 검색 API 로 바꾸면 됨 (지금은 예시 값)
-const ADVS = [
-  ['adv_car01', '예시 자동차 A'], ['adv_car02', '예시 자동차 B'], ['adv_fashion02', '예시 패션몰'],
-  ['adv_travel03', '예시 여행사'], ['adv_mall04', '예시 종합몰'], ['adv_beauty05', '예시 뷰티'],
-  ['adv_shop06', '예시 생활용품'], ['adv_food07', '예시 식품'], ['adv_kids08', '예시 유아용품'],
-  ['adv_home09', '예시 가구'], ['adv_sports10', '예시 스포츠'], ['adv_book11', '예시 서점'],
-].map(([id, name]) => ({ id, name }));
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 /* ---------- 검색 결과 글자: 검색어와 같은 부분을 <mark> 로 (광고주 고르기 · 제외 목록 검색) ---------- */
 const markText = (s, k) => {
-  const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const i = k ? s.toLowerCase().indexOf(k.toLowerCase()) : -1;
   return i < 0 ? esc(s) : `${esc(s.slice(0, i))}<mark>${esc(s.slice(i, i + k.length))}</mark>${esc(s.slice(i + k.length))}`;
 };
@@ -49,9 +43,8 @@ const openAlert = ({ title = '알림', message = '', ok = '확인', cancel = nul
   const back = document.activeElement;
   $('#alertTitle', box).textContent = title;
   const lines = String(message).split('\n').map((l) => l.trim()).filter(Boolean);
-  const escText = (t) => t.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
   const isInfo = (l) => /^중지하는 동안|등록되지 않습니다|되돌릴 수 없/.test(l);   // 덧붙임 안내 줄 → 하늘 상자
-  $('#alertMsg', box).innerHTML = `<p class="alert_lead">${escText(lines[0] ?? '')}</p>${lines.length > 1 ? `<ul class="alert_notes">${lines.slice(1).map((l) => `<li${isInfo(l) ? ' class="is_info"' : ''}>${escText(l)}</li>`).join('')}</ul>` : ''}`;
+  $('#alertMsg', box).innerHTML = `<p class="alert_lead">${esc(lines[0] ?? '')}</p>${lines.length > 1 ? `<ul class="alert_notes">${lines.slice(1).map((l) => `<li${isInfo(l) ? ' class="is_info"' : ''}>${esc(l)}</li>`).join('')}</ul>` : ''}`;
   $('.alert_box', box).classList.toggle('is_danger', danger);
   okBtn.textContent = ok;
   okBtn.className = `btn ${danger ? 'btn_danger_fill' : 'btn_primary'}`;
@@ -138,6 +131,8 @@ const setFile = (cell, file) => {
   const x = $('.icon_x', cell);
   const row = cell.closest('tr');
   const check = row?.querySelector('[data-check]');
+  const srcBtn = row?.querySelector('[data-source]');
+  if (srcBtn) srcBtn.dataset.file = file?.name ?? cell.dataset.current ?? '';   // 소스보기 파일 이름
   const isEdit = cell.hasAttribute('data-current');
 
   if (file) {
@@ -150,8 +145,6 @@ const setFile = (cell, file) => {
     if (x) x.hidden = false;
     row?.classList.remove('is_missing');
     row?.classList.toggle('is_changed', isEdit);
-    const srcBtn = row?.querySelector('[data-source]');
-    if (srcBtn) srcBtn.dataset.file = file.name;   // 소스보기는 올린 파일 이름으로
     if (check) {
       const fileSize = sizeFromName(file.name);
       const size = row.dataset.size;
@@ -238,7 +231,7 @@ const openPickFiles = (groups, text = {}) => new Promise((resolve) => {
       <div class="modal modal__alert" id="pickFileModal" role="dialog" aria-modal="true" aria-labelledby="pickFileTitle" hidden>
         <div class="alert_box pick_file_box">
           <span class="alert_ic" aria-hidden="true"></span>
-          <h2 class="alert_title pick_file_title" id="pickFileTitle">같은 사이즈 파일이 있습니다</h2>
+          <h2 class="alert_title" id="pickFileTitle">같은 사이즈 파일이 있습니다</h2>
           <p class="alert_msg">사이즈별로 파일을 하나씩 골라 주세요.</p>
           <div class="pick_file_list" data-pick-list></div>
           <div class="alert_actions">
@@ -326,7 +319,7 @@ const routeFiles = async (files) => {
       if (pick) { pick.checked = true; pick.dispatchEvent(new Event('change', { bubbles: true })); }
     }
     // 등록 화면: 목록에 없는 사이즈면 표 맨 위에 줄을 새로 추가
-    if (!row && typeof window.addSizeRow === 'function') row = window.addSizeRow(size);
+    if (!row && window.addSizeRow) row = window.addSizeRow(size);
     if (!row || row.hidden) { missed.push(...list.map((x) => x.name)); continue; }
     putFile(row, f);
   }
@@ -346,6 +339,43 @@ const bindDropzone = (zone) => {
   });
 };
 
+/* ---------- 목록에 없는 사이즈 추가 (상품 고정 등록 · 수정) ----------
+   onAdd(row, size): 만든 줄을 표에 넣는 일은 화면마다 다름. 파일을 끌어 놓았는데 없는 사이즈면 routeFiles 도 이걸 씀 */
+const bindAddSize = (form, onAdd) => {
+  const input = $('[data-add-size-input]', form);
+  if (!input) return;
+  const msg = $('[data-add-size-msg]', form);
+  const say = (text) => { msg.textContent = text; msg.classList.toggle('is_err', !!text); };
+  window.addSizeRow = (size) => {
+    const row = $('#sizeRowTpl').content.firstElementChild.cloneNode(true);
+    row.dataset.size = size;
+    row.dataset.fileKey = size;
+    $('[data-fill-size]', row).textContent = size;
+    const preview = $('[data-preview]', row);
+    preview.dataset.preview = size;
+    preview.setAttribute('aria-label', `${size} 미리보기`);
+    const source = $('[data-source]', row);
+    source.dataset.source = size;
+    source.setAttribute('aria-label', `${size} 소스보기`);
+    bindProd($('.prod', row));
+    bindFileCell($('.file_cell', row));
+    onAdd(row, size);
+    return row;
+  };
+  const add = () => {
+    const size = input.value.replace(/\s+/g, '').replace(/[×*X_-]/g, 'x');   // 300_300 · 300-300 · 300×300 도 됨
+    if (!/^\d+x\d+$/.test(size)) return say('형식: 300x300');
+    if ($(`tr[data-file-key="${size}"]`, form)) return say('이미 있는 사이즈입니다.');
+    window.addSizeRow(size);
+    input.value = '';
+    say('');
+  };
+  $('[data-add-size-btn]', form).addEventListener('click', add);
+  input.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Enter') { ev.preventDefault(); add(); }
+  });
+};
+
 /* ---------- 탭 (data-tabs > [data-tab] ↔ [data-tab-panel]) ---------- */
 const bindTabs = (group) => {
   const tabs = $$('[data-tab]', group);
@@ -358,137 +388,10 @@ const bindTabs = (group) => {
   }
 };
 
-/* ---------- 미리보기 모달 ----------
-   data-preview="300x250" (하나) / data-preview-sizes="300x250,728x90,…" (칩으로 고르기) */
-const initPreview = () => {
-  const pv = $('#previewModal');
-  if (!pv) return;
-  const chips = $('[data-pv-chips]', pv);
-  const stage = $('[data-pv-stage]', pv);
-  const title = $('[data-pv-title]', pv);
-  const frameBox = (size) => {
-    const [w, h] = size.split('x');
-    return `<div class="pv_item"><div class="pv_frame" style="width:${w}px;height:${h}px"></div><span>${size}</span></div>`;
-  };
-  /* 사이즈 모양 나누기: 모바일(가로 320) · 정방형(가로세로 비 1.2 이하) · 세로형 · 가로형 */
-  const SHAPES = [['square'], ['tall'], ['wide'], ['mobile']];   // 정방형 · 세로형 · 가로형 · 모바일형
-  const shapeOf = (size) => {
-    const [w, h] = size.split('x').map(Number);
-    if (w === 320) return 'mobile';
-    if (Math.max(w, h) / Math.min(w, h) <= 1.2) return 'square';
-    return h > w ? 'tall' : 'wide';
-  };
-  const byShape = (sizes) => SHAPES.flatMap(([k]) => sizes.filter((s) => shapeOf(s) === k));
-  const show = (sizes, size) => {
-    title.textContent = `프레임 미리보기 · ${size === 'all' ? '전체 사이즈' : size}`;
-    for (const c of $$('.chip', chips)) c.setAttribute('aria-pressed', String(c.dataset.size === size));
-    // 전체 보기: 정방형 → 세로형 → 가로형 → 모바일형 순서로 나열만 (묶음 제목 없음 · sizes 는 이미 그 순서)
-    stage.innerHTML = (size === 'all' ? sizes : [size]).map(frameBox).join('');
-  };
-  document.addEventListener('click', (ev) => {
-    const b = ev.target.closest('[data-preview], [data-preview-sizes]');
-    if (!b) return;
-    // 사이즈 줄에서 눌러도 그 프레임의 사이즈 칩을 모두 보여 줌
-    //   목록: 같은 프레임 줄의 data-preview-sizes / 등록 · 수정: 같은 표의 사이즈 버튼들
-    let all = b.dataset.previewSizes;
-    if (!all && b.dataset.preview) {
-      const tr = b.closest('tr');
-      const frameBtn = tr?.dataset.frame && $(`tr[data-frame-row][data-id="${tr.dataset.frame}"] [data-preview-sizes]`);
-      all = frameBtn?.dataset.previewSizes
-        ?? [...new Set($$('[data-preview]', b.closest('tbody') ?? document).map((x) => x.dataset.preview))].join(',');
-    }
-    const sizes = byShape((all || b.dataset.preview).split(','));
-    // 프레임 줄 → 전체 보기로 열기 / 사이즈 줄 → 그 사이즈 칩이 선택된 채로
-    const size = b.dataset.preview ?? (sizes.length > 1 ? 'all' : sizes[0]);
-    // 상품 오토 · 비상품 (data-preview-custom): 원하는 사이즈를 넣어서 볼 수 있음
-    //   넣은 사이즈는 화면에만 보여 주고 칩으로는 추가하지 않음
-    const custom = 'previewCustom' in b.dataset;
-    const render = (sel) => {
-      chips.innerHTML = (sizes.length > 1 ? '<button type="button" class="chip" data-size="all">전체 보기</button>' : '')
-        + sizes.map((s) => `<button type="button" class="chip" data-size="${s}">${s}</button>`).join('')
-        + (custom ? `<form class="pv_custom" data-pv-custom novalidate>
-            <input type="text" class="pv_custom_input" placeholder="예: 300x300" aria-label="보고 싶은 사이즈 (가로x세로)" autocomplete="off">
-            <button type="submit" class="btn btn_gray btn_xs">사이즈 보기</button>
-            <span class="pv_custom_msg" data-pv-msg role="status"></span>
-          </form>` : '');
-      chips.hidden = sizes.length < 2 && !custom;
-      for (const c of $$('.chip', chips)) c.addEventListener('click', () => show(sizes, c.dataset.size));
-      const form = $('[data-pv-custom]', chips);
-      form?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const input = $('input', form);
-        const m = input.value.replace(/\s+/g, '').toLowerCase().replace(/[×*]/g, 'x').match(/^(\d{2,4})x(\d{2,4})$/);
-        if (!m) {
-          $('[data-pv-msg]', form).textContent = '가로x세로 숫자로 넣어 주세요. (예: 300x300)';
-          input.focus();
-          return;
-        }
-        $('[data-pv-msg]', form).textContent = '';
-        show(sizes, `${Number(m[1])}x${Number(m[2])}`);   // 목록에 없으면 칩은 아무것도 선택 안 된 채로
-      });
-      show(sizes, sel);
-    };
-    render(size);
-    pv.hidden = false;
-    $('.modal_close', pv).focus();
-  });
-};
-
-/* ---------- 소스보기 모달 (클릭한 사이즈만 · 소스 / 라이브 탭) ---------- */
-const source = { row: null, dirty: false };
-const initSource = () => {
-  const sm = $('#sourceModal');
-  if (!sm) return;
-  const code = $('textarea', sm);
-  const live = $('[data-src-live]', sm);
-  document.addEventListener('click', (ev) => {
-    const b = ev.target.closest('[data-source]');
-    if (!b) return;
-    source.row = b.closest('tr');
-    source.dirty = false;
-    const size = b.dataset.source;
-    const [w, h] = /^\d+x\d+$/.test(size) ? size.split('x') : ['300', '250'];
-    $('[data-src-title]', sm).textContent = `프레임 소스보기 · ${size}`;
-    $('[data-src-file]', sm).textContent = b.dataset.file ?? '';
-    live.innerHTML = `<div class="pv_stage"><div class="pv_frame" style="width:${w}px;height:${h}px"></div></div>`;
-    sm.hidden = false;
-    code.focus();
-  });
-  code.addEventListener('input', () => { source.dirty = true; });
-  $('[data-src-apply]', sm).addEventListener('click', async () => {
-    const row = source.row;
-    if (source.dirty) {   // 고친 게 있으면 한 번 묻기 (적용은 화면에만, 저장은 수정 완료에서)
-      const ok = await openAlert({ title: '소스 수정', message: '수정한 소스를 적용하고 닫으시겠습니까?', cancel: '취소', ok: '적용 후 닫기' });
-      if (!ok) return;
-    }
-    if (source.dirty && row) {
-      row.classList.add('is_changed');
-      const chk = row.querySelector('[data-check]');
-      if (chk) {   // 앞선 점검(새 파일 · 파일 사이즈 다름)은 남기고 '소스 고침'을 덧붙임
-        const keep = ['파일 사이즈 다름', '새 파일'].filter((t) => chk.textContent.includes(t));
-        chk.textContent = [...keep, '소스 고침'].join(', ');
-        const warn = keep.includes('파일 사이즈 다름');
-        chk.className = `check_text${warn ? ' check_text__warn' : ''}`;
-      }
-      row.querySelector('.file_name')?.classList.add('is_new');
-      const mt = row.querySelector('.file_meta');
-      if (mt) mt.textContent = '소스 수정';
-      row.closest('form')?.dispatchEvent(new Event('filechange'));
-    }
-    source.dirty = false;
-    sm.hidden = true;
-  });
-};
-
 /* ---------- 모달 · 패널 닫기 (× / 바깥 / Esc) ---------- */
 const closeLayer = async (layer) => {
   if (!layer || layer.hidden) return;
-  if (layer.id === 'sourceModal' && source.dirty) {
-    const ok = await openAlert({ title: '소스 수정', message: '적용하지 않은 수정 내용이 있습니다. 닫으시겠습니까?', cancel: '취소', ok: '닫기' });
-    if (!ok) return;
-    source.dirty = false;
-  }
-  if (layer.canClose && !await layer.canClose()) return;   // 광고주별 제외 배너: 저장하지 않은 내용이 있으면 묻기
+  if (layer.canClose && !await layer.canClose()) return;   // 제외 배너 · 소스보기: 저장하지 않은 내용이 있으면 묻기
   layer.hidden = true;
 };
 const initLayers = () => {
@@ -587,8 +490,6 @@ $$('[data-bulk-prod]').forEach(bindBulkProd);
 $$('.file_cell').forEach(bindFileCell);
 $$('[data-dropzone]').forEach(bindDropzone);
 $$('[data-tabs]').forEach(bindTabs);
-initPreview();
-initSource();
 initLayers();
 
 /* ---------- 설명 툴팁: [data-tip] (? 동그라미 .pc_q · 태그) 에 마우스 · 포커스 → 흰 카드 .pc_tip (common.css). 위 막대에 안 가리게, 위 공간 없으면 아래 ---------- */
@@ -615,12 +516,6 @@ initLayers();
   document.addEventListener('focusout', () => { tip.hidden = true; });
   addEventListener('scroll', () => { tip.hidden = true; }, true);
 })();
-
-
-
-
-
-
 
 /* ---------- 상단 담당자 메뉴: 이름을 누르면 정보 수정 · 로그아웃 ----------
    [개발] OpenRTB통계 · 정보 수정 · 로그아웃 주소 연결 */
@@ -707,9 +602,7 @@ initLayers();
       [...r.cells].forEach((c, i) => { if (cols[i]) mark(c, cols[i]); });
     }
   };
-  let queued = false;
-  const run = () => { queued = false; document.querySelectorAll(SEL).forEach(alignTable); };
-  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(run); } };
-  new MutationObserver(queue).observe(document.body, { childList: true, subtree: true });
-  queue();
+  const run = () => document.querySelectorAll(SEL).forEach(alignTable);
+  new MutationObserver(run).observe(document.body, { childList: true, subtree: true });   // 화면에 그려지기 전에 붙음
+  run();
 })();

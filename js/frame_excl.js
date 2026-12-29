@@ -2,49 +2,20 @@
    광고주별 제외 배너 (상품 고정 · 상품 오토 목록, 전체 보기)
    - 광고주마다 내보내지 않을 배너를 고름: 가격 있는 / 없는 배너 전체, 특정 배너
    - 왼쪽에서 고르고 [저장] 하면 오른쪽 목록에 나옴. 저장 · 삭제는 한 번 묻고 바로 반영
-   - [개발] BANNERS(배너 목록 · 가격 유무) · list(제외 목록)를 API 로 바꾸면 됨 (지금은 예시 값)
+   - 배너 목록 · 제외 목록은 PHP 가 넘겨 준 PAGE_DATA
    - common.js · adv_pick.js 다음에 불러옵니다
    ========================================================= */
 {
   const modal = $('#exclModal');
   if (modal) {
     // 유형 → 배너. price: 가격 있음 yes / 없음 no (등록 · 수정 화면의 가격 표시)
-    const BANNERS = modal.dataset.media === 'k' ? [
-      { type: '상품 고정', list: [['kf-magazine', '매거진', 'yes'], ['kf-tetris', '테트리스', 'yes'], ['kf-accordion', '아코디언', 'yes'], ['kf-verygoodtour', '베리굿투어', 'yes']] },
-    ] : [
-      { type: '상품 고정', list: [['gf-magazine', '매거진', 'yes'], ['gf-magazineNo', '매거진 (가격 숨김)', 'no'], ['gf-bb', '비비 (블프 블라인드)', 'yes']] },
-      { type: '상품 오토', use: '웹 · 모바일', tag: 'tag__web', list: [['ga-web-red', '레드오토', 'yes'], ['ga-web-mag', '매거진오토', 'yes'], ['ga-web-magno', '매거진오토 (가격 숨김)', 'no']] },
-      { type: '상품 오토', use: '앱', tag: 'tag__app', list: [['ga-app-red', '레드오토', 'yes'], ['ga-app-mag', '매거진오토', 'yes'], ['ga-app-magno', '매거진오토 (가격 숨김)', 'no']] },
-    ];
+    const BANNERS = PAGE_DATA.banners;
     const ALL = BANNERS.flatMap((t) => t.list.map(([id, name, price]) => ({ id, price, name: t.use ? `${t.use} ${name}` : name })));
-    let list = modal.dataset.media === 'k' ? [
-      { id: 'adv_car01', price: 'yes', ids: [], memo: '가격 노출 원하지 않음' },
-      { id: 'adv_travel03', price: '', ids: ['kf-tetris'], memo: '글자가 작아 보임' },
-      { id: 'adv_mall04', price: '', ids: ['kf-magazine', 'kf-accordion'], memo: '브랜드 색과 안 맞음' },
-      { id: 'adv_beauty05', price: '', ids: ['kf-verygoodtour'], memo: '여행 상품 전용 배너' },
-      { id: 'adv_fashion02', price: 'yes', ids: [], memo: '할인 전 가격 노출 우려' },
-      { id: 'adv_shop06', price: '', ids: ['kf-accordion'], memo: '상품 사진이 잘려 보임' },
-      { id: 'adv_food07', price: '', ids: ['kf-tetris', 'kf-magazine'], memo: '상품명이 다 안 보임' },
-      { id: 'adv_kids08', price: 'yes', ids: [], memo: '가격 노출 원하지 않음' },
-      { id: 'adv_home09', price: '', ids: ['kf-tetris'], memo: '상품 사진이 작아 보임' },
-      { id: 'adv_sports10', price: '', ids: ['kf-magazine'], memo: '광고주 요청' },
-    ] : [
-      { id: 'adv_car01', price: 'yes', ids: [], memo: '가격 노출 원하지 않음' },
-      { id: 'adv_mall04', price: '', ids: ['gf-magazine', 'gf-bb', 'ga-web-red', 'ga-web-mag', 'ga-app-red'], memo: '브랜드 색과 안 맞음' },
-      { id: 'adv_beauty05', price: 'no', ids: ['gf-bb'], memo: '할인가 강조 요청' },
-      { id: 'adv_travel03', price: '', ids: ['ga-app-mag'], memo: '글자가 작아 보임' },
-      { id: 'adv_fashion02', price: 'yes', ids: [], memo: '할인 전 가격 노출 우려' },
-      { id: 'adv_shop06', price: '', ids: ['gf-magazine'], memo: '상품 사진이 잘려 보임' },
-      { id: 'adv_food07', price: '', ids: ['ga-web-red', 'ga-app-red'], memo: '빨간 배경 원하지 않음' },
-      { id: 'adv_kids08', price: 'yes', ids: [], memo: '가격 노출 원하지 않음' },
-      { id: 'adv_home09', price: '', ids: ['gf-bb'], memo: '상품 사진이 작아 보임' },
-      { id: 'adv_sports10', price: 'no', ids: [], memo: '가격이 꼭 보이게 요청' },
-    ];
+    let list = PAGE_DATA.excludes;
 
     const PRICE = { yes: '가격 있는 배너', no: '가격 없는 배너' };
     const SHOW = 3;   // 배너 이름이 이보다 2개 이상 많으면 "외 N개"로 접음
-    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-    const nameOf = (id) => ADVS.find((a) => a.id === id)?.name ?? '';
+    const nameOf = (id) => PAGE_DATA.advs.find((a) => a.id === id)?.name ?? '';
     const blank = () => ({ id: '', price: '', ids: [], memo: '' });
     const el = (k) => $(`[data-excl-${k}]`, modal);
 

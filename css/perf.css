@@ -52,11 +52,6 @@
   cursor: pointer;
 }
 
-.pf_date input:disabled {
-  color: var(--c-text-3);
-  cursor: default;
-}
-
 .pf_tbl_date_label {
   padding-right: 10px;
   border-right: 1px solid var(--c-line);
@@ -263,7 +258,7 @@
   box-shadow: 0 8px 24px rgba(28, 58, 107, 0.12);
 }
 
-.pf_dim_search .search_clear,
+.pf_head_search .search_clear,
 .pc_search .search_clear {
   width: 22px;
   height: 22px;
@@ -280,6 +275,8 @@
 }
 
 .pf_tbl {
+  border-collapse: separate;
+  border-spacing: 0;
   width: 100%;
   min-width: 900px;
   table-layout: fixed;
@@ -326,21 +323,10 @@ td.num {
 
 .pf_name b,
 .pf_tbl__frames b,
-.pf_place_fr .pf_sort,
 .pf_tbl__size .pf_name span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.pf_type {
-  flex: none;
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: var(--c-fill);
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--c-text-2);
 }
 
 .pf_state {
@@ -376,19 +362,6 @@ td.num {
 th.pf_state_col,
 td.pf_state_col {
   text-align: center;
-}
-
-.pf_tbl tfoot td {
-  background: var(--c-bg-2);
-  font-weight: 700;
-  border-bottom: 0;
-}
-
-.pf_tbl tr.pf_group td small {
-  margin-left: 4px;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--c-text-3);
 }
 
 .pf_tbl__size {
@@ -441,7 +414,7 @@ td.pf_state_col {
   white-space: nowrap;
 }
 
-.pf_tbl__periods tr:not(.pf_group) td {
+.pf_tbl__periods td {
   transition: background-color .12s;
 }
 
@@ -520,7 +493,7 @@ td.pf_state_col {
 
 .pf_tbl__trend tr:nth-child(2) th {
   z-index: 1;
-  top: var(--th1, 30px);
+  top: var(--t1);
 }
 
 .pf_trend_th {
@@ -529,7 +502,9 @@ td.pf_state_col {
   gap: 6px;
 }
 
-.pf_trend_th i {
+.pf_trend_th i,
+.pf_dot {
+  flex: none;
   width: 10px;
   height: 3px;
   border-radius: 2px;
@@ -549,7 +524,7 @@ td.pf_state_col {
 .pf_trend_on_col {
   white-space: nowrap;
   position: sticky;
-  left: 110px; /* 첫 칸 기본 폭. 실제 폭은 perf.js stickSum 이 재서 다시 넣음 */
+  left: var(--l1);
   z-index: 2;
   width: 76px;
   min-width: 76px;
@@ -574,8 +549,6 @@ td.pf_state_col {
 .pf_tbl__trend {
   width: max-content;
   min-width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
 }
 
 .pf_tbl__trend .pf_pg {
@@ -600,30 +573,6 @@ td.pf_trend_on_col {
   background: #FFFFFF;
 }
 
-.pf_tbl__trend .is_best::before,
-.pf_tbl__periods:not(.pf_tbl__trend) .is_best::before {
-  display: inline-block;
-  margin-right: 5px;
-  padding: 0 5px;
-  border-radius: 999px;
-  background: var(--c-primary);
-  color: #FFFFFF;
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 16px;
-  vertical-align: 1px;
-}
-
-.pf_tbl__periods tr>th {
-  border-left-color: #D6E3F8;
-}
-
-.pf_tbl.pf_tbl__periods tbody tr> :first-child,
-.pf_tbl.pf_tbl__periods tfoot tr> :first-child,
-.pf_tbl.pf_tbl__periods tr:first-child>th:first-child {
-  border-left: 0;
-}
-
 .pf_sizerank_wrap {
   margin-top: 14px;
   max-height: 463px;
@@ -641,6 +590,22 @@ td.pf_trend_on_col {
   position: sticky;
   z-index: 2;
   background: #F5F8FE;
+}
+
+.pf_tbl__trend .pf_trend_sum[data-sc="0"] {
+  left: var(--l2);
+}
+
+.pf_trend_sum[data-sc="1"] {
+  left: var(--l3);
+}
+
+.pf_trend_sum[data-sc="2"] {
+  left: var(--l4);
+}
+
+.pf_trend_sum[data-sc="3"] {
+  left: var(--l5);
 }
 
 tr:nth-child(n)>th.pf_trend_sum {
@@ -741,7 +706,7 @@ tr:nth-child(n)>th.pf_trend_sum {
   margin: -6px 0 0 -6px;
   background: #FFD84D;
   filter: drop-shadow(0 0 2px rgba(255, 220, 90, .8));
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0.85 24 24'%3E%3Cpath d='M2.5 7.5l5.2 4.2L12 4.5l4.3 7.2 5.2-4.2-1.9 10.3H4.4z' fill='black'/%3E%3Crect x='4.4' y='19' width='15.2' height='2.2' rx='1' fill='black'/%3E%3C/svg%3E") center / contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0.85 24 24'%3E%3Cpath d='M2.5 7.5l5.2 4.2L12 4.5l4.3 7.2 5.2-4.2-1.9 10.3H4.4z' fill='black'/%3E%3Crect x='4.4' y='19' width='15.2' height='2.2' rx='1' fill='black'/%3E%3C/svg%3E") center / contain no-repeat;
   opacity: 0;
   animation: rankCrown 3.2s ease-in-out infinite;
 }
@@ -850,7 +815,7 @@ table:is(.pf_tbl, .pc_tbl, .pc_size_tbl) :is(th, td).al_l {
   text-align: left;
 }
 
-table:is(.pf_tbl, .pc_tbl, .pc_size_tbl) :is(th, td).al_c.al_c.al_c.al_c.al_c {
+table:is(.pf_tbl, .pc_tbl, .pc_size_tbl) :is(th, td).al_c {
   text-align: center;
 }
 
@@ -959,9 +924,6 @@ table:is(.pf_tbl, .pc_tbl, .pc_size_tbl) .al_r .pf_sort {
 }
 
 /* 기간 선택 */
-.pf_trend_date input {
-  width: 180px;
-}
 
 /* 프레임 CTR 순위 TOP 3 */
 .pf_rank {
@@ -1162,6 +1124,26 @@ table:is(.pf_tbl, .pc_tbl, .pc_size_tbl) .al_r .pf_sort {
   color: var(--c-text-4);
 }
 
+@media (max-width: 1600px) {
+  .pf_rank_card .pc_kpi_label small {
+    display: block;
+    margin-left: 0;
+  }
+
+  .pf_podium {
+    height: 200px;
+  }
+
+  .pf_pod_name {
+    flex-direction: column;
+  }
+
+  .pf_pod_name b {
+    -webkit-line-clamp: 3;
+    text-wrap: balance;
+  }
+}
+
 /* 프레임별 성과 테이블 */
 .pf_tbl__periods:not(.pf_tbl__trend) {
   min-width: 0;
@@ -1172,19 +1154,8 @@ table:is(.pf_tbl, .pc_tbl, .pc_size_tbl) .al_r .pf_sort {
   min-width: 220px;
 }
 
-.pf_tbl__periods:not(.pf_tbl__trend) .is_best::before {
-  margin-right: 3px;
-  padding: 0 4px;
-  font-size: 9px;
-  line-height: 14px;
-  vertical-align: 1px;
-  letter-spacing: -.3px;
-}
-
 .pf_tbl__frames {
   width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
   --pg0-h: #E3EEFD;
   --pg0-s: #EEF5FE;
   --pg0-t: var(--c-primary-dark);
@@ -1203,7 +1174,7 @@ table:is(.pf_tbl, .pc_tbl, .pc_size_tbl) .al_r .pf_sort {
   --pg3-bar: #A994F2;
 }
 
-.pf_tbl__frames :is(thead tr:first-child, tbody tr, tfoot tr)> :nth-child(1) {
+.pf_tbl__frames :is(thead tr:first-child, tbody tr)> :nth-child(1) {
   position: sticky;
   left: 0;
   z-index: 2;
@@ -1212,28 +1183,24 @@ table:is(.pf_tbl, .pc_tbl, .pc_size_tbl) .al_r .pf_sort {
   max-width: 200px;
 }
 
-.pf_tbl__frames :is(thead tr:first-child, tbody tr, tfoot tr)> :nth-child(2) {
+.pf_tbl__frames :is(thead tr:first-child, tbody tr)> :nth-child(2) {
   position: sticky;
-  left: 200px;
+  left: var(--l1);
   z-index: 2;
   width: 90px;
   min-width: 90px;
 }
 
-.pf_tbl__frames :where(thead tr:first-child, tbody tr, tfoot tr)> :where(:nth-child(-n+2)) {
+.pf_tbl__frames :where(thead tr:first-child, tbody tr)> :where(:nth-child(-n+2)) {
   background: #FFFFFF;
 }
 
-.pf_tbl__frames :where(thead tr:first-child, tbody tr, tfoot tr)> :where(:nth-child(2)) {
+.pf_tbl__frames :where(thead tr:first-child, tbody tr)> :where(:nth-child(2)) {
   box-shadow: 6px 0 8px -6px rgba(20, 32, 58, .15);
 }
 
 .pf_tbl__frames thead tr:first-child> :nth-child(-n+2) {
   z-index: 6;
-}
-
-.pf_tbl__frames tfoot td:nth-child(-n+2) {
-  background: var(--c-bg-2);
 }
 
 .pf_tbl_wrap:has(> .pf_tbl__frames) {
@@ -1248,12 +1215,12 @@ table:is(.pf_tbl, .pc_tbl, .pc_size_tbl) .al_r .pf_sort {
 }
 
 .pf_tbl__frames tr:nth-child(2) th {
-  top: var(--h1, 37px);
+  top: var(--t1);
 }
 
 .pf_sum_top td {
   position: sticky;
-  top: var(--h2, 70px);
+  top: var(--t2);
   z-index: 3;
 }
 
@@ -1261,15 +1228,9 @@ table:is(.pf_tbl, .pc_tbl, .pc_size_tbl) .al_r .pf_sort {
   z-index: 4;
 }
 
-.pf_tbl_tabbar {
+.pf_range {
   height: 0;
   position: relative;
-}
-
-.pf_tbl_tabbar .pf_rank_tabs {
-  flex: 1;
-  margin-top: 0;
-  border-bottom: 0;
 }
 
 .pf_tbl__frames .is_top3 {
@@ -1319,7 +1280,7 @@ table:is(.pf_tbl, .pc_tbl, .pc_size_tbl) .al_r .pf_sort {
   height: 9px;
   margin-left: 1px;
   background: #7D8CA3;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 .pf_tbl tr:first-child th[data-pg="0"] {
@@ -1395,14 +1356,6 @@ tbody tr.pf_sum_top td[data-pg="3"] {
   background: #FFFFFF;
 }
 
-.pf_trend_group>b {
-  width: 150px;
-  flex: none;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--c-text-3);
-}
-
 .pf_trend_day {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -1449,7 +1402,6 @@ tbody tr.pf_sum_top td[data-pg="3"] {
   text-decoration: line-through;
 }
 
-:is(.pf_trend, .pf_dim) .pf_rank_tabs+.pf_trend_pick,
 .pf_sizecmp .pf_trend_pick {
   margin-top: 12px;
   padding: 12px 14px;
@@ -1460,14 +1412,6 @@ tbody tr.pf_sum_top td[data-pg="3"] {
 .pf_trend_none {
   font-size: 12px;
   color: var(--c-text-3);
-}
-
-[data-view="frame"] .pf_tbl__trend .is_best::before {
-  margin-right: 3px;
-  padding: 0 4px;
-  font-size: 9px;
-  line-height: 14px;
-  letter-spacing: -.3px;
 }
 
 .pf_trend_chartbox {
@@ -1518,26 +1462,12 @@ tbody tr.pf_sum_top td[data-pg="3"] {
   gap: 6px;
 }
 
-.pf_tbl__dim .pf_name b {
-  white-space: nowrap;
-}
-
 .pf_cost {
   font-weight: 700;
 }
 
-.pf_delta {
-  font-weight: 700;
-  color: var(--c-text-3);
+.pf_tbl__dim .pf_name b {
   white-space: nowrap;
-}
-
-.pf_delta.is_up {
-  color: #E5484D;
-}
-
-.pf_delta.is_down {
-  color: var(--c-primary-dark);
 }
 
 .pf_total td {
@@ -1572,7 +1502,7 @@ tbody tr.pf_sum_top td[data-pg="3"] {
 }
 
 .pf_dim[data-dim="place"] .pf_sizerank_wrap {
-  max-height: var(--place-h, 560px);
+  max-height: calc(var(--t2) + 442px); /* 머리 + 합계 + 지면 10줄 */
   scroll-snap-type: none;
 }
 
@@ -1600,13 +1530,6 @@ tbody tr.pf_sum_top td[data-pg="3"] {
   cursor: pointer;
 }
 
-.pf_tbl__dim .pf_name small {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--c-text-3);
-  white-space: nowrap;
-}
-
 .pf_sub_name b {
   color: var(--c-text);
 }
@@ -1621,8 +1544,6 @@ tbody tr.pf_sum_top td[data-pg="3"] {
 
 .pf_tbl__place {
   width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
 }
 
 .pf_tbl__place .c_dim {
@@ -1631,10 +1552,6 @@ tbody tr.pf_sum_top td[data-pg="3"] {
 
 .c_pf_clk {
   width: 84px;
-}
-
-.c_pf_ctr {
-  width: auto;
 }
 
 .pf_tbl__place :is(thead tr:first-child, tbody tr)> :nth-child(1) {
@@ -1649,23 +1566,6 @@ tbody tr.pf_sum_top td[data-pg="3"] {
 
 .pf_tbl__place td:nth-child(1) {
   background: #FFFFFF;
-}
-
-.pf_tbl__place th+th,
-.pf_place_sub:nth-child(odd) {
-  border-left: 1px solid var(--c-head-line);
-}
-
-.pf_place_sub:nth-child(even) {
-  border-left: 0;
-}
-
-.pf_tbl__place td+td {
-  border-left: 0;
-}
-
-.pf_tbl__place td+td:not(.pf_place_ctr) {
-  border-left: 1px solid var(--c-line);
 }
 
 .pf_tbl__place .pf_place_sumh {
@@ -1687,13 +1587,13 @@ tbody tr.pf_sum_top td[data-pg="3"] {
 :is(td, th).pf_place_sum,
 .pf_place_sumh {
   position: sticky;
-  left: var(--pl1, 230px);
+  left: var(--l1);
   z-index: 2;
 }
 
 :is(td, th).pf_place_sum.pf_place_ctr,
 .pf_place_sumh.pf_place_ctr {
-  left: var(--pl2, 254px);
+  left: var(--l2);
 }
 
 .pf_place_sumh.pf_place_ctr {
@@ -1705,7 +1605,7 @@ tbody tr.pf_sum_top td[data-pg="3"] {
 }
 
 tr:first-child .pf_place_sumh {
-  left: var(--pl1, 230px);
+  left: var(--l1);
   box-shadow: 6px 0 8px -6px rgba(20, 32, 58, .15);
 }
 
@@ -1721,10 +1621,6 @@ tr:first-child .pf_place_sumh {
   display: inline-flex;
   align-items: center;
   max-width: 100%;
-}
-
-.pf_dot {
-  flex: none;
 }
 
 .pf_tbl__place .is_top3 {
@@ -1743,8 +1639,7 @@ tr:first-child .pf_place_sumh {
 }
 
 .pf_dim.is_adv th:nth-child(2) .pf_sort,
-.pf_dim.is_adv .pf_tbl__dim tr.pf_total td:nth-child(2) b,
-.pf_dim.is_adv .pf_dim_subnote td:nth-child(2) {
+.pf_dim.is_adv .pf_tbl__dim tr.pf_total td:nth-child(2) b {
   padding-left: 26px;
 }
 
@@ -1839,13 +1734,9 @@ tr:first-child .pf_place_sumh {
   font-size: 14px;
 }
 
-.pf_tbl__place [data-fg].pf_pg_first {
-  border-left: 1px solid #DCE3EC;
-}
-
 .pf_dim[data-dim="place"] .pf_total>td {
   position: sticky;
-  top: var(--thh, 80px);
+  top: var(--t2);
   z-index: 3;
 }
 
@@ -1893,14 +1784,6 @@ tbody tr.pf_total>td.pf_place_sum {
   font-variant-numeric: tabular-nums;
   box-shadow: inset 0 0 0 1px var(--c-hover-line);
   color: var(--c-primary-dark);
-}
-
-.pf_tbl__periods tr> :where(th, td) {
-  border-left: 1px solid #E6EBF2;
-}
-
-.pf_tbl.pf_tbl__periods tr.pf_group>td {
-  border-left-color: var(--c-hover-line);
 }
 
 /* 사이즈별 성과 */
@@ -2093,10 +1976,6 @@ tbody tr.pf_total>td.pf_place_sum {
   border-radius: 16px;
   background: #FFFFFF;
   box-shadow: 0 6px 22px rgba(20, 32, 58, .06), inset 0 0 0 1px #E6EEFB;
-}
-
-.pc_kpi__1 {
-  --a: #4F6BED;
 }
 
 .pc_kpi__2 {
@@ -2384,10 +2263,6 @@ tbody tr.pf_total>td.pf_place_sum {
   background: #FFFFFF;
 }
 
-.pc_pick:has(.pc_legend:empty) {
-  display: none;
-}
-
 .pc_chart {
   position: relative;
   height: 280px;
@@ -2563,21 +2438,25 @@ td.pc_no {
 
 .pc_tbl th:nth-child(3),
 .pc_tbl td:nth-child(3) {
-  left: var(--pc-l3, 304px);
+  left: var(--l2);
 }
 
 .pc_tbl th:nth-child(4),
 .pc_tbl td:nth-child(4) {
-  left: var(--pc-l4, 494px);
+  left: var(--l3);
 }
 
 .pc_tbl th:nth-child(5),
 .pc_tbl td:nth-child(5) {
-  left: var(--pc-l5, 622px);
+  left: var(--l4);
 }
 
 .pc_tbl :where(th:nth-child(5), td:nth-child(5)) {
   box-shadow: 6px 0 8px -6px rgba(28, 58, 107, .18);
+}
+
+.pc_base td:nth-child(n+4) {
+  position: static;
 }
 
 .pc_base [colspan] {
@@ -2585,7 +2464,7 @@ td.pc_no {
 }
 
 .pc_tbl tr.pc_base td[colspan]+td {
-  left: var(--pc-l5, 622px);
+  left: var(--l4);
 }
 
 .pc_tbl .pf_pv {
@@ -2615,26 +2494,22 @@ td.pc_no {
   color: var(--c-text);
 }
 
-.pc_btn_ic {
-  flex: none;
-}
-
 .pc_trend_btn[aria-pressed="true"] {
   background: var(--c-primary-soft);
   color: #3D7BD9;
   position: relative;
 }
 
-.pc_size_btn {
+.pc_trend_btn+.pc_trend_btn {
   margin-left: 4px;
 }
 
-.pc_size_btn[aria-pressed="true"] {
+[data-size-go][aria-pressed="true"] {
   background: #F3F0FE;
   color: #7A62D6;
 }
 
-.pc_trend_btn[aria-pressed="true"] .pc_btn_ic {
+.pc_trend_btn[aria-pressed="true"] svg {
   visibility: hidden;
 }
 
@@ -2647,7 +2522,7 @@ td.pc_no {
   height: 12px;
   margin-top: -6px;
   background: currentColor;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / 12px no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / 12px no-repeat;
 }
 
 .pc_trend_btn:disabled {
@@ -2700,7 +2575,7 @@ td.pc_no {
   font-size: 11.5px;
 }
 
-.pc_ctr_cell>b,
+.pc_tbl .num:nth-last-child(6)>b,
 .pc_tbl .num:nth-last-child(3)>b {
   color: var(--c-navy);
 }
@@ -2771,6 +2646,16 @@ td.pc_no {
 
 .pc_size_tbl .pf_sort {
   flex-wrap: wrap;
+}
+
+@media (max-width: 1560px) {
+  .pc_size_tbl .c_val {
+    width: 156px;
+  }
+
+  .pc_size_tbl .c_rval {
+    width: 130px;
+  }
 }
 
 .pc_size_tbl .is_low td {
@@ -2910,12 +2795,6 @@ tr:not(.pc_size_total) .pc_size_name {
   color: var(--c-navy);
 }
 
-.pc_trend_head small {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--c-text-4);
-}
-
 .pc_tbl_bar {
   display: flex;
   align-items: center;
@@ -2985,7 +2864,7 @@ tr:not(.pc_size_total) .pc_size_name {
 }
 
 /* 표 검색 목록: 광고주 아래에 그 광고주 프레임 */
-#pcSearchMenu {
+#tableAdvMenu {
   max-height: 300px;
 }
 
@@ -3068,15 +2947,6 @@ li.is_picked:hover .pc_adv_on::after {
   border-bottom: 1px solid #D5E3FA;
 }
 
-:is(.pf_tbl, .pc_tbl, .pc_size_tbl) th.ta_c,
-th.pc_no,
-th.pc_act,
-:is(.pf_tbl, .pc_tbl, .pc_size_tbl) th.pf_state_col,
-.pf_tbl__place th,
-.pc_size_tbl th:not(:first-child) {
-  text-align: center;
-}
-
 .pf_tbl__periods .pf_pg,
 .pc_tbl .pc_th_grp th,
 .pc_size_tbl .pc_th_grp th {
@@ -3088,7 +2958,6 @@ th.pc_act,
   font-weight: 700;
   text-align: center;
   border-bottom: 1px solid #D5E3FA;
-  border-left: 1px solid #D5E3FA;
 }
 
 th.pf_pg_sub,
@@ -3105,7 +2974,6 @@ th.pf_pg_sub,
 .pc_tbl .pc_th_grp th:first-child,
 .pc_size_tbl .pc_th_grp th:first-child {
   background: var(--c-head-bg);
-  border-left: 0;
 }
 
 .pc_tbl .is_ctr,
@@ -3169,10 +3037,6 @@ th.pf_pg_sub,
   white-space: nowrap;
 }
 
-:is(.pf_tbl, .pc_tbl, .pc_size_tbl) td.num:not(.pf_diff):not(.pc_diff):not(.is_none) {
-  text-align: right;
-}
-
 :is(.pf_tbl, .pc_tbl, .pc_size_tbl) td b,
 :is(.pf_tbl, .pc_tbl, .pc_size_tbl) .pf_name b {
   font-weight: 700;
@@ -3192,13 +3056,6 @@ th.pf_pg_sub,
   background: #F3F7FE;
 }
 
-.pf_pg_sub:nth-child(4n+1),
-.pf_tbl__trend .pf_pg_sub:nth-child(3n+1),
-.pc_tbl thead tr:not(.pc_th_grp) :is(th:nth-child(9), th:nth-child(12)) {
-  border-left: 1px solid #D5E3FA;
-}
-
-:is(.pf_tbl, .pc_tbl, .pc_size_tbl) tfoot td,
 :is(.pf_tbl, .pc_tbl, .pc_size_tbl) tr.pf_total td,
 :is(.pf_tbl, .pc_tbl, .pc_size_tbl) tr.pf_sum_top td,
 .pf_total td:nth-child(1),
@@ -3212,16 +3069,6 @@ th.pf_pg_sub,
   border-bottom: 1px solid #D5E3FA;
   box-shadow: none;
   opacity: 1;
-}
-
-.pf_tbl tr.pf_group td {
-  height: 36px;
-  background: #F7FAFF;
-  color: var(--c-navy);
-  font-size: 12.5px;
-  font-weight: 700;
-  border-bottom: 1px solid #E6EAF0;
-  box-shadow: none;
 }
 
 .pf_tbl tr.pf_dim_sub td,
@@ -3250,7 +3097,7 @@ tr.pc_sub td.num {
   font-weight: 700;
 }
 
-:is(.pf_tbl, .pc_tbl, .pc_size_tbl) tbody tr:not(.pf_total):not(.pf_sum_top):not(.pc_base):not(.pf_group):not(.pf_dim_subhead):hover>td:not(.is_best) {
+:is(.pf_tbl, .pc_tbl, .pc_size_tbl) tbody tr:not(.pf_total):not(.pf_sum_top):not(.pc_base):not(.pf_dim_subhead):hover>td:not(.is_best) {
   background: #F7FAFF;
 }
 
@@ -3282,18 +3129,8 @@ tr.pc_sub td.num {
   font-size: 11px;
 }
 
-:is(.pf_tbl, .pc_tbl, .pc_size_tbl) .pf_dot {
-  width: 10px;
-  height: 3px;
-  border-radius: 2px;
-}
-
 :is(.pf_tbl, .pc_tbl, .pc_size_tbl) .pf_place_fr {
   gap: 6px;
-}
-
-:is(.pf_tbl, .pc_tbl, .pc_size_tbl) td.is_best::before {
-  content: none;
 }
 
 :is(.pf_tbl, .pc_tbl, .pc_size_tbl) td.is_best,
@@ -3313,17 +3150,14 @@ tr.pc_sub td.num {
   border-right: 1px solid #D5E3FA;
 }
 
-:is(.pf_tbl, .pc_tbl, .pc_size_tbl) td.num:nth-child(4n+3),
-.pf_trend_imp,
-.pc_tbl :is(th, td):nth-child(9),
-.pc_tbl :is(th, td):nth-child(12),
-.pf_pg_sub:nth-child(4n+1),
-.pf_tbl__trend .pf_pg_sub:nth-child(3n+1) {
-  border-left: 0;
+/* 다음 칸에 묶음 색 선이 있으면 겹치지 않게 */
+.pf_tbl.pf_tbl__frames :is(th, td):has(+ :is(.pf_pg, .pf_pg_first)),
+.pf_tbl__trend :is(th, td):has(+ [data-fg].pf_pg_first) {
+  border-right: 0;
 }
 
 .pf_tbl__place tr:nth-child(2) th {
-  top: var(--th1, 40px);
+  top: var(--t1);
 }
 
 :is(.pf_tbl, .pc_tbl, .pc_size_tbl) td.pf_diff {
