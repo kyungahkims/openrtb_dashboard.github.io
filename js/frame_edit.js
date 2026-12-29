@@ -67,11 +67,11 @@
     const nameOk = !nameBox || (nameBox.value.trim().length > 0 && !dup);
     const changed = hasChanges();
     const hasMemo = memo.value.trim().length > 0;
-    const badProd = badProdCount(form);   // 상품 수 범위가 3~2 처럼 잘못되면 저장 못 함
+    const badProd = findBadProd(form);   // 상품 수가 잘못되면 저장 못 함
     saveBtn.disabled = !(nameOk && changed && hasMemo && !badProd);
     note.textContent = dup ? '이미 같은 유형에 있는 프레임 이름입니다.'
       : !nameOk ? '프레임 이름을 입력해 주세요.'
-      : badProd ? BAD_PROD_NOTE
+      : badProd ? badProd
       : !changed ? '변경 사항이 없습니다.'
       : (!hasMemo ? '변경 메모를 입력해 주세요.' : '');
   };

@@ -22,7 +22,7 @@
     const useOk = !uses.length || uses.some((c) => c.checked);
     const prices = $$('input[data-price]', form);   // 가격 표시 (상품 고정 · 상품 오토): 꼭 골라야 함
     const priceOk = !prices.length || prices.some((c) => c.checked);
-    const badProd = badProdCount(form);   // 상품 수 범위가 3~2 처럼 잘못되면 등록 못 함
+    const badProd = findBadProd(form);   // 상품 수가 잘못되면 등록 못 함
     $('[data-reg-submit]', form).disabled = !(advOk && nameOk && useOk && priceOk && !badProd && left === 0 && count > 0);
     const total = $('[data-file-count]', form);
     if (total) total.innerHTML = `올린 파일 <b>${count}</b> / ${rows.length}개`;
@@ -31,7 +31,7 @@
       : !nameOk ? '프레임 이름을 입력해 주세요.'
       : !useOk ? '사용처를 하나 이상 골라 주세요.'
       : !priceOk ? '가격 있음 · 없음을 골라 주세요.'
-      : badProd ? BAD_PROD_NOTE
+      : badProd ? badProd
       : left ? `파일 ${left}개를 더 올려 주세요.`
         : count === 0 ? '파일을 1개 이상 올려 주세요.' : '';
   };

@@ -68,14 +68,21 @@ const openAlert = ({ title = '알림', message = '', ok = '확인', cancel = nul
 });
 
 /* ---------- 상품 수 (고정 · 범위 · 이상) ---------- */
+// 잘못된 상품 수면 안내 글, 맞으면 ''. 빈칸 · 0 · 소수는 안 되고, 범위는 최대(m)가 최소(n)보다 커야 함
+const isProdNum = (n) => Number.isInteger(Number(n)) && Number(n) >= 1;
+const prodError = (box) => {
+  const isRange = $('select', box).value === 'range';
+  const a = $('.prod_a', box).value;
+  const b = $('.prod_b', box).value;
+  if (!isProdNum(a) || (isRange && !isProdNum(b))) return '상품 수는 1 이상의 숫자로 입력해 주세요.';
+  return isRange && Number(b) <= Number(a) ? '상품 수 범위를 확인해 주세요. 최대 개수가 최소보다 커야 합니다.' : '';
+};
 const syncProd = (box) => {
   const mode = $('select', box).value;
   box.classList.toggle('is_range', mode === 'range');
   $('.prod_unit', box).textContent = mode === 'min' ? '개 이상' : '개';
-  const a = $('.prod_a', box);
-  const b = $('.prod_b', box);
-  // 범위는 최대(m)가 최소(n)보다 커야 함. 고쳐 주지 않고 빨갛게 표시 → 등록 · 수정 버튼에서 막음 (3~2, 3~3 은 안 됨)
-  box.classList.toggle('is_bad', mode === 'range' && Number(b.value) <= Number(a.value));
+  $('.prod_b', box).disabled = mode !== 'range';   // 숨은 칸 값이 저장을 막지 않게
+  box.classList.toggle('is_bad', !!prodError(box));   // 고쳐 주지 않고 빨갛게 표시 → 등록 · 수정 버튼에서 막음
 };
 const bindProd = (box) => {
   syncProd(box);
@@ -84,10 +91,12 @@ const bindProd = (box) => {
     el.addEventListener('input', () => syncProd(box));
   }
 };
-// 범위가 잘못된 상품 수 칸 수 (숨긴 줄 · "한 번에 바꾸기" 칸은 빼고)
-const badProdCount = (scope) => $$('.prod.is_bad', scope)
-  .filter((box) => !box.closest('[data-bulk-prod]') && !box.closest('tr[hidden]') && box.offsetParent !== null).length;
-const BAD_PROD_NOTE = '상품 수 범위를 확인해 주세요. 최대 개수가 최소보다 커야 합니다.';
+// 잘못된 상품 수 칸의 안내 글 하나, 없으면 '' (숨긴 줄 · "한 번에 바꾸기" 칸은 빼고)
+const findBadProd = (scope) => {
+  const bad = $$('.prod.is_bad', scope)
+    .find((box) => !box.closest('[data-bulk-prod]') && !box.closest('tr[hidden]') && box.offsetParent !== null);
+  return bad ? prodError(bad) : '';
+};
 
 /* 상품 수 한 번에 바꾸기: data-bulk-prod 줄의 값을 보이는 [data-prod-row] 에 복사 */
 const bindBulkProd = (bar) => {

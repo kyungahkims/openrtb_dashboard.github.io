@@ -786,6 +786,56 @@ input[type="search"]::-ms-clear {
   margin-left: 4px;
 }
 
+/* 불러오는 중 · 실패 */
+.load_state {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 240px;
+  max-height: 480px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  color: var(--c-text-3);
+  background: #FFFFFF;
+}
+
+.load_ing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  animation: loadShow .2s .2s both;
+}
+
+.load_ing::before {
+  content: "";
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--c-primary-soft);
+  border-top-color: var(--c-primary);
+  border-radius: 50%;
+  animation: loadSpin .8s linear infinite;
+}
+
+@keyframes loadShow {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes loadSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.modal_box>.load_state {
+  max-height: none;
+  border: none;
+}
+
 /* 툴팁 */
 .pc_tip {
   position: fixed;
