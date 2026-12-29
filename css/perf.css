@@ -1795,6 +1795,20 @@ tbody tr.pf_total>td.pf_place_sum {
   width: 220px;
 }
 
+@media (max-width: 1439px) {
+  .pf_tbl__size:has(.c_ctr) {
+    min-width: 880px;
+  }
+
+  .pf_tbl__size:has(.c_ctr) .c_num {
+    width: 110px;
+  }
+
+  .pf_tbl__size .c_ctr {
+    width: 190px;
+  }
+}
+
 .pf_tbl__size small {
   margin-left: 4px;
   font-variant-numeric: tabular-nums;

@@ -133,7 +133,7 @@ body {
 	align-items: center;
 	gap: 12px;
 	min-height: 42px;
-	padding: 0 4px;
+	padding: 4px;
 	border-bottom: 1px solid #EEF0F3;
 	color: #1B1F24;
 	text-decoration: none;
@@ -152,9 +152,6 @@ body {
 .v_list small {
 	flex: 1;
 	min-width: 0;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
 	font-size: 13px;
 	color: #8A929E;
 }
@@ -243,6 +240,5 @@ body {
 		order: 3;
 		flex-basis: 100%;
 		padding-left: 34px;
-		white-space: normal;
 	}
 }

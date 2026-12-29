@@ -494,6 +494,38 @@
   }
 }
 
+/* 좁은 화면: 관리 칸까지 한눈에 들어오게 */
+@media (max-width: 1439px) {
+  table.list_tbl {
+    min-width: 880px;
+  }
+
+  table.list_tbl .col_frame {
+    width: 304px;
+  }
+
+  table.list_tbl .col_use {
+    width: 64px;
+  }
+
+  table.list_tbl .col_code {
+    width: 106px;
+  }
+
+  table.list_tbl .col_prod {
+    width: 72px;
+  }
+
+  table.list_tbl .col_manage {
+    width: 140px;
+  }
+
+  .list_tbl th:nth-child(5),
+  .list_tbl td:nth-child(5) {
+    padding-left: 16px;
+  }
+}
+
 /* 송출 토글 */
 .switch {
   position: relative;
@@ -955,8 +987,12 @@
     width: 62px;
   }
 
-  .form_tbl__pick :is(.prod_line, .file_line) {
+  .form_tbl__pick :is(.prod_line, .file_line, .cell_size) {
     flex-wrap: wrap;
+  }
+
+  .form_tbl__pick td:has(> .prod_line) {
+    white-space: normal;
   }
 
   .form_tbl__pick .file_line {
@@ -974,6 +1010,71 @@
 
   .form_tbl__pick .file_meta {
     margin-top: 4px;
+  }
+}
+
+/* 좁은 화면: 소스 칸까지 한눈에 들어오게 */
+@media (max-width: 1439px) {
+  .form_tbl {
+    min-width: 880px;
+  }
+
+  .form_tbl:has(.col_no) .col_size {
+    width: 124px;
+  }
+
+  .form_tbl .col_check {
+    width: 130px;
+  }
+
+  .form_tbl .cell_size {
+    flex-wrap: wrap;
+  }
+
+  .form_tbl__pick {
+    min-width: 660px;
+  }
+
+  .form_tbl__pick :is(th, td) {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+
+  .form_tbl__pick .col_no {
+    width: 46px;
+  }
+
+  .form_tbl.form_tbl__pick .col_size {
+    width: 92px;
+  }
+
+  .form_tbl__pick .col_code {
+    width: 86px;
+  }
+
+  .form_tbl__pick .col_prod {
+    width: 182px;
+  }
+
+  .form_tbl__pick .col_check {
+    width: 62px;
+  }
+
+  .form_tbl__pick .col_icon {
+    width: 56px;
+  }
+
+  .form_tbl__pick .col_icon2 {
+    width: 36px;
+  }
+
+  .form_tbl__pick :is(.file_up, .file_add) {
+    padding: 0 6px;
+    white-space: nowrap;
+  }
+
+  .form_tbl__pick .prod input {
+    width: 40px;
   }
 }
 
@@ -1413,10 +1514,17 @@
   display: inline-flex;
 }
 
+.prod_line:has(+ .opt) {
+  margin-right: 8px;
+}
+
 .prod_line+.opt {
-  display: inline;
-  margin-left: 8px;
+  display: inline-block;
   white-space: nowrap;
+}
+
+.cell_size .tag {
+  flex: none;
 }
 
 .form_tbl tr.is_prod_changed td {
@@ -1874,6 +1982,38 @@ tr[data-state="paused"] .adv_chip {
   .list_tbl.list_tbl__adv th:nth-child(6),
   .list_tbl.list_tbl__adv td:nth-child(6) {
     padding-left: 24px;
+  }
+}
+
+@media (max-width: 1439px) {
+  .list_tbl.list_tbl__adv {
+    min-width: 880px;
+  }
+
+  .list_tbl.list_tbl__adv .col_adv {
+    width: 160px;
+  }
+
+  .list_tbl.list_tbl__adv .col_frame {
+    width: 240px;
+  }
+
+  .list_tbl.list_tbl__adv .col_code {
+    width: 100px;
+  }
+
+  .list_tbl.list_tbl__adv .col_prod {
+    width: 56px;
+  }
+
+  .list_tbl.list_tbl__adv th:nth-child(6),
+  .list_tbl.list_tbl__adv td:nth-child(6) {
+    padding-left: 12px;
+  }
+
+  .list_tbl__adv td:nth-child(6) .code {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }
 
