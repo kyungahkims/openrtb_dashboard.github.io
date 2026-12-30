@@ -9,7 +9,7 @@
   --c-text: #1B1F24;
   --c-text-2: #3D4550;
   --c-text-3: #5B6470;
-  --c-text-4: #8A929E;
+  --c-text-4: #666E7B;
   --c-line: #E2E6EC;
   --c-line-2: #EEF0F3;
   --c-line-3: #CBD2DC;
@@ -334,7 +334,7 @@ body {
   padding: 6px 14px 4px;
   font-size: 12px;
   font-weight: 700;
-  color: #A3AAB5;
+  color: var(--c-text-4);
 }
 
 .sb_sublabel::before {

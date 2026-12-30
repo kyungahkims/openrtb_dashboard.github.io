@@ -84,7 +84,7 @@ select:focus, select:focus-visible, input:focus-visible, textarea:focus-visible 
 /* ---------- 문서 바로가기 (화면 목록 · 화면 기획서 · 정책서): 세 페이지 오른쪽 위 한 줄. 번호 동그라미, 지금 페이지는 연하늘 + 그라데이션 번호 ---------- */
 .doc_nav { counter-reset: dn; display: inline-flex; gap: 4px; }
 .doc_nav a { counter-increment: dn; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px 0 6px; border-radius: 999px; color: #5B6470; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; }
-.doc_nav a::before { content: counter(dn); display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #EEF0F3; color: #8A929E; font-size: 11px; font-weight: 800; }
+.doc_nav a::before { content: counter(dn); display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #EEF0F3; color: #666E7B; font-size: 12px; font-weight: 800; }
 .doc_nav a:hover { background: #F5F9FF; color: #2463C9; }
 .doc_nav a.is_active { background: #E8F1FE; color: #2463C9; }
 .doc_nav a.is_active::before { background: linear-gradient(135deg, #4F93F2, #A994F2); color: #FFFFFF; }

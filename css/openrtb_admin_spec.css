@@ -8,7 +8,7 @@ body { background: #F4F7FB; color: #1B1F24; }
 .d_head { display: flex; align-items: flex-end; gap: 24px; margin: 0 0 20px; padding: 36px 0 24px; border-bottom: 1px solid #E2E6EC; }
 .d_head h1 { margin: 8px 0 0; font-size: 32px; font-weight: 800; letter-spacing: -.6px; background: linear-gradient(90deg, #2463C9, #7A5AF5); -webkit-background-clip: text; background-clip: text; color: transparent; }   /* 제목: 하늘 → 라벤더 그라데이션 글자 */
 .d_tag { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #E8F1FE; color: #2463C9; font-size: 13px; font-weight: 700; }
-.d_meta { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; margin-left: auto; font-size: 13px; color: #8A929E; }
+.d_meta { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; margin-left: auto; font-size: 13px; color: #666E7B; }
 
 .toc { position: sticky; top: 0; z-index: 40; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 22px; margin: 0 -24px 24px; padding: 6px 24px; border-bottom: 1px solid #E2E6EC; background: rgba(255,255,255,.97); backdrop-filter: blur(6px); list-style: none; box-shadow: 0 2px 10px rgba(28,58,107,.06); }   /* 위에 붙는 목차: 스크롤하면 지금 보는 묶음이 켜져요 */
 .toc_media { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 4px 0; }
@@ -25,7 +25,7 @@ body { background: #F4F7FB; color: #1B1F24; }
 .p_media { display: flex; align-items: center; gap: 10px; }
 .p_media i { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: #E8F1FE; color: #2463C9; font-size: 14px; font-style: normal; }
 .d_sec__k .p_media i { background: #FFF1C2; color: #7A5C00; }
-.p_media span { margin-left: -2px; font-size: 12px; font-weight: 500; color: #8A929E; }
+.p_media span { margin-left: -2px; font-size: 12px; font-weight: 500; color: #666E7B; }
 .p_grp { margin: 22px 0 10px; padding-top: 18px; border-top: 1px solid #EEF0F3; font-size: 13px; font-weight: 800; color: #5B6470; scroll-margin-top: calc(var(--toc-h) + 12px); }
 .p_grp:first-of-type { border-top: 0; padding-top: 6px; }
 
@@ -36,26 +36,26 @@ body { background: #F4F7FB; color: #1B1F24; }
 .d_sec__k .p_no { background: #FFF1C2; color: #7A5C00; }
 .p_name { font-size: 15px; font-weight: 800; color: #1B1F24; text-decoration: none; white-space: nowrap; }
 .p_name:hover { color: #2463C9; }
-.p_desc, .m_desc { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: #8A929E; }
-.p_cnt { padding: 2px 8px; border-radius: 999px; background: #F1F3F6; color: #5B6470; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.p_desc, .m_desc { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: #666E7B; }
+.p_cnt { padding: 2px 8px; border-radius: 999px; background: #F1F3F6; color: #5B6470; font-size: 12px; font-weight: 700; white-space: nowrap; }
 .p_open { font-size: 12px; font-weight: 700; color: #2463C9; text-decoration: none; white-space: nowrap; }
 .p_open:hover { text-decoration: underline; }
 .u { display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 0; align-items: start; }
 .p_side { position: sticky; top: calc(var(--toc-h) + 12px); max-height: calc(100vh - var(--toc-h) - 24px); overflow-y: auto; padding: 14px 16px; border-left: 1px solid #EEF0F3; }
 .p_side.is_flow { position: static; max-height: none; overflow: visible; }   /* 설명이 화면보다 길면 따라 붙이지 않고 그냥 흐르게 (안쪽 스크롤 없음) */
-.p_note { margin: 10px 2px 0; font-size: 12px; color: #8A929E; }
+.p_note { margin: 10px 2px 0; font-size: 12px; color: #666E7B; }
 
 /* 겹침 화면(팝업 · 서랍 · 확인 창) */
 .m_card { border-top: 1px solid #E2E6EC; scroll-margin-top: calc(var(--toc-h) + 12px); }
 .m_head { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding: 10px 18px; border-bottom: 1px solid #EEF0F3; background: #FFFFFF; }
 .m_no { display: inline-grid; place-items: center; height: 22px; padding: 0 8px; border-radius: 6px; background: #1C3A6B; color: #FFFFFF; font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .m_head b { font-size: 14px; font-weight: 800; color: #1B1F24; white-space: nowrap; }
-.m_tag { padding: 2px 8px; border-radius: 999px; background: #FDEDEE; color: #C9353A; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.m_tag { padding: 2px 8px; border-radius: 999px; background: #FDEDEE; color: #C9353A; font-size: 12px; font-weight: 700; white-space: nowrap; }
 
 /* 축소 화면 + 빨간 영역 */
 .shot { position: relative; padding: 14px; background: #EEF0F3; }
 .shot_stage { position: relative; overflow: hidden; border-radius: 6px; background: #FFFFFF; box-shadow: 0 1px 4px rgba(28,58,107,.12); min-height: 240px; }
-.shot_loading { position: absolute; inset: 0; display: grid; place-items: center; font-size: 13px; color: #8A929E; }
+.shot_loading { position: absolute; inset: 0; display: grid; place-items: center; font-size: 13px; color: #666E7B; }
 .shot iframe { position: absolute; left: 0; top: 0; width: 1920px; height: 1000px; border: 0; transform-origin: 0 0; pointer-events: none; background: #F4F7FB; visibility: hidden; }   /* 다 그려질 때까지 숨겨요 (깨진 중간 모습 안 보이게) */
 .shot.is_ready iframe { visibility: visible; }
 .shot_loading.is_err { padding: 0 24px; text-align: center; line-height: 1.6; color: #C9353A; }
@@ -73,13 +73,13 @@ body { background: #F4F7FB; color: #1B1F24; }
 .a_tbl tbody tr:hover td, .a_tbl tbody tr.is_on td { background: #FFF1F1; }
 .a_no { display: inline-grid; place-items: center; min-width: 22px; height: 20px; padding: 0 5px; border-radius: 4px; background: #E5484D; color: #FFFFFF; font-size: 12px; font-weight: 800; font-style: normal; }
 .a_lines { margin: 0; padding-left: 20px; list-style: decimal; }
-.a_lines li::marker { color: #8A929E; font-weight: 700; font-variant-numeric: tabular-nums; }
+.a_lines li::marker { color: #666E7B; font-weight: 700; font-variant-numeric: tabular-nums; }
 .a_lines li { margin: 0 0 4px; }
 .a_lines li:last-child { margin-bottom: 0; }
 .a_lines li.is_ref { list-style: none; margin-left: -20px; color: #5B6470; } /* 공통 화면 영역 참조 줄 */
 .a_lines li.is_ref a { display: inline-block; padding: 1px 8px; border-radius: 6px; background: #EEF0F3; color: #3D4550; font-size: 12.5px; font-weight: 700; text-decoration: none; }
 .a_lines li.is_ref a:hover { background: #E8F1FE; color: #2463C9; }
-.a_lines li.is_ref a b { display: inline-flex; align-items: center; margin-right: 6px; padding: 0 5px; border-radius: 4px; background: #1C3A6B; color: #FFFFFF; font-size: 11px; } /* 공통 번호 */
+.a_lines li.is_ref a b { display: inline-flex; align-items: center; margin-right: 6px; padding: 0 5px; border-radius: 4px; background: #1C3A6B; color: #FFFFFF; font-size: 12px; } /* 공통 번호 */
 .a_lines li.is_ref a b::after { content: ""; display: inline-block; width: 12px; height: 12px; margin-left: 4px; vertical-align: -1px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%2211%22%20r%3D%226.5%22%2F%3E%3Cpath%20d%3D%22M20%2020l-4-4%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; } /* 돋보기: 누르면 모달로 열림 */
 .c_no { display: inline-grid; place-items: center; height: 20px; margin-right: 8px; padding: 0 6px; border-radius: 4px; background: #1C3A6B; color: #FFFFFF; font-size: 12px; font-weight: 800; font-style: normal; vertical-align: 1px; }
 .d_tbl tr[id] { scroll-margin-top: calc(var(--toc-h) + 12px); }
@@ -96,7 +96,7 @@ body { background: #F4F7FB; color: #1B1F24; }
 .c_modal_close:hover { background: #E8F1FE; color: #2463C9; }
 .c_modal_body { padding: 16px 20px 18px; overflow-y: auto; font-size: 14px; line-height: 1.6; color: #3D4550; }
 .c_modal_body .a_lines li { margin-bottom: 6px; }
-.c_modal_foot { padding: 10px 20px 14px; border-top: 1px solid #EEF0F3; font-size: 12.5px; color: #8A929E; }
+.c_modal_foot { padding: 10px 20px 14px; border-top: 1px solid #EEF0F3; font-size: 12.5px; color: #666E7B; }
 .c_modal_foot a { color: #2463C9; font-weight: 700; text-decoration: none; }
 .c_modal_foot a:hover { text-decoration: underline; }
 

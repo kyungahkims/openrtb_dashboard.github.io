@@ -139,7 +139,7 @@
   width: 26px;
   height: 26px;
   border-radius: 8px;
-  color: #8D98AD;
+  color: var(--c-text-4);
 }
 
 .pf_pv:hover {
@@ -763,7 +763,7 @@ tr:nth-child(n)>th.pf_trend_sum {
 
 .pc_ctr_rank.is_3 {
   background: #F1F4F8;
-  color: #7D8CA3;
+  color: var(--c-text-4);
 }
 
 .pc_q {
@@ -916,7 +916,6 @@ table:is(.pf_tbl, .pc_tbl, .pc_size_tbl) .al_r .pf_sort {
   font-variant-numeric: tabular-nums;
   font-size: 12px;
   font-weight: 500;
-  opacity: .75;
 }
 
 .pf_fixed_tag .pc_q {
@@ -3029,15 +3028,7 @@ th.pf_pg_sub,
   padding-right: 4px;
 }
 
-.pf_tbl__periods:not(.pf_tbl__trend) .pf_pg_sub {
-  font-size: 12px;
-}
-
-.pf_tbl__periods:not(.pf_tbl__trend) td {
-  font-size: 12px;
-}
-
-.pf_tbl__periods:not(.pf_tbl__trend) .num {
+.pf_tbl__periods:not(.pf_tbl__trend) :is(td, .pf_pg_sub) {
   font-size: 12px;
 }
 

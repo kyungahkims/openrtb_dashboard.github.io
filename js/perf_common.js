@@ -298,7 +298,7 @@ const searchMenu = (name, { items, html, typed = () => {}, pick, first = 0 }) =>
 const isCount = (key) => key === 'imp' || key === 'clk';
 const lineChart = (canvas, { days, lines, key, footer = () => '' }) => {
   Chart.getChart(canvas)?.destroy();
-  const ticks = { color: '#8A929E', font: { size: 12 } };
+  const ticks = { color: '#666E7B', font: { size: 12 } };
   return new Chart(canvas, {
     type: 'line',
     data: {
