@@ -57,7 +57,7 @@ const pickOne = (btn, sel, attr, on, off) => {
   btn.setAttribute(attr, on)
 }
 document.addEventListener('click', (ev) => {
-  const btn = ev.target.closest('.cg_main a, .cg_main button')
+  const btn = ev.target.closest('.cg_sec a, .cg_sec button')
   if (!btn) return
   if (btn.matches('a')) ev.preventDefault()
   if (btn.matches('.sb_group_head')) btn.setAttribute('aria-expanded', btn.parentElement.classList.toggle('is_open'))

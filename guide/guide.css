@@ -96,9 +96,59 @@ html {
 }
 
 .cg_head span {
-  margin-left: auto;
   font-size: 13px;
   color: var(--c-text-3);
+}
+
+/* 문서 탭: 화면 목록 · 정책서 · 화면 기획서와 같은 모양 */
+.doc_nav {
+  counter-reset: doc;
+  display: flex;
+  gap: 4px;
+  margin: 0 12px 0 auto;
+}
+
+.doc_nav a {
+  counter-increment: doc;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px 0 6px;
+  border-radius: 999px;
+  color: #5B6470;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.doc_nav a::before {
+  content: counter(doc);
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #EEF0F3;
+  color: #666E7B;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.doc_nav a:hover {
+  background: #F5F9FF;
+  color: var(--c-primary-dark);
+}
+
+.doc_nav .is_active {
+  background: var(--c-primary-soft);
+  color: var(--c-primary-dark);
+}
+
+.doc_nav .is_active::before {
+  background: linear-gradient(135deg, #4F93F2, #A994F2);
+  color: #FFFFFF;
 }
 
 .cg_main {
