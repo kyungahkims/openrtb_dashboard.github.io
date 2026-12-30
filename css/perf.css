@@ -193,7 +193,7 @@
 
 .pc_kpi_label small {
   margin-left: 4px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--c-text-4);
 }
@@ -515,7 +515,7 @@ td.pf_state_col {
   padding: 0 5px;
   border-radius: 999px;
   background: var(--c-fill);
-  font-size: 10px;
+  font-size: 12px;
   font-style: normal;
   font-weight: 600;
   color: var(--c-text-4);
@@ -648,9 +648,9 @@ tr:nth-child(n)>th.pf_trend_sum {
   padding: 0 6px;
   border-radius: 999px;
   background: var(--c-fill);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
-  line-height: 17px;
+  line-height: 19px;
   color: var(--c-text-4);
   white-space: nowrap;
 }
@@ -771,12 +771,12 @@ tr:nth-child(n)>th.pf_trend_sum {
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 13px;
-  height: 13px;
+  width: 16px;
+  height: 16px;
   margin-left: 3px;
   border: 1px solid currentColor;
   border-radius: 50%;
-  font-size: 9px;
+  font-size: 11px;
   font-style: normal;
   font-weight: 700;
   line-height: 1;
@@ -795,10 +795,10 @@ tr:nth-child(n)>th.pf_trend_sum {
 }
 
 :is(.pc_low, .pc_base_tag) .pc_q {
-  width: 11px;
-  height: 11px;
+  width: 14px;
+  height: 14px;
   margin-left: 3px;
-  font-size: 8px;
+  font-size: 10px;
   vertical-align: 0;
 }
 
@@ -850,7 +850,7 @@ table:is(.pf_tbl, .pc_tbl, .pc_size_tbl) .al_r .pf_sort {
   border: 1px solid var(--c-line-3);
   border-radius: 999px;
   color: var(--c-text-4);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -914,7 +914,7 @@ table:is(.pf_tbl, .pc_tbl, .pc_size_tbl) .al_r .pf_sort {
 .pf_pg small {
   display: block;
   font-variant-numeric: tabular-nums;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 500;
   opacity: .75;
 }
@@ -949,7 +949,7 @@ table:is(.pf_tbl, .pc_tbl, .pc_size_tbl) .al_r .pf_sort {
 }
 
 .pf_rank_top span {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--c-text-3);
   font-variant-numeric: tabular-nums;
 }
@@ -1010,9 +1010,6 @@ table:is(.pf_tbl, .pc_tbl, .pc_size_tbl) .al_r .pf_sort {
 
 .pf_rank_card .pc_kpi_label small {
   margin-left: 6px;
-  font-size: 11.5px;
-  font-weight: 500;
-  color: var(--c-text-4);
 }
 
 .pf_podium {
@@ -1050,7 +1047,7 @@ table:is(.pf_tbl, .pc_tbl, .pc_size_tbl) .al_r .pf_sort {
   overflow-wrap: anywhere;
   text-align: center;
   line-height: 1.35;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--c-text);
 }
@@ -1071,7 +1068,7 @@ table:is(.pf_tbl, .pc_tbl, .pc_size_tbl) .al_r .pf_sort {
 
 .pf_pod small {
   margin-bottom: 4px;
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--c-text-4);
   font-variant-numeric: tabular-nums;
 }
@@ -1150,8 +1147,22 @@ table:is(.pf_tbl, .pc_tbl, .pc_size_tbl) .al_r .pf_sort {
 }
 
 .pf_tbl__periods:not(.pf_tbl__trend) tr:first-child>th:first-child {
-  width: 220px;
-  min-width: 220px;
+  width: 190px;
+  min-width: 190px;
+}
+
+.pf_tbl__frames tr:nth-child(2) .pf_pg_first {
+  width: 100px;
+}
+
+/* 세션 ROAS: 머리 두 줄로 좁게 */
+.pf_tbl__frames tr:nth-child(2) th:nth-child(4n+3) {
+  width: 58px;
+}
+
+.pf_tbl__frames th:nth-child(4n+3) .pf_sort {
+  white-space: normal;
+  line-height: 1.25;
 }
 
 .pf_tbl__frames {
@@ -1204,7 +1215,7 @@ table:is(.pf_tbl, .pc_tbl, .pc_size_tbl) .al_r .pf_sort {
 }
 
 .pf_tbl_wrap:has(> .pf_tbl__frames) {
-  max-height: 528px;
+  max-height: calc(var(--t2) + 442px); /* 머리 + 합계 + 10줄 */
   overflow: auto;
 }
 
@@ -1262,7 +1273,7 @@ table:is(.pf_tbl, .pc_tbl, .pc_size_tbl) .al_r .pf_sort {
   border: 1px solid #CBD3DF;
   border-radius: 6px;
   background: #FFFFFF;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--c-navy);
   white-space: nowrap;
@@ -1378,7 +1389,7 @@ tbody tr.pf_sum_top td[data-pg="3"] {
 
 .pf_day_tip em {
   font-style: normal;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--c-text-4);
 }
@@ -1393,7 +1404,7 @@ tbody tr.pf_sum_top td[data-pg="3"] {
 }
 
 .pf_day_tip span small {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -1745,7 +1756,7 @@ tr:first-child .pf_place_sumh {
 }
 
 .pf_tbl.pf_tbl .pf_diff {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -2367,11 +2378,11 @@ td.pc_no {
 }
 
 .pc_tbl .c_num {
-  width: 100px;
+  width: 116px;
 }
 
 .c_clk {
-  width: 80px;
+  width: 90px;
 }
 
 .pc_tbl .c_ctr {
@@ -2383,11 +2394,11 @@ td.pc_no {
 }
 
 .pc_tbl .c_rdiff {
-  width: 76px;
+  width: 88px;
 }
 
 .pc_tbl .c_state {
-  width: 84px;
+  width: 94px;
 }
 
 .pc_live_n {
@@ -2397,7 +2408,7 @@ td.pc_no {
 }
 
 .pc_tbl .c_diff {
-  width: 80px;
+  width: 88px;
 }
 
 .pc_tbl .pf_sort {
@@ -2496,7 +2507,7 @@ td.pc_no {
   border-radius: 6px;
   background: var(--c-fill);
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--c-text-3);
   vertical-align: middle;
@@ -2549,7 +2560,7 @@ td.pc_no {
   margin-left: -2px;
   padding: 0 6px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 18px;
   background: #FFFFFF;
@@ -2586,7 +2597,7 @@ td.pc_no {
 }
 
 .pc_tbl em {
-  font-size: 11.5px;
+  font-size: 12px;
 }
 
 .pc_tbl .num:nth-last-child(6)>b,
@@ -2655,7 +2666,7 @@ td.pc_no {
 }
 
 .pc_size_tbl .c_rdiff {
-  width: 84px;
+  width: 96px;
 }
 
 .pc_size_tbl .pf_sort {
@@ -2747,7 +2758,7 @@ tr:not(.pc_size_total) .pc_size_name {
   height: 22px;
   padding: 0 8px;
   border-radius: 999px;
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 22px;
 }
 
@@ -2842,7 +2853,7 @@ tr:not(.pc_size_total) .pc_size_name {
   border: 1px solid var(--c-line);
   border-radius: 999px;
   background: #FFFFFF;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 18px;
   color: var(--c-text-3);
@@ -2921,7 +2932,7 @@ tr:not(.pc_size_total) .pc_size_name {
 
 .pc_adv_on {
   margin-left: auto;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--c-primary-dark);
 }
@@ -3002,7 +3013,7 @@ th.pf_pg_sub,
 .pc_size_tbl .pc_th_sub {
   order: 2;
   flex-basis: 100%;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--c-text-3);
   opacity: 1;
@@ -3019,7 +3030,7 @@ th.pf_pg_sub,
 }
 
 .pf_tbl__periods:not(.pf_tbl__trend) .pf_pg_sub {
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .pf_tbl__periods:not(.pf_tbl__trend) td {
@@ -3027,7 +3038,7 @@ th.pf_pg_sub,
 }
 
 .pf_tbl__periods:not(.pf_tbl__trend) .num {
-  font-size: 11.5px;
+  font-size: 12px;
 }
 
 :is(.pc_tbl, .pc_size_tbl) tr:not(.pc_th_grp)> :is(th, td):is(.pc_no, .pc_act, :nth-last-child(-n+6)) {
@@ -3061,7 +3072,7 @@ th.pf_pg_sub,
 }
 
 :is(.pf_tbl, .pc_tbl, .pc_size_tbl) td small {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--c-text-3);
 }
@@ -3120,14 +3131,14 @@ tr.pc_sub td.num {
   height: 22px;
   padding: 0 8px;
   gap: 4px;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 :is(.pf_tbl, .pc_tbl, .pc_size_tbl) .pc_ctr_rank {
   margin-right: 5px;
   padding: 0 5px;
-  font-size: 10px;
-  line-height: 16px;
+  font-size: 12px;
+  line-height: 18px;
   vertical-align: 1px;
 }
 
@@ -3140,7 +3151,7 @@ tr.pc_sub td.num {
 }
 
 :is(.pf_tbl, .pc_tbl, .pc_size_tbl) .pf_sort::after {
-  font-size: 11px;
+  font-size: 12px;
 }
 
 :is(.pf_tbl, .pc_tbl, .pc_size_tbl) .pf_place_fr {

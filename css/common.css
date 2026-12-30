@@ -332,7 +332,7 @@ body {
   align-items: center;
   gap: 6px;
   padding: 6px 14px 4px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: #A3AAB5;
 }
@@ -581,7 +581,7 @@ body {
   display: inline-block;
   padding: 1px 8px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 
