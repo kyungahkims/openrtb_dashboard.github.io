@@ -351,8 +351,8 @@ td.num {
 }
 
 .pf_state.is_live {
-  background: #E3F6EF;
-  color: #0E8A64;
+  background: var(--c-green-soft);
+  color: var(--c-green);
 }
 
 .pf_state.is_live i {
@@ -758,7 +758,7 @@ tr:nth-child(n)>th.pf_trend_sum {
 
 .pc_ctr_rank.is_2 {
   background: #E3EEFE;
-  color: #2F6FD0;
+  color: var(--c-primary-dark);
 }
 
 .pc_ctr_rank.is_3 {
@@ -922,8 +922,6 @@ table:is(.pf_tbl, .pc_tbl, .pc_size_tbl) .al_r .pf_sort {
   margin-left: -1px;
 }
 
-/* 기간 선택 */
-
 /* 프레임 CTR 순위 TOP 3 */
 .pf_rank {
   margin-top: 22px;
@@ -944,7 +942,7 @@ table:is(.pf_tbl, .pc_tbl, .pc_size_tbl) .al_r .pf_sort {
   padding: 20px 14px 16px;
   border-radius: 16px;
   background: #FFFFFF;
-  box-shadow: 0 6px 22px rgba(20, 32, 58, .06), inset 0 0 0 1px #E6EEFB;
+  box-shadow: 0 6px 22px rgba(20, 32, 58, .06), inset 0 0 0 1px var(--c-card-line);
 }
 
 .pf_rank_top span {
@@ -1172,15 +1170,15 @@ table:is(.pf_tbl, .pc_tbl, .pc_size_tbl) .al_r .pf_sort {
   --pg0-bar: var(--c-primary);
   --pg1-h: #DDF3EC;
   --pg1-s: #EAF8F3;
-  --pg1-t: #1F8A6B;
+  --pg1-t: #187559;
   --pg1-bar: #3DBE9C;
   --pg2-h: #FDEBD7;
   --pg2-s: #FEF3E7;
-  --pg2-t: #B86E12;
+  --pg2-t: #985808;
   --pg2-bar: #F2A93B;
   --pg3-h: #EAE5FC;
   --pg3-s: #F2EFFD;
-  --pg3-t: #6B55C9;
+  --pg3-t: var(--c-violet);
   --pg3-bar: #A994F2;
 }
 
@@ -1398,7 +1396,7 @@ tbody tr.pf_sum_top td[data-pg="3"] {
 }
 
 .pf_day_tip span.is_new {
-  color: #0E8A64;
+  color: var(--c-green);
   font-weight: 700;
 }
 
@@ -1408,7 +1406,7 @@ tbody tr.pf_sum_top td[data-pg="3"] {
 }
 
 .pf_day_tip .is_stop span {
-  color: #E5484D;
+  color: var(--c-danger);
   text-decoration: line-through;
 }
 
@@ -1416,7 +1414,7 @@ tbody tr.pf_sum_top td[data-pg="3"] {
   margin-top: 12px;
   padding: 12px 14px;
   border-radius: 12px;
-  background: #F7F9FC;
+  background: var(--c-bg-3);
 }
 
 .pf_trend_none {
@@ -1428,7 +1426,7 @@ tbody tr.pf_sum_top td[data-pg="3"] {
   margin-top: 16px;
   padding: 14px 18px 16px;
   border-radius: 12px;
-  background: #F7F9FC;
+  background: var(--c-bg-3);
 }
 
 .pf_panel_head>.pf_trend_metric+.pf_rank_tabs {
@@ -1583,7 +1581,7 @@ tbody tr.pf_sum_top td[data-pg="3"] {
 }
 
 .pf_place_sum {
-  background: #F3F7FE;
+  background: var(--c-tbl-col);
 }
 
 .pf_place_sum.pf_place_ctr {
@@ -1999,7 +1997,7 @@ tbody tr.pf_total>td.pf_place_sum {
   border: 0;
   border-radius: 16px;
   background: #FFFFFF;
-  box-shadow: 0 6px 22px rgba(20, 32, 58, .06), inset 0 0 0 1px #E6EEFB;
+  box-shadow: 0 6px 22px rgba(20, 32, 58, .06), inset 0 0 0 1px var(--c-card-line);
 }
 
 .pc_kpi__2 {
@@ -2124,13 +2122,13 @@ tbody tr.pf_total>td.pf_place_sum {
 .pc_kpi_diff.is_up,
 .pc_size .pc_diff.is_up em {
   background: var(--c-primary-soft);
-  color: #3D7BD9;
+  color: var(--c-up);
 }
 
 .pc_kpi_diff.is_down,
 .pc_size .pc_diff.is_down em {
   background: #FDEBF0;
-  color: #E4486E;
+  color: var(--c-down);
 }
 
 .pc_dist {
@@ -2179,7 +2177,7 @@ tbody tr.pf_total>td.pf_place_sum {
 }
 
 .pc_dist_row.is_up b {
-  color: #3D7BD9;
+  color: var(--c-up);
 }
 
 .pc_dist_row.is_mid b {
@@ -2187,7 +2185,7 @@ tbody tr.pf_total>td.pf_place_sum {
 }
 
 .pc_dist_row.is_down b {
-  color: #E4486E;
+  color: var(--c-down);
 }
 
 /* 일별 추이 */
@@ -2195,7 +2193,7 @@ tbody tr.pf_total>td.pf_place_sum {
   margin: 12px 0 18px;
   padding: 14px 18px 16px;
   border-radius: 12px;
-  background: #F7F9FC;
+  background: var(--c-bg-3);
 }
 
 .pc_trend_key {
@@ -2223,7 +2221,6 @@ tbody tr.pf_total>td.pf_place_sum {
   font-size: 12px;
   font-weight: 600;
   color: var(--c-text-4);
-  cursor: pointer;
 }
 
 .pc_legend .is_ad {
@@ -2520,7 +2517,7 @@ td.pc_no {
 
 .pc_trend_btn[aria-pressed="true"] {
   background: var(--c-primary-soft);
-  color: #3D7BD9;
+  color: var(--c-primary-dark);
   position: relative;
 }
 
@@ -2529,8 +2526,8 @@ td.pc_no {
 }
 
 [data-size-go][aria-pressed="true"] {
-  background: #F3F0FE;
-  color: #7A62D6;
+  background: var(--c-violet-soft);
+  color: var(--c-violet);
 }
 
 .pc_trend_btn[aria-pressed="true"] svg {
@@ -2588,7 +2585,7 @@ td.pc_no {
 }
 
 .pc_live_n b {
-  color: #0E8A64;
+  color: var(--c-green);
 }
 
 .pc_tbl td>b {
@@ -2624,15 +2621,15 @@ td.pc_no {
 
 .pc_count b {
   font-weight: 800;
-  color: #3D7BD9;
+  color: var(--c-primary-dark);
 }
 
 .pc_adv .pc_count span+span {
-  background: #F3F0FE;
+  background: var(--c-violet-soft);
 }
 
 .pc_adv .pc_count span+span b {
-  color: #7A62D6;
+  color: var(--c-violet);
 }
 
 /* 광고주 · 사이즈별 */
@@ -2694,7 +2691,7 @@ td.pc_no {
   padding: 16px;
   border: 1px solid var(--c-line);
   border-radius: var(--radius);
-  background: #F7F9FC;
+  background: var(--c-bg-3);
 }
 
 .pc_size_frame+.pc_size_frame {
@@ -2799,11 +2796,11 @@ tr:not(.pc_size_total) .pc_size_name {
 }
 
 .pc_diff.is_up em {
-  color: #3D7BD9;
+  color: var(--c-up);
 }
 
 .pc_diff.is_down em {
-  color: #E4486E;
+  color: var(--c-down);
 }
 
 .pc_trend,
@@ -2968,7 +2965,7 @@ li.is_picked:hover .pc_adv_on::after {
   font-size: 12.5px;
   font-weight: 700;
   line-height: 1.25;
-  border-bottom: 1px solid #D5E3FA;
+  border-bottom: 1px solid var(--c-tbl-head-line);
 }
 
 .pf_tbl__periods .pf_pg,
@@ -2981,7 +2978,7 @@ li.is_picked:hover .pc_adv_on::after {
   font-size: 12px;
   font-weight: 700;
   text-align: center;
-  border-bottom: 1px solid #D5E3FA;
+  border-bottom: 1px solid var(--c-tbl-head-line);
 }
 
 th.pf_pg_sub,
@@ -3044,7 +3041,7 @@ th.pf_pg_sub,
   padding: 6px 10px;
   font-size: 13px;
   color: var(--c-text);
-  border-bottom: 1px solid #E6EAF0;
+  border-bottom: 1px solid var(--c-tbl-line);
 }
 
 :is(.pf_tbl, .pc_tbl, .pc_size_tbl) td.num {
@@ -3069,7 +3066,7 @@ th.pf_pg_sub,
 }
 
 .pf_tbl__periods td.is_range {
-  background: #F3F7FE;
+  background: var(--c-tbl-col);
 }
 
 :is(.pf_tbl, .pc_tbl, .pc_size_tbl) tr.pf_total td,
@@ -3082,7 +3079,7 @@ th.pf_pg_sub,
   background: var(--c-primary-soft);
   color: var(--c-navy);
   font-weight: 700;
-  border-bottom: 1px solid #D5E3FA;
+  border-bottom: 1px solid var(--c-tbl-head-line);
   box-shadow: none;
   opacity: 1;
 }
@@ -3155,15 +3152,15 @@ tr.pc_sub td.num {
 }
 
 :is(.pf_tbl, .pc_tbl, .pc_size_tbl) td:not(:last-child) {
-  border-right: 1px solid #E6EAF0;
+  border-right: 1px solid var(--c-tbl-line);
 }
 
 :is(.pf_tbl, .pc_tbl, .pc_size_tbl) th:not(:last-child) {
-  border-right: 1px solid #D5E3FA;
+  border-right: 1px solid var(--c-tbl-head-line);
 }
 
 :is(.pf_tbl, .pc_tbl, .pc_size_tbl) :is(th, td)[colspan]:not(:last-child) {
-  border-right: 1px solid #D5E3FA;
+  border-right: 1px solid var(--c-tbl-head-line);
 }
 
 /* 다음 칸에 묶음 색 선이 있으면 겹치지 않게 */
@@ -3181,11 +3178,11 @@ tr.pc_sub td.num {
 }
 
 :is(.pf_tbl, .pc_tbl, .pc_size_tbl) td.pf_diff.is_up {
-  color: #3D7BD9;
+  color: var(--c-up);
 }
 
 :is(.pf_tbl, .pc_tbl, .pc_size_tbl) td.pf_diff.is_down {
-  color: #E4486E;
+  color: var(--c-down);
 }
 
 .pf_dim.is_adv .pf_dim_subhead td:nth-child(2)::after {
@@ -3202,10 +3199,10 @@ tr.pc_sub td.num {
 }
 
 tr:not(.pf_total):not(.pf_sum_top) .is_best {
-  background: #FFF8DC;
+  background: var(--c-best);
 }
 
 .pf_dim.is_adv .pf_dim_sub td.is_best,
 .pf_dim.is_adv .pf_dim_row.is_open .is_best {
-  background: #FFF8DC;
+  background: var(--c-best);
 }

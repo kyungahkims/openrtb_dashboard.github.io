@@ -319,7 +319,7 @@
 }
 
 .sum_off {
-  color: #E5484D;
+  color: var(--c-danger);
   font-weight: 600;
 }
 
@@ -442,7 +442,7 @@
 }
 
 .grp_stat>span.is_off b {
-  color: #E5484D;
+  color: var(--c-danger);
 }
 
 .grp_stat b {
@@ -537,6 +537,7 @@
 
 .switch input {
   position: absolute;
+  inset: 0;
   opacity: 0;
   width: 100%;
   height: 100%;
@@ -681,7 +682,7 @@
   align-items: center;
   gap: 6px;
   font-size: 12px;
-  color: #E5484D;
+  color: var(--c-danger);
 }
 
 .field_err::before {
@@ -691,13 +692,13 @@
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #E5484D;
+  background: var(--c-danger);
   color: #FFFFFF;
   font: 800 10px/1 sans-serif;
 }
 
 .input.is_invalid {
-  border-color: #E5484D;
+  border-color: var(--c-danger);
 }
 
 .req {
@@ -852,9 +853,9 @@
 }
 
 .prod.is_bad input {
-  border-color: #E5484D;
+  border-color: var(--c-danger);
   background: #FFF5F6;
-  color: #C9353A;
+  color: var(--c-danger);
 }
 
 .prod:not(.is_range) .prod_sep,
@@ -891,7 +892,7 @@
 
 .form_tbl tr.is_changed td {
   background: var(--c-navy-soft);
-  border-bottom-color: var(--c-navy-line);   /* 고친 줄이 이어지면 줄 사이가 보이게 */
+  border-bottom-color: var(--c-navy-line); /* 고친 줄이 이어지면 줄 사이가 보이게 */
 }
 
 .form_tbl .col_size {
@@ -1180,7 +1181,7 @@
 }
 
 .check_text__warn {
-  color: #E5484D;
+  color: var(--c-danger);
 }
 
 .check_text__same {
@@ -1218,7 +1219,7 @@
 .form_foot_note {
   margin-right: auto;
   font-size: 13px;
-  color: #E5484D;
+  color: var(--c-danger);
 }
 
 .form_foot .btn_ghost {
@@ -1237,6 +1238,7 @@
 }
 
 /********** 프레임 등록 **********/
+
 /* 사용처(여러 개: 체크박스) · 가격 표시(하나: 라디오) */
 .check_group {
   display: flex;
@@ -1306,6 +1308,7 @@
 }
 
 /********** 프레임 수정 **********/
+
 /* 페이지 제목 */
 .page_head_text:has(.edit_now) {
   flex-direction: row;
@@ -1339,8 +1342,8 @@
 }
 
 .live_badge.is_off {
-  background: #FDEDEE;
-  color: #E5484D;
+  background: var(--c-danger-soft);
+  color: var(--c-danger);
 }
 
 .is_off .live_dot {
@@ -1405,7 +1408,7 @@
 
 .size_pick_item.is_on {
   background: var(--c-navy-soft);
-  border-bottom-color: var(--c-navy-line);   /* 바탕과 줄 색이 거의 같아 연달아 고르면 줄이 안 보임 */
+  border-bottom-color: var(--c-navy-line); /* 바탕과 줄 색이 거의 같아 연달아 고르면 줄이 안 보임 */
 }
 
 .size_pick_add {
@@ -1658,7 +1661,7 @@
 }
 
 .ver_item.is_archived {
-  margin-left: 13px;   /* 위 보관 상자 안쪽 여백만큼: 점 · 글자 줄 맞춤 */
+  margin-left: 13px; /* 위 보관 상자 안쪽 여백만큼: 점 · 글자 줄 맞춤 */
 }
 
 .ver_item.is_archived .ver_dot {
@@ -1754,6 +1757,7 @@
 }
 
 /********** 광고주 맞춤 (리스트 · 등록 · 수정) **********/
+
 .adv_chip {
   min-width: 0;
   overflow-wrap: anywhere;
@@ -2016,7 +2020,8 @@ tr[data-state="paused"] .adv_chip {
   }
 }
 
-/* 광고주별 제외 배너 (프레임 목록, 전체 보기) */
+/********** 광고주별 제외 배너 **********/
+
 .search_add+.search_add {
   margin-left: 0;
 }
@@ -2138,9 +2143,9 @@ tr[data-state="paused"] .adv_chip {
 }
 
 .excl_price [aria-pressed="true"] {
-  border-color: #E5484D;
+  border-color: var(--c-danger);
   font-weight: 700;
-  color: #E5484D;
+  color: var(--c-danger);
 }
 
 .excl_btns {
@@ -2319,7 +2324,7 @@ tr[data-state="paused"] .adv_chip {
 }
 
 .excl_tbl td:not(:first-child) b {
-  color: #E5484D;
+  color: var(--c-danger);
 }
 
 .excl_tbl td:nth-child(4) {

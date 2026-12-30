@@ -531,8 +531,8 @@ const guardLeave = (isDirty, { title = '수정 취소', cancel = '계속 수정'
     leaving = true;
     location.href = a.href;
   }, true);
-  // 브라우저 뒤로 가기: 처음 무언가 바꿀 때 기록을 하나 더 쌓아 두고, 뒤로 가기를 누르면 그 자리에서 물어요
-  // (페이지를 열 때 미리 쌓으면 Chrome 이 "사용자 조작 없이 쌓은 기록"으로 보고 건너뛰어요)
+  // 브라우저 뒤로 가기: 처음 무언가 바꿀 때 기록을 하나 더 쌓아 두고, 뒤로 가기를 누르면 그 자리에서 물음
+  // (페이지를 열 때 미리 쌓으면 Chrome 이 "사용자 조작 없이 쌓은 기록"으로 보고 건너뜀)
   let guarded = false, asking = false;
   const guard = () => { if (!guarded && dirty()) { guarded = true; history.pushState({ leaveGuard: true }, ''); } };
   for (const t of ['input', 'change', 'filechange']) document.addEventListener(t, guard);

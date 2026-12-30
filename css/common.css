@@ -15,14 +15,13 @@
   --c-line-3: #CBD2DC;
   --c-line-4: #B7BEC8;
   --c-bg-2: #FAFBFC;
+  --c-bg-3: #F7F9FC;
   --c-fill: #F1F3F6;
   --c-primary: #4F93F2;
   --c-primary-hover: #3D84EE;
   --c-primary-dark: #2463C9;
   --c-primary-soft: #E8F1FE;
   --c-primary-line: #CFE0FB;
-  --c-primary-darker: #1C3A6B;
-  --c-on-primary: #FFFFFF;
   --c-grad: linear-gradient(120deg, #4F93F2, #7C93F0);
   --c-navy: #1C3A6B;
   --c-head-bg: #EEF4FE;
@@ -44,6 +43,25 @@
   --c-red-dark: #7A1A12;
   --c-red-soft: #FDF0EF;
   --c-red-line: #F0D4D0;
+
+  /* 송출 중지 · 오류, 송출 중 */
+  --c-danger: #C9353A;
+  --c-danger-soft: #FDEDEE;
+  --c-green: #0C7D5A;
+  --c-green-soft: #E3F6EF;
+  --c-violet: #6B55C9;
+  --c-violet-soft: #F3F0FE;
+
+  /* 성과 리포트: 오름, 내림, 1위 칸, 표 선 */
+  --c-up: var(--c-primary-dark);
+  --c-down: #C92A52;
+  --c-best: #FFF8DC;
+  --c-tbl-head-line: #D5E3FA;
+  --c-tbl-line: #E6EAF0;
+  --c-tbl-col: #F3F7FE;
+  --c-card-line: #E6EEFB;
+  --c-scroll: #C9D3E0;
+
   --radius: 8px;
   --mono: 'Pretendard', system-ui, sans-serif;
 }
@@ -125,7 +143,7 @@ body {
 @supports not selector(::-webkit-scrollbar) {
   * {
     scrollbar-width: thin;
-    scrollbar-color: #C9D3E0 transparent;
+    scrollbar-color: var(--c-scroll) transparent;
   }
 }
 
@@ -140,7 +158,7 @@ body {
 
 ::-webkit-scrollbar-thumb {
   border-radius: 999px;
-  background: #C9D3E0;
+  background: var(--c-scroll);
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -253,12 +271,12 @@ body {
 
 .sb_tile__k {
   background: #FFF6D6;
-  color: #9A7400;
+  color: #7A5C00;
 }
 
 .sb_tile__r {
-  background: #E3F6EF;
-  color: #0E8A64;
+  background: var(--c-green-soft);
+  color: var(--c-green);
 }
 
 .sb_arrow {
@@ -415,7 +433,7 @@ body {
 .user_menu.is_open .user_menu_btn {
   border-color: var(--c-primary-line);
   background: var(--c-primary-soft);
-  color: var(--c-primary-darker);
+  color: var(--c-navy);
 }
 
 .user_menu_caret {
@@ -508,7 +526,7 @@ body {
 
 .user_menu_item:hover {
   background: var(--c-primary-soft);
-  color: var(--c-primary-darker);
+  color: var(--c-navy);
 }
 
 .user_menu_item:hover svg {
@@ -607,7 +625,7 @@ body {
 
 .tag__new {
   background: var(--c-primary);
-  color: var(--c-on-primary);
+  color: #FFFFFF;
 }
 
 /* 검색 */
@@ -844,7 +862,7 @@ input[type="search"]::-ms-clear {
   padding: 7px 10px;
   border-radius: 8px;
   background: #FFFFFF;
-  box-shadow: 0 6px 20px rgba(20, 32, 58, .12), inset 0 0 0 1px #E6EEFB;
+  box-shadow: 0 6px 20px rgba(20, 32, 58, .12), inset 0 0 0 1px var(--c-card-line);
   font-size: 12px;
   font-weight: 500;
   line-height: 1.5;
@@ -1226,7 +1244,7 @@ input[type="search"]::-ms-clear {
 }
 
 .alert_box.is_danger {
-  background: linear-gradient(#FDEDEE, #FDEDEE) top / 100% 64px no-repeat, #FFFFFF;
+  background: linear-gradient(var(--c-danger-soft), var(--c-danger-soft)) top / 100% 64px no-repeat, #FFFFFF;
 }
 
 .alert_ic {
@@ -1248,7 +1266,7 @@ input[type="search"]::-ms-clear {
 }
 
 .alert_box.is_danger .alert_ic {
-  background: #E5484D;
+  background: var(--c-danger);
 }
 
 .alert_box.is_danger .alert_ic::before {
@@ -1264,7 +1282,7 @@ input[type="search"]::-ms-clear {
 }
 
 .alert_box.is_danger .alert_title {
-  color: #C9353A;
+  color: var(--c-danger);
 }
 
 .alert_msg {
@@ -1314,7 +1332,7 @@ input[type="search"]::-ms-clear {
   padding: 10px 12px 10px 34px;
   border-radius: 10px;
   background: #F1F6FE;
-  color: var(--c-primary-darker);
+  color: var(--c-navy);
   font-weight: 600;
 }
 
@@ -1339,7 +1357,7 @@ input[type="search"]::-ms-clear {
   gap: 8px;
   padding: 14px 20px;
   border-top: 1px solid var(--c-line-2);
-  background: #F7F9FC;
+  background: var(--c-bg-3);
 }
 
 .alert_actions .btn {
