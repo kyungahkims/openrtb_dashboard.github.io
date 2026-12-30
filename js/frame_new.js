@@ -20,18 +20,17 @@
     const count = rows.filter(hasFile).length;
     const uses = $$('input[data-use]', form);   // 사용처 (상품 오토만): 하나도 안 고르면 등록 못 함
     const useOk = !uses.length || uses.some((c) => c.checked);
-    const prices = $$('input[data-price]', form);   // 가격 표시 (상품 고정 · 상품 오토): 꼭 골라야 함
-    const priceOk = !prices.length || prices.some((c) => c.checked);
     const badProd = findBadProd(form);   // 상품 수가 잘못되면 등록 못 함
-    $('[data-reg-submit]', form).disabled = !(advOk && nameOk && useOk && priceOk && !badProd && left === 0 && count > 0);
+    const badFile = fileNote(form);   // 깨진 파일이 있으면 등록 못 함
+    $('[data-reg-submit]', form).disabled = !(advOk && nameOk && useOk && !badProd && !badFile && left === 0 && count > 0);
     const total = $('[data-file-count]', form);
     if (total) total.innerHTML = `올린 파일 <b>${count}</b> / ${rows.length}개`;
     $('[data-reg-note]', form).textContent = !advOk ? '광고주를 골라 주세요.'
       : dup ? '이미 같은 유형에 있는 프레임 이름입니다.'
       : !nameOk ? '프레임 이름을 입력해 주세요.'
       : !useOk ? '사용처를 하나 이상 골라 주세요.'
-      : !priceOk ? '가격 있음 · 없음을 골라 주세요.'
       : badProd ? badProd
+      : badFile ? badFile
       : left ? `파일 ${left}개를 더 올려 주세요.`
         : count === 0 ? '파일을 1개 이상 올려 주세요.' : '';
   };
@@ -56,12 +55,12 @@
   form.addEventListener('input', checkReady);
   form.addEventListener('filechange', checkReady);
 
-  /* ---------- 입력하다가 나갈 때 확인: 이름 · 파일 · 광고주 · 가격 표시 · 추가한 사이즈 중 하나라도 있으면 (common.js guardLeave) ---------- */
+  /* ---------- 입력하다가 나갈 때 확인: 이름 · 파일 · 광고주 · 바꾼 가격 표시 · 추가한 사이즈 중 하나라도 있으면 (common.js guardLeave) ---------- */
   const leaveGuard = guardLeave(() =>
     $$('input[type="text"]:not([data-adv-q])', form).some((el) => el.value.trim().length > 0)   // 광고주 검색어는 입력으로 안 침
     || $$('tr[data-file-key] .file_name', form).some((el) => el.textContent)
     || !!$('[data-adv-id]', form)?.value
-    || $$('input[data-price]', form).some((c) => c.checked),
+    || $$('input[data-price]', form).some((c) => c.checked !== c.defaultChecked),
   { title: '등록 취소', cancel: '계속 입력' });
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();

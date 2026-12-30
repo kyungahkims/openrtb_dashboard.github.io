@@ -194,10 +194,7 @@ const bannerFrame = (source, size) => {
         if (!await openAlert({ title: '소스 수정', message: '수정한 소스를 적용하고 닫으시겠습니까?', cancel: '취소', ok: '적용 후 닫기' })) return;
         drafts.set(row, code.value);
         row.classList.add('is_changed');
-        const check = $('[data-check]', row);   // 앞선 점검(새 파일 · 파일 사이즈 다름)은 남기고 '소스 고침'을 덧붙임
-        const keep = ['파일 사이즈 다름', '새 파일'].filter((t) => check.textContent.includes(t));
-        check.textContent = [...keep, '소스 고침'].join(', ');
-        check.className = `check_text${keep.includes('파일 사이즈 다름') ? ' check_text__warn' : ''}`;
+        drawCheck(row, { isEdited: true, error: htmlError(code.value) });
         $('.file_name', row).classList.add('is_new');
         $('.file_meta', row).textContent = '소스 수정';
         row.closest('form').dispatchEvent(new Event('filechange'));

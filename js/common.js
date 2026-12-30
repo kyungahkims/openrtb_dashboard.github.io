@@ -129,6 +129,69 @@ const sizeFromName = (fileName) => {
   return pairs.find((p) => $(`tr[data-file-key="${p}"]`)) ?? pairs.at(-1);
 };
 
+/* ---------- 올린 파일 점검 (정책서 6-5 · 6-6) ----------
+   괜찮으면 '', 아니면 파일 점검 칸에 빨갛게 나올 글자
+   브라우저의 HTML5 파서로 읽어 봄. 태그 짝이 안 맞는 것처럼 브라우저가 고쳐 그리는 파일은 통과
+   [개발] 서버에서도 같은 기준으로 확인. zip 안의 HTML 은 서버에서만 볼 수 있음 */
+const BROKEN = 'HTML 깨짐';
+const FAILED = '업로드 실패';
+
+// 스크립트 안 주석 · 문자열이 안 닫혔거나, </script> 가 없어 뒤의 HTML 까지 먹힌 것. 실행하지 않고 문법만 봄
+const isBadScript = (code) => {
+  const isBad = (js) => {
+    try {
+      new Function(js);
+      return false;
+    } catch (e) {
+      return /invalid or unexpected token|unexpected end of input|missing } in template|unterminated|(token|got) '<'/i.test(e.message);
+    }
+  };
+  return isBad(code) && isBad(code.replace(/\{\{[^{}]*\}\}/g, '0'));   // 치환 변수 때문에 틀린 것은 봐줌
+};
+
+const htmlError = (text) => {
+  if (!text.trim() || text.includes('\0')) return BROKEN;
+  // 맨 뒤에 붙인 태그가 살아 있으면 끝까지 읽힌 것. 안 닫힌 <script> · <style> · 주석 · 꺾쇠가 있으면 먹혀서 없어짐
+  const doc = new DOMParser().parseFromString(`${text}<i data-file-end></i>`, 'text/html');
+  if (!doc.querySelector('i[data-file-end]') || doc.querySelectorAll('head *, body *').length < 2) return BROKEN;
+  const scripts = [...doc.querySelectorAll('script:not([src])')].filter((s) => !s.type || /javascript/i.test(s.type));
+  return scripts.some((s) => isBadScript(s.textContent)) ? BROKEN : '';
+};
+
+const fileError = async (file) => {
+  const data = await file.arrayBuffer().catch(() => null);
+  if (!data) return FAILED;   // 폴더이거나 읽을 수 없는 파일
+  if (/\.zip$/i.test(file.name)) {
+    const text = new TextDecoder('latin1').decode(data);   // 파일 이름은 압축되지 않고 그대로 들어 있음
+    return text.startsWith('PK') && /\.html?/i.test(text) ? '' : BROKEN;
+  }
+  if (!/\.html?$/i.test(file.name)) return BROKEN;
+  try {
+    return htmlError(new TextDecoder('utf-8', { fatal: true }).decode(data));
+  } catch {
+    return BROKEN;   // UTF-8 이 아님
+  }
+};
+
+/* 파일 점검 칸 그리기. 줄마다 상태를 기억: file 새 파일, isWrong 파일 사이즈 다름, isEdited 소스 고침, error HTML 깨짐 · 업로드 실패 */
+const checkStates = new Map();
+const drawCheck = (row, change) => {
+  const check = $('[data-check]', row);
+  if (!check) return;
+  const state = { ...checkStates.get(row), ...change };
+  checkStates.set(row, state);
+  const isEdit = !!$('.file_cell[data-current]', row);
+  const bad = [state.error, state.isWrong && '파일 사이즈 다름'].filter(Boolean);
+  const text = [...bad, !bad.length && isEdit && state.file && '새 파일', state.isEdited && '소스 고침'].filter(Boolean).join(', ');
+  check.textContent = text || (isEdit ? '그대로' : '');
+  check.className = `check_text${bad.length ? ' check_text__warn' : isEdit && !text ? ' check_text__same' : ''}`;
+};
+// 다시 올려야 하는 파일이 있으면 안내 글 하나, 없으면 ''
+const fileNote = (scope) => {
+  const row = $$('tr[data-file-key]', scope).find((tr) => checkStates.get(tr)?.error);
+  return row ? `${row.dataset.size ? `${row.dataset.size} ` : ''}파일을 다시 올려 주세요. (${checkStates.get(row).error})` : '';
+};
+
 /* ---------- 파일 칸 ----------
    - 등록: [＋ 파일 등록] → 파일 이름 + ×
    - 수정(data-current 있음): [파일 올리기] → 새 파일 이름 + × (×는 지금 파일로 되돌림) */
@@ -139,7 +202,6 @@ const setFile = (cell, file) => {
   const up = $('.file_up', cell);
   const x = $('.icon_x', cell);
   const row = cell.closest('tr');
-  const check = row?.querySelector('[data-check]');
   const srcBtn = row?.querySelector('[data-source]');
   if (srcBtn) srcBtn.dataset.file = file?.name ?? cell.dataset.current ?? '';   // 소스보기 파일 이름
   const isEdit = cell.hasAttribute('data-current');
@@ -154,13 +216,15 @@ const setFile = (cell, file) => {
     if (x) x.hidden = false;
     row?.classList.remove('is_missing');
     row?.classList.toggle('is_changed', isEdit);
-    if (check) {
-      const fileSize = sizeFromName(file.name);
-      const size = row.dataset.size;
-      const bad = size && fileSize && fileSize !== size;
-      check.textContent = bad ? '파일 사이즈 다름' : (isEdit ? '새 파일' : '');
-      check.className = `check_text${bad ? ' check_text__warn' : ''}`;
-    }
+    const fileSize = sizeFromName(file.name);
+    const size = row.dataset.size;
+    drawCheck(row, { file, isWrong: !!(size && fileSize && fileSize !== size), isEdited: false, error: '' });
+    fileError(file).then((error) => {
+      const now = checkStates.get(row);
+      if (!error || now?.file !== file || now.isEdited) return;   // 읽는 사이 바꾸거나 지웠으면 버림
+      drawCheck(row, { error });
+      row.closest('form').dispatchEvent(new Event('filechange'));
+    });
   } else {
     const input = $('input[type=file]', cell);
     if (input) input.value = '';
@@ -178,10 +242,7 @@ const setFile = (cell, file) => {
       if (row?.hasAttribute('data-required')) row.classList.add('is_missing');
     }
     if (x) x.hidden = true;
-    if (check) {   // 수정: 새 파일을 취소하면 다시 '그대로'
-      check.textContent = isEdit ? '그대로' : '';
-      check.className = `check_text${isEdit ? ' check_text__same' : ''}`;
-    }
+    drawCheck(row, { file: null, isWrong: false, isEdited: false, error: '' });   // 수정: 새 파일을 취소하면 다시 '그대로'
   }
   cell.dispatchEvent(new Event('filechange', { bubbles: true }));
 };
