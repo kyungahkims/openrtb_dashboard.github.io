@@ -127,7 +127,7 @@
     /* ---------- 오른쪽: 제외 중인 광고주 ---------- */
     const found = () => list.filter((x) => norm(`${x.id} ${nameOf(x.id)}`).includes(norm(q.value)));
     const bansHtml = (x, m) => {
-      const names = [...(x[m].price ? [`<b>${PRICE[x[m].price]}</b>`] : []), ...picked(x, m).map((b) => b.name)];
+      const names = [...(x[m].price ? [`<span>${PRICE[x[m].price]}</span>`] : []), ...picked(x, m).map((b) => b.name)];
       if (!names.length) return '-';
       if (names.length <= SHOW + 1) return names.join(', ');
       const all = opened === x.id + m;

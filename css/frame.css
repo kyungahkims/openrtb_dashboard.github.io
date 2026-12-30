@@ -2046,7 +2046,7 @@ tr[data-state="paused"] .adv_chip {
 
 /* overflow: 배너 고르는 목록이 창 밖으로 나와도 잘리지 않게 */
 .excl_modal .modal_box {
-  width: 1280px;
+  width: 1160px;
   max-width: 94vw;
   height: 654px;
   max-height: 90vh;
@@ -2068,7 +2068,7 @@ tr[data-state="paused"] .adv_chip {
 
 /* 보기만: 목록만 나옴 */
 .excl_modal__view .modal_box {
-  width: 940px;
+  width: 860px;
 }
 
 .excl_modal__view .modal_body {
@@ -2129,20 +2129,6 @@ tr[data-state="paused"] .adv_chip {
   padding: 10px 12px;
   font-size: 13px;
   line-height: 1.5;
-}
-
-/* 매체 이름 */
-.excl_media {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.excl_media .sb_tile {
-  width: 18px;
-  height: 18px;
-  border-radius: 5px;
-  font-size: 10px;
 }
 
 .excl_price {
@@ -2281,7 +2267,7 @@ tr[data-state="paused"] .adv_chip {
 
 .excl_tbl {
   width: 100%;
-  min-width: 820px;
+  min-width: 740px;
   table-layout: fixed;
   border-collapse: separate;
   border-spacing: 0;
@@ -2289,15 +2275,15 @@ tr[data-state="paused"] .adv_chip {
 }
 
 .excl_tbl .col_adv {
-  width: 164px;
+  width: 136px;
 }
 
 .excl_tbl .col_memo {
-  width: 200px;
+  width: 140px;
 }
 
 .excl_tbl .col_manage {
-  width: 112px;
+  width: 100px;
 }
 
 .excl_tbl th {
@@ -2341,7 +2327,7 @@ tr[data-state="paused"] .adv_chip {
   color: var(--c-text-3);
 }
 
-.excl_tbl td:not(:first-child) b {
+.excl_tbl td span {
   color: var(--c-danger);
 }
 

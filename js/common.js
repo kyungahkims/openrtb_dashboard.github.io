@@ -482,7 +482,8 @@ const initLayers = () => {
     });
   }
   for (const b of $$('[data-close]')) b.addEventListener('click', () => closeLayer(b.closest('.modal, .drawer')));
-  for (const m of $$('.modal')) m.addEventListener('click', (ev) => { if (ev.target === m) closeLayer(m); });
+  // 바깥을 눌러 닫기 (제외 배너는 빼고)
+  for (const m of $$('.modal:not(.excl_modal)')) m.addEventListener('click', (ev) => { if (ev.target === m) closeLayer(m); });
   // 모달 안의 링크(예: 종류 고르기 → 등록 페이지)를 누르면 이동과 함께 모달을 닫음 (뒤로 왔을 때 열려 있지 않도록)
   for (const a of $$('.modal a[href]')) a.addEventListener('click', () => { a.closest('.modal').hidden = true; });
   // 뒤로가기로 돌아왔을 때(브라우저가 페이지를 그대로 되살린 경우) 열려 있던 모달 · 패널은 모두 닫힌 채로
