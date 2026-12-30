@@ -2017,16 +2017,18 @@ tr[data-state="paused"] .adv_chip {
   }
 }
 
-/* 광고주별 제외 배너 (상품 고정 · 상품 오토 목록, 전체 보기) */
+/* 광고주별 제외 배너 (프레임 목록, 전체 보기) */
 .search_add+.search_add {
   margin-left: 0;
 }
 
+/* overflow: 배너 고르는 목록이 창 밖으로 나와도 잘리지 않게 */
 .excl_modal .modal_box {
-  width: 1120px;
+  width: 1280px;
   max-width: 94vw;
   height: 654px;
   max-height: 90vh;
+  overflow: visible;
 }
 
 .excl_modal .modal_title small {
@@ -2042,6 +2044,15 @@ tr[data-state="paused"] .adv_chip {
   overflow: visible;
 }
 
+/* 보기만: 목록만 나옴 */
+.excl_modal__view .modal_box {
+  width: 940px;
+}
+
+.excl_modal__view .modal_body {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .excl_form,
 .excl_list {
   display: flex;
@@ -2052,6 +2063,7 @@ tr[data-state="paused"] .adv_chip {
 
 .excl_form {
   gap: 10px;
+  border-bottom-left-radius: 10px;
   background: var(--c-head-bg);
 }
 
@@ -2095,6 +2107,20 @@ tr[data-state="paused"] .adv_chip {
   padding: 10px 12px;
   font-size: 13px;
   line-height: 1.5;
+}
+
+/* 매체 이름 */
+.excl_media {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.excl_media .sb_tile {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  font-size: 10px;
 }
 
 .excl_price {
@@ -2233,7 +2259,7 @@ tr[data-state="paused"] .adv_chip {
 
 .excl_tbl {
   width: 100%;
-  min-width: 720px;
+  min-width: 820px;
   table-layout: fixed;
   border-collapse: separate;
   border-spacing: 0;
@@ -2245,7 +2271,7 @@ tr[data-state="paused"] .adv_chip {
 }
 
 .excl_tbl .col_memo {
-  width: 256px;
+  width: 200px;
 }
 
 .excl_tbl .col_manage {
@@ -2276,7 +2302,7 @@ tr[data-state="paused"] .adv_chip {
   padding-left: 20px;
 }
 
-.excl_tbl :is(th, td):last-child {
+.excl_tbl :is(th, td):nth-child(5) {
   padding-right: 8px;
   padding-left: 8px;
   text-align: center;
@@ -2293,11 +2319,11 @@ tr[data-state="paused"] .adv_chip {
   color: var(--c-text-3);
 }
 
-.excl_tbl td:nth-child(2) b {
+.excl_tbl td:not(:first-child) b {
   color: #E5484D;
 }
 
-.excl_tbl td:nth-child(3) {
+.excl_tbl td:nth-child(4) {
   white-space: pre-line;
   color: var(--c-text-3);
 }
@@ -2311,7 +2337,7 @@ tr[data-state="paused"] .adv_chip {
   color: var(--c-primary-dark);
 }
 
-.excl_tbl .excl_empty {
+.excl_tbl td.excl_empty {
   padding: 60px 0;
   border-bottom: 0;
   text-align: center;
