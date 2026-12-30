@@ -84,7 +84,7 @@ html {
 /* 머리 */
 .cg_head {
   display: flex;
-  align-items: baseline;
+  align-items: flex-end;
   gap: 12px;
   padding: 36px 0 20px;
 }
@@ -95,17 +95,23 @@ html {
   letter-spacing: -.02em;
 }
 
-.cg_head span {
-  font-size: 13px;
-  color: var(--c-text-3);
+.cg_head code {
+  margin-bottom: 8px;
 }
 
-/* 문서 탭: 화면 목록 · 정책서 · 화면 기획서와 같은 모양 */
+/* 오른쪽 위: 문서 탭 + 담당 (화면 목록 · 정책서 · 화면 기획서와 같은 모양) */
+.cg_side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
+  margin-left: auto;
+}
+
 .doc_nav {
   counter-reset: doc;
   display: flex;
   gap: 4px;
-  margin: 0 12px 0 auto;
 }
 
 .doc_nav a {
@@ -149,6 +155,37 @@ html {
 .doc_nav .is_active::before {
   background: linear-gradient(135deg, #4F93F2, #A994F2);
   color: #FFFFFF;
+}
+
+.doc_owner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 5px;
+  border: 1px solid #CFE0FB;
+  border-radius: 999px;
+  background: #E8F1FE;
+  font-size: 13px;
+  color: #5B7AA8;
+}
+
+.doc_owner::before {
+  content: "김";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #4F93F2;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.doc_owner b {
+  font-size: 14px;
+  color: #1C3A6B;
 }
 
 .cg_main {
