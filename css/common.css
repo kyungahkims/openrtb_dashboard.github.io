@@ -18,11 +18,11 @@
   --c-bg-3: #F7F9FC;
   --c-fill: #F1F3F6;
   --c-primary: #4F93F2;
-  --c-primary-hover: #3D84EE;
+  --c-primary-hover: #2463C9;
   --c-primary-dark: #2463C9;
   --c-primary-soft: #E8F1FE;
   --c-primary-line: #CFE0FB;
-  --c-grad: linear-gradient(120deg, #4F93F2, #7C93F0);
+  --c-grad: linear-gradient(120deg, #2E6FD6, #5068D0);
   --c-navy: #1C3A6B;
   --c-head-bg: #EEF4FE;
   --c-head-line: #DCE8FB;
@@ -134,9 +134,14 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* 포커스 효과 없음 */
+/* 포커스 테두리는 키보드로 움직일 때만 (.is_kb 는 main.js · common.js 가 켬) */
 :focus-visible {
   outline: none;
+}
+
+.is_kb :focus-visible {
+  outline: 2px solid var(--c-primary-dark);
+  outline-offset: 2px;
 }
 
 /* 스크롤 */

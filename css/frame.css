@@ -525,6 +525,16 @@
   }
 }
 
+/* 숨긴 입력 칸의 포커스는 겉에 */
+.is_kb .switch:has(input:focus-visible),
+.is_kb .dropzone .btn:has(input:focus-visible),
+.is_kb .file_add:has(input:focus-visible),
+.is_kb .file_up:has(input:focus-visible),
+.is_kb .adv_pick_search:has(input:focus-visible) {
+  outline: 2px solid var(--c-primary-dark);
+  outline-offset: 2px;
+}
+
 /* 송출 토글 */
 .switch {
   position: relative;
@@ -761,7 +771,18 @@
 }
 
 .dropzone .btn {
+  position: relative;
   cursor: pointer;
+}
+
+.dropzone .btn input,
+.file_add input,
+.file_up input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
 }
 
 .dropzone_text {
@@ -1137,6 +1158,7 @@
 }
 
 .file_add {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -1152,6 +1174,7 @@
 }
 
 .file_up {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -1167,11 +1190,6 @@
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
-}
-
-.file_add input,
-.file_up input {
-  display: none;
 }
 
 .check_text {

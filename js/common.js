@@ -114,12 +114,19 @@ const bindBulkProd = (bar) => {
   });
 };
 
+/* ---------- 사이즈 글자 → '300x250' ----------
+   300_300 · 300-300 · 300×300 도 됨. 가로 · 세로 1~4자리, 0 은 안 됨 */
+const parseSize = (text) => {
+  const m = text.replace(/\s+/g, '').replace(/[×*X_-]/g, 'x').match(/^(\d{1,4})x(\d{1,4})$/);
+  return m && Number(m[1]) && Number(m[2]) ? `${Number(m[1])}x${Number(m[2])}` : null;
+};
+
 /* ---------- 파일 이름에서 사이즈 읽기 ----------
    300x250 · 300X250 · 300×250 · 300_250 · 300-250 · 300*250 모두 '300x250'
-   숫자 쌍이 여러 개면(예: 2026_300_250) 표에 있는 사이즈를 먼저, 없으면 마지막 쌍 */
+   숫자 쌍이 여러 개면(예: 2026_300_250) 표에 있는 사이즈를 먼저, 없으면 마지막 쌍. 5자리부터는 사이즈가 아님 */
 const sizeFromName = (fileName) => {
   const base = fileName.replace(/\.[^.]+$/, '');
-  const nums = [...base.matchAll(/\d{2,4}/g)];
+  const nums = [...base.matchAll(/(?<!\d)\d{2,4}(?!\d)/g)];
   const pairs = [];
   for (let i = 0; i < nums.length - 1; i += 1) {
     const gap = base.slice(nums[i].index + nums[i][0].length, nums[i + 1].index);
@@ -433,8 +440,8 @@ const bindAddSize = (form, onAdd) => {
     return row;
   };
   const add = () => {
-    const size = input.value.replace(/\s+/g, '').replace(/[×*X_-]/g, 'x');   // 300_300 · 300-300 · 300×300 도 됨
-    if (!/^\d+x\d+$/.test(size)) return say('형식: 300x300');
+    const size = parseSize(input.value);
+    if (!size) return say('형식: 300x300');
     if ($(`tr[data-file-key="${size}"]`, form)) return say('이미 있는 사이즈입니다.');
     window.addSizeRow(size);
     input.value = '';
@@ -485,6 +492,35 @@ const initLayers = () => {
   document.addEventListener('keydown', (ev) => {
     if (ev.key === 'Escape') $$('.modal:not(.modal__alert), .drawer').filter((l) => !l.hidden).forEach(closeLayer);
   });
+  // 열린 동안 뒤 화면을 잠금 (Tab 이 뒤로 못 넘어가게). 닫으면 열기 전 자리로 포커스
+  const opened = [];   // 연 순서대로 [레이어, 돌아갈 곳]
+  let locked = [];
+  let lastFocus = null;   // 돌아갈 곳. 아직 열린 것으로 적히기 전인 레이어 안은 빼고 (여는 코드가 먼저 포커스를 옮김)
+  document.addEventListener('focusin', (ev) => {
+    const layer = ev.target.closest('.modal, .drawer');
+    if (!layer || opened.some(([l]) => l === layer)) lastFocus = ev.target;
+  });
+  const lockBehind = () => {
+    for (const el of locked) el.inert = false;
+    locked = [];
+    const top = opened.at(-1)?.[0];
+    for (let el = top; el && el !== document.body; el = el.parentElement) {
+      for (const s of el.parentElement.children) if (s !== el && !s.matches('script, .modal, .drawer')) { s.inert = true; locked.push(s); }
+    }
+    for (const [l] of opened) if (l !== top) { l.inert = true; locked.push(l); }
+  };
+  new MutationObserver((list) => {
+    for (const { target: l } of list) {
+      if (!l.matches('.modal, .drawer')) continue;
+      const i = opened.findIndex(([x]) => x === l);
+      let back = null;
+      if (!l.hidden && i < 0) opened.push([l, lastFocus]);
+      else if (l.hidden && i >= 0) back = opened.splice(i, 1)[0][1];
+      else continue;
+      lockBehind();   // 잠금을 먼저 풀어야 돌아갈 곳에 포커스가 감
+      if (back?.isConnected) back.focus();
+    }
+  }).observe(document.body, { subtree: true, attributeFilter: ['hidden'] });
 };
 
 /* ---------- 왼쪽 메뉴: 매체 그룹 접기 / 펼치기 ----------
@@ -555,6 +591,10 @@ const guardLeave = (isDirty, { title = '수정 취소', cancel = '계속 수정'
 
 /* ---------- 시작 ---------- */
 initNav();
+/* 키보드로 움직이는 동안만 포커스 테두리 (CSS 의 .is_kb) */
+const kb = (on) => document.documentElement.classList.toggle('is_kb', on);
+document.addEventListener('keydown', (ev) => { if (ev.key === 'Tab' || ev.key.startsWith('Arrow')) kb(true); });
+document.addEventListener('pointerdown', () => kb(false));
 $$('.prod').forEach(bindProd);
 $$('[data-bulk-prod]').forEach(bindBulkProd);
 $$('.file_cell').forEach(bindFileCell);

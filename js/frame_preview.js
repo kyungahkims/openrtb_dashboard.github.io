@@ -126,14 +126,14 @@ const bannerFrame = (source, size) => {
       form?.addEventListener('submit', (e) => {
         e.preventDefault();
         const input = $('input', form);
-        const m = input.value.replace(/\s+/g, '').toLowerCase().replace(/[×*]/g, 'x').match(/^(\d{2,4})x(\d{2,4})$/);
-        if (!m) {
+        const size = parseSize(input.value);
+        if (!size) {
           $('[data-pv-msg]', form).textContent = '가로x세로 숫자로 넣어 주세요. (예: 300x300)';
           input.focus();
           return;
         }
         $('[data-pv-msg]', form).textContent = '';
-        show(sizes, `${Number(m[1])}x${Number(m[2])}`);   // 목록에 없으면 칩은 아무것도 선택 안 된 채로
+        show(sizes, size);   // 목록에 없으면 칩은 아무것도 선택 안 된 채로
       });
       show(sizes, sel);
     };
