@@ -77,8 +77,8 @@
 						<div class="pc_trend_head">
 							<b>일별 추이</b>
 							<span class="pc_pick_hint">아래 표의 <b>추이</b> 버튼을 눌러도 광고주가 추가돼요 (최대 5곳)</span>
-							<div class="pf_seg pf_seg__sm pc_trend_key" role="group" aria-label="지표" data-trend-metric><button type="button" data-v="ctr" aria-pressed="true">CTR</button><button type="button" data-v="roas" aria-pressed="false">세션 ROAS</button><button type="button" data-v="imp" aria-pressed="false">송출 수</button><button type="button" data-v="clk" aria-pressed="false">클릭 수</button></div>
-							<div class="search_field pf_search pc_search" data-search="trendAdv"><span class="search_ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input type="search" placeholder="광고주ID 검색해서 선 추가" aria-label="광고주ID 검색해서 선 추가" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="trendAdvMenu"><button type="button" class="search_clear" aria-label="검색어 지우기" hidden>×</button><ul class="pc_adv_menu" id="trendAdvMenu" role="listbox" aria-label="광고주ID 검색해서 선 추가" hidden></ul></div>
+							<div class="pf_seg" role="group" aria-label="지표" data-trend-metric><button type="button" data-v="ctr" aria-pressed="true">CTR</button><button type="button" data-v="roas" aria-pressed="false">세션 ROAS</button><button type="button" data-v="imp" aria-pressed="false">송출 수</button><button type="button" data-v="clk" aria-pressed="false">클릭 수</button></div>
+							<div class="search_field pc_search" data-search="trendAdv"><span class="search_ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input type="search" placeholder="광고주ID 검색해서 선 추가" aria-label="광고주ID 검색해서 선 추가" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="trendAdvMenu"><button type="button" class="search_clear" aria-label="검색어 지우기" hidden>×</button><ul class="pc_adv_menu" id="trendAdvMenu" role="listbox" aria-label="광고주ID 검색해서 선 추가" hidden></ul></div>
 						</div>
 						<div class="pc_pick">
 							<div class="pc_legend" data-legend></div>
@@ -89,12 +89,12 @@
 					<div class="pc_tbl_bar">
 						<div class="pc_trend_head pc_tbl_title"><b>광고주 · 프레임별</b></div>
 						<div class="pc_tbl_head">
-							<div class="search_field pf_search pc_search" data-search="tableAdv"><span class="search_ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input type="search" placeholder="광고주ID · 프레임 이름" aria-label="광고주ID · 프레임 이름 검색" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="tableAdvMenu"><button type="button" class="search_clear" aria-label="검색어 지우기" hidden>×</button><ul class="pc_adv_menu" id="tableAdvMenu" role="listbox" aria-label="광고주ID · 프레임 이름 검색" hidden></ul></div>
+							<div class="search_field pc_search" data-search="tableAdv"><span class="search_ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input type="search" placeholder="광고주ID · 프레임 이름" aria-label="광고주ID · 프레임 이름 검색" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="tableAdvMenu"><button type="button" class="search_clear" aria-label="검색어 지우기" hidden>×</button><ul class="pc_adv_menu" id="tableAdvMenu" role="listbox" aria-label="광고주ID · 프레임 이름 검색" hidden></ul></div>
 							<label class="pc_live_only"><input type="checkbox" data-live>송출 중만</label>
 						</div>
 					</div>
-					<div class="pf_tbl_wrap">
-						<table class="pf_tbl pc_tbl" data-table>
+					<div class="tbl_wrap">
+						<table class="pc_tbl" data-table>
 							<colgroup><col class="c_no"><col class="c_adv"><col class="c_act"><col class="c_frame"><col class="c_state"><col class="c_num"><col class="c_clk"><col class="c_num"><col class="c_ctr"><col class="c_diff"><col class="c_diff"><col class="c_roas"><col class="c_rdiff"><col class="c_rdiff"></colgroup>
 							<thead>
 								<tr class="pc_th_grp"><th colspan="8"></th><th colspan="3" scope="colgroup" class="is_ctr">CTR</th><th colspan="3" scope="colgroup" class="is_roas">세션 ROAS</th></tr>
@@ -120,7 +120,7 @@
 						<div class="pc_tbl_bar">
 							<div class="pc_trend_head pc_tbl_title"><b>광고주 · 사이즈별</b><span class="pc_pick_hint">위 표의 <b>사이즈</b> 버튼을 눌러도 그 광고주만 볼 수 있어요</span></div>
 							<div class="pc_tbl_head">
-								<div class="search_field pf_search pc_search" data-search="sizeAdv"><span class="search_ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input type="search" placeholder="광고주ID 검색 · 비우면 전체" aria-label="사이즈별로 볼 광고주 검색" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sizeAdvMenu"><button type="button" class="search_clear" aria-label="검색어 지우기" hidden>×</button><ul class="pc_adv_menu" id="sizeAdvMenu" role="listbox" aria-label="사이즈별로 볼 광고주 검색" hidden></ul></div>
+								<div class="search_field pc_search" data-search="sizeAdv"><span class="search_ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input type="search" placeholder="광고주ID 검색 · 비우면 전체" aria-label="사이즈별로 볼 광고주 검색" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sizeAdvMenu"><button type="button" class="search_clear" aria-label="검색어 지우기" hidden>×</button><ul class="pc_adv_menu" id="sizeAdvMenu" role="listbox" aria-label="사이즈별로 볼 광고주 검색" hidden></ul></div>
 							</div>
 						</div>
 						<div data-size-tables></div>

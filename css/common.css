@@ -706,22 +706,21 @@ body {
   color: var(--c-text-2);
 }
 
-.btn.search_add {
-  flex: none;
-  border-radius: var(--r-ctl);
-  font-size: 13px;
-}
-
 .search_bar .search_field {
   flex: 0 1 380px;
   height: 40px;
 }
 
-.search_bar .search_add {
+.search_bar .btn {
+  flex: none;
   height: 40px;
   min-height: 40px;
-  padding: 0 18px;
   margin-left: auto;
+  font-size: 13px;
+}
+
+.search_bar .btn+.btn {
+  margin-left: 0;
 }
 
 .search_bar .search_result {
@@ -736,6 +735,35 @@ input[type="search"]::-webkit-search-decoration {
 
 input[type="search"]::-ms-clear {
   display: none;
+}
+
+/* 테이블 */
+.tbl_wrap {
+  overflow-x: auto;
+  border: 1px solid var(--c-line);
+  border-radius: 6px;
+  background: #FFFFFF;
+}
+
+:where(.tbl_wrap) table {
+  width: 100%;
+  table-layout: fixed;
+  font-size: 13px;
+}
+
+.tbl_wrap th {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--c-head-line);
+  background: var(--c-head-bg);
+  font-weight: 600;
+  text-align: left;
+  color: var(--c-navy);
+}
+
+.tbl_wrap td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--c-line-2);
+  vertical-align: middle;
 }
 
 /* 페이지네이션 */
@@ -887,14 +915,19 @@ input[type="search"]::-ms-clear {
   gap: 6px;
   min-height: 44px;
   padding: 0 18px;
+  border: 1px solid var(--c-line-3);
   border-radius: 8px;
+  background: #FFFFFF;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 500;
   white-space: nowrap;
+  color: var(--c-text);
 }
 
 .btn_primary {
+  border: 0;
   background: var(--c-grad);
+  font-weight: 700;
   color: #FFFFFF;
   box-shadow: 0 4px 12px rgba(91, 120, 240, .3);
 }
@@ -911,32 +944,21 @@ input[type="search"]::-ms-clear {
 }
 
 .btn_line {
-  border: 1px solid var(--c-navy-line);
-  background: #FFFFFF;
+  border-color: var(--c-navy-line);
+  font-weight: 700;
   color: var(--c-navy);
 }
 
-.btn_gray {
-  border: 1px solid var(--c-line-3);
-  background: #FFFFFF;
-  color: var(--c-text);
-  font-weight: 500;
-}
-
-.btn_ghost {
-  color: var(--c-text-2);
-  font-weight: 400;
-}
-
 .btn_danger {
-  border: 1px solid var(--c-red-line);
-  background: #FFFFFF;
-  color: var(--c-red);
+  border-color: var(--c-red-line);
   font-weight: 400;
+  color: var(--c-red);
 }
 
 .btn_danger_fill {
+  border: 0;
   background: var(--c-red);
+  font-weight: 700;
   color: #FFFFFF;
 }
 

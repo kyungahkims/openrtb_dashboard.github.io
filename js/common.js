@@ -31,7 +31,7 @@ const openAlert = ({ title = '알림', message = '', ok = '확인', cancel = nul
           <h2 class="alert_title" id="alertTitle"></h2>
           <div class="alert_msg" id="alertMsg"></div>
           <div class="alert_actions">
-            <button type="button" class="btn btn_gray" data-alert-cancel></button>
+            <button type="button" class="btn" data-alert-cancel></button>
             <button type="button" class="btn btn_primary" data-alert-ok></button>
           </div>
         </div>
@@ -312,7 +312,7 @@ const openPickFiles = (groups, text = {}) => new Promise((resolve) => {
           <p class="alert_msg">사이즈별로 파일을 하나씩 골라 주세요.</p>
           <div class="pick_file_list" data-pick-list></div>
           <div class="alert_actions">
-            <button type="button" class="btn btn_gray" data-pick-cancel>취소</button>
+            <button type="button" class="btn" data-pick-cancel>취소</button>
             <button type="button" class="btn btn_primary" data-pick-ok>선택 완료</button>
           </div>
         </div>
@@ -674,7 +674,7 @@ initLayers();
    이름(프레임 · 지면 · 광고주 · 카테고리) = 왼쪽 / 날짜 · 사이즈 · 순위 · 번호 · 상태 · 송출 프레임 · CTR = 가운데 / 그 밖 숫자 · 금액 · % · 차이 = 오른쪽
    여러 칸을 묶는 머리(기간 · 프레임 묶음)는 가운데 그대로 */
 (() => {
-  const SEL = 'table.pf_tbl, table.pc_tbl, table.pc_size_tbl';
+  const SEL = '.pf_panel table';
   if (!document.querySelector(SEL)) return;
   const alignOf = (label) => {
     const t = label.replace(/\s+/g, ' ').trim();

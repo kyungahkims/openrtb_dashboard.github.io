@@ -80,15 +80,15 @@
 						<button type="button" class="search_clear" aria-label="검색어 지우기" data-search-clear hidden>×</button>
 						<button type="button" class="search_go" data-search-go>검색</button>
 					</div>
-					<button type="button" class="btn btn_gray search_add" data-excl-open><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c1-4 3.5-6 7-6 1.5 0 2.800.4 3.900 1.1"/><path d="M16 16l5 5M21 16l-5 5"/></svg>광고주별 제외 배너</button>
-					<button type="button" class="btn btn_primary search_add" data-open="registerModal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>카카오 프레임 등록</button>
+					<button type="button" class="btn" data-excl-open><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c1-4 3.5-6 7-6 1.5 0 2.800.4 3.900 1.1"/><path d="M16 16l5 5M21 16l-5 5"/></svg>광고주별 제외 배너</button>
+					<button type="button" class="btn btn_primary" data-open="registerModal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>카카오 프레임 등록</button>
 					<span class="search_result" role="status" data-search-result hidden></span>
 					<div class="other_hint" data-other-hint data-other-prefix="G" hidden>
 						<span>Google RTB 프레임 코드입니다.</span>
 						<a href="g_all.html">Google RTB 전체 보기</a>
 					</div>
 				</section>
-				<div class="panel">
+				<div class="tbl_wrap">
 					<table class="list_tbl" data-page-size="10">
 						<colgroup><col class="col_frame"><col class="col_use"><col class="col_code"><col class="col_prod"><col><col class="col_manage"></colgroup>
 						<thead><tr><th scope="col">프레임</th><th scope="col">송출</th><th scope="col">프레임 코드</th><th scope="col">상품 수</th><th scope="col">파일</th><th scope="col">관리</th></tr></thead>
@@ -100,7 +100,7 @@
 								<td><span class="code code__strong">KN00040000</span></td>
 								<td><span class="prod_none">-</span></td>
 								<td><div class="frame_meta"><span>auto_i_blackGold.html</span></div></td>
-								<td><div class="manage"><button type="button" class="btn btn_gray btn_sm" data-preview-custom data-file="auto_i_blackGold.html" data-preview-sizes="300x250,250x250,728x90">미리보기</button><a href="k_nonprod_edit.html" class="btn btn_gray btn_sm">수정</a></div></td>
+								<td><div class="manage"><button type="button" class="btn btn_sm" data-preview-custom data-file="auto_i_blackGold.html" data-preview-sizes="300x250,250x250,728x90">미리보기</button><a href="k_nonprod_edit.html" class="btn btn_sm">수정</a></div></td>
 							</tr>
 							<tr class="empty_row" data-empty-row hidden><td colspan="6" data-empty-text></td></tr>
 						</tbody>
@@ -172,7 +172,7 @@
 						</div>
 					</div>
 					<label class="excl_field"><span>사유</span><textarea class="input" data-excl-memo></textarea></label>
-					<div class="excl_btns"><button type="button" class="btn btn_gray" data-excl-cancel hidden>취소</button><button type="submit" class="btn btn_primary" data-excl-save>저장</button></div>
+					<div class="excl_btns"><button type="button" class="btn" data-excl-cancel hidden>취소</button><button type="submit" class="btn btn_primary" data-excl-save>저장</button></div>
 				</form>
 				<!-- 오른쪽: 제외 중인 광고주 -->
 				<section class="excl_list" aria-labelledby="exclListTitle">
@@ -184,7 +184,7 @@
 						</div>
 					</div>
 					<p class="excl_total">전체 <b data-excl-count></b></p>
-					<div class="excl_tbl_wrap">
+					<div class="tbl_wrap">
 						<table class="excl_tbl">
 							<colgroup><col class="col_adv"><col><col><col class="col_memo"><col class="col_manage"></colgroup>
 							<thead><tr><th scope="col">광고주ID</th><th scope="col">Google</th><th scope="col">Kakao</th><th scope="col">사유</th><th scope="col">관리</th></tr></thead>

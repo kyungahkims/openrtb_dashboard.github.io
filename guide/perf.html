@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>성과 리포트 컴포넌트 | 프레임 어드민</title>
+	<link rel="icon" href="data:,">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
+	<link rel="stylesheet" href="../css/common.css">
+	<link rel="stylesheet" href="../css/perf.css">
+	<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+	<div class="cg">
+		<nav class="cg_nav" aria-label="컴포넌트">
+			<div class="cg_files"><a href="common.html">공통</a><a href="frame.html">프레임</a><a href="perf.html" aria-current="page">성과 리포트</a></div>
+			<h2>기본</h2>
+			<ul>
+				<li><a href="#c1">기간</a></li>
+				<li><a href="#c2">탭</a></li>
+				<li><a href="#c3">뱃지</a></li>
+			</ul>
+			<h2>프레임별 성과</h2>
+			<ul>
+				<li><a href="#c4">프레임 CTR 순위</a></li>
+				<li><a href="#c5">프레임별 표</a></li>
+				<li><a href="#c6">프레임별 일별 추이</a></li>
+				<li><a href="#c7">지면별</a></li>
+				<li><a href="#c8">광고주별 · 카테고리별</a></li>
+			</ul>
+			<h2>사이즈별 성과</h2>
+			<ul>
+				<li><a href="#c9">사이즈별 성과</a></li>
+				<li><a href="#c10">사이즈별 비교 · 나간 지면</a></li>
+			</ul>
+			<h2>광고주 맞춤 성과</h2>
+			<ul>
+				<li><a href="#c11">맞춤 요약 카드</a></li>
+				<li><a href="#c12">맞춤 일별 추이</a></li>
+				<li><a href="#c13">광고주 · 프레임별 표</a></li>
+				<li><a href="#c14">광고주 · 사이즈별 표</a></li>
+				<li><a href="#c15">광고주 검색 목록</a></li>
+			</ul>
+		</nav>
+		<main class="cg_main">
+			<header class="cg_head"><h1>성과 리포트 컴포넌트</h1><code>common.css + perf.css</code><span>담당 <b>RTB 스쿼드 김경아</b></span></header>
+			<!-- 기간 -->
+			<section class="cg_sec" id="c1">
+				<h2>기간<code>.pf_filters</code></h2>
+				<section class="pf_filters" aria-label="기간">
+					<div class="pf_seg" role="group" aria-label="기간"><button type="button" aria-pressed="false">전일</button><button type="button" aria-pressed="false">최근 7일</button><button type="button" aria-pressed="true">최근 30일</button><button type="button" aria-pressed="false">당월</button><button type="button" aria-pressed="false">전월</button></div>
+					<label class="pf_date"> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg> <span class="pf_tbl_date_label">지정 구간</span> <input type="text" readonly placeholder="기간 선택" class="flatpickr-input" value="2026.11.30 ~ 2026.12.29"> </label>
+				</section>
+				<h3 class="cg_sub">달력<code>.flatpickr-calendar</code></h3>
+				<div class="cg_stage cg_stage__cal">
+					<div class="flatpickr-calendar rangeMode animate open arrowTop arrowLeft">
+						<div class="flatpickr-months">
+							<span class="flatpickr-prev-month"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 17 17"><g></g><path d="M5.207 8.471l7.146 7.147-0.707 0.707-7.853-7.854 7.854-7.853 0.707 0.707-7.147 7.146z"/></svg></span>
+							<div class="flatpickr-month">
+								<div class="flatpickr-current-month">
+									<select class="flatpickr-monthDropdown-months" aria-label="Month"><option class="flatpickr-monthDropdown-month" value="8">9월</option><option class="flatpickr-monthDropdown-month" value="9">10월</option><option class="flatpickr-monthDropdown-month" value="10">11월</option><option class="flatpickr-monthDropdown-month" value="11" selected>12월</option></select>
+									<div class="numInputWrapper"><input class="numInput cur-year" type="number" aria-label="Year" min="2026" max="2026" disabled value="2026"><span class="arrowUp"></span><span class="arrowDown"></span></div>
+								</div>
+							</div>
+							<span class="flatpickr-next-month flatpickr-disabled"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 17 17"><g></g><path d="M13.207 8.472l-7.854 7.854-0.707-0.707 7.146-7.146-7.146-7.148 0.707-0.707 7.854 7.854z"/></svg></span>
+						</div>
+						<div class="flatpickr-innerContainer">
+							<div class="flatpickr-rContainer">
+								<div class="flatpickr-weekdays">
+									<div class="flatpickr-weekdaycontainer"><span class="flatpickr-weekday"> 일</span><span class="flatpickr-weekday">월</span><span class="flatpickr-weekday">화</span><span class="flatpickr-weekday">수</span><span class="flatpickr-weekday">목</span><span class="flatpickr-weekday">금</span><span class="flatpickr-weekday">토 </span></div>
+								</div>
+								<div class="flatpickr-days">
+									<div class="dayContainer"><span class="flatpickr-day prevMonthDay" aria-label="11월 29, 2026">29</span><span class="flatpickr-day prevMonthDay" aria-label="11월 30, 2026">30</span><span class="flatpickr-day" aria-label="12월 1, 2026">1</span><span class="flatpickr-day" aria-label="12월 2, 2026">2</span><span class="flatpickr-day" aria-label="12월 3, 2026">3</span><span class="flatpickr-day" aria-label="12월 4, 2026">4</span><span class="flatpickr-day" aria-label="12월 5, 2026">5</span><span class="flatpickr-day" aria-label="12월 6, 2026">6</span><span class="flatpickr-day" aria-label="12월 7, 2026">7</span><span class="flatpickr-day" aria-label="12월 8, 2026">8</span><span class="flatpickr-day" aria-label="12월 9, 2026">9</span><span class="flatpickr-day" aria-label="12월 10, 2026">10</span><span class="flatpickr-day" aria-label="12월 11, 2026">11</span><span class="flatpickr-day" aria-label="12월 12, 2026">12</span><span class="flatpickr-day" aria-label="12월 13, 2026">13</span><span class="flatpickr-day" aria-label="12월 14, 2026">14</span><span class="flatpickr-day" aria-label="12월 15, 2026">15</span><span class="flatpickr-day" aria-label="12월 16, 2026">16</span><span class="flatpickr-day" aria-label="12월 17, 2026">17</span><span class="flatpickr-day" aria-label="12월 18, 2026">18</span><span class="flatpickr-day" aria-label="12월 19, 2026">19</span><span class="flatpickr-day" aria-label="12월 20, 2026">20</span><span class="flatpickr-day selected startRange" aria-label="12월 21, 2026">21</span><span class="flatpickr-day inRange" aria-label="12월 22, 2026">22</span><span class="flatpickr-day inRange" aria-label="12월 23, 2026">23</span><span class="flatpickr-day inRange" aria-label="12월 24, 2026">24</span><span class="flatpickr-day inRange" aria-label="12월 25, 2026">25</span><span class="flatpickr-day inRange" aria-label="12월 26, 2026">26</span><span class="flatpickr-day selected endRange" aria-label="12월 27, 2026">27</span><span class="flatpickr-day" aria-label="12월 28, 2026">28</span><span class="flatpickr-day" aria-label="12월 29, 2026">29</span><span class="flatpickr-day today flatpickr-disabled" aria-label="12월 30, 2026" aria-current="date">30</span><span class="flatpickr-day flatpickr-disabled" aria-label="12월 31, 2026">31</span><span class="flatpickr-day nextMonthDay flatpickr-disabled" aria-label="1월 1, 2027">1</span><span class="flatpickr-day nextMonthDay flatpickr-disabled" aria-label="1월 2, 2027">2</span><span class="flatpickr-day nextMonthDay flatpickr-disabled" aria-label="1월 3, 2027">3</span><span class="flatpickr-day nextMonthDay flatpickr-disabled" aria-label="1월 4, 2027">4</span><span class="flatpickr-day nextMonthDay flatpickr-disabled" aria-label="1월 5, 2027">5</span><span class="flatpickr-day nextMonthDay flatpickr-disabled" aria-label="1월 6, 2027">6</span><span class="flatpickr-day nextMonthDay flatpickr-disabled" aria-label="1월 7, 2027">7</span><span class="flatpickr-day nextMonthDay flatpickr-disabled" aria-label="1월 8, 2027">8</span><span class="flatpickr-day nextMonthDay flatpickr-disabled" aria-label="1월 9, 2027">9</span></div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			<!-- 탭 -->
+			<section class="cg_sec" id="c2">
+				<h2>탭<code>.pf_seg</code></h2>
+				<div class="cg_row">
+					<div class="cg_item">
+						<div class="pf_seg" role="group" aria-label="지표"><button type="button" aria-pressed="true">CTR</button><button type="button" aria-pressed="false">송출 수</button><button type="button" aria-pressed="false">클릭 수</button><button type="button" aria-pressed="false">세션 ROAS</button></div>
+						<code>.pf_seg</code>
+					</div>
+					<div class="cg_item">
+						<div class="pf_seg" role="group" aria-label="유형"><button type="button" aria-pressed="true">상품 고정<small>10</small></button><button type="button" aria-pressed="false">상품 오토 · 웹·모바일<small>3</small></button><button type="button" aria-pressed="false">상품 오토 · 앱<small>3</small></button><button type="button" aria-pressed="false">비상품<small>1</small></button></div>
+						<code>.pf_seg small</code>
+					</div>
+				</div>
+			</section>
+			<!-- 뱃지 -->
+			<section class="cg_sec" id="c3">
+				<h2>뱃지<code>.pc_ctr_rank .pf_state .pc_low</code></h2>
+				<section class="pf_panel">
+					<div class="tbl_wrap">
+						<table>
+							<thead>
+								<tr><th scope="col" class="al_c">.pc_ctr_rank.is_1</th><th scope="col" class="al_c">.pc_ctr_rank.is_2</th><th scope="col" class="al_c">.pc_ctr_rank.is_3</th><th scope="col" class="al_c">.pf_state.is_live</th><th scope="col" class="al_c">.pf_state</th><th scope="col" class="al_c">.pc_low</th></tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td class="al_c"><span class="pc_ctr_rank is_1">1위</span></td>
+									<td class="al_c"><span class="pc_ctr_rank is_2">2위</span></td>
+									<td class="al_c"><span class="pc_ctr_rank is_3">3위</span></td>
+									<td class="al_c"><span class="pf_state is_live"><i aria-hidden="true"></i>송출 중</span></td>
+									<td class="al_c"><span class="pf_state"><i aria-hidden="true"></i>송출 중지</span></td>
+									<td class="al_c"><span class="pc_low">표본 적음<i class="pc_q" data-tip="기간 송출 1만 회 미만">?</i></span></td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</section>
+			</section>
+			<!-- 프레임 CTR 순위 -->
+			<section class="cg_sec" id="c4">
+				<h2>프레임 CTR 순위<code>.pf_rank</code></h2>
+				<section class="pf_panel pf_rank">
+					<div class="pf_panel_head">
+						<h2 class="pf_panel_title">프레임 CTR 순위 TOP 3<i class="pc_q" data-tip="고른 유형 안에서 기간마다 CTR 높은 프레임 3개. 시상대 가운데가 1위, 왼쪽 2위, 오른쪽 3위. 이름 아래는 CTR · 송출 수. 송출 1만 회 미만이면 표본 적음 태그" aria-label="고른 유형 안에서 기간마다 CTR 높은 프레임 3개. 시상대 가운데가 1위, 왼쪽 2위, 오른쪽 3위. 이름 아래는 CTR · 송출 수. 송출 1만 회 미만이면 표본 적음 태그">?</i></h2>
+						<span class="pf_fixed_tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 17v5M8 3h8l-1 6 3 4H6l3-4z"/></svg>기간 고정<i class="pc_q" data-tip="맨 위 기간 탭과 상관없이 전일 · 최근 7일 · 최근 30일 · 당월 · 전월 5칸을 늘 같이 보여줘요" aria-label="맨 위 기간 탭과 상관없이 전일 · 최근 7일 · 최근 30일 · 당월 · 전월 5칸을 늘 같이 보여줘요">?</i></span>
+						<div class="pf_seg" role="group" aria-label="유형"><button type="button" aria-pressed="true">상품 고정<small>10</small></button><button type="button" aria-pressed="false">상품 오토 · 웹·모바일<small>3</small></button><button type="button" aria-pressed="false">상품 오토 · 앱<small>3</small></button><button type="button" aria-pressed="false">비상품<small>1</small></button></div>
+					</div>
+					<div class="pf_rank_grid">
+						<div class="pf_rank_card pf_rank_card__1">
+							<div class="pf_rank_top pc_kpi_head"><span class="pc_kpi_ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span class="pc_kpi_label">전일<small>12.29</small></span></div>
+							<div class="pf_podium">
+								<div class="pf_pod pf_pod__2">
+									<span class="pf_pod_name"><b>비비 (블프 블라인드)</b><button type="button" class="pf_pv" aria-label="비비 (블프 블라인드) 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><em>0.43%</em><small>26만</small>
+									<div class="pf_pod_bar">2</div>
+								</div>
+								<div class="pf_pod pf_pod__1">
+									<span class="pf_pod_name"><b>데모 프레임 7</b><button type="button" class="pf_pv" aria-label="데모 프레임 7 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><em>0.44%</em><small>6,829</small><span class="pc_low">표본 적음<i class="pc_q" data-tip="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요" aria-label="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요">?</i></span>
+									<div class="pf_pod_bar">1</div>
+								</div>
+								<div class="pf_pod pf_pod__3">
+									<span class="pf_pod_name"><b>데모 프레임 1</b><button type="button" class="pf_pv" aria-label="데모 프레임 1 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><em>0.34%</em><small>44만</small>
+									<div class="pf_pod_bar">3</div>
+								</div>
+							</div>
+						</div>
+						<div class="pf_rank_card pf_rank_card__2">
+							<div class="pf_rank_top pc_kpi_head"><span class="pc_kpi_ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="pc_kpi_label">최근 7일<small>12.23 ~ 12.29</small></span></div>
+							<div class="pf_podium">
+								<div class="pf_pod pf_pod__2">
+									<span class="pf_pod_name"><b>데모 프레임 7</b><button type="button" class="pf_pv" aria-label="데모 프레임 7 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><em>0.39%</em><small>4.2만</small>
+									<div class="pf_pod_bar">2</div>
+								</div>
+								<div class="pf_pod pf_pod__1">
+									<span class="pf_pod_name"><b>데모 프레임 1</b><button type="button" class="pf_pv" aria-label="데모 프레임 1 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><em>0.39%</em><small>263만</small>
+									<div class="pf_pod_bar">1</div>
+								</div>
+								<div class="pf_pod pf_pod__3">
+									<span class="pf_pod_name"><b>비비 (블프 블라인드)</b><button type="button" class="pf_pv" aria-label="비비 (블프 블라인드) 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><em>0.39%</em><small>175만</small>
+									<div class="pf_pod_bar">3</div>
+								</div>
+							</div>
+						</div>
+						<div class="pf_rank_card pf_rank_card__3">
+							<div class="pf_rank_top pc_kpi_head"><span class="pc_kpi_ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><rect x="5" y="11" width="3" height="7"/><rect x="10.5" y="6" width="3" height="12"/><rect x="16" y="13" width="3" height="5"/></svg></span><span class="pc_kpi_label">최근 30일<small>11.30 ~ 12.29</small></span></div>
+							<div class="pf_podium">
+								<div class="pf_pod pf_pod__2">
+									<span class="pf_pod_name"><b>데모 프레임 1</b><button type="button" class="pf_pv" aria-label="데모 프레임 1 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><em>0.37%</em><small>1170만</small>
+									<div class="pf_pod_bar">2</div>
+								</div>
+								<div class="pf_pod pf_pod__1">
+									<span class="pf_pod_name"><b>데모 프레임 7</b><button type="button" class="pf_pv" aria-label="데모 프레임 7 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><em>0.38%</em><small>19만</small>
+									<div class="pf_pod_bar">1</div>
+								</div>
+								<div class="pf_pod pf_pod__3">
+									<span class="pf_pod_name"><b>비비 (블프 블라인드)</b><button type="button" class="pf_pv" aria-label="비비 (블프 블라인드) 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><em>0.37%</em><small>752만</small>
+									<div class="pf_pod_bar">3</div>
+								</div>
+							</div>
+						</div>
+						<div class="pf_rank_card pf_rank_card__4">
+							<div class="pf_rank_top pc_kpi_head"><span class="pc_kpi_ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span><span class="pc_kpi_label">당월<small>12.01 ~ 12.29</small></span></div>
+							<div class="pf_podium">
+								<div class="pf_pod pf_pod__2">
+									<span class="pf_pod_name"><b>데모 프레임 1</b><button type="button" class="pf_pv" aria-label="데모 프레임 1 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><em>0.37%</em><small>1137만</small>
+									<div class="pf_pod_bar">2</div>
+								</div>
+								<div class="pf_pod pf_pod__1">
+									<span class="pf_pod_name"><b>데모 프레임 7</b><button type="button" class="pf_pv" aria-label="데모 프레임 7 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><em>0.38%</em><small>18만</small>
+									<div class="pf_pod_bar">1</div>
+								</div>
+								<div class="pf_pod pf_pod__3">
+									<span class="pf_pod_name"><b>비비 (블프 블라인드)</b><button type="button" class="pf_pv" aria-label="비비 (블프 블라인드) 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><em>0.37%</em><small>729만</small>
+									<div class="pf_pod_bar">3</div>
+								</div>
+							</div>
+						</div>
+						<div class="pf_rank_card pf_rank_card__5">
+							<div class="pf_rank_top pc_kpi_head"><span class="pc_kpi_ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><span class="pc_kpi_label">전월<small>11.01 ~ 11.30</small></span></div>
+							<div class="pf_podium">
+								<div class="pf_pod pf_pod__2">
+									<span class="pf_pod_name"><b>데모 프레임 7</b><button type="button" class="pf_pv" aria-label="데모 프레임 7 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><em>0.37%</em><small>19만</small>
+									<div class="pf_pod_bar">2</div>
+								</div>
+								<div class="pf_pod pf_pod__1">
+									<span class="pf_pod_name"><b>데모 프레임 1</b><button type="button" class="pf_pv" aria-label="데모 프레임 1 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><em>0.39%</em><small>1187만</small>
+									<div class="pf_pod_bar">1</div>
+								</div>
+								<div class="pf_pod pf_pod__3">
+									<span class="pf_pod_name"><b>비비 (블프 블라인드)</b><button type="button" class="pf_pv" aria-label="비비 (블프 블라인드) 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><em>0.36%</em><small>700만</small>
+									<div class="pf_pod_bar">3</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</section>
+				<h3 class="cg_sub">송출 없음<code>.pf_pod_none</code></h3>
+				<div class="pf_rank_grid">
+					<div class="pf_rank_card pf_rank_card__1">
+						<div class="pf_rank_top pc_kpi_head"><span class="pc_kpi_label">전일<small>12.29</small></span></div>
+						<p class="pf_pod_none">송출 없음</p>
+					</div>
+					<div class="pf_rank_card pf_rank_card__2">
+						<div class="pf_rank_top pc_kpi_head"><span class="pc_kpi_label">최근 7일<small>12.23 ~ 12.29</small></span></div>
+						<div class="pf_podium">
+							<div class="pf_pod pf_pod__2 is_empty" aria-hidden="true"><span class="pf_pod_name"><b>-</b></span><div class="pf_pod_bar">2</div></div>
+							<div class="pf_pod pf_pod__1"><span class="pf_pod_name"><b>매거진</b></span><em>0.39%</em><small>263만</small><div class="pf_pod_bar">1</div></div>
+							<div class="pf_pod pf_pod__3 is_empty" aria-hidden="true"><span class="pf_pod_name"><b>-</b></span><div class="pf_pod_bar">3</div></div>
+						</div>
+					</div>
+				</div>
+			</section>
+			<!-- 프레임별 표 -->
+			<section class="cg_sec" id="c5">
+				<h2>프레임별 표<code>.pf_frames_tbl</code></h2>
+				<section class="pf_panel">
+					<div class="pf_panel_head">
+						<h2 class="pf_panel_title">프레임별 성과<i class="pc_q" data-tip="CTR 칸의 1 · 2 · 3위 배지 = 고른 유형 안에서 그 기간의 CTR 순위 (1위 칸은 연노랑, 4위 아래는 배지 없음). 기간 송출 1만 회 미만인 칸은 표본 적음 태그. 머리 글자를 누르면 그 기간 · 지표로 정렬" aria-label="CTR 칸의 1 · 2 · 3위 배지 = 고른 유형 안에서 그 기간의 CTR 순위 (1위 칸은 연노랑, 4위 아래는 배지 없음). 기간 송출 1만 회 미만인 칸은 표본 적음 태그. 머리 글자를 누르면 그 기간 · 지표로 정렬">?</i></h2>
+						<span class="pf_fixed_tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 17v5M8 3h8l-1 6 3 4H6l3-4z"/></svg>기간 고정<i class="pc_q" data-tip="맨 위 기간 탭과 상관없이 전일 · 최근 7일 · 최근 30일 · 지정 구간(머리의 날짜 버튼으로 고름)을 늘 같이 보여줘요" aria-label="맨 위 기간 탭과 상관없이 전일 · 최근 7일 · 최근 30일 · 지정 구간(머리의 날짜 버튼으로 고름)을 늘 같이 보여줘요">?</i></span>
+						<div class="pf_seg" role="group" aria-label="유형"><button type="button" aria-pressed="true">상품 고정<small>10</small></button><button type="button" aria-pressed="false">상품 오토 · 웹·모바일<small>3</small></button><button type="button" aria-pressed="false">상품 오토 · 앱<small>3</small></button><button type="button" aria-pressed="false">비상품<small>1</small></button></div>
+					</div>
+					<div class="pf_range"><input type="text" readonly class="pf_range_input flatpickr-input" aria-hidden="true" value="2026.12.01 ~ 2026.12.29"></div>
+					<div class="tbl_wrap" data-stick>
+						<table class="pf_frames_tbl">
+							<thead>
+								<tr><th scope="col" rowspan="2" class="al_l"><button type="button" class="pf_sort" data-dir>프레임</button></th><th scope="col" rowspan="2" class="pf_state_col al_c">현재 상태</th><th scope="colgroup" colspan="4" class="pf_pg" data-pg="0">전일<small>12.29</small></th><th scope="colgroup" colspan="4" class="pf_pg" data-pg="1">최근 7일<small>12.23~12.29</small></th><th scope="colgroup" colspan="4" class="pf_pg" data-pg="2">최근 30일<small>11.30~12.29</small></th><th scope="colgroup" colspan="4" class="pf_pg is_range" data-pg="3">지정 구간<button type="button" class="pf_range_pick" aria-label="지정 구간 날짜 고르기 (지금 12.01~12.29)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>12.01~12.29</button></th></tr>
+								<tr><th scope="col" class="pf_pg_sub pf_pg_first al_r" data-pg="0"><button type="button" class="pf_sort" data-dir>송출 수</button></th><th scope="col" class="pf_pg_sub al_r" data-pg="0"><button type="button" class="pf_sort" data-dir>클릭 수</button></th><th scope="col" class="pf_pg_sub al_r" data-pg="0"><button type="button" class="pf_sort" data-dir>세션 ROAS</button></th><th scope="col" class="pf_pg_sub al_c" data-pg="0"><button type="button" class="pf_sort" data-dir>CTR</button></th><th scope="col" class="pf_pg_sub pf_pg_first al_r" data-pg="1"><button type="button" class="pf_sort" data-dir>송출 수</button></th><th scope="col" class="pf_pg_sub al_r" data-pg="1"><button type="button" class="pf_sort" data-dir>클릭 수</button></th><th scope="col" class="pf_pg_sub al_r" data-pg="1"><button type="button" class="pf_sort" data-dir>세션 ROAS</button></th><th scope="col" class="pf_pg_sub al_c" data-pg="1"><button type="button" class="pf_sort" data-dir>CTR</button></th><th scope="col" class="pf_pg_sub pf_pg_first al_r" data-pg="2"><button type="button" class="pf_sort" data-dir="desc">송출 수</button></th><th scope="col" class="pf_pg_sub al_r" data-pg="2"><button type="button" class="pf_sort" data-dir>클릭 수</button></th><th scope="col" class="pf_pg_sub al_r" data-pg="2"><button type="button" class="pf_sort" data-dir>세션 ROAS</button></th><th scope="col" class="pf_pg_sub al_c" data-pg="2"><button type="button" class="pf_sort" data-dir>CTR</button></th><th scope="col" class="pf_pg_sub pf_pg_first is_range al_r" data-pg="3"><button type="button" class="pf_sort" data-dir>송출 수</button></th><th scope="col" class="pf_pg_sub is_range al_r" data-pg="3"><button type="button" class="pf_sort" data-dir>클릭 수</button></th><th scope="col" class="pf_pg_sub is_range al_r" data-pg="3"><button type="button" class="pf_sort" data-dir>세션 ROAS</button></th><th scope="col" class="pf_pg_sub is_range al_c" data-pg="3"><button type="button" class="pf_sort" data-dir>CTR</button></th></tr>
+							</thead>
+							<tbody>
+								<tr class="pf_sum_top"><td class="al_l">합계 (10개)</td><td class="al_c"></td><td class="num pf_pg_first al_r" data-pg="0">3,027,790</td><td class="num al_r" data-pg="0">8,939</td><td class="num al_r" data-pg="0">629%</td><td class="num al_c" data-pg="0">0.30%</td><td class="num pf_pg_first al_r" data-pg="1">19,866,460</td><td class="num al_r" data-pg="1">62,548</td><td class="num al_r" data-pg="1">612%</td><td class="num al_c" data-pg="1">0.31%</td><td class="num pf_pg_first al_r" data-pg="2">85,661,336</td><td class="num al_r" data-pg="2">265,518</td><td class="num al_r" data-pg="2">624%</td><td class="num al_c" data-pg="2">0.31%</td><td class="num pf_pg_first is_range al_r" data-pg="3">83,179,316</td><td class="num is_range al_r" data-pg="3">257,655</td><td class="num is_range al_r" data-pg="3">625%</td><td class="num is_range al_c" data-pg="3">0.31%</td></tr>
+								<tr><td class="al_l"><div class="pf_name"><b>데모 프레임 1</b><button type="button" class="pf_pv" aria-label="데모 프레임 1 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></td><td class="pf_state_col al_c"><span class="pf_state is_live"><i aria-hidden="true"></i>송출 중</span></td><td class="num pf_pg_first al_r" data-pg="0">442,716</td><td class="num al_r" data-pg="0">1,509</td><td class="num al_r" data-pg="0">456%</td><td class="num is_top3 al_c" data-pg="0"><span class="pc_ctr_rank is_3">3위</span>0.34%</td><td class="num pf_pg_first al_r" data-pg="1">2,627,694</td><td class="num al_r" data-pg="1">10,297</td><td class="num al_r" data-pg="1">418%</td><td class="num is_best al_c" data-pg="1"><span class="pc_ctr_rank is_1">1위</span>0.39%</td><td class="num pf_pg_first al_r" data-pg="2">11,704,343</td><td class="num al_r" data-pg="2">43,558</td><td class="num al_r" data-pg="2">432%</td><td class="num is_top3 al_c" data-pg="2"><span class="pc_ctr_rank is_2">2위</span>0.37%</td><td class="num pf_pg_first is_range al_r" data-pg="3">11,373,893</td><td class="num is_range al_r" data-pg="3">42,151</td><td class="num is_range al_r" data-pg="3">432%</td><td class="num is_range is_top3 al_c" data-pg="3"><span class="pc_ctr_rank is_2">2위</span>0.37%</td></tr>
+								<tr><td class="al_l"><div class="pf_name"><b>데모 프레임 5</b><button type="button" class="pf_pv" aria-label="데모 프레임 5 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></td><td class="pf_state_col al_c"><span class="pf_state is_live"><i aria-hidden="true"></i>송출 중</span></td><td class="num pf_pg_first al_r" data-pg="0">347,870</td><td class="num al_r" data-pg="0">927</td><td class="num al_r" data-pg="0">287%</td><td class="num al_c" data-pg="0">0.27%</td><td class="num pf_pg_first al_r" data-pg="1">2,449,195</td><td class="num al_r" data-pg="1">7,969</td><td class="num al_r" data-pg="1">327%</td><td class="num al_c" data-pg="1">0.33%</td><td class="num pf_pg_first al_r" data-pg="2">10,701,431</td><td class="num al_r" data-pg="2">34,923</td><td class="num al_r" data-pg="2">319%</td><td class="num al_c" data-pg="2">0.33%</td><td class="num pf_pg_first is_range al_r" data-pg="3">10,405,373</td><td class="num is_range al_r" data-pg="3">34,096</td><td class="num is_range al_r" data-pg="3">316%</td><td class="num is_range al_c" data-pg="3">0.33%</td></tr>
+								<tr><td class="al_l"><div class="pf_name"><b>데모 프레임 6</b><button type="button" class="pf_pv" aria-label="데모 프레임 6 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></td><td class="pf_state_col al_c"><span class="pf_state is_live"><i aria-hidden="true"></i>송출 중</span></td><td class="num pf_pg_first al_r" data-pg="0">387,134</td><td class="num al_r" data-pg="0">823</td><td class="num al_r" data-pg="0">721%</td><td class="num al_c" data-pg="0">0.21%</td><td class="num pf_pg_first al_r" data-pg="1">2,417,104</td><td class="num al_r" data-pg="1">5,975</td><td class="num al_r" data-pg="1">749%</td><td class="num al_c" data-pg="1">0.25%</td><td class="num pf_pg_first al_r" data-pg="2">10,349,628</td><td class="num al_r" data-pg="2">25,542</td><td class="num al_r" data-pg="2">832%</td><td class="num al_c" data-pg="2">0.25%</td><td class="num pf_pg_first is_range al_r" data-pg="3">10,031,402</td><td class="num is_range al_r" data-pg="3">24,815</td><td class="num is_range al_r" data-pg="3">834%</td><td class="num is_range al_c" data-pg="3">0.25%</td></tr>
+								<tr><td class="al_l"><div class="pf_name"><b>데모 프레임 2</b><button type="button" class="pf_pv" aria-label="데모 프레임 2 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></td><td class="pf_state_col al_c"><span class="pf_state is_live"><i aria-hidden="true"></i>송출 중</span></td><td class="num pf_pg_first al_r" data-pg="0">368,492</td><td class="num al_r" data-pg="0">965</td><td class="num al_r" data-pg="0">1,024%</td><td class="num al_c" data-pg="0">0.26%</td><td class="num pf_pg_first al_r" data-pg="1">2,444,650</td><td class="num al_r" data-pg="1">5,991</td><td class="num al_r" data-pg="1">960%</td><td class="num al_c" data-pg="1">0.25%</td><td class="num pf_pg_first al_r" data-pg="2">10,288,243</td><td class="num al_r" data-pg="2">23,511</td><td class="num al_r" data-pg="2">991%</td><td class="num al_c" data-pg="2">0.23%</td><td class="num pf_pg_first is_range al_r" data-pg="3">9,990,461</td><td class="num is_range al_r" data-pg="3">22,897</td><td class="num is_range al_r" data-pg="3">993%</td><td class="num is_range al_c" data-pg="3">0.23%</td></tr>
+								<tr><td class="al_l"><div class="pf_name"><b>매거진 (가격 숨김)</b><button type="button" class="pf_pv" aria-label="매거진 (가격 숨김) 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></td><td class="pf_state_col al_c"><span class="pf_state is_live"><i aria-hidden="true"></i>송출 중</span></td><td class="num pf_pg_first al_r" data-pg="0">338,310</td><td class="num al_r" data-pg="0">1,080</td><td class="num al_r" data-pg="0">666%</td><td class="num al_c" data-pg="0">0.32%</td><td class="num pf_pg_first al_r" data-pg="1">2,373,251</td><td class="num al_r" data-pg="1">8,531</td><td class="num al_r" data-pg="1">780%</td><td class="num al_c" data-pg="1">0.36%</td><td class="num pf_pg_first al_r" data-pg="2">10,245,621</td><td class="num al_r" data-pg="2">35,296</td><td class="num al_r" data-pg="2">720%</td><td class="num al_c" data-pg="2">0.34%</td><td class="num pf_pg_first is_range al_r" data-pg="3">9,958,808</td><td class="num is_range al_r" data-pg="3">34,284</td><td class="num is_range al_r" data-pg="3">723%</td><td class="num is_range al_c" data-pg="3">0.34%</td></tr>
+							</tbody>
+						</table>
+					</div>
+				</section>
+			</section>
+			<!-- 프레임별 일별 추이 -->
+			<section class="cg_sec" id="c6">
+				<h2>프레임별 일별 추이<code>.pf_trend</code></h2>
+				<section class="pf_panel pf_trend">
+					<div class="pf_panel_head">
+						<h2 class="pf_panel_title">프레임별 일별 추이</h2>
+						<div class="pf_seg" role="group" aria-label="지표"><button type="button" aria-pressed="true">CTR</button><button type="button" aria-pressed="false">송출 수</button><button type="button" aria-pressed="false">클릭 수</button><button type="button" aria-pressed="false">세션 ROAS</button></div>
+						<div class="pf_seg" role="group" aria-label="유형"><button type="button" aria-pressed="true">상품 고정<small>10</small></button><button type="button" aria-pressed="false">상품 오토 · 웹·모바일<small>3</small></button><button type="button" aria-pressed="false">상품 오토 · 앱<small>3</small></button><button type="button" aria-pressed="false">비상품<small>1</small></button></div>
+					</div>
+					<div class="pf_trend_pick" role="group" aria-label="비교할 프레임">
+						<div class="pf_trend_group"><span class="pf_trend_chip is_on" data-style="--c:#4F93F2"><button type="button" aria-pressed="true"><i aria-hidden="true"></i>매거진</button><button type="button" class="pf_pv" aria-label="매거진 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><span class="pf_trend_chip is_on" data-style="--c:#A994F2"><button type="button" aria-pressed="true"><i aria-hidden="true"></i>매거진 (가격 숨김)</button><button type="button" class="pf_pv" aria-label="매거진 (가격 숨김) 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><span class="pf_trend_chip"><button type="button" aria-pressed="false"><i aria-hidden="true"></i>비비 (블프 블라인드)</button><button type="button" class="pf_pv" aria-label="비비 (블프 블라인드) 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><span class="pf_trend_chip"><button type="button" aria-pressed="false"><i aria-hidden="true"></i>데모 프레임 1</button><button type="button" class="pf_pv" aria-label="데모 프레임 1 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><span class="pf_trend_chip"><button type="button" aria-pressed="false"><i aria-hidden="true"></i>데모 프레임 2</button><button type="button" class="pf_pv" aria-label="데모 프레임 2 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><span class="pf_trend_chip"><button type="button" aria-pressed="false"><i aria-hidden="true"></i>데모 프레임 3</button><button type="button" class="pf_pv" aria-label="데모 프레임 3 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><span class="pf_trend_chip"><button type="button" aria-pressed="false"><i aria-hidden="true"></i>데모 프레임 4</button><button type="button" class="pf_pv" aria-label="데모 프레임 4 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><span class="pf_trend_chip"><button type="button" aria-pressed="false"><i aria-hidden="true"></i>데모 프레임 5</button><button type="button" class="pf_pv" aria-label="데모 프레임 5 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><span class="pf_trend_chip"><button type="button" aria-pressed="false"><i aria-hidden="true"></i>데모 프레임 6</button><button type="button" class="pf_pv" aria-label="데모 프레임 6 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><span class="pf_trend_chip"><button type="button" aria-pressed="false"><i aria-hidden="true"></i>데모 프레임 7</button><button type="button" class="pf_pv" aria-label="데모 프레임 7 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span></div>
+					</div>
+					<div class="pf_trend_chartbox">
+						<div class="pf_trend_chart"><canvas data-chart="{&quot;days&quot;:[&quot;11.30&quot;,&quot;12.01&quot;,&quot;12.02&quot;,&quot;12.03&quot;,&quot;12.04&quot;,&quot;12.05&quot;,&quot;12.06&quot;,&quot;12.07&quot;,&quot;12.08&quot;,&quot;12.09&quot;,&quot;12.10&quot;,&quot;12.11&quot;,&quot;12.12&quot;,&quot;12.13&quot;,&quot;12.14&quot;,&quot;12.15&quot;,&quot;12.16&quot;,&quot;12.17&quot;,&quot;12.18&quot;,&quot;12.19&quot;,&quot;12.20&quot;,&quot;12.21&quot;,&quot;12.22&quot;,&quot;12.23&quot;,&quot;12.24&quot;,&quot;12.25&quot;,&quot;12.26&quot;,&quot;12.27&quot;,&quot;12.28&quot;,&quot;12.29&quot;],&quot;lines&quot;:[{&quot;label&quot;:&quot;매거진&quot;,&quot;color&quot;:&quot;#4F93F2&quot;,&quot;data&quot;:[0.2403,0.2283,0.2715,0.2267,0.2061,0.1951,0.2669,0.2838,0.2436,0.2361,0.2268,0.1988,0.2438,0.25,0.2633,0.2864,0.2065,0.2343,0.2418,0.2518,0.2339,0.2812,0.2627,0.1961,0.2316,0.2641,0.2758,0.2705,0.1956,0.2757]},{&quot;label&quot;:&quot;매거진 (가격 숨김)&quot;,&quot;color&quot;:&quot;#A994F2&quot;,&quot;data&quot;:[0.3528,0.3559,0.3177,0.3069,0.3383,0.362,0.2906,0.3552,0.2884,0.3937,0.3042,0.3582,0.298,0.3594,0.3405,0.4018,0.3056,0.2967,0.3691,0.3896,0.375,0.3954,0.2801,0.3267,0.3809,0.4104,0.3647,0.3983,0.3176,0.3192]}]}"></canvas></div>
+					</div>
+					<div class="tbl_wrap" data-stick>
+						<table class="pf_trend_tbl">
+							<thead>
+								<tr><th scope="col" rowspan="2" class="al_c">날짜</th><th scope="col" rowspan="2" class="pf_trend_on_col al_c">송출 프레임</th><th scope="colgroup" colspan="4" class="pf_pg pf_trend_sum" data-sc="0">합산<small>고른 프레임 2개</small></th><th scope="colgroup" colspan="4" class="pf_pg pf_pg_first" data-fg data-style="--fc:#4F93F2"><span class="pf_trend_th"><i data-style="background:#4F93F2"></i>매거진</span></th><th scope="colgroup" colspan="4" class="pf_pg pf_pg_first" data-fg data-style="--fc:#A994F2"><span class="pf_trend_th"><i data-style="background:#A994F2"></i>매거진 (가격 숨김)</span></th></tr>
+								<tr><th scope="col" class="pf_pg_sub pf_trend_sum al_r" data-sc="0">송출 수</th><th scope="col" class="pf_pg_sub pf_trend_sum al_r" data-sc="1">클릭 수</th><th scope="col" class="pf_pg_sub pf_trend_sum al_r" data-sc="2">세션 ROAS</th><th scope="col" class="pf_pg_sub pf_trend_sum is_last is_sum al_c" data-sc="3">CTR</th><th scope="col" class="pf_pg_sub pf_pg_first al_r" data-fg data-style="--fc:#4F93F2">송출 수</th><th scope="col" class="pf_pg_sub al_r" data-fg data-style="--fc:#4F93F2">클릭 수</th><th scope="col" class="pf_pg_sub al_r" data-fg data-style="--fc:#4F93F2">세션 ROAS</th><th scope="col" class="pf_pg_sub al_c" data-fg data-style="--fc:#4F93F2">CTR</th><th scope="col" class="pf_pg_sub pf_pg_first al_r" data-fg data-style="--fc:#A994F2">송출 수</th><th scope="col" class="pf_pg_sub al_r" data-fg data-style="--fc:#A994F2">클릭 수</th><th scope="col" class="pf_pg_sub al_r" data-fg data-style="--fc:#A994F2">세션 ROAS</th><th scope="col" class="pf_pg_sub al_c" data-fg data-style="--fc:#A994F2">CTR</th></tr>
+							</thead>
+							<tbody>
+								<tr><td class="pf_trend_day al_c">12.29 <small>(화)</small></td><td class="pf_trend_on_col al_c"><button type="button" class="pf_trend_on">10개</button></td><td class="num pf_trend_sum al_r" data-sc="0">575,178</td><td class="num pf_trend_sum al_r" data-sc="1">1,733</td><td class="num pf_trend_sum al_r" data-sc="2">552%</td><td class="num pf_trend_sum is_last is_sum al_c" data-sc="3">0.30%</td><td class="num pf_pg_first al_r" data-fg data-style="--fc:#4F93F2">236,868</td><td class="num al_r" data-fg data-style="--fc:#4F93F2">653</td><td class="num al_r" data-fg data-style="--fc:#4F93F2">365%</td><td class="num is_top3 al_c" data-fg data-style="--fc:#4F93F2"><span class="pc_ctr_rank is_2">2위</span>0.28%</td><td class="num pf_pg_first al_r" data-fg data-style="--fc:#A994F2">338,310</td><td class="num al_r" data-fg data-style="--fc:#A994F2">1,080</td><td class="num al_r" data-fg data-style="--fc:#A994F2">666%</td><td class="num is_best al_c" data-fg data-style="--fc:#A994F2"><span class="pc_ctr_rank is_1">1위</span>0.32%</td></tr>
+								<tr><td class="pf_trend_day al_c">12.28 <small>(월)</small></td><td class="pf_trend_on_col al_c"><button type="button" class="pf_trend_on">10개</button></td><td class="num pf_trend_sum al_r" data-sc="0">467,920</td><td class="num pf_trend_sum al_r" data-sc="1">1,276</td><td class="num pf_trend_sum al_r" data-sc="2">672%</td><td class="num pf_trend_sum is_last is_sum al_c" data-sc="3">0.27%</td><td class="num pf_pg_first al_r" data-fg data-style="--fc:#4F93F2">172,297</td><td class="num al_r" data-fg data-style="--fc:#4F93F2">337</td><td class="num al_r" data-fg data-style="--fc:#4F93F2">290%</td><td class="num is_top3 al_c" data-fg data-style="--fc:#4F93F2"><span class="pc_ctr_rank is_2">2위</span>0.20%</td><td class="num pf_pg_first al_r" data-fg data-style="--fc:#A994F2">295,623</td><td class="num al_r" data-fg data-style="--fc:#A994F2">939</td><td class="num al_r" data-fg data-style="--fc:#A994F2">866%</td><td class="num is_best al_c" data-fg data-style="--fc:#A994F2"><span class="pc_ctr_rank is_1">1위</span>0.32%</td></tr>
+								<tr><td class="pf_trend_day is_sun al_c">12.27 <small>(일)</small></td><td class="pf_trend_on_col al_c"><button type="button" class="pf_trend_on">10개</button></td><td class="num pf_trend_sum al_r" data-sc="0">492,226</td><td class="num pf_trend_sum al_r" data-sc="1">1,729</td><td class="num pf_trend_sum al_r" data-sc="2">690%</td><td class="num pf_trend_sum is_last is_sum al_c" data-sc="3">0.35%</td><td class="num pf_pg_first al_r" data-fg data-style="--fc:#4F93F2">181,171</td><td class="num al_r" data-fg data-style="--fc:#4F93F2">490</td><td class="num al_r" data-fg data-style="--fc:#4F93F2">327%</td><td class="num is_top3 al_c" data-fg data-style="--fc:#4F93F2"><span class="pc_ctr_rank is_2">2위</span>0.27%</td><td class="num pf_pg_first al_r" data-fg data-style="--fc:#A994F2">311,055</td><td class="num al_r" data-fg data-style="--fc:#A994F2">1,239</td><td class="num al_r" data-fg data-style="--fc:#A994F2">873%</td><td class="num is_best al_c" data-fg data-style="--fc:#A994F2"><span class="pc_ctr_rank is_1">1위</span>0.40%</td></tr>
+								<tr><td class="pf_trend_day is_sat al_c">12.26 <small>(토)</small></td><td class="pf_trend_on_col al_c"><button type="button" class="pf_trend_on">10개</button></td><td class="num pf_trend_sum al_r" data-sc="0">582,924</td><td class="num pf_trend_sum al_r" data-sc="1">1,913</td><td class="num pf_trend_sum al_r" data-sc="2">552%</td><td class="num pf_trend_sum is_last is_sum al_c" data-sc="3">0.33%</td><td class="num pf_pg_first al_r" data-fg data-style="--fc:#4F93F2">239,340</td><td class="num al_r" data-fg data-style="--fc:#4F93F2">660</td><td class="num al_r" data-fg data-style="--fc:#4F93F2">237%</td><td class="num is_top3 al_c" data-fg data-style="--fc:#4F93F2"><span class="pc_ctr_rank is_2">2위</span>0.28%</td><td class="num pf_pg_first al_r" data-fg data-style="--fc:#A994F2">343,584</td><td class="num al_r" data-fg data-style="--fc:#A994F2">1,253</td><td class="num al_r" data-fg data-style="--fc:#A994F2">742%</td><td class="num is_best al_c" data-fg data-style="--fc:#A994F2"><span class="pc_ctr_rank is_1">1위</span>0.36%</td></tr>
+								<tr><td class="pf_trend_day al_c">12.25 <small>(금)</small></td><td class="pf_trend_on_col al_c"><button type="button" class="pf_trend_on">10개</button></td><td class="num pf_trend_sum al_r" data-sc="0">604,338</td><td class="num pf_trend_sum al_r" data-sc="1">2,110</td><td class="num pf_trend_sum al_r" data-sc="2">632%</td><td class="num pf_trend_sum is_last is_sum al_c" data-sc="3">0.35%</td><td class="num pf_pg_first al_r" data-fg data-style="--fc:#4F93F2">252,981</td><td class="num al_r" data-fg data-style="--fc:#4F93F2">668</td><td class="num al_r" data-fg data-style="--fc:#4F93F2">238%</td><td class="num is_top3 al_c" data-fg data-style="--fc:#4F93F2"><span class="pc_ctr_rank is_2">2위</span>0.26%</td><td class="num pf_pg_first al_r" data-fg data-style="--fc:#A994F2">351,357</td><td class="num al_r" data-fg data-style="--fc:#A994F2">1,442</td><td class="num al_r" data-fg data-style="--fc:#A994F2">879%</td><td class="num is_best al_c" data-fg data-style="--fc:#A994F2"><span class="pc_ctr_rank is_1">1위</span>0.41%</td></tr>
+							</tbody>
+						</table>
+					</div>
+				</section>
+				<h3 class="cg_sub">송출 프레임 이름<code>.pf_day_tip</code></h3>
+				<div class="cg_stage cg_stage__day">
+					<div class="pf_day_tip">
+						<b>12.26 상품 고정 송출 프레임 3개</b>
+						<div><span>매거진</span><span>비비 (블프 블라인드)</span><span class="is_new">데모 프레임 1 <small>새로 송출</small></span></div>
+						<div class="is_stop"><em>전날까지 송출 · 이날 없음</em><span>데모 프레임 2</span></div>
+					</div>
+				</div>
+				<h3 class="cg_sub">송출이 멈춘 프레임<code>.pf_trend_off</code></h3>
+				<div class="pf_trend_group"><span class="pf_trend_chip"><button type="button" aria-pressed="false"><i aria-hidden="true"></i>매거진<em class="pf_trend_off">12.21까지</em></button></span></div>
+				<h3 class="cg_sub">송출된 프레임 없음<code>.pf_trend_none</code></h3>
+				<div class="pf_trend_group"><span class="pf_trend_none">기간 안에 송출된 프레임이 없어요</span></div>
+			</section>
+			<!-- 지면별 -->
+			<section class="cg_sec" id="c7">
+				<h2>지면별<code>.pf_place_tbl</code></h2>
+				<section class="pf_panel pf_dims">
+					<div class="pf_panel_head"><h2 class="pf_panel_title">프레임 효율 상세</h2></div>
+					<section class="pf_dim" data-dim="place">
+						<div class="pf_panel_head">
+							<h3 class="pf_panel_title pf_dim_title">지면별<small>송출 많은 지면 50곳</small><i class="pc_q" data-tip="기간 안 전체 프레임 송출 합이 많은 지면 50곳. 지면 옆 합산 = 고른 프레임을 더한 값 (하나도 안 고르면 그 유형 프레임 전체). 지면마다 고른 프레임 중 CTR 1위 칸에 1위 배지 · 연노랑, 그 지면에 송출 없는 프레임은 클릭 수 0, CTR -. 송출 1만 회 미만 칸은 표본 적음" aria-label="기간 안 전체 프레임 송출 합이 많은 지면 50곳. 지면 옆 합산 = 고른 프레임을 더한 값 (하나도 안 고르면 그 유형 프레임 전체). 지면마다 고른 프레임 중 CTR 1위 칸에 1위 배지 · 연노랑, 그 지면에 송출 없는 프레임은 클릭 수 0, CTR -. 송출 1만 회 미만 칸은 표본 적음">?</i></h3>
+							<div class="pf_seg" role="group" aria-label="유형"><button type="button" aria-pressed="true">상품 고정<small>10</small></button><button type="button" aria-pressed="false">상품 오토 · 웹·모바일<small>3</small></button><button type="button" aria-pressed="false">상품 오토 · 앱<small>3</small></button><button type="button" aria-pressed="false">비상품<small>1</small></button></div>
+						</div>
+						<div class="pf_trend_pick" role="group" aria-label="비교할 프레임">
+							<div class="pf_trend_group"><span class="pf_trend_chip is_on" data-style="--c:#4F93F2"><button type="button" aria-pressed="true"><i aria-hidden="true"></i>매거진</button><button type="button" class="pf_pv" aria-label="매거진 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><span class="pf_trend_chip is_on" data-style="--c:#A994F2"><button type="button" aria-pressed="true"><i aria-hidden="true"></i>매거진 (가격 숨김)</button><button type="button" class="pf_pv" aria-label="매거진 (가격 숨김) 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><span class="pf_trend_chip is_on" data-style="--c:#3DBE9C"><button type="button" aria-pressed="true"><i aria-hidden="true"></i>비비 (블프 블라인드)</button><button type="button" class="pf_pv" aria-label="비비 (블프 블라인드) 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><span class="pf_trend_chip is_on" data-style="--c:#EC86B2"><button type="button" aria-pressed="true"><i aria-hidden="true"></i>데모 프레임 1</button><button type="button" class="pf_pv" aria-label="데모 프레임 1 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><span class="pf_trend_chip"><button type="button" aria-pressed="false"><i aria-hidden="true"></i>데모 프레임 2</button><button type="button" class="pf_pv" aria-label="데모 프레임 2 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><span class="pf_trend_chip"><button type="button" aria-pressed="false"><i aria-hidden="true"></i>데모 프레임 3</button><button type="button" class="pf_pv" aria-label="데모 프레임 3 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><span class="pf_trend_chip"><button type="button" aria-pressed="false"><i aria-hidden="true"></i>데모 프레임 4</button><button type="button" class="pf_pv" aria-label="데모 프레임 4 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><span class="pf_trend_chip"><button type="button" aria-pressed="false"><i aria-hidden="true"></i>데모 프레임 5</button><button type="button" class="pf_pv" aria-label="데모 프레임 5 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><span class="pf_trend_chip"><button type="button" aria-pressed="false"><i aria-hidden="true"></i>데모 프레임 6</button><button type="button" class="pf_pv" aria-label="데모 프레임 6 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><span class="pf_trend_chip"><button type="button" aria-pressed="false"><i aria-hidden="true"></i>데모 프레임 7</button><button type="button" class="pf_pv" aria-label="데모 프레임 7 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span></div>
+						</div>
+						<div class="tbl_wrap" data-stick>
+							<table class="pf_place_tbl" data-style="min-width: 1224px;">
+								<colgroup><col class="c_dim"><col class="c_pf_clk"><col class="c_pf_sumctr"><col class="c_pf_clk"><col><col class="c_pf_clk"><col><col class="c_pf_clk"><col><col class="c_pf_clk"><col></colgroup>
+								<thead>
+									<tr><th scope="col" rowspan="2" class="al_l"><button type="button" class="pf_sort" data-dir>지면</button></th><th scope="colgroup" colspan="2" class="pf_place_sumh">합산</th><th scope="colgroup" colspan="2"><span class="pf_place_fr"><i class="pf_dot" aria-hidden="true" data-style="background:#4F93F2"></i>매거진<button type="button" class="pf_pv" aria-label="매거진 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span></th><th scope="colgroup" colspan="2"><span class="pf_place_fr"><i class="pf_dot" aria-hidden="true" data-style="background:#A994F2"></i>매거진 (가격 숨김)<button type="button" class="pf_pv" aria-label="매거진 (가격 숨김) 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span></th><th scope="colgroup" colspan="2"><span class="pf_place_fr"><i class="pf_dot" aria-hidden="true" data-style="background:#3DBE9C"></i>비비 (블프 블라인드)<button type="button" class="pf_pv" aria-label="비비 (블프 블라인드) 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span></th><th scope="colgroup" colspan="2"><span class="pf_place_fr"><i class="pf_dot" aria-hidden="true" data-style="background:#EC86B2"></i>데모 프레임 1<button type="button" class="pf_pv" aria-label="데모 프레임 1 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span></th></tr>
+									<tr><th scope="col" class="pf_place_sumh al_r"><button type="button" class="pf_sort" data-dir>클릭 수</button></th><th scope="col" class="pf_place_sumh al_c"><button type="button" class="pf_sort" data-dir>CTR</button></th><th scope="col" class="al_r"><button type="button" class="pf_sort" data-dir>클릭 수</button></th><th scope="col" class="al_c"><button type="button" class="pf_sort" data-dir>CTR</button></th><th scope="col" class="al_r"><button type="button" class="pf_sort" data-dir>클릭 수</button></th><th scope="col" class="al_c"><button type="button" class="pf_sort" data-dir>CTR</button></th><th scope="col" class="al_r"><button type="button" class="pf_sort" data-dir>클릭 수</button></th><th scope="col" class="al_c"><button type="button" class="pf_sort" data-dir>CTR</button></th><th scope="col" class="al_r"><button type="button" class="pf_sort" data-dir>클릭 수</button></th><th scope="col" class="al_c"><button type="button" class="pf_sort" data-dir>CTR</button></th></tr>
+								</thead>
+								<tbody>
+									<tr class="pf_total"><td class="al_l"><b>합계</b></td><td class="num pf_place_sum al_r">119,550</td><td class="num pf_place_sum al_c">0.34%</td><td class="num pf_pg_first al_r" data-fg data-style="--fc:#4F93F2">15,718</td><td class="num al_c" data-fg data-style="--fc:#4F93F2">0.24%</td><td class="num pf_pg_first al_r" data-fg data-style="--fc:#A994F2">35,025</td><td class="num al_c" data-fg data-style="--fc:#A994F2">0.35%</td><td class="num pf_pg_first al_r" data-fg data-style="--fc:#3DBE9C">27,135</td><td class="num al_c" data-fg data-style="--fc:#3DBE9C">0.37%</td><td class="num pf_pg_first al_r" data-fg data-style="--fc:#EC86B2">41,672</td><td class="num al_c" data-fg data-style="--fc:#EC86B2">0.37%</td></tr>
+									<tr><td class="al_l"><div class="pf_name"><b>스포츠365</b></div></td><td class="num pf_place_sum al_r">5,062</td><td class="num pf_place_sum al_c">0.36%</td><td class="num pf_pg_first al_r" data-fg data-style="--fc:#4F93F2">807</td><td class="num al_c" data-fg data-style="--fc:#4F93F2">0.30%</td><td class="num pf_pg_first al_r" data-fg data-style="--fc:#A994F2">1,683</td><td class="num is_top3 al_c" data-fg data-style="--fc:#A994F2">0.34%</td><td class="num pf_pg_first al_r" data-fg data-style="--fc:#3DBE9C">1,820</td><td class="num is_top3 al_c" data-fg data-style="--fc:#3DBE9C">0.40%</td><td class="num pf_pg_first al_r" data-fg data-style="--fc:#EC86B2">752</td><td class="num is_best al_c" data-fg data-style="--fc:#EC86B2"><span class="pc_ctr_rank is_1">1위</span>0.46%</td></tr>
+									<tr><td class="al_l"><div class="pf_name"><b>데일리뉴스</b></div></td><td class="num pf_place_sum al_r">3,979</td><td class="num pf_place_sum al_c">0.31%</td><td class="num pf_pg_first al_r" data-fg data-style="--fc:#4F93F2">174</td><td class="num al_c" data-fg data-style="--fc:#4F93F2">0.16%</td><td class="num pf_pg_first al_r" data-fg data-style="--fc:#A994F2">694</td><td class="num is_top3 al_c" data-fg data-style="--fc:#A994F2">0.37%</td><td class="num pf_pg_first al_r" data-fg data-style="--fc:#3DBE9C">1,340</td><td class="num is_best al_c" data-fg data-style="--fc:#3DBE9C"><span class="pc_ctr_rank is_1">1위</span>0.46%</td><td class="num pf_pg_first al_r" data-fg data-style="--fc:#EC86B2">1,771</td><td class="num is_top3 al_c" data-fg data-style="--fc:#EC86B2">0.26%</td></tr>
+									<tr><td class="al_l"><div class="pf_name"><b>오늘의 레시피</b></div></td><td class="num pf_place_sum al_r">4,561</td><td class="num pf_place_sum al_c">0.35%</td><td class="num pf_pg_first al_r" data-fg data-style="--fc:#4F93F2">951</td><td class="num al_c" data-fg data-style="--fc:#4F93F2">0.20%</td><td class="num pf_pg_first al_r" data-fg data-style="--fc:#A994F2">2,651</td><td class="num is_best al_c" data-fg data-style="--fc:#A994F2"><span class="pc_ctr_rank is_1">1위</span>0.46%</td><td class="num pf_pg_first al_r" data-fg data-style="--fc:#3DBE9C">477</td><td class="num is_top3 al_c" data-fg data-style="--fc:#3DBE9C">0.36%</td><td class="num pf_pg_first al_r" data-fg data-style="--fc:#EC86B2">482</td><td class="num is_top3 al_c" data-fg data-style="--fc:#EC86B2">0.43%</td></tr>
+									<tr><td class="al_l"><div class="pf_name"><b>교통 정보</b></div></td><td class="num pf_place_sum al_r">3,740</td><td class="num pf_place_sum al_c">0.40%</td><td class="num pf_pg_first al_r" data-fg data-style="--fc:#4F93F2">111</td><td class="num al_c" data-fg data-style="--fc:#4F93F2">0.16%</td><td class="num pf_pg_first al_r" data-fg data-style="--fc:#A994F2">431</td><td class="num is_top3 al_c" data-fg data-style="--fc:#A994F2">0.24%</td><td class="num pf_pg_first al_r" data-fg data-style="--fc:#3DBE9C">1,193</td><td class="num is_top3 al_c" data-fg data-style="--fc:#3DBE9C">0.45%</td><td class="num pf_pg_first al_r" data-fg data-style="--fc:#EC86B2">2,005</td><td class="num is_best al_c" data-fg data-style="--fc:#EC86B2"><span class="pc_ctr_rank is_1">1위</span>0.48%</td></tr>
+								</tbody>
+							</table>
+						</div>
+					</section>
+				</section>
+			</section>
+			<!-- 광고주별 · 카테고리별 -->
+			<section class="cg_sec" id="c8">
+				<h2>광고주별 · 카테고리별<code>.pf_dim_tbl</code></h2>
+				<section class="pf_panel pf_dims">
+					<div class="pf_panel_head"><h2 class="pf_panel_title">프레임 효율 상세</h2></div>
+					<section class="pf_dim is_adv" data-dim="adv">
+						<div class="pf_panel_head">
+							<h3 class="pf_panel_title pf_dim_title">광고주별</h3>
+							<div class="search_field pf_head_search"><span class="search_ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input type="search" placeholder="광고주ID 검색 · 비우면 전체" aria-label="광고주ID 검색" role="combobox" aria-expanded="false"></div>
+						</div>
+						<div class="tbl_wrap">
+							<table class="pf_dim_tbl">
+								<colgroup><col class="c_rank"><col class="c_dim"><col class="c_state"><col class="c_num"><col class="c_num"><col class="c_num"><col class="c_roas"><col class="c_roas"><col class="c_diff"></colgroup>
+								<thead>
+									<tr><th scope="col" class="ta_c al_c"><button type="button" class="pf_sort" data-dir="asc">순위</button></th><th scope="col" class="al_l"><button type="button" class="pf_sort" data-dir>광고주ID</button></th><th scope="col" class="pf_state_col al_c">상태</th><th scope="col" class="al_r"><button type="button" class="pf_sort" data-dir>송출 수</button></th><th scope="col" class="al_r"><button type="button" class="pf_sort" data-dir>클릭 수</button></th><th scope="col" class="al_r"><button type="button" class="pf_sort" data-dir>소진 금액</button></th><th scope="col" class="al_r"><button type="button" class="pf_sort" data-dir>세션 ROAS</button></th><th scope="col" class="al_c"><button type="button" class="pf_sort" data-dir>CTR<i class="pc_q" data-tip="광고주 줄 = 그 광고주 광고가 나간 모든 프레임을 더한 CTR (순위는 이 값). 펼친 프레임 줄의 n위 = 그 광고주 안에서 같은 유형끼리 CTR 순위" aria-label="광고주 줄 = 그 광고주 광고가 나간 모든 프레임을 더한 CTR (순위는 이 값). 펼친 프레임 줄의 n위 = 그 광고주 안에서 같은 유형끼리 CTR 순위">?</i></button></th><th scope="col" class="al_r"><button type="button" class="pf_sort" data-dir>CTR 차이<i class="pc_q" data-tip="광고주 줄 = 전체 광고주 CTR 대비 · 펼친 프레임 줄 = 그 프레임 전체(모든 광고주) CTR 대비. ▲ 이면 이 광고주에게 특히 잘 맞는 프레임" aria-label="광고주 줄 = 전체 광고주 CTR 대비 · 펼친 프레임 줄 = 그 프레임 전체(모든 광고주) CTR 대비. ▲ 이면 이 광고주에게 특히 잘 맞는 프레임">?</i></button></th></tr>
+								</thead>
+								<tbody>
+									<tr class="pf_total">
+										<td class="ta_c al_c">-</td>
+										<td class="al_l"><b>전체 합계</b></td>
+										<td class="al_c"></td>
+										<td class="num al_r">196,786,028</td>
+										<td class="num al_r">540,446</td>
+										<td class="num pf_cost al_r">83,923,532원</td>
+										<td class="num al_r">603%</td>
+										<td class="num al_c">0.27%</td>
+										<td class="num pf_diff al_r">-</td>
+									</tr>
+									<tr class="pf_dim_row is_open">
+										<td class="ta_c al_c">1</td>
+										<td class="al_l"><div class="pf_name"><button type="button" class="pf_dim_toggle" aria-expanded="true" aria-label="bag_0123 프레임별 보기"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><b>bag_0123</b></div></td>
+										<td class="pf_state_col al_c">-</td>
+										<td class="num al_r">756,358</td>
+										<td class="num al_r">2,973</td>
+										<td class="num pf_cost al_r">302,666원</td>
+										<td class="num al_r">630%</td>
+										<td class="num is_best al_c"><b><span class="pc_ctr_rank is_1">1위</span>0.39%</b></td>
+										<td class="num pf_diff is_up al_r">▲ 0.12%</td>
+									</tr>
+									<tr class="pf_dim_sub pf_dim_subhead"><td></td><td colspan="8"><span class="pf_cat_name">상품 고정</span> <small>9개</small></td></tr>
+									<tr class="pf_dim_sub">
+										<td class="al_c"></td>
+										<td class="al_l"><div class="pf_name pf_sub_name"><b>데모 프레임 3</b><button type="button" class="pf_pv" aria-label="데모 프레임 3 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></td>
+										<td class="pf_state_col al_c"><span class="pf_state is_live"><i aria-hidden="true"></i>송출 중</span></td>
+										<td class="num al_r">62,559</td>
+										<td class="num al_r">400</td>
+										<td class="num pf_cost al_r">26,333원</td>
+										<td class="num al_r">637%</td>
+										<td class="num is_best al_c"><b><span class="pc_ctr_rank is_1">1위</span>0.64%</b></td>
+										<td class="num pf_diff is_up al_r">▲ 0.32%</td>
+									</tr>
+									<tr class="pf_dim_sub">
+										<td class="al_c"></td>
+										<td class="al_l"><div class="pf_name pf_sub_name"><b>비비 (블프 블라인드)</b><button type="button" class="pf_pv" aria-label="비비 (블프 블라인드) 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></td>
+										<td class="pf_state_col al_c"><span class="pf_state is_live"><i aria-hidden="true"></i>송출 중</span></td>
+										<td class="num al_r">35,425</td>
+										<td class="num al_r">208</td>
+										<td class="num pf_cost al_r">14,638원</td>
+										<td class="num al_r">558%</td>
+										<td class="num is_top3 al_c"><b><span class="pc_ctr_rank is_2">2위</span>0.59%</b></td>
+										<td class="num pf_diff is_up al_r">▲ 0.22%</td>
+									</tr>
+									<tr class="pf_dim_sub">
+										<td class="al_c"></td>
+										<td class="al_l"><div class="pf_name pf_sub_name"><b>데모 프레임 5</b><button type="button" class="pf_pv" aria-label="데모 프레임 5 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></td>
+										<td class="pf_state_col al_c"><span class="pf_state is_live"><i aria-hidden="true"></i>송출 중</span></td>
+										<td class="num al_r">69,261</td>
+										<td class="num al_r">400</td>
+										<td class="num pf_cost al_r">19,994원</td>
+										<td class="num al_r">177%</td>
+										<td class="num is_top3 al_c"><b><span class="pc_ctr_rank is_3">3위</span>0.58%</b></td>
+										<td class="num pf_diff is_up al_r">▲ 0.25%</td>
+									</tr>
+									<tr class="pf_dim_sub">
+										<td class="al_c"></td>
+										<td class="al_l"><div class="pf_name pf_sub_name"><b>데모 프레임 4</b><button type="button" class="pf_pv" aria-label="데모 프레임 4 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></td>
+										<td class="pf_state_col al_c"><span class="pf_state is_live"><i aria-hidden="true"></i>송출 중</span></td>
+										<td class="num al_r">45,874</td>
+										<td class="num al_r">259</td>
+										<td class="num pf_cost al_r">14,177원</td>
+										<td class="num al_r">171%</td>
+										<td class="num al_c"><b><span class="pc_ctr_rank">4위</span>0.56%</b></td>
+										<td class="num pf_diff is_up al_r">▲ 0.24%</td>
+									</tr>
+									<tr class="pf_dim_sub">
+										<td class="al_c"></td>
+										<td class="al_l"><div class="pf_name pf_sub_name"><b>매거진 (가격 숨김)</b><button type="button" class="pf_pv" aria-label="매거진 (가격 숨김) 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></td>
+										<td class="pf_state_col al_c"><span class="pf_state is_live"><i aria-hidden="true"></i>송출 중</span></td>
+										<td class="num al_r">29,629</td>
+										<td class="num al_r">129</td>
+										<td class="num pf_cost al_r">10,294원</td>
+										<td class="num al_r">1,199%</td>
+										<td class="num al_c"><b><span class="pc_ctr_rank">5위</span>0.44%</b></td>
+										<td class="num pf_diff is_up al_r">▲ 0.09%</td>
+									</tr>
+									<tr class="pf_dim_sub">
+										<td class="al_c"></td>
+										<td class="al_l"><div class="pf_name pf_sub_name"><b>데모 프레임 1</b><button type="button" class="pf_pv" aria-label="데모 프레임 1 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></td>
+										<td class="pf_state_col al_c"><span class="pf_state is_live"><i aria-hidden="true"></i>송출 중</span></td>
+										<td class="num al_r">61,641</td>
+										<td class="num al_r">238</td>
+										<td class="num pf_cost al_r">32,556원</td>
+										<td class="num al_r">305%</td>
+										<td class="num al_c"><b><span class="pc_ctr_rank">6위</span>0.39%</b></td>
+										<td class="num pf_diff is_up al_r">▲ 0.01%</td>
+									</tr>
+									<tr class="pf_dim_sub is_low">
+										<td class="al_c"></td>
+										<td class="al_l"><div class="pf_name pf_sub_name"><b>데모 프레임 7</b><span class="pc_low">표본 적음<i class="pc_q" data-tip="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요" aria-label="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요">?</i></span><button type="button" class="pf_pv" aria-label="데모 프레임 7 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></td>
+										<td class="pf_state_col al_c"><span class="pf_state is_live"><i aria-hidden="true"></i>송출 중</span></td>
+										<td class="num al_r">747</td>
+										<td class="num al_r">2</td>
+										<td class="num pf_cost al_r">290원</td>
+										<td class="num al_r">523%</td>
+										<td class="num al_c"><b><span class="pc_ctr_rank">7위</span>0.27%</b></td>
+										<td class="num pf_diff is_down al_r">▼ 0.11%</td>
+									</tr>
+									<tr class="pf_dim_sub">
+										<td class="al_c"></td>
+										<td class="al_l"><div class="pf_name pf_sub_name"><b>데모 프레임 6</b><button type="button" class="pf_pv" aria-label="데모 프레임 6 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></td>
+										<td class="pf_state_col al_c"><span class="pf_state is_live"><i aria-hidden="true"></i>송출 중</span></td>
+										<td class="num al_r">21,081</td>
+										<td class="num al_r">53</td>
+										<td class="num pf_cost al_r">11,491원</td>
+										<td class="num al_r">1,366%</td>
+										<td class="num al_c"><b><span class="pc_ctr_rank">8위</span>0.25%</b></td>
+										<td class="num pf_diff al_r">0.00%</td>
+									</tr>
+									<tr class="pf_dim_sub">
+										<td class="al_c"></td>
+										<td class="al_l"><div class="pf_name pf_sub_name"><b>매거진</b><button type="button" class="pf_pv" aria-label="매거진 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></td>
+										<td class="pf_state_col al_c"><span class="pf_state is_live"><i aria-hidden="true"></i>송출 중</span></td>
+										<td class="num al_r">38,612</td>
+										<td class="num al_r">97</td>
+										<td class="num pf_cost al_r">11,656원</td>
+										<td class="num al_r">226%</td>
+										<td class="num al_c"><b><span class="pc_ctr_rank">9위</span>0.25%</b></td>
+										<td class="num pf_diff is_up al_r">▲ 0.01%</td>
+									</tr>
+									<tr class="pf_dim_sub pf_dim_subhead"><td></td><td colspan="8"><span class="pf_cat_name">상품 오토 · 웹·모바일</span> <small>3개</small></td></tr>
+									<tr class="pf_dim_sub">
+										<td class="al_c"></td>
+										<td class="al_l"><div class="pf_name pf_sub_name"><b>매거진오토 (가격 숨김) · 웹·모바일</b><button type="button" class="pf_pv" aria-label="매거진오토 (가격 숨김) · 웹·모바일 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></td>
+										<td class="pf_state_col al_c"><span class="pf_state"><i aria-hidden="true"></i>송출 중지</span></td>
+										<td class="num al_r">34,352</td>
+										<td class="num al_r">124</td>
+										<td class="num pf_cost al_r">18,335원</td>
+										<td class="num al_r">346%</td>
+										<td class="num is_best al_c"><b><span class="pc_ctr_rank is_1">1위</span>0.36%</b></td>
+										<td class="num pf_diff is_down al_r">▼ 0.01%</td>
+									</tr>
+									<tr class="pf_dim_sub">
+										<td class="al_c"></td>
+										<td class="al_l"><div class="pf_name pf_sub_name"><b>레드오토 · 웹·모바일</b><button type="button" class="pf_pv" aria-label="레드오토 · 웹·모바일 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></td>
+										<td class="pf_state_col al_c"><span class="pf_state is_live"><i aria-hidden="true"></i>송출 중</span></td>
+										<td class="num al_r">49,325</td>
+										<td class="num al_r">140</td>
+										<td class="num pf_cost al_r">20,989원</td>
+										<td class="num al_r">935%</td>
+										<td class="num is_top3 al_c"><b><span class="pc_ctr_rank is_2">2위</span>0.28%</b></td>
+										<td class="num pf_diff is_up al_r">▲ 0.08%</td>
+									</tr>
+									<tr class="pf_dim_sub">
+										<td class="al_c"></td>
+										<td class="al_l"><div class="pf_name pf_sub_name"><b>매거진오토 · 웹·모바일</b><button type="button" class="pf_pv" aria-label="매거진오토 · 웹·모바일 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></td>
+										<td class="pf_state_col al_c"><span class="pf_state is_live"><i aria-hidden="true"></i>송출 중</span></td>
+										<td class="num al_r">82,905</td>
+										<td class="num al_r">154</td>
+										<td class="num pf_cost al_r">44,978원</td>
+										<td class="num al_r">895%</td>
+										<td class="num is_top3 al_c"><b><span class="pc_ctr_rank is_3">3위</span>0.19%</b></td>
+										<td class="num pf_diff is_up al_r">▲ 0.02%</td>
+									</tr>
+									<tr class="pf_dim_sub pf_dim_subhead"><td></td><td colspan="8"><span class="pf_cat_name">상품 오토 · 앱</span> <small>2개</small></td></tr>
+									<tr class="pf_dim_sub">
+										<td class="al_c"></td>
+										<td class="al_l"><div class="pf_name pf_sub_name"><b>매거진오토 · 앱</b><button type="button" class="pf_pv" aria-label="매거진오토 · 앱 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></td>
+										<td class="pf_state_col al_c"><span class="pf_state is_live"><i aria-hidden="true"></i>송출 중</span></td>
+										<td class="num al_r">101,461</td>
+										<td class="num al_r">411</td>
+										<td class="num pf_cost al_r">31,687원</td>
+										<td class="num al_r">244%</td>
+										<td class="num is_best al_c"><b><span class="pc_ctr_rank is_1">1위</span>0.41%</b></td>
+										<td class="num pf_diff is_up al_r">▲ 0.21%</td>
+									</tr>
+									<tr class="pf_dim_sub">
+										<td class="al_c"></td>
+										<td class="al_l"><div class="pf_name pf_sub_name"><b>레드오토 · 앱</b><button type="button" class="pf_pv" aria-label="레드오토 · 앱 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></td>
+										<td class="pf_state_col al_c"><span class="pf_state is_live"><i aria-hidden="true"></i>송출 중</span></td>
+										<td class="num al_r">105,490</td>
+										<td class="num al_r">319</td>
+										<td class="num pf_cost al_r">35,893원</td>
+										<td class="num al_r">913%</td>
+										<td class="num is_top3 al_c"><b><span class="pc_ctr_rank is_2">2위</span>0.30%</b></td>
+										<td class="num pf_diff is_down al_r">▼ 0.03%</td>
+									</tr>
+									<tr class="pf_dim_sub pf_dim_subhead"><td></td><td colspan="8"><span class="pf_cat_name">비상품</span> <small>1개</small></td></tr>
+									<tr class="pf_dim_sub">
+										<td class="al_c"></td>
+										<td class="al_l"><div class="pf_name pf_sub_name"><b>블랙골드</b><button type="button" class="pf_pv" aria-label="블랙골드 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></td>
+										<td class="pf_state_col al_c"><span class="pf_state is_live"><i aria-hidden="true"></i>송출 중</span></td>
+										<td class="num al_r">17,996</td>
+										<td class="num al_r">39</td>
+										<td class="num pf_cost al_r">9,355원</td>
+										<td class="num al_r">1,314%</td>
+										<td class="num is_best al_c"><b><span class="pc_ctr_rank is_1">1위</span>0.22%</b></td>
+										<td class="num pf_diff is_down al_r">▼ 0.04%</td>
+									</tr>
+									<tr class="pf_dim_sub pf_dim_subhead is_empty"><td></td><td colspan="8"><span class="pf_cat_name">비상품</span> <small>송출 없음</small></td></tr>
+									<tr class="pf_dim_row">
+										<td class="ta_c al_c">2</td>
+										<td class="al_l"><div class="pf_name"><button type="button" class="pf_dim_toggle" aria-expanded="false" aria-label="bag_0102 프레임별 보기"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><b>bag_0102</b></div></td>
+										<td class="pf_state_col al_c">-</td>
+										<td class="num al_r">437,744</td>
+										<td class="num al_r">1,714</td>
+										<td class="num pf_cost al_r">192,532원</td>
+										<td class="num al_r">546%</td>
+										<td class="num is_top3 al_c"><b><span class="pc_ctr_rank is_2">2위</span>0.39%</b></td>
+										<td class="num pf_diff is_up al_r">▲ 0.12%</td>
+									</tr>
+									<tr class="pf_dim_row">
+										<td class="ta_c al_c">3</td>
+										<td class="al_l"><div class="pf_name"><button type="button" class="pf_dim_toggle" aria-expanded="false" aria-label="game_0183 프레임별 보기"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><b>game_0183</b></div></td>
+										<td class="pf_state_col al_c">-</td>
+										<td class="num al_r">376,727</td>
+										<td class="num al_r">1,445</td>
+										<td class="num pf_cost al_r">159,772원</td>
+										<td class="num al_r">617%</td>
+										<td class="num is_top3 al_c"><b><span class="pc_ctr_rank is_3">3위</span>0.38%</b></td>
+										<td class="num pf_diff is_up al_r">▲ 0.11%</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+						<nav class="pager pf_dim_pager" aria-label="페이지 이동"><button type="button" class="pg_btn pg_nav" disabled>‹ 이전</button><button type="button" class="pg_btn" aria-current="page">1</button><button type="button" class="pg_btn">2</button><button type="button" class="pg_btn">3</button><span class="pg_gap" aria-hidden="true">…</span><button type="button" class="pg_btn">30</button><button type="button" class="pg_btn pg_nav">다음 ›</button></nav>
+					</section>
+					<section class="pf_dim is_adv" data-dim="cat">
+						<div class="pf_panel_head"><h3 class="pf_panel_title pf_dim_title">카테고리별</h3></div>
+						<div class="tbl_wrap">
+							<table class="pf_dim_tbl">
+								<colgroup><col class="c_rank"><col class="c_dim"><col class="c_state"><col class="c_cnt"><col class="c_num"><col class="c_num"><col class="c_num"><col class="c_roas"><col class="c_roas"><col class="c_diff"></colgroup>
+								<thead>
+									<tr><th scope="col" class="ta_c al_c"><button type="button" class="pf_sort" data-dir="asc">순위</button></th><th scope="col" class="al_l"><button type="button" class="pf_sort" data-dir>카테고리</button></th><th scope="col" class="pf_state_col al_c">상태</th><th scope="col" class="al_r"><button type="button" class="pf_sort" data-dir>광고주 수</button></th><th scope="col" class="al_r"><button type="button" class="pf_sort" data-dir>송출 수</button></th><th scope="col" class="al_r"><button type="button" class="pf_sort" data-dir>클릭 수</button></th><th scope="col" class="al_r"><button type="button" class="pf_sort" data-dir>소진 금액</button></th><th scope="col" class="al_r"><button type="button" class="pf_sort" data-dir>세션 ROAS</button></th><th scope="col" class="al_c"><button type="button" class="pf_sort" data-dir>CTR<i class="pc_q" data-tip="카테고리 줄 = 그 업종 광고주들이 나간 모든 프레임을 더한 CTR (순위는 이 값). 펼친 프레임 줄의 1 · 2 · 3위 배지 = 그 카테고리 안에서 같은 유형끼리 CTR 순위 (4위 아래는 배지 없음)" aria-label="카테고리 줄 = 그 업종 광고주들이 나간 모든 프레임을 더한 CTR (순위는 이 값). 펼친 프레임 줄의 1 · 2 · 3위 배지 = 그 카테고리 안에서 같은 유형끼리 CTR 순위 (4위 아래는 배지 없음)">?</i></button></th><th scope="col" class="al_r"><button type="button" class="pf_sort" data-dir>CTR 차이<i class="pc_q" data-tip="카테고리 줄 = 전체 CTR 대비 · 펼친 프레임 줄 = 그 프레임 전체(모든 카테고리) CTR 대비. ▲ 이면 이 카테고리에 특히 잘 맞는 프레임" aria-label="카테고리 줄 = 전체 CTR 대비 · 펼친 프레임 줄 = 그 프레임 전체(모든 카테고리) CTR 대비. ▲ 이면 이 카테고리에 특히 잘 맞는 프레임">?</i></button></th></tr>
+								</thead>
+								<tbody>
+									<tr class="pf_total"><td class="ta_c al_c">-</td><td class="al_l"><b>전체 합계</b></td><td class="al_c"></td><td class="num al_r">300</td><td class="num al_r">196,786,028</td><td class="num al_r">540,446</td><td class="num pf_cost al_r">83,923,532원</td><td class="num al_r">603%</td><td class="num al_c">0.27%</td><td class="num pf_diff al_r">-</td></tr>
+									<tr class="pf_dim_row"><td class="ta_c al_c">1</td><td class="al_l"><div class="pf_name"><button type="button" class="pf_dim_toggle" aria-expanded="false" aria-label="게임 프레임별 보기"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><b>게임</b></div></td><td class="pf_state_col al_c">-</td><td class="num al_r">14</td><td class="num al_r">8,804,877</td><td class="num al_r">27,871</td><td class="num pf_cost al_r">3,756,064원</td><td class="num al_r">638%</td><td class="num is_best al_c"><b><span class="pc_ctr_rank is_1">1위</span>0.32%</b></td><td class="num pf_diff is_up al_r">▲ 0.04%</td></tr>
+									<tr class="pf_dim_row"><td class="ta_c al_c">2</td><td class="al_l"><div class="pf_name"><button type="button" class="pf_dim_toggle" aria-expanded="false" aria-label="패션 프레임별 보기"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><b>패션</b></div></td><td class="pf_state_col al_c">-</td><td class="num al_r">43</td><td class="num al_r">27,809,653</td><td class="num al_r">86,032</td><td class="num pf_cost al_r">11,941,401원</td><td class="num al_r">629%</td><td class="num is_top3 al_c"><b><span class="pc_ctr_rank is_2">2위</span>0.31%</b></td><td class="num pf_diff is_up al_r">▲ 0.03%</td></tr>
+									<tr class="pf_dim_row"><td class="ta_c al_c">3</td><td class="al_l"><div class="pf_name"><button type="button" class="pf_dim_toggle" aria-expanded="false" aria-label="식품 프레임별 보기"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><b>식품</b></div></td><td class="pf_state_col al_c">-</td><td class="num al_r">17</td><td class="num al_r">11,294,414</td><td class="num al_r">33,564</td><td class="num pf_cost al_r">4,797,688원</td><td class="num al_r">661%</td><td class="num is_top3 al_c"><b><span class="pc_ctr_rank is_3">3위</span>0.30%</b></td><td class="num pf_diff is_up al_r">▲ 0.02%</td></tr>
+									<tr class="pf_dim_row"><td class="ta_c al_c">4</td><td class="al_l"><div class="pf_name"><button type="button" class="pf_dim_toggle" aria-expanded="false" aria-label="건강 프레임별 보기"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><b>건강</b></div></td><td class="pf_state_col al_c">-</td><td class="num al_r">14</td><td class="num al_r">9,313,079</td><td class="num al_r">26,293</td><td class="num pf_cost al_r">3,957,292원</td><td class="num al_r">603%</td><td class="num al_c"><b>0.28%</b></td><td class="num pf_diff is_up al_r">▲ 0.01%</td></tr>
+								</tbody>
+							</table>
+						</div>
+						<nav class="pager pf_dim_pager" aria-label="페이지 이동"><button type="button" class="pg_btn pg_nav" disabled>‹ 이전</button><button type="button" class="pg_btn" aria-current="page">1</button><button type="button" class="pg_btn">2</button><button type="button" class="pg_btn pg_nav">다음 ›</button></nav>
+					</section>
+				</section>
+			</section>
+			<!-- 사이즈별 성과 -->
+			<section class="cg_sec" id="c9">
+				<h2>사이즈별 성과<code>.pf_sizerank</code></h2>
+				<header><span class="list_cate">Google RTB 성과 리포트</span><h1 class="list_title">사이즈별 성과 <small class="list_title_sub">상품 고정</small></h1></header>
+				<section class="pf_panel pf_sizerank">
+					<div class="pf_panel_head"><h2 class="pf_panel_title">상품 고정 프레임 전체 사이즈별 CTR 순위</h2></div>
+					<div class="tbl_wrap">
+						<table class="pf_size_tbl">
+							<colgroup><col class="c_rank"><col class="c_size"><col><col class="c_num"><col class="c_num"><col class="c_num"><col class="c_ctr"></colgroup>
+							<thead>
+								<tr><th scope="col" class="ta_c al_c"><button type="button" class="pf_sort" data-dir="asc">순위</button></th><th scope="col" class="al_c"><button type="button" class="pf_sort" data-dir>사이즈</button></th><th scope="col" class="al_l"><button type="button" class="pf_sort" data-dir>프레임</button></th><th scope="col" class="al_r"><button type="button" class="pf_sort" data-dir>송출 수</button></th><th scope="col" class="al_r"><button type="button" class="pf_sort" data-dir>클릭 수</button></th><th scope="col" class="al_r"><button type="button" class="pf_sort" data-dir>세션 ROAS</button></th><th scope="col" class="al_c"><button type="button" class="pf_sort" data-dir>CTR<i class="pc_q" data-tip="1 · 2 · 3위 배지 = 그 기간 상품 고정 프레임 × 사이즈 조합 전체의 CTR 순위 (1위 칸은 연노랑, 전체 순위는 왼쪽 순위 칸)" aria-label="1 · 2 · 3위 배지 = 그 기간 상품 고정 프레임 × 사이즈 조합 전체의 CTR 순위 (1위 칸은 연노랑, 전체 순위는 왼쪽 순위 칸)">?</i></button></th></tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td class="ta_c al_c">1</td>
+									<td class="al_c"><span class="pf_size">320x50</span></td>
+									<td class="al_l"><div class="pf_name"><span>데모 프레임 1</span><button type="button" class="pf_pv" aria-label="데모 프레임 1 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button><small>송출 중지</small></div></td>
+									<td class="num al_r">1,014,560</td>
+									<td class="num al_r">5,450</td>
+									<td class="num al_r">389%</td>
+									<td class="num is_best al_c"><span class="pc_ctr_rank is_1">1위</span>0.54%</td>
+								</tr>
+								<tr class="is_low">
+									<td class="ta_c al_c">2</td>
+									<td class="al_c"><span class="pf_size">336x280</span></td>
+									<td class="al_l"><div class="pf_name"><span>데모 프레임 7</span><button type="button" class="pf_pv" aria-label="데모 프레임 7 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></td>
+									<td class="num al_r">5,808</td>
+									<td class="num al_r">31</td>
+									<td class="num al_r">258%</td>
+									<td class="num is_top3 al_c"><span class="pc_low">표본 적음<i class="pc_q" data-tip="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요" aria-label="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요">?</i></span><span class="pc_ctr_rank is_2">2위</span>0.53%</td>
+								</tr>
+								<tr>
+									<td class="ta_c al_c">3</td>
+									<td class="al_c"><span class="pf_size">250x250</span></td>
+									<td class="al_l"><div class="pf_name"><span>데모 프레임 7</span><button type="button" class="pf_pv" aria-label="데모 프레임 7 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></td>
+									<td class="num al_r">12,078</td>
+									<td class="num al_r">63</td>
+									<td class="num al_r">318%</td>
+									<td class="num is_top3 al_c"><span class="pc_ctr_rank is_3">3위</span>0.52%</td>
+								</tr>
+								<tr>
+									<td class="ta_c al_c">4</td>
+									<td class="al_c"><span class="pf_size">336x280</span></td>
+									<td class="al_l"><div class="pf_name"><span>데모 프레임 1</span><button type="button" class="pf_pv" aria-label="데모 프레임 1 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></td>
+									<td class="num al_r">467,211</td>
+									<td class="num al_r">2,377</td>
+									<td class="num al_r">485%</td>
+									<td class="num al_c">0.51%</td>
+								</tr>
+								<tr>
+									<td class="ta_c al_c">5</td>
+									<td class="al_c"><span class="pf_size">160x600</span></td>
+									<td class="al_l"><div class="pf_name"><span>매거진 (가격 숨김)</span><button type="button" class="pf_pv" aria-label="매거진 (가격 숨김) 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></td>
+									<td class="num al_r">461,680</td>
+									<td class="num al_r">2,287</td>
+									<td class="num al_r">832%</td>
+									<td class="num al_c">0.50%</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</section>
+			</section>
+			<!-- 사이즈별 비교 · 나간 지면 -->
+			<section class="cg_sec" id="c10">
+				<h2>사이즈별 비교 · 나간 지면<code>.pf_sizecmp .pf_sizeplace</code></h2>
+				<section class="pf_panel pf_sizecmp">
+					<div class="pf_panel_head">
+						<h2 class="pf_panel_title">상품 고정 프레임 사이즈별 비교<i class="pc_q" data-tip="줄 = 사이즈. 전체 칸은 상품 고정 프레임을 모두 더한 값, 그 옆은 고른 프레임마다. 프레임을 2개 이상 고르면 사이즈마다 고른 프레임끼리 CTR 1 · 2 · 3위 배지 (1위 칸은 연노랑). 송출 1만 회 미만 칸은 표본 적음" aria-label="줄 = 사이즈. 전체 칸은 상품 고정 프레임을 모두 더한 값, 그 옆은 고른 프레임마다. 프레임을 2개 이상 고르면 사이즈마다 고른 프레임끼리 CTR 1 · 2 · 3위 배지 (1위 칸은 연노랑). 송출 1만 회 미만 칸은 표본 적음">?</i></h2>
+					</div>
+					<div class="pf_trend_pick" role="group" aria-label="비교할 프레임">
+						<div class="pf_trend_group"><span class="pf_trend_chip is_on" data-style="--c:#4F93F2"><button type="button" aria-pressed="true"><i aria-hidden="true"></i>매거진</button><button type="button" class="pf_pv" aria-label="매거진 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><span class="pf_trend_chip is_on" data-style="--c:#A994F2"><button type="button" aria-pressed="true"><i aria-hidden="true"></i>매거진 (가격 숨김)</button><button type="button" class="pf_pv" aria-label="매거진 (가격 숨김) 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><span class="pf_trend_chip is_on" data-style="--c:#3DBE9C"><button type="button" aria-pressed="true"><i aria-hidden="true"></i>비비 (블프 블라인드)</button><button type="button" class="pf_pv" aria-label="비비 (블프 블라인드) 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><span class="pf_trend_chip"><button type="button" aria-pressed="false"><i aria-hidden="true"></i>데모 프레임 1</button><button type="button" class="pf_pv" aria-label="데모 프레임 1 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><span class="pf_trend_chip"><button type="button" aria-pressed="false"><i aria-hidden="true"></i>데모 프레임 2</button><button type="button" class="pf_pv" aria-label="데모 프레임 2 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><span class="pf_trend_chip"><button type="button" aria-pressed="false"><i aria-hidden="true"></i>데모 프레임 3</button><button type="button" class="pf_pv" aria-label="데모 프레임 3 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><span class="pf_trend_chip"><button type="button" aria-pressed="false"><i aria-hidden="true"></i>데모 프레임 4</button><button type="button" class="pf_pv" aria-label="데모 프레임 4 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><span class="pf_trend_chip"><button type="button" aria-pressed="false"><i aria-hidden="true"></i>데모 프레임 5</button><button type="button" class="pf_pv" aria-label="데모 프레임 5 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><span class="pf_trend_chip"><button type="button" aria-pressed="false"><i aria-hidden="true"></i>데모 프레임 6</button><button type="button" class="pf_pv" aria-label="데모 프레임 6 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span><span class="pf_trend_chip"><button type="button" aria-pressed="false"><i aria-hidden="true"></i>데모 프레임 7</button><button type="button" class="pf_pv" aria-label="데모 프레임 7 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></span></div>
+					</div>
+					<div class="tbl_wrap" data-stick>
+						<table class="pf_trend_tbl">
+							<thead>
+								<tr><th scope="col" rowspan="2" class="al_c"><button type="button" class="pf_sort" data-dir>사이즈</button></th><th scope="col" rowspan="2" class="pf_trend_on_col al_c"><button type="button" class="pf_sort" data-dir>송출 프레임</button></th><th scope="colgroup" colspan="4" class="pf_pg is_range pf_trend_sum is_last" data-sc="0">전체 (상품 고정 합계)</th><th scope="colgroup" colspan="4" class="pf_pg"><span class="pf_trend_th"><i data-style="background:#4F93F2"></i>매거진</span></th><th scope="colgroup" colspan="4" class="pf_pg"><span class="pf_trend_th"><i data-style="background:#A994F2"></i>매거진 (가격 숨김)</span></th><th scope="colgroup" colspan="4" class="pf_pg"><span class="pf_trend_th"><i data-style="background:#3DBE9C"></i>비비 (블프 블라인드)</span></th></tr>
+								<tr><th scope="col" class="pf_pg_sub pf_trend_sum is_range al_r" data-sc="0"><button type="button" class="pf_sort" data-dir>송출 수</button></th><th scope="col" class="pf_pg_sub pf_trend_sum is_range al_r" data-sc="1"><button type="button" class="pf_sort" data-dir>클릭 수</button></th><th scope="col" class="pf_pg_sub pf_trend_sum is_range al_r" data-sc="2"><button type="button" class="pf_sort" data-dir>세션 ROAS</button></th><th scope="col" class="pf_pg_sub pf_trend_sum is_last is_sum is_range al_c" data-sc="3"><button type="button" class="pf_sort" data-dir>CTR</button></th><th scope="col" class="pf_pg_sub al_r"><button type="button" class="pf_sort" data-dir>송출 수</button></th><th scope="col" class="pf_pg_sub al_r"><button type="button" class="pf_sort" data-dir>클릭 수</button></th><th scope="col" class="pf_pg_sub al_r"><button type="button" class="pf_sort" data-dir>세션 ROAS</button></th><th scope="col" class="pf_pg_sub al_c"><button type="button" class="pf_sort" data-dir>CTR</button></th><th scope="col" class="pf_pg_sub al_r"><button type="button" class="pf_sort" data-dir>송출 수</button></th><th scope="col" class="pf_pg_sub al_r"><button type="button" class="pf_sort" data-dir>클릭 수</button></th><th scope="col" class="pf_pg_sub al_r"><button type="button" class="pf_sort" data-dir>세션 ROAS</button></th><th scope="col" class="pf_pg_sub al_c"><button type="button" class="pf_sort" data-dir>CTR</button></th><th scope="col" class="pf_pg_sub al_r"><button type="button" class="pf_sort" data-dir>송출 수</button></th><th scope="col" class="pf_pg_sub al_r"><button type="button" class="pf_sort" data-dir>클릭 수</button></th><th scope="col" class="pf_pg_sub al_r"><button type="button" class="pf_sort" data-dir>세션 ROAS</button></th><th scope="col" class="pf_pg_sub al_c"><button type="button" class="pf_sort" data-dir>CTR</button></th></tr>
+							</thead>
+							<tbody>
+								<tr class="pf_size_row is_open"><td class="al_c"><div class="pf_size_cell"><button type="button" class="pf_dim_toggle" aria-expanded="true" aria-label="300x250 나간 지면 보기"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span class="pf_size">300x250</span></div></td><td class="pf_trend_on_col al_c"><button type="button" class="pf_trend_on">10개</button></td><td class="num pf_trend_sum is_range al_r" data-sc="0">10,008,759</td><td class="num pf_trend_sum is_range al_r" data-sc="1">29,271</td><td class="num pf_trend_sum is_range al_r" data-sc="2">641%</td><td class="num pf_trend_sum is_last is_sum is_range al_c" data-sc="3">0.29%</td><td class="num al_r">839,005</td><td class="num al_r">2,518</td><td class="num al_r">286%</td><td class="num is_best al_c"><span class="pc_ctr_rank is_1">1위</span>0.30%</td><td class="num al_r">1,412,986</td><td class="num al_r">3,904</td><td class="num al_r">794%</td><td class="num is_top3 al_c"><span class="pc_ctr_rank is_3">3위</span>0.28%</td><td class="num al_r">1,267,924</td><td class="num al_r">3,677</td><td class="num al_r">485%</td><td class="num is_top3 al_c"><span class="pc_ctr_rank is_2">2위</span>0.29%</td></tr>
+								<tr class="pf_size_row"><td class="al_c"><div class="pf_size_cell"><button type="button" class="pf_dim_toggle" aria-expanded="false" aria-label="336x280 나간 지면 보기"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span class="pf_size">336x280</span></div></td><td class="pf_trend_on_col al_c"><button type="button" class="pf_trend_on">10개</button></td><td class="num pf_trend_sum is_range al_r" data-sc="0">5,844,828</td><td class="num pf_trend_sum is_range al_r" data-sc="1">16,252</td><td class="num pf_trend_sum is_range al_r" data-sc="2">675%</td><td class="num pf_trend_sum is_last is_sum is_range al_c" data-sc="3">0.28%</td><td class="num al_r">574,433</td><td class="num al_r">875</td><td class="num al_r">356%</td><td class="num is_top3 al_c"><span class="pc_ctr_rank is_3">3위</span>0.15%</td><td class="num al_r">506,278</td><td class="num al_r">1,820</td><td class="num al_r">743%</td><td class="num is_best al_c"><span class="pc_ctr_rank is_1">1위</span>0.36%</td><td class="num al_r">279,241</td><td class="num al_r">990</td><td class="num al_r">543%</td><td class="num is_top3 al_c"><span class="pc_ctr_rank is_2">2위</span>0.35%</td></tr>
+								<tr class="pf_size_row"><td class="al_c"><div class="pf_size_cell"><button type="button" class="pf_dim_toggle" aria-expanded="false" aria-label="250x250 나간 지면 보기"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span class="pf_size">250x250</span></div></td><td class="pf_trend_on_col al_c"><button type="button" class="pf_trend_on">10개</button></td><td class="num pf_trend_sum is_range al_r" data-sc="0">4,397,320</td><td class="num pf_trend_sum is_range al_r" data-sc="1">14,030</td><td class="num pf_trend_sum is_range al_r" data-sc="2">624%</td><td class="num pf_trend_sum is_last is_sum is_range al_c" data-sc="3">0.32%</td><td class="num al_r">357,968</td><td class="num al_r">970</td><td class="num al_r">337%</td><td class="num is_top3 al_c"><span class="pc_ctr_rank is_2">2위</span>0.27%</td><td class="num al_r">702,304</td><td class="num al_r">1,791</td><td class="num al_r">862%</td><td class="num is_top3 al_c"><span class="pc_ctr_rank is_3">3위</span>0.26%</td><td class="num al_r">351,610</td><td class="num al_r">1,179</td><td class="num al_r">665%</td><td class="num is_best al_c"><span class="pc_ctr_rank is_1">1위</span>0.34%</td></tr>
+								<tr class="pf_size_row"><td class="al_c"><div class="pf_size_cell"><button type="button" class="pf_dim_toggle" aria-expanded="false" aria-label="200x200 나간 지면 보기"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span class="pf_size">200x200</span></div></td><td class="pf_trend_on_col al_c"><button type="button" class="pf_trend_on">10개</button></td><td class="num pf_trend_sum is_range al_r" data-sc="0">6,508,680</td><td class="num pf_trend_sum is_range al_r" data-sc="1">18,776</td><td class="num pf_trend_sum is_range al_r" data-sc="2">640%</td><td class="num pf_trend_sum is_last is_sum is_range al_c" data-sc="3">0.29%</td><td class="num al_r">503,253</td><td class="num al_r">941</td><td class="num al_r">230%</td><td class="num is_top3 al_c"><span class="pc_ctr_rank is_3">3위</span>0.19%</td><td class="num al_r">793,853</td><td class="num al_r">2,473</td><td class="num al_r">549%</td><td class="num is_top3 al_c"><span class="pc_ctr_rank is_2">2위</span>0.31%</td><td class="num al_r">757,012</td><td class="num al_r">2,694</td><td class="num al_r">524%</td><td class="num is_best al_c"><span class="pc_ctr_rank is_1">1위</span>0.36%</td></tr>
+								<tr class="pf_size_row"><td class="al_c"><div class="pf_size_cell"><button type="button" class="pf_dim_toggle" aria-expanded="false" aria-label="160x600 나간 지면 보기"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span class="pf_size">160x600</span></div></td><td class="pf_trend_on_col al_c"><button type="button" class="pf_trend_on">10개</button></td><td class="num pf_trend_sum is_range al_r" data-sc="0">5,230,453</td><td class="num pf_trend_sum is_range al_r" data-sc="1">15,486</td><td class="num pf_trend_sum is_range al_r" data-sc="2">663%</td><td class="num pf_trend_sum is_last is_sum is_range al_c" data-sc="3">0.30%</td><td class="num al_r">382,524</td><td class="num al_r">585</td><td class="num al_r">351%</td><td class="num is_top3 al_c"><span class="pc_ctr_rank is_3">3위</span>0.15%</td><td class="num al_r">461,680</td><td class="num al_r">2,287</td><td class="num al_r">832%</td><td class="num is_best al_c"><span class="pc_ctr_rank is_1">1위</span>0.50%</td><td class="num al_r">340,721</td><td class="num al_r">1,579</td><td class="num al_r">458%</td><td class="num is_top3 al_c"><span class="pc_ctr_rank is_2">2위</span>0.46%</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<div class="pf_sizeplace">
+						<div class="pf_sp_head"><h3><b>300x250</b>나간 지면<small>35곳</small></h3><button type="button">닫기</button></div>
+						<div class="tbl_wrap" data-stick>
+							<table class="pf_trend_tbl">
+								<thead>
+									<tr><th scope="col" rowspan="2" class="al_l"><button type="button" class="pf_sort" data-dir>지면</button></th><th scope="col" rowspan="2" class="pf_trend_on_col pf_sp_share al_r"><button type="button" class="pf_sort" data-dir>송출 비중</button></th><th scope="colgroup" colspan="4" class="pf_pg is_range pf_trend_sum is_last" data-sc="0">전체 (상품 고정 합계)</th><th scope="colgroup" colspan="4" class="pf_pg"><span class="pf_trend_th"><i data-style="background:#4F93F2"></i>매거진</span></th><th scope="colgroup" colspan="4" class="pf_pg"><span class="pf_trend_th"><i data-style="background:#A994F2"></i>매거진 (가격 숨김)</span></th><th scope="colgroup" colspan="4" class="pf_pg"><span class="pf_trend_th"><i data-style="background:#3DBE9C"></i>비비 (블프 블라인드)</span></th></tr>
+									<tr><th scope="col" class="pf_pg_sub pf_trend_sum is_range al_r" data-sc="0"><button type="button" class="pf_sort" data-dir="desc">송출 수</button></th><th scope="col" class="pf_pg_sub pf_trend_sum is_range al_r" data-sc="1"><button type="button" class="pf_sort" data-dir>클릭 수</button></th><th scope="col" class="pf_pg_sub pf_trend_sum is_range al_r" data-sc="2"><button type="button" class="pf_sort" data-dir>세션 ROAS</button></th><th scope="col" class="pf_pg_sub pf_trend_sum is_last is_sum is_range al_c" data-sc="3"><button type="button" class="pf_sort" data-dir>CTR</button></th><th scope="col" class="pf_pg_sub al_r"><button type="button" class="pf_sort" data-dir>송출 수</button></th><th scope="col" class="pf_pg_sub al_r"><button type="button" class="pf_sort" data-dir>클릭 수</button></th><th scope="col" class="pf_pg_sub al_r"><button type="button" class="pf_sort" data-dir>세션 ROAS</button></th><th scope="col" class="pf_pg_sub al_c"><button type="button" class="pf_sort" data-dir>CTR</button></th><th scope="col" class="pf_pg_sub al_r"><button type="button" class="pf_sort" data-dir>송출 수</button></th><th scope="col" class="pf_pg_sub al_r"><button type="button" class="pf_sort" data-dir>클릭 수</button></th><th scope="col" class="pf_pg_sub al_r"><button type="button" class="pf_sort" data-dir>세션 ROAS</button></th><th scope="col" class="pf_pg_sub al_c"><button type="button" class="pf_sort" data-dir>CTR</button></th><th scope="col" class="pf_pg_sub al_r"><button type="button" class="pf_sort" data-dir>송출 수</button></th><th scope="col" class="pf_pg_sub al_r"><button type="button" class="pf_sort" data-dir>클릭 수</button></th><th scope="col" class="pf_pg_sub al_r"><button type="button" class="pf_sort" data-dir>세션 ROAS</button></th><th scope="col" class="pf_pg_sub al_c"><button type="button" class="pf_sort" data-dir>CTR</button></th></tr>
+								</thead>
+								<tbody>
+									<tr><td class="al_l"><b>게임 광장</b><small>모바일 웹</small></td><td class="pf_sp_share pf_trend_on_col al_r"><div><i><i data-style="width:100%"></i></i>9.9%</div></td><td class="num pf_trend_sum is_range al_r" data-sc="0">995,325</td><td class="num pf_trend_sum is_range al_r" data-sc="1">3,224</td><td class="num pf_trend_sum is_range al_r" data-sc="2">663%</td><td class="num pf_trend_sum is_last is_sum is_range al_c" data-sc="3">0.32%</td><td class="num al_r">56,730</td><td class="num al_r">144</td><td class="num al_r">324%</td><td class="num is_top3 al_c"><span class="pc_ctr_rank is_3">3위</span>0.25%</td><td class="num al_r">197,731</td><td class="num al_r">604</td><td class="num al_r">996%</td><td class="num is_top3 al_c"><span class="pc_ctr_rank is_2">2위</span>0.31%</td><td class="num al_r">178,087</td><td class="num al_r">640</td><td class="num al_r">454%</td><td class="num is_best al_c"><span class="pc_ctr_rank is_1">1위</span>0.36%</td></tr>
+									<tr><td class="al_l"><b>웹툰 플러스</b><small>앱</small></td><td class="pf_sp_share pf_trend_on_col al_r"><div><i><i data-style="width:83.97166754577651%"></i></i>8.4%</div></td><td class="num pf_trend_sum is_range al_r" data-sc="0">835,791</td><td class="num pf_trend_sum is_range al_r" data-sc="1">2,313</td><td class="num pf_trend_sum is_range al_r" data-sc="2">702%</td><td class="num pf_trend_sum is_last is_sum is_range al_c" data-sc="3">0.28%</td><td class="num al_r">48,248</td><td class="num al_r">160</td><td class="num al_r">227%</td><td class="num is_top3 al_c"><span class="pc_ctr_rank is_2">2위</span>0.33%</td><td class="num al_r">134,023</td><td class="num al_r">268</td><td class="num al_r">582%</td><td class="num is_top3 al_c"><span class="pc_ctr_rank is_3">3위</span>0.20%</td><td class="num al_r">77,026</td><td class="num al_r">270</td><td class="num al_r">556%</td><td class="num is_best al_c"><span class="pc_ctr_rank is_1">1위</span>0.35%</td></tr>
+									<tr><td class="al_l"><b>지역 소식</b><small>앱</small></td><td class="pf_sp_share pf_trend_on_col al_r"><div><i><i data-style="width:80.75613493080151%"></i></i>8.0%</div></td><td class="num pf_trend_sum is_range al_r" data-sc="0">803,786</td><td class="num pf_trend_sum is_range al_r" data-sc="1">2,508</td><td class="num pf_trend_sum is_range al_r" data-sc="2">615%</td><td class="num pf_trend_sum is_last is_sum is_range al_c" data-sc="3">0.31%</td><td class="num al_r">81,929</td><td class="num al_r">238</td><td class="num al_r">273%</td><td class="num is_top3 al_c"><span class="pc_ctr_rank is_2">2위</span>0.29%</td><td class="num al_r">91,621</td><td class="num al_r">160</td><td class="num al_r">914%</td><td class="num is_top3 al_c"><span class="pc_ctr_rank is_3">3위</span>0.17%</td><td class="num al_r">114,652</td><td class="num al_r">373</td><td class="num al_r">398%</td><td class="num is_best al_c"><span class="pc_ctr_rank is_1">1위</span>0.33%</td></tr>
+									<tr><td class="al_l"><b>머니톡</b><small>PC 웹</small></td><td class="pf_sp_share pf_trend_on_col al_r"><div><i><i data-style="width:72.07213724160451%"></i></i>7.2%</div></td><td class="num pf_trend_sum is_range al_r" data-sc="0">717,352</td><td class="num pf_trend_sum is_range al_r" data-sc="1">2,624</td><td class="num pf_trend_sum is_range al_r" data-sc="2">662%</td><td class="num pf_trend_sum is_last is_sum is_range al_c" data-sc="3">0.37%</td><td class="num al_r">80,515</td><td class="num al_r">299</td><td class="num al_r">209%</td><td class="num is_top3 al_c"><span class="pc_ctr_rank is_2">2위</span>0.37%</td><td class="num al_r">0</td><td class="num al_r">0</td><td class="num al_r">-</td><td class="num al_c">-</td><td class="num al_r">146,743</td><td class="num al_r">576</td><td class="num al_r">579%</td><td class="num is_best al_c"><span class="pc_ctr_rank is_1">1위</span>0.39%</td></tr>
+									<tr><td class="al_l"><b>부동산 리포트</b><small>PC 웹</small></td><td class="pf_sp_share pf_trend_on_col al_r"><div><i><i data-style="width:66.72634566598849%"></i></i>6.6%</div></td><td class="num pf_trend_sum is_range al_r" data-sc="0">664,144</td><td class="num pf_trend_sum is_range al_r" data-sc="1">1,763</td><td class="num pf_trend_sum is_range al_r" data-sc="2">591%</td><td class="num pf_trend_sum is_last is_sum is_range al_c" data-sc="3">0.27%</td><td class="num al_r">85,980</td><td class="num al_r">172</td><td class="num al_r">301%</td><td class="num is_top3 al_c"><span class="pc_ctr_rank is_2">2위</span>0.20%</td><td class="num al_r">0</td><td class="num al_r">0</td><td class="num al_r">-</td><td class="num al_c">-</td><td class="num al_r">105,008</td><td class="num al_r">270</td><td class="num al_r">539%</td><td class="num is_best al_c"><span class="pc_ctr_rank is_1">1위</span>0.26%</td></tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</section>
+				<h3 class="cg_sub">표본이 적은 지면<code>.pc_low</code></h3>
+				<section class="pf_panel pf_sizecmp">
+					<div class="pf_sizeplace">
+						<div class="pf_sp_head"><h3><b>300x250</b>나간 지면<small>35곳</small></h3><button type="button">닫기</button></div>
+						<div class="tbl_wrap" data-stick>
+							<table class="pf_trend_tbl">
+								<thead>
+									<tr><th scope="col" rowspan="2" class="al_l"><button type="button" class="pf_sort" data-dir>지면</button></th><th scope="col" rowspan="2" class="pf_trend_on_col pf_sp_share al_r"><button type="button" class="pf_sort" data-dir>송출 비중</button></th><th scope="colgroup" colspan="4" class="pf_pg is_range pf_trend_sum is_last" data-sc="0">전체 (상품 고정 합계)</th><th scope="colgroup" colspan="4" class="pf_pg"><span class="pf_trend_th"><i data-style="background:#4F93F2"></i>매거진</span></th><th scope="colgroup" colspan="4" class="pf_pg"><span class="pf_trend_th"><i data-style="background:#A994F2"></i>매거진 (가격 숨김)</span></th><th scope="colgroup" colspan="4" class="pf_pg"><span class="pf_trend_th"><i data-style="background:#3DBE9C"></i>비비 (블프 블라인드)</span></th></tr>
+									<tr><th scope="col" class="pf_pg_sub pf_trend_sum is_range al_r" data-sc="0"><button type="button" class="pf_sort" data-dir="desc">송출 수</button></th><th scope="col" class="pf_pg_sub pf_trend_sum is_range al_r" data-sc="1"><button type="button" class="pf_sort" data-dir>클릭 수</button></th><th scope="col" class="pf_pg_sub pf_trend_sum is_range al_r" data-sc="2"><button type="button" class="pf_sort" data-dir>세션 ROAS</button></th><th scope="col" class="pf_pg_sub pf_trend_sum is_last is_sum is_range al_c" data-sc="3"><button type="button" class="pf_sort" data-dir>CTR</button></th><th scope="col" class="pf_pg_sub al_r"><button type="button" class="pf_sort" data-dir>송출 수</button></th><th scope="col" class="pf_pg_sub al_r"><button type="button" class="pf_sort" data-dir>클릭 수</button></th><th scope="col" class="pf_pg_sub al_r"><button type="button" class="pf_sort" data-dir>세션 ROAS</button></th><th scope="col" class="pf_pg_sub al_c"><button type="button" class="pf_sort" data-dir>CTR</button></th><th scope="col" class="pf_pg_sub al_r"><button type="button" class="pf_sort" data-dir>송출 수</button></th><th scope="col" class="pf_pg_sub al_r"><button type="button" class="pf_sort" data-dir>클릭 수</button></th><th scope="col" class="pf_pg_sub al_r"><button type="button" class="pf_sort" data-dir>세션 ROAS</button></th><th scope="col" class="pf_pg_sub al_c"><button type="button" class="pf_sort" data-dir>CTR</button></th><th scope="col" class="pf_pg_sub al_r"><button type="button" class="pf_sort" data-dir>송출 수</button></th><th scope="col" class="pf_pg_sub al_r"><button type="button" class="pf_sort" data-dir>클릭 수</button></th><th scope="col" class="pf_pg_sub al_r"><button type="button" class="pf_sort" data-dir>세션 ROAS</button></th><th scope="col" class="pf_pg_sub al_c"><button type="button" class="pf_sort" data-dir>CTR</button></th></tr>
+								</thead>
+								<tbody>
+									<tr><td class="al_l"><b>게임 광장</b><small>모바일 웹</small></td><td class="pf_sp_share pf_trend_on_col al_r"><div><i><i data-style="width:100%"></i></i>9.9%</div></td><td class="num pf_trend_sum is_range al_r" data-sc="0">34,617</td><td class="num pf_trend_sum is_range al_r" data-sc="1">107</td><td class="num pf_trend_sum is_range al_r" data-sc="2">670%</td><td class="num pf_trend_sum is_last is_sum is_range al_c" data-sc="3">0.31%</td><td class="num al_r">2,022</td><td class="num al_r">6</td><td class="num al_r">391%</td><td class="num is_top3 is_low al_c"><span class="pc_low">표본 적음<i class="pc_q" data-tip="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요" aria-label="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요">?</i></span><span class="pc_ctr_rank is_2">2위</span>0.30%</td><td class="num al_r">6,529</td><td class="num al_r">18</td><td class="num al_r">921%</td><td class="num is_top3 is_low al_c"><span class="pc_low">표본 적음<i class="pc_q" data-tip="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요" aria-label="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요">?</i></span><span class="pc_ctr_rank is_3">3위</span>0.28%</td><td class="num al_r">6,210</td><td class="num al_r">26</td><td class="num al_r">556%</td><td class="num is_best is_low al_c"><span class="pc_low">표본 적음<i class="pc_q" data-tip="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요" aria-label="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요">?</i></span><span class="pc_ctr_rank is_1">1위</span>0.42%</td></tr>
+									<tr><td class="al_l"><b>웹툰 플러스</b><small>앱</small></td><td class="pf_sp_share pf_trend_on_col al_r"><div><i><i data-style="width:83.72475951122281%"></i></i>8.3%</div></td><td class="num pf_trend_sum is_range al_r" data-sc="0">28,983</td><td class="num pf_trend_sum is_range al_r" data-sc="1">73</td><td class="num pf_trend_sum is_range al_r" data-sc="2">716%</td><td class="num pf_trend_sum is_last is_sum is_range al_c" data-sc="3">0.25%</td><td class="num al_r">1,720</td><td class="num al_r">6</td><td class="num al_r">274%</td><td class="num is_top3 is_low al_c"><span class="pc_low">표본 적음<i class="pc_q" data-tip="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요" aria-label="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요">?</i></span><span class="pc_ctr_rank is_2">2위</span>0.35%</td><td class="num al_r">4,425</td><td class="num al_r">8</td><td class="num al_r">538%</td><td class="num is_top3 is_low al_c"><span class="pc_low">표본 적음<i class="pc_q" data-tip="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요" aria-label="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요">?</i></span><span class="pc_ctr_rank is_3">3위</span>0.18%</td><td class="num al_r">2,686</td><td class="num al_r">11</td><td class="num al_r">682%</td><td class="num is_best is_low al_c"><span class="pc_low">표본 적음<i class="pc_q" data-tip="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요" aria-label="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요">?</i></span><span class="pc_ctr_rank is_1">1위</span>0.41%</td></tr>
+									<tr><td class="al_l"><b>지역 소식</b><small>앱</small></td><td class="pf_sp_share pf_trend_on_col al_r"><div><i><i data-style="width:81.47730883669873%"></i></i>8.1%</div></td><td class="num pf_trend_sum is_range al_r" data-sc="0">28,205</td><td class="num pf_trend_sum is_range al_r" data-sc="1">85</td><td class="num pf_trend_sum is_range al_r" data-sc="2">618%</td><td class="num pf_trend_sum is_last is_sum is_range al_c" data-sc="3">0.30%</td><td class="num al_r">2,920</td><td class="num al_r">10</td><td class="num al_r">329%</td><td class="num is_top3 is_low al_c"><span class="pc_low">표본 적음<i class="pc_q" data-tip="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요" aria-label="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요">?</i></span><span class="pc_ctr_rank is_2">2위</span>0.34%</td><td class="num al_r">3,025</td><td class="num al_r">5</td><td class="num al_r">845%</td><td class="num is_top3 is_low al_c"><span class="pc_low">표본 적음<i class="pc_q" data-tip="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요" aria-label="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요">?</i></span><span class="pc_ctr_rank is_3">3위</span>0.17%</td><td class="num al_r">3,998</td><td class="num al_r">15</td><td class="num al_r">488%</td><td class="num is_best is_low al_c"><span class="pc_low">표본 적음<i class="pc_q" data-tip="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요" aria-label="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요">?</i></span><span class="pc_ctr_rank is_1">1위</span>0.38%</td></tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</section>
+			</section>
+			<!-- 맞춤 요약 카드 -->
+			<section class="cg_sec" id="c11">
+				<h2>맞춤 요약 카드<code>.pc_kpis</code></h2>
+				<section class="pc_kpis" aria-label="요약">
+					<div class="pc_kpi pc_kpi__2">
+						<div class="pc_kpi_head"><span class="pc_kpi_ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span><span class="pc_kpi_label">일반 상품 고정보다 CTR 높은 광고주</span></div>
+						<div class="pc_kpi_split">
+							<div><b class="pc_kpi_num">20<small> / 35곳</small></b><span class="pc_kpi_sub">광고주 맞춤 프레임 50개</span></div>
+							<span class="pc_kpi_donut" aria-hidden="true" data-style="--p:205.20000000000002deg"><span>57%</span></span>
+						</div>
+					</div>
+					<div class="pc_kpi pc_kpi__4">
+						<div class="pc_kpi_head"><span class="pc_kpi_ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><rect x="5" y="11" width="3" height="7"/><rect x="10.5" y="6" width="3" height="12"/><rect x="16" y="13" width="3" height="5"/></svg></span><span class="pc_kpi_label">CTR 차이 분포 광고주 <small>(35곳)</small></span></div>
+						<div class="pc_dist">
+							<div class="pc_dist_row is_up"><span>높음</span><span class="pc_dist_track"><i data-style="width:51%"></i></span><b>18</b></div>
+							<div class="pc_dist_row is_mid"><span>비슷</span><span class="pc_dist_track"><i data-style="width:14%"></i></span><b>5</b></div>
+							<div class="pc_dist_row is_down"><span>낮음</span><span class="pc_dist_track"><i data-style="width:34%"></i></span><b>12</b></div>
+						</div>
+						<span class="pc_kpi_sub">비슷 = 일반 대비 ±0.02% 안</span>
+					</div>
+					<div class="pc_kpi pc_kpi__3 pc_kpi__avg is_up">
+						<div class="pc_kpi_head"><span class="pc_kpi_ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18L20 6"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><span class="pc_kpi_label">광고주 맞춤 평균 CTR</span></div>
+						<b class="pc_kpi_num">0.33%<span class="pc_kpi_diff is_up">▲ 0.03%</span></b> <span class="pc_kpi_sub">일반 상품 고정 전체 평균 <b>0.31%</b></span>
+					</div>
+					<div class="pc_kpi pc_kpi__5 pc_kpi__avg is_up">
+						<div class="pc_kpi_head"><span class="pc_kpi_ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><span class="pc_kpi_label">광고주 맞춤 평균 세션 ROAS</span></div>
+						<b class="pc_kpi_num">722%<span class="pc_kpi_diff is_up">▲ 51%</span></b> <span class="pc_kpi_sub">일반 상품 고정 전체 평균 <b>671%</b></span>
+					</div>
+				</section>
+				<h3 class="cg_sub">평균보다 낮을 때<code>.is_down</code></h3>
+				<section class="pc_kpis" aria-label="낮을 때">
+					<div class="pc_kpi pc_kpi__5 pc_kpi__avg is_down">
+						<div class="pc_kpi_head"><span class="pc_kpi_ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><span class="pc_kpi_label">광고주 맞춤 평균 세션 ROAS</span></div>
+						<b class="pc_kpi_num">620%<span class="pc_kpi_diff is_down">▼ 51%</span></b> <span class="pc_kpi_sub">일반 상품 고정 전체 평균 <b>671%</b></span>
+					</div>
+				</section>
+			</section>
+			<!-- 맞춤 일별 추이 -->
+			<section class="cg_sec" id="c12">
+				<h2>맞춤 일별 추이<code>.pc_trend</code></h2>
+				<div class="pc_trend">
+					<div class="pc_trend_head">
+						<b>일별 추이</b> <span class="pc_pick_hint">아래 표의 <b>추이</b> 버튼을 눌러도 광고주가 추가돼요 (최대 5곳)</span>
+						<div class="pf_seg" role="group" aria-label="지표"><button type="button" aria-pressed="true">CTR</button><button type="button" aria-pressed="false">세션 ROAS</button><button type="button" aria-pressed="false">송출 수</button><button type="button" aria-pressed="false">클릭 수</button></div>
+						<div class="search_field pc_search"><span class="search_ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input type="search" placeholder="광고주ID 검색해서 선 추가" aria-label="광고주ID 검색해서 선 추가" role="combobox" aria-expanded="false"></div>
+					</div>
+					<div class="pc_pick">
+						<div class="pc_legend"><button type="button" aria-pressed="true" data-style="--c:#4F93F2"><i aria-hidden="true"></i>광고주 맞춤 전체</button><button type="button" aria-pressed="true" data-style="--c:#C3CAD6"><i class="is_dash" aria-hidden="true"></i>일반 상품 고정 전체</button><button type="button" class="is_ad" aria-pressed="true" data-style="--c:#F2994A"><i aria-hidden="true"></i>health_13<span class="pc_leg_x" role="button" aria-label="health_13 빼기">×</span></button></div>
+					</div>
+					<div class="pc_chart"><canvas data-chart="{&quot;days&quot;:[&quot;11.30&quot;,&quot;12.01&quot;,&quot;12.02&quot;,&quot;12.03&quot;,&quot;12.04&quot;,&quot;12.05&quot;,&quot;12.06&quot;,&quot;12.07&quot;,&quot;12.08&quot;,&quot;12.09&quot;,&quot;12.10&quot;,&quot;12.11&quot;,&quot;12.12&quot;,&quot;12.13&quot;,&quot;12.14&quot;,&quot;12.15&quot;,&quot;12.16&quot;,&quot;12.17&quot;,&quot;12.18&quot;,&quot;12.19&quot;,&quot;12.20&quot;,&quot;12.21&quot;,&quot;12.22&quot;,&quot;12.23&quot;,&quot;12.24&quot;,&quot;12.25&quot;,&quot;12.26&quot;,&quot;12.27&quot;,&quot;12.28&quot;,&quot;12.29&quot;],&quot;lines&quot;:[{&quot;label&quot;:&quot;광고주 맞춤 전체&quot;,&quot;color&quot;:&quot;#4F93F2&quot;,&quot;data&quot;:[0.3413,0.3354,0.3335,0.3362,0.3323,0.3291,0.3336,0.3275,0.341,0.3254,0.3349,0.3449,0.3317,0.3279,0.3401,0.3382,0.3232,0.3309,0.3369,0.3275,0.3289,0.3341,0.3345,0.3275,0.335,0.3258,0.3429,0.348,0.322,0.3303],&quot;borderWidth&quot;:2.4,&quot;fill&quot;:&quot;origin&quot;},{&quot;label&quot;:&quot;일반 상품 고정 전체&quot;,&quot;color&quot;:&quot;#C3CAD6&quot;,&quot;data&quot;:[0.3277,0.3579,0.2568,0.3608,0.302,0.25,0.2983,0.2987,0.3095,0.2913,0.2808,0.3584,0.284,0.3528,0.2782,0.3437,0.3038,0.2821,0.2507,0.3265,0.3318,0.3195,0.2602,0.277,0.3535,0.3329,0.2811,0.2492,0.2795,0.3487],&quot;borderWidth&quot;:1.6,&quot;borderDash&quot;:[5,4]},{&quot;label&quot;:&quot;health_13&quot;,&quot;color&quot;:&quot;#F2994A&quot;,&quot;data&quot;:[0.4483,0.3783,0.4431,0.5041,0.4913,0.3923,0.4787,0.4332,0.3736,0.4093,0.4564,0.5058,0.4118,0.3706,0.4422,0.4292,0.3637,0.4642,0.3881,0.3712,0.4632,0.4362,null,null,null,null,null,null,null,null],&quot;borderWidth&quot;:1.6}]}"></canvas></div>
+				</div>
+				<h3 class="cg_sub">선 숨김<code>aria-pressed="false"</code></h3>
+				<div class="pc_pick">
+					<div class="pc_legend"><button type="button" aria-pressed="true" data-style="--c:#4F93F2"><i aria-hidden="true"></i>광고주 맞춤 전체</button><button type="button" aria-pressed="false" data-style="--c:#C3CAD6"><i class="is_dash" aria-hidden="true"></i>일반 상품 고정 전체</button><button type="button" class="is_ad" aria-pressed="true" data-style="--c:#F2994A"><i aria-hidden="true"></i>health_13<span class="pc_leg_x" role="button" aria-label="health_13 빼기">×</span></button></div>
+				</div>
+			</section>
+			<!-- 광고주 · 프레임별 표 -->
+			<section class="cg_sec" id="c13">
+				<h2>광고주 · 프레임별 표<code>.pc_tbl</code></h2>
+				<section class="pf_panel pc_adv">
+					<div class="pf_panel_head"><h2 class="pf_panel_title">광고주 맞춤 프레임별 성과</h2><span class="pc_count"><span>광고주 <b>35곳</b></span><span>프레임 <b>50개</b></span></span></div>
+					<div class="pc_tbl_bar">
+						<div class="pc_trend_head pc_tbl_title"><b>광고주 · 프레임별</b></div>
+						<div class="pc_tbl_head">
+							<div class="search_field pc_search"><span class="search_ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input type="search" placeholder="광고주ID · 프레임 이름" aria-label="광고주ID · 프레임 이름 검색" role="combobox" aria-expanded="false"></div>
+							<label class="pc_live_only"><input type="checkbox">송출 중만</label>
+						</div>
+					</div>
+					<div class="tbl_wrap" data-stick>
+						<table class="pc_tbl">
+							<colgroup><col class="c_no"><col class="c_adv"><col class="c_act"><col class="c_frame"><col class="c_state"><col class="c_num"><col class="c_clk"><col class="c_num"><col class="c_ctr"><col class="c_diff"><col class="c_diff"><col class="c_roas"><col class="c_rdiff"><col class="c_rdiff"></colgroup>
+							<thead>
+								<tr class="pc_th_grp"><th colspan="8"></th><th colspan="3" scope="colgroup" class="is_ctr">CTR</th><th colspan="3" scope="colgroup" class="is_roas">세션 ROAS</th></tr>
+								<tr><th scope="col" class="pc_no al_c">번호</th><th scope="col" class="al_l">광고주</th><th scope="col" class="pc_act al_c">보기</th><th scope="col" class="al_l">프레임</th><th scope="col" class="pf_state_col al_c">상태</th><th scope="col" class="num al_r"><button type="button" class="pf_sort" data-dir>송출 수</button></th><th scope="col" class="num al_r"><button type="button" class="pf_sort" data-dir>클릭 수</button></th><th scope="col" class="num al_r"><button type="button" class="pf_sort" data-dir>소진 금액</button></th><th scope="col" class="num al_c"><button type="button" class="pf_sort" data-dir>CTR<i class="pc_q" data-tip="광고주 줄 n위 = 광고주끼리 CTR 순위 (그 광고주 프레임 합계). 펼친 프레임 줄 n위 = 그 광고주 안 순위" aria-label="광고주 줄 n위 = 광고주끼리 CTR 순위 (그 광고주 프레임 합계). 펼친 프레임 줄 n위 = 그 광고주 안 순위">?</i></button></th><th scope="col" class="num al_r"><button type="button" class="pf_sort" data-dir="desc">차이<i class="pc_q" data-tip="일반 상품 고정 전체와 비교 (광고주 맞춤이 아닌 상품 고정 프레임 송출 합계)" aria-label="일반 상품 고정 전체와 비교 (광고주 맞춤이 아닌 상품 고정 프레임 송출 합계)">?</i><small class="pc_th_sub">vs 일반 고정 전체</small></button></th><th scope="col" class="num al_r"><button type="button" class="pf_sort" data-dir>차이<i class="pc_q" data-tip="광고주 맞춤 상품 고정 전체 합계와 비교" aria-label="광고주 맞춤 상품 고정 전체 합계와 비교">?</i><small class="pc_th_sub">vs 맞춤 전체</small></button></th><th scope="col" class="num al_r"><button type="button" class="pf_sort" data-dir>세션 ROAS</button></th><th scope="col" class="num al_r"><button type="button" class="pf_sort" data-dir>차이<i class="pc_q" data-tip="일반 상품 고정 전체와 비교 (광고주 맞춤이 아닌 상품 고정 프레임 송출 합계)" aria-label="일반 상품 고정 전체와 비교 (광고주 맞춤이 아닌 상품 고정 프레임 송출 합계)">?</i><small class="pc_th_sub">vs 일반 고정 전체</small></button></th><th scope="col" class="num al_r"><button type="button" class="pf_sort" data-dir>차이<i class="pc_q" data-tip="광고주 맞춤 상품 고정 전체 합계와 비교" aria-label="광고주 맞춤 상품 고정 전체 합계와 비교">?</i><small class="pc_th_sub">vs 맞춤 전체</small></button></th></tr>
+							</thead>
+							<tbody>
+								<tr class="pc_base"><td class="pc_no">-</td><td colspan="3"><div class="pf_name"><span class="pc_toggle_gap" aria-hidden="true"></span><b>일반 상품 고정 전체</b><span class="pc_base_tag">기준<i class="pc_q" data-tip="광고주 맞춤이 아닌 상품 고정 프레임 송출 합계. 아래 차이는 이 값과 비교해요" aria-label="광고주 맞춤이 아닌 상품 고정 프레임 송출 합계. 아래 차이는 이 값과 비교해요">?</i></span></div></td><td class="pf_state_col">-</td><td class="num">71,467,475</td><td class="num">218,024</td><td class="num">25,728,291원</td><td class="num"><b>0.31%</b></td><td class="num pc_diff"><em>-</em></td><td class="num pc_diff"><em>-</em></td><td class="num"><b>671%</b></td><td class="num pc_diff"><em>-</em></td><td class="num pc_diff"><em>-</em></td></tr>
+								<tr class="pc_base pc_total"><td class="pc_no">-</td><td colspan="3"><div class="pf_name"><span class="pc_toggle_gap" aria-hidden="true"></span><b>광고주 맞춤 상품 고정 전체</b><span class="pc_base_tag">합계<i class="pc_q" data-tip="광고주 맞춤 프레임 전체 합계. 검색 · 송출 중만과 상관없이 늘 전체예요" aria-label="광고주 맞춤 프레임 전체 합계. 검색 · 송출 중만과 상관없이 늘 전체예요">?</i></span></div></td><td class="pf_state_col">-</td><td class="num">69,048,486</td><td class="num">230,156</td><td class="num">25,119,018원</td><td class="num"><b>0.33%</b></td><td class="num pc_diff is_up"><em>▲ 0.03%</em></td><td class="num pc_diff"><em>-</em></td><td class="num"><b>722%</b></td><td class="num pc_diff is_up"><em>▲ 51%</em></td><td class="num pc_diff"><em>-</em></td></tr>
+								<tr class="pc_adv_row"><td class="pc_no al_c">1</td><td class="al_l"><div class="pf_name"><span class="pc_toggle_gap" aria-hidden="true"></span><b>living_35</b></div></td><td class="pc_act al_c"><button type="button" class="pc_trend_btn" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>추이</span></button><button type="button" class="pc_trend_btn" data-size-go="living_35" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>사이즈</span></button></td><td class="al_l"><div class="pf_name"><b>매거진 커스텀</b><button type="button" class="pf_pv" aria-label="매거진 커스텀 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></td><td class="pf_state_col al_c"><span class="pf_state is_live"><i aria-hidden="true"></i>송출 중</span></td><td class="num al_r">1,945,005</td><td class="num al_r">8,591</td><td class="num al_r">794,509원</td><td class="num is_best al_c"><span class="pc_ctr_rank is_1">1위</span><b>0.44%</b></td><td class="num pc_diff is_up al_r"><em>▲ 0.14%</em></td><td class="num pc_diff is_up al_r"><em>▲ 0.11%</em></td><td class="num al_r"><b>987%</b></td><td class="num pc_diff is_up al_r"><em>▲ 316%</em></td><td class="num pc_diff is_up al_r"><em>▲ 265%</em></td></tr>
+								<tr class="pc_adv_row"><td class="pc_no al_c">2</td><td class="al_l"><div class="pf_name"><span class="pc_toggle_gap" aria-hidden="true"></span><b>health_13</b></div></td><td class="pc_act al_c"><button type="button" class="pc_trend_btn" aria-pressed="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>추이</span></button><button type="button" class="pc_trend_btn" data-size-go="health_13" aria-pressed="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>사이즈</span></button></td><td class="al_l"><div class="pf_name"><b>포커스 커스텀</b><button type="button" class="pf_pv" aria-label="포커스 커스텀 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></td><td class="pf_state_col al_c"><span class="pf_state"><i aria-hidden="true"></i>송출 중지</span></td><td class="num al_r">2,146,697</td><td class="num al_r">9,201</td><td class="num al_r">791,085원</td><td class="num is_top3 al_c"><span class="pc_ctr_rank is_2">2위</span><b>0.43%</b></td><td class="num pc_diff is_up al_r"><em>▲ 0.12%</em></td><td class="num pc_diff is_up al_r"><em>▲ 0.10%</em></td><td class="num al_r"><b>545%</b></td><td class="num pc_diff is_down al_r"><em>▼ 125%</em></td><td class="num pc_diff is_down al_r"><em>▼ 177%</em></td></tr>
+								<tr class="pc_adv_row"><td class="pc_no al_c">3</td><td class="al_l"><div class="pf_name"><span class="pc_toggle_gap" aria-hidden="true"></span><b>home_21</b></div></td><td class="pc_act al_c"><button type="button" class="pc_trend_btn" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>추이</span></button><button type="button" class="pc_trend_btn" data-size-go="home_21" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>사이즈</span></button></td><td class="al_l"><div class="pf_name"><b>매거진 커스텀</b><button type="button" class="pf_pv" aria-label="매거진 커스텀 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></td><td class="pf_state_col al_c"><span class="pf_state is_live"><i aria-hidden="true"></i>송출 중</span></td><td class="num al_r">2,081,072</td><td class="num al_r">8,712</td><td class="num al_r">659,322원</td><td class="num is_top3 al_c"><span class="pc_ctr_rank is_3">3위</span><b>0.42%</b></td><td class="num pc_diff is_up al_r"><em>▲ 0.11%</em></td><td class="num pc_diff is_up al_r"><em>▲ 0.09%</em></td><td class="num al_r"><b>591%</b></td><td class="num pc_diff is_down al_r"><em>▼ 79%</em></td><td class="num pc_diff is_down al_r"><em>▼ 131%</em></td></tr>
+								<tr class="pc_adv_row"><td class="pc_no al_c">4</td><td class="al_l"><div class="pf_name"><span class="pc_toggle_gap" aria-hidden="true"></span><b>shop_32</b></div></td><td class="pc_act al_c"><button type="button" class="pc_trend_btn" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>추이</span></button><button type="button" class="pc_trend_btn" data-size-go="shop_32" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>사이즈</span></button></td><td class="al_l"><div class="pf_name"><b>스트립 커스텀</b><button type="button" class="pf_pv" aria-label="스트립 커스텀 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></td><td class="pf_state_col al_c"><span class="pf_state"><i aria-hidden="true"></i>송출 중지</span></td><td class="num al_r">1,344,178</td><td class="num al_r">5,589</td><td class="num al_r">444,752원</td><td class="num al_c"><span class="pc_ctr_rank">4위</span><b>0.42%</b></td><td class="num pc_diff is_up al_r"><em>▲ 0.11%</em></td><td class="num pc_diff is_up al_r"><em>▲ 0.08%</em></td><td class="num al_r"><b>839%</b></td><td class="num pc_diff is_up al_r"><em>▲ 168%</em></td><td class="num pc_diff is_up al_r"><em>▲ 117%</em></td></tr>
+							</tbody>
+						</table>
+					</div>
+					<nav class="pager pc_pager" aria-label="페이지 이동"><button type="button" class="pg_btn pg_nav" disabled>‹ 이전</button><button type="button" class="pg_btn" aria-current="page">1</button><button type="button" class="pg_btn">2</button><button type="button" class="pg_btn">3</button><button type="button" class="pg_btn">4</button><button type="button" class="pg_btn pg_nav">다음 ›</button></nav>
+				</section>
+				<h3 class="cg_sub">송출 중만 켬<code>.pc_live_only</code></h3>
+				<div class="cg_row"><label class="pc_live_only"><input type="checkbox" checked>송출 중만</label></div>
+				<h3 class="cg_sub">프레임이 여러 개인 광고주 펼침 · 표본 적음<code>.is_multi .is_low</code></h3>
+				<section class="pf_panel">
+					<div class="tbl_wrap" data-stick>
+						<table class="pc_tbl">
+							<colgroup><col class="c_no"><col class="c_adv"><col class="c_act"><col class="c_frame"><col class="c_state"><col class="c_num"><col class="c_clk"><col class="c_num"><col class="c_ctr"><col class="c_diff"><col class="c_diff"><col class="c_roas"><col class="c_rdiff"><col class="c_rdiff"></colgroup>
+							<thead>
+								<tr class="pc_th_grp"><th colspan="8"></th><th colspan="3" scope="colgroup" class="is_ctr">CTR</th><th colspan="3" scope="colgroup" class="is_roas">세션 ROAS</th></tr>
+								<tr><th scope="col" class="pc_no al_c">번호</th><th scope="col" class="al_l">광고주</th><th scope="col" class="pc_act al_c">보기</th><th scope="col" class="al_l">프레임</th><th scope="col" class="pf_state_col al_c">상태</th><th scope="col" class="num al_r"><button type="button" class="pf_sort" data-dir>송출 수</button></th><th scope="col" class="num al_r"><button type="button" class="pf_sort" data-dir>클릭 수</button></th><th scope="col" class="num al_r"><button type="button" class="pf_sort" data-dir>소진 금액</button></th><th scope="col" class="num al_c"><button type="button" class="pf_sort" data-dir>CTR<i class="pc_q" data-tip="광고주 줄 n위 = 광고주끼리 CTR 순위 (그 광고주 프레임 합계). 펼친 프레임 줄 n위 = 그 광고주 안 순위" aria-label="광고주 줄 n위 = 광고주끼리 CTR 순위 (그 광고주 프레임 합계). 펼친 프레임 줄 n위 = 그 광고주 안 순위">?</i></button></th><th scope="col" class="num al_r"><button type="button" class="pf_sort" data-dir="desc">차이<i class="pc_q" data-tip="일반 상품 고정 전체와 비교 (광고주 맞춤이 아닌 상품 고정 프레임 송출 합계)" aria-label="일반 상품 고정 전체와 비교 (광고주 맞춤이 아닌 상품 고정 프레임 송출 합계)">?</i><small class="pc_th_sub">vs 일반 고정 전체</small></button></th><th scope="col" class="num al_r"><button type="button" class="pf_sort" data-dir>차이<i class="pc_q" data-tip="광고주 맞춤 상품 고정 전체 합계와 비교" aria-label="광고주 맞춤 상품 고정 전체 합계와 비교">?</i><small class="pc_th_sub">vs 맞춤 전체</small></button></th><th scope="col" class="num al_r"><button type="button" class="pf_sort" data-dir>세션 ROAS</button></th><th scope="col" class="num al_r"><button type="button" class="pf_sort" data-dir>차이<i class="pc_q" data-tip="일반 상품 고정 전체와 비교 (광고주 맞춤이 아닌 상품 고정 프레임 송출 합계)" aria-label="일반 상품 고정 전체와 비교 (광고주 맞춤이 아닌 상품 고정 프레임 송출 합계)">?</i><small class="pc_th_sub">vs 일반 고정 전체</small></button></th><th scope="col" class="num al_r"><button type="button" class="pf_sort" data-dir>차이<i class="pc_q" data-tip="광고주 맞춤 상품 고정 전체 합계와 비교" aria-label="광고주 맞춤 상품 고정 전체 합계와 비교">?</i><small class="pc_th_sub">vs 맞춤 전체</small></button></th></tr>
+							</thead>
+							<tbody>
+								<tr class="pc_base"><td class="pc_no">-</td><td colspan="3"><div class="pf_name"><span class="pc_toggle_gap" aria-hidden="true"></span><b>일반 상품 고정 전체</b><span class="pc_base_tag">기준<i class="pc_q" data-tip="광고주 맞춤이 아닌 상품 고정 프레임 송출 합계. 아래 차이는 이 값과 비교해요" aria-label="광고주 맞춤이 아닌 상품 고정 프레임 송출 합계. 아래 차이는 이 값과 비교해요">?</i></span></div></td><td class="pf_state_col">-</td><td class="num">71,467,475</td><td class="num">218,024</td><td class="num">25,728,291원</td><td class="num"><b>0.31%</b></td><td class="num pc_diff"><em>-</em></td><td class="num pc_diff"><em>-</em></td><td class="num"><b>671%</b></td><td class="num pc_diff"><em>-</em></td><td class="num pc_diff"><em>-</em></td></tr>
+								<tr class="pc_base pc_total"><td class="pc_no">-</td><td colspan="3"><div class="pf_name"><span class="pc_toggle_gap" aria-hidden="true"></span><b>광고주 맞춤 상품 고정 전체</b><span class="pc_base_tag">합계<i class="pc_q" data-tip="광고주 맞춤 프레임 전체 합계. 검색 · 송출 중만과 상관없이 늘 전체예요" aria-label="광고주 맞춤 프레임 전체 합계. 검색 · 송출 중만과 상관없이 늘 전체예요">?</i></span></div></td><td class="pf_state_col">-</td><td class="num">69,048,486</td><td class="num">230,156</td><td class="num">25,119,018원</td><td class="num"><b>0.33%</b></td><td class="num pc_diff is_up"><em>▲ 0.03%</em></td><td class="num pc_diff"><em>-</em></td><td class="num"><b>722%</b></td><td class="num pc_diff is_up"><em>▲ 51%</em></td><td class="num pc_diff"><em>-</em></td></tr>
+								<tr class="pc_adv_row is_multi is_open is_low"><td class="pc_no al_c">1</td><td class="al_l"><div class="pf_name"><button type="button" class="pf_dim_toggle" aria-expanded="true" aria-label="car_25 프레임 보기"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><b>car_25</b><span class="pc_low">표본 적음<i class="pc_q" data-tip="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요" aria-label="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요">?</i></span></div></td><td class="pc_act al_c"><button type="button" class="pc_trend_btn" aria-pressed="false" disabled><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>추이</span></button><button type="button" class="pc_trend_btn" data-size-go="car_25" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>사이즈</span></button></td><td class="al_l"><div class="pf_name"><small class="pc_code pc_n">프레임 2개</small></div></td><td class="pf_state_col al_c"><span class="pc_live_n">송출 중 <b>1</b> / 2</span></td><td class="num al_r">676</td><td class="num al_r">0</td><td class="num al_r">246원</td><td class="num al_c"><b>0.00%</b></td><td class="num pc_diff is_down al_r"><em>▼ 0.31%</em></td><td class="num pc_diff is_down al_r"><em>▼ 0.33%</em></td><td class="num al_r"><b>855%</b></td><td class="num pc_diff is_up al_r"><em>▲ 185%</em></td><td class="num pc_diff is_up al_r"><em>▲ 133%</em></td></tr>
+								<tr class="pc_sub is_low"><td class="pc_no al_c"></td><td class="al_l"></td><td class="pc_act al_c"></td><td class="al_l"><div class="pf_name pc_sub_name"><b>스퀘어 A</b><span class="pc_low">표본 적음<i class="pc_q" data-tip="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요" aria-label="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요">?</i></span><button type="button" class="pf_pv" aria-label="스퀘어 A 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></td><td class="pf_state_col al_c"><span class="pf_state is_live"><i aria-hidden="true"></i>송출 중</span></td><td class="num al_r">407</td><td class="num al_r">0</td><td class="num al_r">156원</td><td class="num al_c"><b>0.00%</b></td><td class="num pc_diff is_down al_r"><em>▼ 0.31%</em></td><td class="num pc_diff is_down al_r"><em>▼ 0.33%</em></td><td class="num al_r"><b>946%</b></td><td class="num pc_diff is_up al_r"><em>▲ 275%</em></td><td class="num pc_diff is_up al_r"><em>▲ 224%</em></td></tr>
+								<tr class="pc_sub is_low"><td class="pc_no al_c"></td><td class="al_l"></td><td class="pc_act al_c"></td><td class="al_l"><div class="pf_name pc_sub_name"><b>스퀘어 B</b><span class="pc_low">표본 적음<i class="pc_q" data-tip="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요" aria-label="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요">?</i></span><button type="button" class="pf_pv" aria-label="스퀘어 B 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></td><td class="pf_state_col al_c"><span class="pf_state"><i aria-hidden="true"></i>송출 중지</span></td><td class="num al_r">269</td><td class="num al_r">0</td><td class="num al_r">90원</td><td class="num al_c"><b>0.00%</b></td><td class="num pc_diff is_down al_r"><em>▼ 0.31%</em></td><td class="num pc_diff is_down al_r"><em>▼ 0.33%</em></td><td class="num al_r"><b>699%</b></td><td class="num pc_diff is_up al_r"><em>▲ 28%</em></td><td class="num pc_diff is_down al_r"><em>▼ 23%</em></td></tr>
+							</tbody>
+						</table>
+					</div>
+				</section>
+				<h3 class="cg_sub">검색 결과 없음<code>.empty</code></h3>
+				<section class="pf_panel">
+					<div class="tbl_wrap" data-stick>
+						<table class="pc_tbl">
+							<colgroup><col class="c_no"><col class="c_adv"><col class="c_act"><col class="c_frame"><col class="c_state"><col class="c_num"><col class="c_clk"><col class="c_num"><col class="c_ctr"><col class="c_diff"><col class="c_diff"><col class="c_roas"><col class="c_rdiff"><col class="c_rdiff"></colgroup>
+							<thead>
+								<tr class="pc_th_grp"><th colspan="8"></th><th colspan="3" scope="colgroup" class="is_ctr">CTR</th><th colspan="3" scope="colgroup" class="is_roas">세션 ROAS</th></tr>
+								<tr><th scope="col" class="pc_no al_c">번호</th><th scope="col" class="al_l">광고주</th><th scope="col" class="pc_act al_c">보기</th><th scope="col" class="al_l">프레임</th><th scope="col" class="pf_state_col al_c">상태</th><th scope="col" class="num al_r"><button type="button" class="pf_sort" data-dir>송출 수</button></th><th scope="col" class="num al_r"><button type="button" class="pf_sort" data-dir>클릭 수</button></th><th scope="col" class="num al_r"><button type="button" class="pf_sort" data-dir>소진 금액</button></th><th scope="col" class="num al_c"><button type="button" class="pf_sort" data-dir>CTR<i class="pc_q" data-tip="광고주 줄 n위 = 광고주끼리 CTR 순위 (그 광고주 프레임 합계). 펼친 프레임 줄 n위 = 그 광고주 안 순위" aria-label="광고주 줄 n위 = 광고주끼리 CTR 순위 (그 광고주 프레임 합계). 펼친 프레임 줄 n위 = 그 광고주 안 순위">?</i></button></th><th scope="col" class="num al_r"><button type="button" class="pf_sort" data-dir="desc">차이<i class="pc_q" data-tip="일반 상품 고정 전체와 비교 (광고주 맞춤이 아닌 상품 고정 프레임 송출 합계)" aria-label="일반 상품 고정 전체와 비교 (광고주 맞춤이 아닌 상품 고정 프레임 송출 합계)">?</i><small class="pc_th_sub">vs 일반 고정 전체</small></button></th><th scope="col" class="num al_r"><button type="button" class="pf_sort" data-dir>차이<i class="pc_q" data-tip="광고주 맞춤 상품 고정 전체 합계와 비교" aria-label="광고주 맞춤 상품 고정 전체 합계와 비교">?</i><small class="pc_th_sub">vs 맞춤 전체</small></button></th><th scope="col" class="num al_r"><button type="button" class="pf_sort" data-dir>세션 ROAS</button></th><th scope="col" class="num al_r"><button type="button" class="pf_sort" data-dir>차이<i class="pc_q" data-tip="일반 상품 고정 전체와 비교 (광고주 맞춤이 아닌 상품 고정 프레임 송출 합계)" aria-label="일반 상품 고정 전체와 비교 (광고주 맞춤이 아닌 상품 고정 프레임 송출 합계)">?</i><small class="pc_th_sub">vs 일반 고정 전체</small></button></th><th scope="col" class="num al_r"><button type="button" class="pf_sort" data-dir>차이<i class="pc_q" data-tip="광고주 맞춤 상품 고정 전체 합계와 비교" aria-label="광고주 맞춤 상품 고정 전체 합계와 비교">?</i><small class="pc_th_sub">vs 맞춤 전체</small></button></th></tr>
+							</thead>
+							<tbody>
+								<tr class="pc_base"><td class="pc_no">-</td><td colspan="3"><div class="pf_name"><span class="pc_toggle_gap" aria-hidden="true"></span><b>일반 상품 고정 전체</b><span class="pc_base_tag">기준<i class="pc_q" data-tip="광고주 맞춤이 아닌 상품 고정 프레임 송출 합계. 아래 차이는 이 값과 비교해요" aria-label="광고주 맞춤이 아닌 상품 고정 프레임 송출 합계. 아래 차이는 이 값과 비교해요">?</i></span></div></td><td class="pf_state_col">-</td><td class="num">71,467,475</td><td class="num">218,024</td><td class="num">25,728,291원</td><td class="num"><b>0.31%</b></td><td class="num pc_diff"><em>-</em></td><td class="num pc_diff"><em>-</em></td><td class="num"><b>671%</b></td><td class="num pc_diff"><em>-</em></td><td class="num pc_diff"><em>-</em></td></tr>
+								<tr class="pc_base pc_total"><td class="pc_no">-</td><td colspan="3"><div class="pf_name"><span class="pc_toggle_gap" aria-hidden="true"></span><b>광고주 맞춤 상품 고정 전체</b><span class="pc_base_tag">합계<i class="pc_q" data-tip="광고주 맞춤 프레임 전체 합계. 검색 · 송출 중만과 상관없이 늘 전체예요" aria-label="광고주 맞춤 프레임 전체 합계. 검색 · 송출 중만과 상관없이 늘 전체예요">?</i></span></div></td><td class="pf_state_col">-</td><td class="num">69,048,486</td><td class="num">230,156</td><td class="num">25,119,018원</td><td class="num"><b>0.33%</b></td><td class="num pc_diff is_up"><em>▲ 0.03%</em></td><td class="num pc_diff"><em>-</em></td><td class="num"><b>722%</b></td><td class="num pc_diff is_up"><em>▲ 51%</em></td><td class="num pc_diff"><em>-</em></td></tr>
+								<tr class="empty"><td colspan="14">검색 결과가 없습니다.</td></tr>
+							</tbody>
+						</table>
+					</div>
+				</section>
+			</section>
+			<!-- 광고주 · 사이즈별 표 -->
+			<section class="cg_sec" id="c14">
+				<h2>광고주 · 사이즈별 표<code>.pc_size_tbl</code></h2>
+				<section class="pf_panel">
+					<div class="pc_size">
+						<div class="pc_tbl_bar">
+							<div class="pc_trend_head pc_tbl_title"><b>광고주 · 사이즈별</b><span class="pc_pick_hint">위 표의 <b>사이즈</b> 버튼을 눌러도 그 광고주만 볼 수 있어요</span></div>
+							<div class="pc_tbl_head">
+								<div class="search_field pc_search"><span class="search_ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input type="search" placeholder="광고주ID 검색 · 비우면 전체" aria-label="사이즈별로 볼 광고주 검색" role="combobox" aria-expanded="false" value="health_13"><button type="button" class="search_clear" aria-label="검색어 지우기">×</button></div>
+							</div>
+						</div>
+						<div>
+							<div class="pc_size_frame">
+								<div class="pc_size_frame_head"><b>포커스 커스텀</b><button type="button" class="pf_pv" aria-label="포커스 커스텀 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button><span class="pf_state"><i aria-hidden="true"></i>송출 중지</span></div>
+								<div class="tbl_wrap">
+									<table class="pc_size_tbl">
+										<colgroup><col class="c_size"><col class="c_num"><col class="c_num"><col class="c_num"><col class="c_val"><col class="c_diff"><col class="c_diff"><col class="c_rval"><col class="c_rdiff"><col class="c_rdiff"></colgroup>
+										<thead>
+											<tr class="pc_th_grp"><th colspan="4"></th><th colspan="3" scope="colgroup" class="is_ctr">CTR</th><th colspan="3" scope="colgroup" class="is_roas">세션 ROAS</th></tr>
+											<tr><th scope="col" class="al_c">사이즈</th><th scope="col" class="num al_r"><button type="button" class="pf_sort" data-dir="desc">송출 수</button></th><th scope="col" class="num al_r"><button type="button" class="pf_sort" data-dir>클릭 수</button></th><th scope="col" class="num al_r"><button type="button" class="pf_sort" data-dir>소진 금액</button></th><th scope="col" class="num is_ctr al_c"><button type="button" class="pf_sort" data-dir>CTR</button></th><th scope="col" class="num is_ctr al_r"><button type="button" class="pf_sort" data-dir>차이<i class="pc_q" data-tip="일반 상품 고정 전체와 비교 (광고주 맞춤이 아닌 상품 고정 프레임 송출 합계)" aria-label="일반 상품 고정 전체와 비교 (광고주 맞춤이 아닌 상품 고정 프레임 송출 합계)">?</i><small class="pc_th_sub">vs 일반 고정 전체</small></button></th><th scope="col" class="num is_ctr al_r"><button type="button" class="pf_sort" data-dir>차이<i class="pc_q" data-tip="광고주 맞춤 상품 고정 전체 합계와 비교" aria-label="광고주 맞춤 상품 고정 전체 합계와 비교">?</i><small class="pc_th_sub">vs 맞춤 전체</small></button></th><th scope="col" class="num is_roas al_r"><button type="button" class="pf_sort" data-dir>세션 ROAS</button></th><th scope="col" class="num is_roas al_r"><button type="button" class="pf_sort" data-dir>차이<i class="pc_q" data-tip="일반 상품 고정 전체와 비교 (광고주 맞춤이 아닌 상품 고정 프레임 송출 합계)" aria-label="일반 상품 고정 전체와 비교 (광고주 맞춤이 아닌 상품 고정 프레임 송출 합계)">?</i><small class="pc_th_sub">vs 일반 고정 전체</small></button></th><th scope="col" class="num is_roas al_r"><button type="button" class="pf_sort" data-dir>차이<i class="pc_q" data-tip="광고주 맞춤 상품 고정 전체 합계와 비교" aria-label="광고주 맞춤 상품 고정 전체 합계와 비교">?</i><small class="pc_th_sub">vs 맞춤 전체</small></button></th></tr>
+										</thead>
+										<tbody>
+											<tr class="pc_size_total"><td class="al_c"><span class="pc_size_name">합계</span></td><td class="num al_r">2,146,697</td><td class="num al_r">9,201</td><td class="num al_r">791,085원</td><td class="num al_c"><b>0.43%</b></td><td class="num pc_diff is_up al_r" data-tip="비교한 평균 0.31%"><em>▲ 0.12%</em></td><td class="num pc_diff is_up al_r" data-tip="비교한 평균 0.33%"><em>▲ 0.10%</em></td><td class="num al_r"><b>545%</b></td><td class="num pc_diff is_down al_r" data-tip="비교한 평균 671%"><em>▼ 125%</em></td><td class="num pc_diff is_down al_r" data-tip="비교한 평균 722%"><em>▼ 177%</em></td></tr>
+											<tr><td class="al_c"><span class="pc_size_name">336x280</span></td><td class="num al_r">847,961</td><td class="num al_r">3,251</td><td class="num al_r">312,484원</td><td class="num al_c"><span class="pc_ctr_rank">4위</span><b>0.38%</b></td><td class="num pc_diff is_up al_r" data-tip="비교한 평균 0.26%"><em>▲ 0.12%</em></td><td class="num pc_diff is_up al_r" data-tip="비교한 평균 0.32%"><em>▲ 0.07%</em></td><td class="num al_r"><b>605%</b></td><td class="num pc_diff is_down al_r" data-tip="비교한 평균 822%"><em>▼ 217%</em></td><td class="num pc_diff is_down al_r" data-tip="비교한 평균 872%"><em>▼ 266%</em></td></tr>
+											<tr><td class="al_c"><span class="pc_size_name">300x250</span></td><td class="num al_r">529,252</td><td class="num al_r">2,103</td><td class="num al_r">195,036원</td><td class="num is_top3 al_c"><span class="pc_ctr_rank is_3">3위</span><b>0.40%</b></td><td class="num pc_diff is_up al_r" data-tip="비교한 평균 0.37%"><em>▲ 0.02%</em></td><td class="num pc_diff is_up al_r" data-tip="비교한 평균 0.31%"><em>▲ 0.08%</em></td><td class="num al_r"><b>623%</b></td><td class="num pc_diff is_down al_r" data-tip="비교한 평균 811%"><em>▼ 188%</em></td><td class="num pc_diff is_down al_r" data-tip="비교한 평균 816%"><em>▼ 193%</em></td></tr>
+											<tr><td class="al_c"><span class="pc_size_name">320x100</span></td><td class="num al_r">309,918</td><td class="num al_r">1,699</td><td class="num al_r">114,209원</td><td class="num is_best al_c"><span class="pc_ctr_rank is_1">1위</span><b>0.55%</b></td><td class="num pc_diff is_up al_r" data-tip="비교한 평균 0.38%"><em>▲ 0.17%</em></td><td class="num pc_diff is_up al_r" data-tip="비교한 평균 0.47%"><em>▲ 0.07%</em></td><td class="num al_r"><b>328%</b></td><td class="num pc_diff is_down al_r" data-tip="비교한 평균 650%"><em>▼ 322%</em></td><td class="num pc_diff is_down al_r" data-tip="비교한 평균 553%"><em>▼ 224%</em></td></tr>
+											<tr><td class="al_c"><span class="pc_size_name">200x200</span></td><td class="num al_r">305,885</td><td class="num al_r">1,561</td><td class="num al_r">112,722원</td><td class="num is_top3 al_c"><span class="pc_ctr_rank is_2">2위</span><b>0.51%</b></td><td class="num pc_diff is_up al_r" data-tip="비교한 평균 0.38%"><em>▲ 0.13%</em></td><td class="num pc_diff is_up al_r" data-tip="비교한 평균 0.41%"><em>▲ 0.10%</em></td><td class="num al_r"><b>497%</b></td><td class="num pc_diff is_down al_r" data-tip="비교한 평균 653%"><em>▼ 156%</em></td><td class="num pc_diff is_down al_r" data-tip="비교한 평균 709%"><em>▼ 211%</em></td></tr>
+											<tr><td class="al_c"><span class="pc_size_name">300x600</span></td><td class="num al_r">153,681</td><td class="num al_r">587</td><td class="num al_r">56,633원</td><td class="num al_c"><span class="pc_ctr_rank">5위</span><b>0.38%</b></td><td class="num pc_diff is_up al_r" data-tip="비교한 평균 0.26%"><em>▲ 0.12%</em></td><td class="num pc_diff is_up al_r" data-tip="비교한 평균 0.30%"><em>▲ 0.08%</em></td><td class="num al_r"><b>482%</b></td><td class="num pc_diff is_down al_r" data-tip="비교한 평균 622%"><em>▼ 140%</em></td><td class="num pc_diff is_down al_r" data-tip="비교한 평균 677%"><em>▼ 195%</em></td></tr>
+										</tbody>
+									</table>
+								</div>
+							</div>
+						</div>
+					</div>
+				</section>
+				<h3 class="cg_sub">프레임이 여러 개일 때 · 표본 적음<code>.pc_size_frame .is_low</code></h3>
+				<section class="pf_panel">
+					<div class="pc_size_frame">
+						<div class="pc_size_frame_head"><b>스퀘어 A</b><button type="button" class="pf_pv" aria-label="스퀘어 A 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button><span class="pf_state is_live"><i aria-hidden="true"></i>송출 중</span></div>
+						<div class="tbl_wrap">
+							<table class="pc_size_tbl">
+								<colgroup><col class="c_size"><col class="c_num"><col class="c_num"><col class="c_num"><col class="c_val"><col class="c_diff"><col class="c_diff"><col class="c_rval"><col class="c_rdiff"><col class="c_rdiff"></colgroup>
+								<thead>
+									<tr class="pc_th_grp"><th colspan="4"></th><th colspan="3" scope="colgroup" class="is_ctr">CTR</th><th colspan="3" scope="colgroup" class="is_roas">세션 ROAS</th></tr>
+									<tr><th scope="col" class="al_c">사이즈</th><th scope="col" class="num al_r"><button type="button" class="pf_sort" data-dir="desc">송출 수</button></th><th scope="col" class="num al_r"><button type="button" class="pf_sort" data-dir>클릭 수</button></th><th scope="col" class="num al_r"><button type="button" class="pf_sort" data-dir>소진 금액</button></th><th scope="col" class="num is_ctr al_c"><button type="button" class="pf_sort" data-dir>CTR</button></th><th scope="col" class="num is_ctr al_r"><button type="button" class="pf_sort" data-dir>차이<i class="pc_q" data-tip="일반 상품 고정 전체와 비교 (광고주 맞춤이 아닌 상품 고정 프레임 송출 합계)" aria-label="일반 상품 고정 전체와 비교 (광고주 맞춤이 아닌 상품 고정 프레임 송출 합계)">?</i><small class="pc_th_sub">vs 일반 고정 전체</small></button></th><th scope="col" class="num is_ctr al_r"><button type="button" class="pf_sort" data-dir>차이<i class="pc_q" data-tip="광고주 맞춤 상품 고정 전체 합계와 비교" aria-label="광고주 맞춤 상품 고정 전체 합계와 비교">?</i><small class="pc_th_sub">vs 맞춤 전체</small></button></th><th scope="col" class="num is_roas al_r"><button type="button" class="pf_sort" data-dir>세션 ROAS</button></th><th scope="col" class="num is_roas al_r"><button type="button" class="pf_sort" data-dir>차이<i class="pc_q" data-tip="일반 상품 고정 전체와 비교 (광고주 맞춤이 아닌 상품 고정 프레임 송출 합계)" aria-label="일반 상품 고정 전체와 비교 (광고주 맞춤이 아닌 상품 고정 프레임 송출 합계)">?</i><small class="pc_th_sub">vs 일반 고정 전체</small></button></th><th scope="col" class="num is_roas al_r"><button type="button" class="pf_sort" data-dir>차이<i class="pc_q" data-tip="광고주 맞춤 상품 고정 전체 합계와 비교" aria-label="광고주 맞춤 상품 고정 전체 합계와 비교">?</i><small class="pc_th_sub">vs 맞춤 전체</small></button></th></tr>
+								</thead>
+								<tbody>
+									<tr class="pc_size_total"><td class="al_c"><span class="pc_size_name">합계</span></td><td class="num al_r">407</td><td class="num al_r">0</td><td class="num al_r">156원</td><td class="num al_c"><b>0.00%</b></td><td class="num pc_diff is_down al_r" data-tip="비교한 평균 0.31%"><em>▼ 0.31%</em></td><td class="num pc_diff is_down al_r" data-tip="비교한 평균 0.33%"><em>▼ 0.33%</em></td><td class="num al_r"><b>946%</b></td><td class="num pc_diff is_up al_r" data-tip="비교한 평균 671%"><em>▲ 275%</em></td><td class="num pc_diff is_up al_r" data-tip="비교한 평균 722%"><em>▲ 224%</em></td></tr>
+									<tr class="is_low"><td class="al_c"><span class="pc_size_name">336x280</span></td><td class="num al_r">97</td><td class="num al_r">0</td><td class="num al_r">37원</td><td class="num al_c"><span class="pc_low">표본 적음<i class="pc_q" data-tip="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요" aria-label="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요">?</i></span><b>0.00%</b></td><td class="num pc_diff is_down al_r" data-tip="비교한 평균 0.26%"><em>▼ 0.26%</em></td><td class="num pc_diff is_down al_r" data-tip="비교한 평균 0.32%"><em>▼ 0.32%</em></td><td class="num al_r"><b>1,278%</b></td><td class="num pc_diff is_up al_r" data-tip="비교한 평균 822%"><em>▲ 456%</em></td><td class="num pc_diff is_up al_r" data-tip="비교한 평균 872%"><em>▲ 407%</em></td></tr>
+									<tr class="is_low"><td class="al_c"><span class="pc_size_name">300x250</span></td><td class="num al_r">95</td><td class="num al_r">0</td><td class="num al_r">37원</td><td class="num al_c"><span class="pc_low">표본 적음<i class="pc_q" data-tip="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요" aria-label="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요">?</i></span><b>0.00%</b></td><td class="num pc_diff is_down al_r" data-tip="비교한 평균 0.37%"><em>▼ 0.37%</em></td><td class="num pc_diff is_down al_r" data-tip="비교한 평균 0.31%"><em>▼ 0.31%</em></td><td class="num al_r"><b>992%</b></td><td class="num pc_diff is_up al_r" data-tip="비교한 평균 811%"><em>▲ 181%</em></td><td class="num pc_diff is_up al_r" data-tip="비교한 평균 816%"><em>▲ 176%</em></td></tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+					<div class="pc_size_frame">
+						<div class="pc_size_frame_head"><b>스퀘어 B</b><button type="button" class="pf_pv" aria-label="스퀘어 B 미리보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button><span class="pf_state"><i aria-hidden="true"></i>송출 중지</span></div>
+						<div class="tbl_wrap">
+							<table class="pc_size_tbl">
+								<colgroup><col class="c_size"><col class="c_num"><col class="c_num"><col class="c_num"><col class="c_val"><col class="c_diff"><col class="c_diff"><col class="c_rval"><col class="c_rdiff"><col class="c_rdiff"></colgroup>
+								<thead>
+									<tr class="pc_th_grp"><th colspan="4"></th><th colspan="3" scope="colgroup" class="is_ctr">CTR</th><th colspan="3" scope="colgroup" class="is_roas">세션 ROAS</th></tr>
+									<tr><th scope="col" class="al_c">사이즈</th><th scope="col" class="num al_r"><button type="button" class="pf_sort" data-dir="desc">송출 수</button></th><th scope="col" class="num al_r"><button type="button" class="pf_sort" data-dir>클릭 수</button></th><th scope="col" class="num al_r"><button type="button" class="pf_sort" data-dir>소진 금액</button></th><th scope="col" class="num is_ctr al_c"><button type="button" class="pf_sort" data-dir>CTR</button></th><th scope="col" class="num is_ctr al_r"><button type="button" class="pf_sort" data-dir>차이<i class="pc_q" data-tip="일반 상품 고정 전체와 비교 (광고주 맞춤이 아닌 상품 고정 프레임 송출 합계)" aria-label="일반 상품 고정 전체와 비교 (광고주 맞춤이 아닌 상품 고정 프레임 송출 합계)">?</i><small class="pc_th_sub">vs 일반 고정 전체</small></button></th><th scope="col" class="num is_ctr al_r"><button type="button" class="pf_sort" data-dir>차이<i class="pc_q" data-tip="광고주 맞춤 상품 고정 전체 합계와 비교" aria-label="광고주 맞춤 상품 고정 전체 합계와 비교">?</i><small class="pc_th_sub">vs 맞춤 전체</small></button></th><th scope="col" class="num is_roas al_r"><button type="button" class="pf_sort" data-dir>세션 ROAS</button></th><th scope="col" class="num is_roas al_r"><button type="button" class="pf_sort" data-dir>차이<i class="pc_q" data-tip="일반 상품 고정 전체와 비교 (광고주 맞춤이 아닌 상품 고정 프레임 송출 합계)" aria-label="일반 상품 고정 전체와 비교 (광고주 맞춤이 아닌 상품 고정 프레임 송출 합계)">?</i><small class="pc_th_sub">vs 일반 고정 전체</small></button></th><th scope="col" class="num is_roas al_r"><button type="button" class="pf_sort" data-dir>차이<i class="pc_q" data-tip="광고주 맞춤 상품 고정 전체 합계와 비교" aria-label="광고주 맞춤 상품 고정 전체 합계와 비교">?</i><small class="pc_th_sub">vs 맞춤 전체</small></button></th></tr>
+								</thead>
+								<tbody>
+									<tr class="pc_size_total"><td class="al_c"><span class="pc_size_name">합계</span></td><td class="num al_r">269</td><td class="num al_r">0</td><td class="num al_r">90원</td><td class="num al_c"><b>0.00%</b></td><td class="num pc_diff is_down al_r" data-tip="비교한 평균 0.31%"><em>▼ 0.31%</em></td><td class="num pc_diff is_down al_r" data-tip="비교한 평균 0.33%"><em>▼ 0.33%</em></td><td class="num al_r"><b>699%</b></td><td class="num pc_diff is_up al_r" data-tip="비교한 평균 671%"><em>▲ 28%</em></td><td class="num pc_diff is_down al_r" data-tip="비교한 평균 722%"><em>▼ 23%</em></td></tr>
+									<tr class="is_low"><td class="al_c"><span class="pc_size_name">336x280</span></td><td class="num al_r">76</td><td class="num al_r">0</td><td class="num al_r">25원</td><td class="num al_c"><span class="pc_low">표본 적음<i class="pc_q" data-tip="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요" aria-label="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요">?</i></span><b>0.00%</b></td><td class="num pc_diff is_down al_r" data-tip="비교한 평균 0.26%"><em>▼ 0.26%</em></td><td class="num pc_diff is_down al_r" data-tip="비교한 평균 0.32%"><em>▼ 0.32%</em></td><td class="num al_r"><b>788%</b></td><td class="num pc_diff is_down al_r" data-tip="비교한 평균 822%"><em>▼ 34%</em></td><td class="num pc_diff is_down al_r" data-tip="비교한 평균 872%"><em>▼ 84%</em></td></tr>
+									<tr class="is_low"><td class="al_c"><span class="pc_size_name">300x250</span></td><td class="num al_r">62</td><td class="num al_r">0</td><td class="num al_r">21원</td><td class="num al_c"><span class="pc_low">표본 적음<i class="pc_q" data-tip="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요" aria-label="기간 송출 1만 회 미만이라 CTR 이 크게 튈 수 있어요. 빼지 않고 똑같이 셈해요">?</i></span><b>0.00%</b></td><td class="num pc_diff is_down al_r" data-tip="비교한 평균 0.37%"><em>▼ 0.37%</em></td><td class="num pc_diff is_down al_r" data-tip="비교한 평균 0.31%"><em>▼ 0.31%</em></td><td class="num al_r"><b>771%</b></td><td class="num pc_diff is_down al_r" data-tip="비교한 평균 811%"><em>▼ 40%</em></td><td class="num pc_diff is_down al_r" data-tip="비교한 평균 816%"><em>▼ 44%</em></td></tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</section>
+				<h3 class="cg_sub">송출 없음<code>.pc_size_empty</code></h3>
+				<p class="pc_size_empty">이 기간에 송출된 프레임이 없어요</p>
+			</section>
+			<!-- 광고주 검색 목록 -->
+			<section class="cg_sec" id="c15">
+				<h2>광고주 검색 목록<code>.pc_adv_menu</code></h2>
+				<div class="cg_picks">
+					<div>
+						<h3 class="cg_sub">광고주 · 프레임</h3>
+						<div class="search_field pc_search">
+							<span class="search_ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input type="search" placeholder="광고주ID · 프레임 이름" aria-label="광고주ID · 프레임 이름 검색" role="combobox" aria-expanded="true" value="car"><button type="button" class="search_clear" aria-label="검색어 지우기">×</button>
+							<ul class="pc_adv_menu" id="tableAdvMenu" role="listbox" aria-label="광고주ID · 프레임 이름 검색">
+								<li role="option" aria-selected="true" class="pc_adv_id is_picked"><b>adv_<mark>car</mark>01</b><small>프레임 1개</small></li>
+								<li role="option" aria-selected="false" class="pc_adv_frame">블랙골드 커스텀</li>
+								<li role="option" aria-selected="false" class="pc_adv_id"><b><mark>car</mark>_25</b><small>프레임 2개</small></li>
+								<li role="option" aria-selected="false" class="pc_adv_frame">스퀘어 A</li>
+								<li role="option" aria-selected="false" class="pc_adv_frame">스퀘어 B</li>
+								<li role="option" aria-selected="false" class="pc_adv_id"><b><mark>car</mark>_30</b><small>프레임 1개</small></li>
+								<li role="option" aria-selected="false" class="pc_adv_frame">매거진 커스텀</li>
+								<li role="option" aria-selected="false" class="pc_adv_id"><b><mark>car</mark>_39</b><small>프레임 2개</small></li>
+							</ul>
+						</div>
+					</div>
+					<div>
+						<h3 class="cg_sub">일별 추이에 추가 (5곳까지)</h3>
+						<div class="search_field pc_search">
+							<span class="search_ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input type="search" placeholder="최대 5곳 · 추가된 광고주 눌러서 빼기" aria-label="광고주ID 검색해서 선 추가" role="combobox" aria-expanded="true">
+							<ul class="pc_adv_menu" role="listbox" aria-label="광고주ID 검색해서 선 추가">
+								<li role="option" aria-selected="true" class=" is_picked is_active"><i aria-hidden="true" data-style="--c:#F2994A"></i>health_13<span class="pc_adv_on">✓ 추가됨</span></li>
+								<li role="option" aria-selected="true" class=" is_picked"><i aria-hidden="true" data-style="--c:#27AE60"></i>living_35<span class="pc_adv_on">✓ 추가됨</span></li>
+								<li role="option" aria-selected="true" class=" is_picked"><i aria-hidden="true" data-style="--c:#9B51E0"></i>home_21<span class="pc_adv_on">✓ 추가됨</span></li>
+								<li role="option" aria-selected="true" class=" is_picked"><i aria-hidden="true" data-style="--c:#EB5757"></i>shop_32<span class="pc_adv_on">✓ 추가됨</span></li>
+								<li role="option" aria-selected="true" class=" is_picked"><i aria-hidden="true" data-style="--c:#2D9CDB"></i>adv_fashion02<span class="pc_adv_on">✓ 추가됨</span></li>
+								<li role="option" aria-selected="false" aria-disabled="true" class=" is_off">adv_car01</li>
+								<li role="option" aria-selected="false" aria-disabled="true" class=" is_off">adv_travel03</li>
+								<li role="option" aria-selected="false" aria-disabled="true" class=" is_off">health_10</li>
+							</ul>
+						</div>
+					</div>
+					<div>
+						<h3 class="cg_sub">결과 없음</h3>
+						<div class="search_field pc_search">
+							<span class="search_ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input type="search" placeholder="광고주ID · 프레임 이름" aria-label="광고주ID · 프레임 이름 검색" role="combobox" aria-expanded="true" value="zzz"><button type="button" class="search_clear" aria-label="검색어 지우기">×</button>
+							<ul class="pc_adv_menu" role="listbox" aria-label="광고주ID · 프레임 이름 검색"><li class="pc_adv_empty">검색 결과가 없습니다.</li></ul>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+	</div>
+	<script src="guide.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+	<script src="guide_chart.js"></script>
+</body>
+</html>

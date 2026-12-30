@@ -5,33 +5,45 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>공통 컴포넌트 | 프레임 어드민</title>
 	<link rel="icon" href="data:,">
-	<link rel="stylesheet" href="css/common.css">
-	<link rel="stylesheet" href="css/openrtb_admin_components.css">
+	<link rel="stylesheet" href="../css/common.css">
+	<link rel="stylesheet" href="guide.css">
 </head>
 <body>
 	<div class="cg">
 		<nav class="cg_nav" aria-label="컴포넌트">
-			<ol>
+			<div class="cg_files"><a href="common.html" aria-current="page">공통</a><a href="frame.html">프레임</a><a href="perf.html">성과 리포트</a></div>
+			<h2>기본</h2>
+			<ul>
 				<li><a href="#c1">색</a></li>
 				<li><a href="#c2">글꼴 · 모서리</a></li>
 				<li><a href="#c3">레이아웃</a></li>
+			</ul>
+			<h2>화면 틀</h2>
+			<ul>
 				<li><a href="#c4">왼쪽 메뉴 바</a></li>
 				<li><a href="#c5">상단 헤더 바</a></li>
 				<li><a href="#c6">담당자 메뉴</a></li>
 				<li><a href="#c7">페이지 제목</a></li>
+			</ul>
+			<h2>부품</h2>
+			<ul>
 				<li><a href="#c8">뱃지</a></li>
 				<li><a href="#c9">검색</a></li>
-				<li><a href="#c10">페이지네이션</a></li>
-				<li><a href="#c11">불러오는 중 · 실패</a></li>
-				<li><a href="#c12">툴팁</a></li>
-				<li><a href="#c13">버튼</a></li>
-				<li><a href="#c14">코드 · 사이즈</a></li>
-				<li><a href="#c15">모달: 미리보기</a></li>
-				<li><a href="#c16">모달: 소스보기</a></li>
-				<li><a href="#c17">모달: 알림 · 확인</a></li>
-				<li><a href="#c18">모달: 프레임 종류 고르기</a></li>
-				<li><a href="#c19">모달: 같은 사이즈 파일 고르기</a></li>
-			</ol>
+				<li><a href="#c10">테이블</a></li>
+				<li><a href="#c11">페이지네이션</a></li>
+				<li><a href="#c12">불러오는 중 · 실패</a></li>
+				<li><a href="#c13">툴팁</a></li>
+				<li><a href="#c14">버튼</a></li>
+				<li><a href="#c15">코드 · 사이즈</a></li>
+			</ul>
+			<h2>모달</h2>
+			<ul>
+				<li><a href="#c16">미리보기</a></li>
+				<li><a href="#c17">소스보기</a></li>
+				<li><a href="#c18">알림 · 확인</a></li>
+				<li><a href="#c19">프레임 종류 고르기</a></li>
+				<li><a href="#c20">같은 사이즈 파일 고르기</a></li>
+			</ul>
 		</nav>
 		<main class="cg_main">
 			<header class="cg_head"><h1>공통 컴포넌트</h1><code>common.css</code><span>담당 <b>RTB 스쿼드 김경아</b></span></header>
@@ -76,7 +88,7 @@
 				<h2>왼쪽 메뉴 바<code>.sidebar</code></h2>
 				<div class="cg_stage cg_stage__side">
 					<nav class="sidebar" aria-label="어드민 메뉴 예시">
-								<div class="sb_brand"><img src="img/mobion_log.jpg" alt="MOBON" class="sb_logo"></div>
+								<div class="sb_brand"><img src="../img/mobion_log.jpg" alt="MOBON" class="sb_logo"></div>
 								<div class="sb_group is_open">
 									<button type="button" class="sb_group_head" aria-expanded="true"><span class="sb_tile sb_tile__g" aria-hidden="true">G</span>Google RTB 프레임 관리<span class="sb_arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
 									<ul class="sb_sub">
@@ -116,7 +128,7 @@
 			<!-- 상단 헤더 바 -->
 			<section class="cg_sec" id="c5">
 				<h2>상단 헤더 바<code>.topbar</code></h2>
-				<div class="cg_stage cg_stage__top">
+				<div class="cg_stage">
 					<header class="topbar">
 						<nav class="crumb" aria-label="위치 예시"><span>Google RTB 프레임 관리</span><span aria-hidden="true">›</span><a href="#">상품 고정 프레임</a><span aria-hidden="true">›</span><b>새 프레임 등록</b></nav>
 						<div class="user_menu"><button type="button" class="topbar_user user_menu_btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>개발지원본부 김경아<svg class="user_menu_caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
@@ -179,8 +191,22 @@
 					<span class="search_result">검색 결과 2개</span>
 				</div>
 			</section>
-			<!-- 페이지네이션 -->
+			<!-- 테이블 -->
 			<section class="cg_sec" id="c10">
+				<h2>테이블<code>.tbl_wrap</code></h2>
+				<div class="tbl_wrap">
+					<table>
+						<thead><tr><th scope="col">프레임</th><th scope="col">코드</th><th scope="col">등록일</th></tr></thead>
+						<tbody>
+							<tr><td>매거진</td><td>GF0007</td><td>2026-12-29</td></tr>
+							<tr><td>비비</td><td>GF0008</td><td>2026-12-28</td></tr>
+							<tr><td>레드오토</td><td>GAW0050000</td><td>2026-12-26</td></tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<!-- 페이지네이션 -->
+			<section class="cg_sec" id="c11">
 				<h2>페이지네이션<code>.pager</code></h2>
 				<nav class="pager" aria-label="페이지 이동 예시">
 					<button type="button" class="pg_btn pg_nav" disabled>‹ 이전</button>
@@ -191,47 +217,50 @@
 				</nav>
 			</section>
 			<!-- 불러오는 중 · 실패 -->
-			<section class="cg_sec" id="c11">
+			<section class="cg_sec" id="c12">
 				<h2>불러오는 중 · 실패<code>.load_state</code></h2>
 				<div class="cg_two">
 					<div class="load_state"><span class="load_ing">불러오는 중</span></div>
 					<div class="load_state">데이터를 불러오지 못했습니다.</div>
 				</div>
+				<h3 class="cg_sub">모달 안에서</h3>
+				<div class="cg_stage cg_stage__load">
+					<div class="modal">
+						<div class="modal_box">
+							<div class="load_state"><span class="load_ing">불러오는 중</span></div>
+						</div>
+					</div>
+				</div>
 			</section>
 			<!-- 툴팁 -->
-			<section class="cg_sec" id="c12">
+			<section class="cg_sec" id="c13">
 				<h2>툴팁<code>.pc_tip</code></h2>
 				<div class="cg_stage cg_stage__tip">
 					<div class="pc_tip">기간 안 송출이 1만 회 미만</div>
 				</div>
 			</section>
 			<!-- 버튼 -->
-			<section class="cg_sec" id="c13">
+			<section class="cg_sec" id="c14">
 				<h2>버튼<code>.btn</code></h2>
 				<h3 class="cg_sub">기본<code>.btn</code></h3>
 				<div class="cg_row">
 					<div class="cg_item"><button type="button" class="btn btn_primary">등록하기</button><code>.btn_primary</code></div>
 					<div class="cg_item"><button type="button" class="btn btn_primary" disabled>저장</button><code>.btn_primary:disabled</code></div>
 					<div class="cg_item"><button type="button" class="btn btn_line">파일 선택</button><code>.btn_line</code></div>
-					<div class="cg_item"><button type="button" class="btn btn_gray">취소</button><code>.btn_gray</code></div>
-					<div class="cg_item"><button type="button" class="btn btn_ghost">취소</button><code>.btn_ghost</code></div>
+					<div class="cg_item"><button type="button" class="btn">취소</button><code>.btn</code></div>
 					<div class="cg_item"><button type="button" class="btn btn_danger">프레임 삭제</button><code>.btn_danger</code></div>
 					<div class="cg_item"><button type="button" class="btn btn_danger_fill">삭제</button><code>.btn_danger_fill</code></div>
 				</div>
-				<h3 class="cg_sub">목록 화면<code>.search_bar .search_add</code></h3>
+				<h3 class="cg_sub">목록 화면<code>.search_bar .btn</code></h3>
 				<div class="cg_row">
-					<div class="cg_item"><div class="search_bar"><button type="button" class="btn btn_gray search_add"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c1-4 3.5-6 7-6 1.5 0 2.800.4 3.900 1.1"/><path d="M16 16l5 5M21 16l-5 5"/></svg>광고주별 제외 배너</button></div><code>.btn_gray.search_add</code></div>
-					<div class="cg_item"><div class="search_bar"><button type="button" class="btn btn_primary search_add"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>구글 프레임 등록</button></div><code>.btn_primary.search_add</code></div>
-					<div class="cg_item"><div class="search_bar"><button type="button" class="btn btn_primary search_add"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>카카오 프레임 등록</button></div><code>.btn_primary.search_add</code></div>
+					<div class="cg_item"><div class="search_bar"><button type="button" class="btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c1-4 3.5-6 7-6 1.5 0 2.800.4 3.900 1.1"/><path d="M16 16l5 5M21 16l-5 5"/></svg>광고주별 제외 배너</button></div><code>.btn</code></div>
+					<div class="cg_item"><div class="search_bar"><button type="button" class="btn btn_primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>구글 프레임 등록</button></div><code>.btn_primary</code></div>
+					<div class="cg_item"><div class="search_bar"><button type="button" class="btn btn_primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>카카오 프레임 등록</button></div><code>.btn_primary</code></div>
 				</div>
 				<h3 class="cg_sub">작은 크기<code>.btn_sm .btn_xs</code></h3>
 				<div class="cg_row">
-					<div class="cg_item"><button type="button" class="btn btn_primary btn_sm">적용</button><code>.btn_primary.btn_sm</code></div>
-					<div class="cg_item"><button type="button" class="btn btn_line btn_sm">파일 선택</button><code>.btn_line.btn_sm</code></div>
-					<div class="cg_item"><button type="button" class="btn btn_gray btn_sm">미리보기</button><code>.btn_gray.btn_sm</code></div>
-					<div class="cg_item"><button type="button" class="btn btn_primary btn_xs">적용</button><code>.btn_primary.btn_xs</code></div>
-					<div class="cg_item"><button type="button" class="btn btn_line btn_xs">파일 선택</button><code>.btn_line.btn_xs</code></div>
-					<div class="cg_item"><button type="button" class="btn btn_gray btn_xs">수정</button><code>.btn_gray.btn_xs</code></div>
+					<div class="cg_item"><button type="button" class="btn btn_sm">미리보기</button><code>.btn_sm</code></div>
+					<div class="cg_item"><button type="button" class="btn btn_xs">수정</button><code>.btn_xs</code></div>
 				</div>
 				<h3 class="cg_sub">글자 · 아이콘<code>.icon_btn .icon_x .modal_close</code></h3>
 				<div class="cg_row">
@@ -241,7 +270,7 @@
 				</div>
 			</section>
 			<!-- 코드 · 사이즈 -->
-			<section class="cg_sec" id="c14">
+			<section class="cg_sec" id="c15">
 				<h2>코드 · 사이즈<code>.code .size_name</code></h2>
 				<div class="cg_row">
 					<div class="cg_item"><span class="code">GF0007S001</span><code>.code</code></div>
@@ -251,7 +280,7 @@
 				</div>
 			</section>
 			<!-- 모달: 미리보기 -->
-			<section class="cg_sec" id="c15">
+			<section class="cg_sec" id="c16">
 				<h2>모달: 미리보기<code>.modal .modal_box</code></h2>
 				<div class="cg_stage cg_stage__pv">
 					<div class="modal">
@@ -263,7 +292,7 @@
 								<button type="button" class="chip" aria-pressed="false">250x250</button>
 								<form class="pv_custom" novalidate>
 									<input type="text" class="pv_custom_input" value="300" placeholder="예: 300x300" aria-label="사이즈 입력 예시">
-									<button type="submit" class="btn btn_gray btn_xs">사이즈 보기</button>
+									<button type="submit" class="btn btn_xs">사이즈 보기</button>
 									<span class="pv_custom_msg">형식: 300x300</span>
 								</form>
 							</div>
@@ -278,7 +307,7 @@
 				</div>
 			</section>
 			<!-- 모달: 소스보기 -->
-			<section class="cg_sec" id="c16">
+			<section class="cg_sec" id="c17">
 				<h2>모달: 소스보기<code>#sourceModal</code></h2>
 				<div class="cg_stage cg_stage__src">
 					<div class="modal" id="sourceModal">
@@ -294,7 +323,7 @@
 							</div>
 							<div class="modal_foot">
 								<span class="note">적용하지 않은 수정 내용이 있습니다.</span>
-								<button type="button" class="btn btn_gray">닫기</button>
+								<button type="button" class="btn">닫기</button>
 								<button type="button" class="btn btn_primary">적용</button>
 							</div>
 						</div>
@@ -302,7 +331,7 @@
 				</div>
 			</section>
 			<!-- 모달: 알림 · 확인 -->
-			<section class="cg_sec" id="c17">
+			<section class="cg_sec" id="c18">
 				<h2>모달: 알림 · 확인<code>.modal__alert .alert_box</code></h2>
 				<div class="cg_two">
 					<div class="cg_stage cg_stage__alert">
@@ -315,7 +344,7 @@
 									<ul class="alert_notes"><li>파일을 올린 사이즈 3개가 등록됩니다.</li><li>파일이 없는 사이즈 11개는 등록되지 않습니다.</li></ul>
 								</div>
 								<div class="alert_actions">
-									<button type="button" class="btn btn_gray">취소</button>
+									<button type="button" class="btn">취소</button>
 									<button type="button" class="btn btn_primary">등록</button>
 								</div>
 							</div>
@@ -331,7 +360,7 @@
 									<ul class="alert_notes"><li>사이즈 14개가 모두 송출 중지됩니다.</li><li class="is_info">중지하는 동안 광고는 일반 상품 고정 프레임으로 나갑니다.</li></ul>
 								</div>
 								<div class="alert_actions">
-									<button type="button" class="btn btn_gray">취소</button>
+									<button type="button" class="btn">취소</button>
 									<button type="button" class="btn btn_danger_fill">송출 중지</button>
 								</div>
 							</div>
@@ -340,7 +369,7 @@
 				</div>
 			</section>
 			<!-- 모달: 프레임 종류 고르기 -->
-			<section class="cg_sec" id="c18">
+			<section class="cg_sec" id="c19">
 				<h2>모달: 프레임 종류 고르기<code>.pick_box</code></h2>
 				<div class="cg_two">
 					<div class="cg_stage cg_stage__pick">
@@ -370,7 +399,7 @@
 				</div>
 			</section>
 			<!-- 모달: 같은 사이즈 파일 고르기 -->
-			<section class="cg_sec" id="c19">
+			<section class="cg_sec" id="c20">
 				<h2>모달: 같은 사이즈 파일 고르기<code>.pick_file_box</code></h2>
 				<div class="cg_stage cg_stage__file">
 					<div class="modal modal__alert">
@@ -383,7 +412,7 @@
 								<label class="pick_file_row"><span class="pick_file_size">728x90</span><select><option>magazine_728x90_a.html</option><option>magazine_728x90_b.html</option></select></label>
 							</div>
 							<div class="alert_actions">
-								<button type="button" class="btn btn_gray">취소</button>
+								<button type="button" class="btn">취소</button>
 								<button type="button" class="btn btn_primary">선택 완료</button>
 							</div>
 						</div>
@@ -392,6 +421,6 @@
 			</section>
 		</main>
 	</div>
-	<script src="js/openrtb_admin_components.js"></script>
+	<script src="guide.js"></script>
 </body>
 </html>

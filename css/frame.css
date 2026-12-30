@@ -122,28 +122,8 @@
 }
 
 /* 테이블 */
-.panel {
-  border: 1px solid var(--c-line);
-  border-radius: var(--radius);
-  background: #FFFFFF;
-  overflow-x: auto;
-}
-
 .list_tbl {
-  width: 100%;
   min-width: 1040px;
-  table-layout: fixed;
-}
-
-.list_tbl th {
-  padding: 9px 12px;
-  border-bottom: 1px solid var(--c-line);
-  text-align: left;
-  background: var(--c-head-bg);
-  color: var(--c-navy);
-  border-bottom-color: var(--c-head-line);
-  font-size: 13px;
-  font-weight: 600;
 }
 
 .list_tbl th:first-child,
@@ -154,13 +134,6 @@
 .list_tbl th:last-child,
 .list_tbl td:last-child {
   padding-right: 20px;
-}
-
-.list_tbl td,
-.form_tbl td {
-  padding: 8px 12px;
-  border-bottom: 1px solid var(--c-line-2);
-  vertical-align: middle;
 }
 
 .list_tbl .col_frame {
@@ -829,7 +802,10 @@
 }
 
 .bulk_bar .btn {
+  min-height: 34px;
   margin-left: 4px;
+  padding: 0 12px;
+  font-size: 12px;
 }
 
 .prod {
@@ -884,26 +860,8 @@
   display: none;
 }
 
-.form_tbl_wrap {
-  border: 1px solid var(--c-line);
-  border-radius: 6px;
-  overflow-x: auto;
-}
-
 .form_tbl {
-  width: 100%;
   min-width: 960px;
-  table-layout: fixed;
-}
-
-.form_tbl th {
-  padding: 10px 12px;
-  background: var(--c-head-bg);
-  border-bottom: 1px solid var(--c-head-line);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--c-navy);
-  text-align: left;
 }
 
 .form_tbl th:first-child,
@@ -954,82 +912,82 @@
 }
 
 /* 수정 화면: 고른 사이즈 표 */
-.form_tbl__pick {
+.edit_split .form_tbl {
   min-width: 1100px;
 }
 
-.form_tbl__pick :is(.col_no, .col_icon2) {
+.edit_split .form_tbl :is(.col_no, .col_icon2) {
   width: 52px;
 }
 
-.form_tbl__pick .col_code {
+.edit_split .form_tbl .col_code {
   width: 110px;
 }
 
-.form_tbl__pick .col_prod {
+.edit_split .form_tbl .col_prod {
   width: 310px;
 }
 
-.form_tbl__pick .col_check {
+.edit_split .form_tbl .col_check {
   width: 120px;
 }
 
 @media (max-width: 1600px) {
-  .form_tbl__pick {
+  .edit_split .form_tbl {
     min-width: 820px;
   }
 
-  .form_tbl__pick :is(th, td) {
+  .edit_split .form_tbl :is(th, td) {
     padding-left: 8px;
     padding-right: 8px;
   }
 
-  .form_tbl__pick :is(.col_no, .col_icon2) {
+  .edit_split .form_tbl :is(.col_no, .col_icon2) {
     width: 46px;
   }
 
-  .form_tbl.form_tbl__pick .col_size {
+  .edit_split .form_tbl .col_size {
     width: 122px;
   }
 
-  .form_tbl__pick .col_code {
+  .edit_split .form_tbl .col_code {
     width: 94px;
   }
 
-  .form_tbl__pick .col_prod {
+  .edit_split .form_tbl .col_prod {
     width: 194px;
   }
 
-  .form_tbl__pick .col_check {
+  .edit_split .form_tbl .col_check {
     width: 84px;
   }
 
-  .form_tbl__pick .col_icon {
+  .edit_split .form_tbl .col_icon {
     width: 62px;
   }
 
-  .form_tbl__pick :is(.prod_line, .file_line, .cell_size) {
+  .edit_split .form_tbl :is(.prod_line, .file_line, .cell_size) {
     flex-wrap: wrap;
   }
 
-  .form_tbl__pick td:has(> .prod_line) {
+  .edit_split .form_tbl td:has(> .prod_line) {
     white-space: normal;
   }
 
-  .form_tbl__pick .file_line {
+  .edit_split .form_tbl .file_line {
     column-gap: 10px;
   }
 
-  .form_tbl__pick .file_up {
+  .edit_split .form_tbl .file_up {
     margin-left: 0;
   }
 
-  .form_tbl__pick .file_name {
+  .edit_split .form_tbl .file_name {
     white-space: normal;
     overflow-wrap: anywhere;
   }
 
-  .form_tbl__pick .file_meta {
+  .edit_split .form_tbl .file_meta {
     margin-top: 4px;
   }
 }
@@ -1052,49 +1010,49 @@
     flex-wrap: wrap;
   }
 
-  .form_tbl__pick {
+  .edit_split .form_tbl {
     min-width: 660px;
   }
 
-  .form_tbl__pick :is(th, td) {
+  .edit_split .form_tbl :is(th, td) {
     padding-left: 6px;
     padding-right: 6px;
   }
 
-  .form_tbl__pick .col_no {
+  .edit_split .form_tbl .col_no {
     width: 46px;
   }
 
-  .form_tbl.form_tbl__pick .col_size {
+  .edit_split .form_tbl .col_size {
     width: 92px;
   }
 
-  .form_tbl__pick .col_code {
+  .edit_split .form_tbl .col_code {
     width: 86px;
   }
 
-  .form_tbl__pick .col_prod {
+  .edit_split .form_tbl .col_prod {
     width: 182px;
   }
 
-  .form_tbl__pick .col_check {
+  .edit_split .form_tbl .col_check {
     width: 62px;
   }
 
-  .form_tbl__pick .col_icon {
+  .edit_split .form_tbl .col_icon {
     width: 56px;
   }
 
-  .form_tbl__pick .col_icon2 {
+  .edit_split .form_tbl .col_icon2 {
     width: 36px;
   }
 
-  .form_tbl__pick :is(.file_up, .file_add) {
+  .edit_split .form_tbl :is(.file_up, .file_add) {
     padding: 0 6px;
     white-space: nowrap;
   }
 
-  .form_tbl__pick .prod input {
+  .edit_split .form_tbl .prod input {
     width: 40px;
   }
 }
@@ -1238,13 +1196,6 @@
   margin-right: auto;
   font-size: 13px;
   color: var(--c-danger);
-}
-
-.form_foot .btn_ghost {
-  border: 1px solid var(--c-line-3);
-  background: #FFFFFF;
-  color: var(--c-text);
-  font-weight: 500;
 }
 
 @media (max-width: 1100px) {
@@ -1772,6 +1723,9 @@
 
 .size_del .btn {
   align-self: flex-start;
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 12px;
 }
 
 /********** 광고주 맞춤 (리스트 · 등록 · 수정) **********/
@@ -2040,10 +1994,6 @@ tr[data-state="paused"] .adv_chip {
 
 /********** 광고주별 제외 배너 **********/
 
-.search_add+.search_add {
-  margin-left: 0;
-}
-
 /* overflow: 배너 고르는 목록이 창 밖으로 나와도 잘리지 않게 */
 .excl_modal .modal_box {
   width: 1160px;
@@ -2257,21 +2207,15 @@ tr[data-state="paused"] .adv_chip {
   color: var(--c-primary-dark);
 }
 
-.excl_tbl_wrap {
+.excl_list .tbl_wrap {
   flex: 1;
   min-height: 0;
-  overflow: auto;
-  border: 1px solid var(--c-line);
-  border-radius: var(--radius);
 }
 
 .excl_tbl {
-  width: 100%;
   min-width: 740px;
-  table-layout: fixed;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 13px;
 }
 
 .excl_tbl .col_adv {
@@ -2290,17 +2234,9 @@ tr[data-state="paused"] .adv_chip {
   position: sticky;
   z-index: 1;
   top: 0;
-  padding: 9px 12px;
-  border-bottom: 1px solid var(--c-head-line);
-  background: var(--c-head-bg);
-  font-weight: 600;
-  text-align: left;
-  color: var(--c-navy);
 }
 
 .excl_tbl td {
-  padding: 8px 12px;
-  border-bottom: 1px solid var(--c-line-2);
   line-height: 1.5;
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -2318,7 +2254,6 @@ tr[data-state="paused"] .adv_chip {
 
 .excl_tbl td:first-child b {
   display: block;
-  font-size: 14px;
   color: var(--c-navy);
 }
 

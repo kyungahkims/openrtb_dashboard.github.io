@@ -161,7 +161,7 @@
     nav.innerHTML = btn(page - 1, '‹ 이전', page === 1) + nums + btn(page + 1, '다음 ›', page === pages);
   };
   const paginate = (tbody) => {
-    const next = tbody.closest('.panel').nextElementSibling;   // 표 박스 바로 아래
+    const next = tbody.closest('.tbl_wrap').nextElementSibling;   // 표 박스 바로 아래
     const nav = next?.matches('[data-pager]') ? next : null;
     const matched = $$('tr[data-frame-row]', tbody).filter((r) => r.dataset.match === '1');
     const size = Number(tbody.closest('table').dataset.pageSize);

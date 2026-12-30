@@ -117,7 +117,7 @@ const bannerFrame = (source, size) => {
         + sizes.map((s) => `<button type="button" class="chip" data-size="${s}">${s}</button>`).join('')
         + (custom ? `<form class="pv_custom" data-pv-custom novalidate>
             <input type="text" class="pv_custom_input" placeholder="예: 300x300" aria-label="보고 싶은 사이즈 (가로x세로)" autocomplete="off">
-            <button type="submit" class="btn btn_gray btn_xs">사이즈 보기</button>
+            <button type="submit" class="btn btn_xs">사이즈 보기</button>
             <span class="pv_custom_msg" data-pv-msg role="status"></span>
           </form>` : '');
       chips.hidden = sizes.length < 2 && !custom;

@@ -138,7 +138,7 @@ const rankCls = (rank) => (rank === 1 ? ' is_best' : rank === 2 || rank === 3 ? 
 const STAT_COLS = [['imp', '송출 수'], ['clk', '클릭 수'], ['roas', '세션 ROAS'], ['ctr', 'CTR']];
 const statThs = (group, text = (key, name) => name) => STAT_COLS.map(([key, name], i) => {
   const [cls, attr] = group(i);
-  return `<th scope="col" class="ta_r pf_pg_sub${cls}"${attr}>${text(key, name)}</th>`;
+  return `<th scope="col" class="pf_pg_sub${cls}"${attr}>${text(key, name)}</th>`;
 }).join('');
 const statTds = (s, group, { rank = 0, low = true } = {}) => STAT_COLS.map(([key], i) => {
   const [cls, attr] = group(i);

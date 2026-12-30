@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>프레임 컴포넌트 | 프레임 어드민</title>
+	<link rel="icon" href="data:,">
+	<link rel="stylesheet" href="../css/common.css">
+	<link rel="stylesheet" href="../css/frame.css">
+	<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+	<div class="cg">
+		<nav class="cg_nav" aria-label="컴포넌트">
+			<div class="cg_files"><a href="common.html">공통</a><a href="frame.html" aria-current="page">프레임</a><a href="perf.html">성과 리포트</a></div>
+			<h2>목록</h2>
+			<ul>
+				<li><a href="#c1">상태 카드</a></li>
+				<li><a href="#c2">다른 매체 안내</a></li>
+				<li><a href="#c3">송출 스위치</a></li>
+				<li><a href="#c4">프레임 목록</a></li>
+				<li><a href="#c5">전체 보기 묶음</a></li>
+				<li><a href="#c6">광고주 맞춤 목록</a></li>
+			</ul>
+			<h2>등록 · 수정</h2>
+			<ul>
+				<li><a href="#c7">기본 정보</a></li>
+				<li><a href="#c8">광고주 고르기</a></li>
+				<li><a href="#c9">파일 끌어 놓기</a></li>
+				<li><a href="#c10">상품 수 한 번에 바꾸기 · 사이즈 추가</a></li>
+				<li><a href="#c11">등록 파일 표</a></li>
+				<li><a href="#c12">아래 버튼 줄</a></li>
+				<li><a href="#c13">수정 화면 제목</a></li>
+				<li><a href="#c14">수정할 사이즈 고르기</a></li>
+			</ul>
+			<h2>창</h2>
+			<ul>
+				<li><a href="#c15">버전 관리 / 삭제</a></li>
+				<li><a href="#c16">광고주별 제외 배너</a></li>
+			</ul>
+		</nav>
+		<main class="cg_main">
+			<header class="cg_head"><h1>프레임 컴포넌트</h1><code>common.css + frame.css</code><span>담당 <b>RTB 스쿼드 김경아</b></span></header>
+			<!-- 상태 카드 -->
+			<section class="cg_sec" id="c1">
+				<h2>상태 카드<code>.stat_cards</code></h2>
+				<section class="stat_cards" aria-label="상태 요약">
+					<button type="button" class="stat_card is_active" aria-pressed="true"> <span class="stat_text"><span class="stat_label">전체</span><span class="stat_num">3</span></span> <svg class="stat_ill" viewBox="0 0 140 92" aria-hidden="true"><circle cx="96" cy="46" r="34" fill="#E3E8F1"/><rect x="82" y="30" width="22" height="18" rx="3" fill="#B9C5DA"/><rect x="88" y="40" width="22" height="18" rx="3" fill="#14203A"/></svg> </button>
+					<button type="button" class="stat_card stat_card__live" aria-pressed="false"> <span class="stat_text"><span class="stat_label">송출 중</span><span class="stat_num">3</span></span> <svg class="stat_ill" viewBox="0 0 140 92" aria-hidden="true"><circle cx="96" cy="46" r="34" fill="#E8F1FE"/><circle cx="96" cy="46" r="22" fill="#4F93F2"/><path d="M91 36v20l16-10z" fill="#FFFFFF"/></svg> </button>
+					<button type="button" class="stat_card stat_card__paused" aria-pressed="false"> <span class="stat_text"><span class="stat_label">송출 중지</span><span class="stat_num">0</span></span> <svg class="stat_ill" viewBox="0 0 140 92" aria-hidden="true"><circle cx="96" cy="46" r="34" fill="#FDEDEE"/><circle cx="96" cy="46" r="22" fill="#E5484D"/><rect x="88" y="36" width="5" height="20" rx="1.5" fill="#FFFFFF"/><rect x="99" y="36" width="5" height="20" rx="1.5" fill="#FFFFFF"/></svg> </button>
+				</section>
+				<h3 class="cg_sub">검색 중<code>.is_idle</code></h3>
+				<section class="stat_cards" aria-label="상태 요약">
+					<button type="button" class="stat_card is_idle" aria-pressed="false"> <span class="stat_text"><span class="stat_label">전체</span><span class="stat_num">3</span></span> <svg class="stat_ill" viewBox="0 0 140 92" aria-hidden="true"><circle cx="96" cy="46" r="34" fill="#E3E8F1"/><rect x="82" y="30" width="22" height="18" rx="3" fill="#B9C5DA"/><rect x="88" y="40" width="22" height="18" rx="3" fill="#14203A"/></svg> </button>
+					<button type="button" class="stat_card stat_card__live is_idle" aria-pressed="false"> <span class="stat_text"><span class="stat_label">송출 중</span><span class="stat_num">2</span></span> <svg class="stat_ill" viewBox="0 0 140 92" aria-hidden="true"><circle cx="96" cy="46" r="34" fill="#E8F1FE"/><circle cx="96" cy="46" r="22" fill="#4F93F2"/><path d="M91 36v20l16-10z" fill="#FFFFFF"/></svg> </button>
+					<button type="button" class="stat_card stat_card__paused is_idle" aria-pressed="false"> <span class="stat_text"><span class="stat_label">송출 중지</span><span class="stat_num">1</span></span> <svg class="stat_ill" viewBox="0 0 140 92" aria-hidden="true"><circle cx="96" cy="46" r="34" fill="#FDEDEE"/><circle cx="96" cy="46" r="22" fill="#E5484D"/><rect x="88" y="36" width="5" height="20" rx="1.5" fill="#FFFFFF"/><rect x="99" y="36" width="5" height="20" rx="1.5" fill="#FFFFFF"/></svg> </button>
+				</section>
+			</section>
+			<!-- 다른 매체 안내 -->
+			<section class="cg_sec" id="c2">
+				<h2>다른 매체 안내<code>.other_hint</code></h2>
+				<div class="search_bar"><div class="other_hint"> <span>Kakao RTB 프레임 코드입니다.</span> <a href="#">Kakao RTB 전체 보기</a> </div></div>
+			</section>
+			<!-- 송출 스위치 -->
+			<section class="cg_sec" id="c3">
+				<h2>송출 스위치<code>.switch</code></h2>
+				<div class="cg_row">
+					<div class="cg_item"><label class="switch"><input type="checkbox" checked aria-label="송출 중"><span></span></label><code>.switch</code></div>
+					<div class="cg_item"><label class="switch"><input type="checkbox" aria-label="송출 중지"><span></span></label><code>.switch</code></div>
+					<div class="cg_item"><label class="switch switch__sm"><input type="checkbox" checked aria-label="사이즈 송출 중"><span></span></label><code>.switch__sm</code></div>
+					<div class="cg_item"><label class="switch switch__sm"><input type="checkbox" aria-label="사이즈 송출 중지"><span></span></label><code>.switch__sm</code></div>
+				</div>
+			</section>
+			<!-- 프레임 목록 -->
+			<section class="cg_sec" id="c4">
+				<h2>프레임 목록<code>.list_tbl</code></h2>
+				<div class="tbl_wrap">
+					<table class="list_tbl">
+						<colgroup><col class="col_frame"><col class="col_use"><col class="col_code"><col class="col_prod"><col><col class="col_manage"></colgroup>
+						<thead><tr><th scope="col">프레임</th><th scope="col">송출</th><th scope="col">프레임 코드</th><th scope="col">상품 수</th><th scope="col">파일</th><th scope="col">관리</th></tr></thead>
+						<tbody>
+							<tr data-frame-row data-state="live" class="is_toggle_row">
+								<td><div class="frame_cell"><button type="button" class="expand_btn" aria-expanded="true" aria-label="매거진 사이즈 펼치기 / 접기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span class="frame_name">매거진</span><small class="frame_sum"><span class="sum_on">송출 중 13</span> · <span class="sum_off">송출 중지 1</span></small></div></td>
+								<td><label class="switch"><input type="checkbox" checked aria-label="매거진 송출"><span></span></label></td>
+								<td></td>
+								<td></td>
+								<td><div class="frame_meta"><span>14개</span></div></td>
+								<td><div class="manage"><button type="button" class="btn btn_sm">미리보기</button><a href="#" class="btn btn_sm">수정</a></div></td>
+							</tr>
+							<tr class="size_row">
+								<td><span class="size_label"><span class="size_name">300x250</span></span></td>
+								<td><label class="switch switch__sm"><input type="checkbox" checked aria-label="매거진 300x250 송출"><span></span></label></td>
+								<td><span class="code">GF0007S001</span></td>
+								<td><span class="prod_count">3개</span></td>
+								<td><span class="code">magazine_300x250.html</span></td>
+								<td><div class="manage"><button type="button" class="btn btn_xs">미리보기</button><a href="#" class="btn btn_xs">수정</a></div></td>
+							</tr>
+							<tr class="size_row">
+								<td><span class="size_label"><span class="size_name">250x250</span></span></td>
+								<td><label class="switch switch__sm"><input type="checkbox" checked aria-label="매거진 250x250 송출"><span></span></label></td>
+								<td><span class="code">GF0007S003</span></td>
+								<td><span class="prod_count">1~2개</span></td>
+								<td><span class="code">magazine_250x250.html</span></td>
+								<td><div class="manage"><button type="button" class="btn btn_xs">미리보기</button><a href="#" class="btn btn_xs">수정</a></div></td>
+							</tr>
+							<tr class="size_row is_off">
+								<td><span class="size_label"><span class="size_name">336x280</span></span></td>
+								<td><label class="switch switch__sm"><input type="checkbox" aria-label="매거진 336x280 송출"><span></span></label></td>
+								<td><span class="code">GF0007S002</span></td>
+								<td><span class="prod_count">3개</span></td>
+								<td><span class="code">magazine_336x280.html</span></td>
+								<td><div class="manage"><button type="button" class="btn btn_xs">미리보기</button><a href="#" class="btn btn_xs">수정</a></div></td>
+							</tr>
+							<tr data-frame-row data-state="live" class="is_toggle_row">
+								<td><div class="frame_cell"><button type="button" class="expand_btn" aria-expanded="false" aria-label="비비 (블프 블라인드) 사이즈 펼치기 / 접기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span class="frame_name">비비 (블프 블라인드)</span><small class="frame_sum"><span class="sum_on">송출 중 14</span> · <span class="sum_off">송출 중지 0</span></small></div></td>
+								<td><label class="switch"><input type="checkbox" checked aria-label="비비 (블프 블라인드) 송출"><span></span></label></td>
+								<td></td>
+								<td></td>
+								<td><div class="frame_meta"><span>14개</span></div></td>
+								<td><div class="manage"><button type="button" class="btn btn_sm">미리보기</button><a href="#" class="btn btn_sm">수정</a></div></td>
+							</tr>
+							<tr data-frame-row data-state="paused" class="is_toggle_row">
+								<td><div class="frame_cell"><button type="button" class="expand_btn" aria-expanded="false" aria-label="매거진 (가격 숨김) 사이즈 펼치기 / 접기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span class="frame_name">매거진 (가격 숨김)</span><small class="frame_sum"><span class="sum_off">전체 송출 중지</span></small></div></td>
+								<td><label class="switch"><input type="checkbox" aria-label="매거진 (가격 숨김) 송출"><span></span></label></td>
+								<td></td>
+								<td></td>
+								<td><div class="frame_meta"><span>14개</span></div></td>
+								<td><div class="manage"><button type="button" class="btn btn_sm">미리보기</button><a href="#" class="btn btn_sm">수정</a></div></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<h3 class="cg_sub">송출 중지한 프레임 펼침<code>data-state="paused"</code></h3>
+				<div class="tbl_wrap">
+					<table class="list_tbl">
+						<colgroup><col class="col_frame"><col class="col_use"><col class="col_code"><col class="col_prod"><col><col class="col_manage"></colgroup>
+						<thead><tr><th scope="col">프레임</th><th scope="col">송출</th><th scope="col">프레임 코드</th><th scope="col">상품 수</th><th scope="col">파일</th><th scope="col">관리</th></tr></thead>
+						<tbody>
+							<tr data-frame-row data-state="paused" class="is_toggle_row">
+								<td><div class="frame_cell"><button type="button" class="expand_btn" aria-expanded="true" aria-label="매거진 (가격 숨김) 사이즈 펼치기 / 접기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span class="frame_name">매거진 (가격 숨김)</span><small class="frame_sum"><span class="sum_off">전체 송출 중지</span></small></div></td>
+								<td><label class="switch"><input type="checkbox" aria-label="매거진 (가격 숨김) 송출"><span></span></label></td>
+								<td></td>
+								<td></td>
+								<td><div class="frame_meta"><span>14개</span></div></td>
+								<td><div class="manage"><button type="button" class="btn btn_sm">미리보기</button><a href="#" class="btn btn_sm">수정</a></div></td>
+							</tr>
+							<tr class="size_row is_off">
+								<td><span class="size_label"><span class="size_name">300x250</span></span></td>
+								<td><label class="switch switch__sm"><input type="checkbox" aria-label="매거진 (가격 숨김) 300x250 송출"><span></span></label></td>
+								<td><span class="code">GF0006S001</span></td>
+								<td><span class="prod_count">3개</span></td>
+								<td><span class="code">magazineNo_300x250.html</span></td>
+								<td><div class="manage"><button type="button" class="btn btn_xs">미리보기</button><a href="#" class="btn btn_xs">수정</a></div></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<h3 class="cg_sub">검색 결과 없음<code>.empty_row</code></h3>
+				<div class="tbl_wrap">
+					<table class="list_tbl">
+						<colgroup><col class="col_frame"><col class="col_use"><col class="col_code"><col class="col_prod"><col><col class="col_manage"></colgroup>
+						<thead><tr><th scope="col">프레임</th><th scope="col">송출</th><th scope="col">프레임 코드</th><th scope="col">상품 수</th><th scope="col">파일</th><th scope="col">관리</th></tr></thead>
+						<tbody><tr class="empty_row"><td colspan="6">검색 결과가 없습니다.</td></tr></tbody>
+					</table>
+				</div>
+			</section>
+			<!-- 전체 보기 묶음 -->
+			<section class="cg_sec" id="c5">
+				<h2>전체 보기 묶음<code>.grp</code></h2>
+				<section class="grp" aria-label="상품 오토">
+					<div class="grp_head">
+						<h2 class="grp_title">상품 오토 프레임</h2>
+						<div class="grp_stat"><span>전체<b>6</b></span><span class="is_on">송출 중<b>5</b></span><span class="is_off">송출 중지<b>1</b></span></div>
+						<a href="#" class="panel_link">바로가기 ›</a>
+					</div>
+					<div class="grp_sub">
+						<span class="tag tag__web">웹 · 모바일</span>
+						<div class="grp_stat"><span>전체<b>3</b></span><span class="is_on">송출 중<b>2</b></span><span class="is_off">송출 중지<b>1</b></span></div>
+					</div>
+					<div class="tbl_wrap">
+						<table class="list_tbl">
+							<colgroup><col class="col_frame"><col class="col_use"><col class="col_code"><col class="col_prod"><col><col class="col_manage"></colgroup>
+							<thead><tr><th scope="col">프레임</th><th scope="col">송출</th><th scope="col">프레임 코드</th><th scope="col">상품 수</th><th scope="col">파일</th><th scope="col">관리</th></tr></thead>
+							<tbody>
+								<tr data-frame-row data-state="live">
+									<td><div class="frame_cell"><span class="frame_name">레드오토</span></div></td>
+									<td><label class="switch"><input type="checkbox" checked aria-label="레드오토 송출"><span></span></label></td>
+									<td><span class="code code__strong">GAW0050000</span></td>
+									<td><span class="prod_count">1~4개</span></td>
+									<td><div class="frame_meta"><span>RED.html</span></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm">미리보기</button><a href="#" class="btn btn_sm">수정</a></div></td>
+								</tr>
+								<tr data-frame-row data-state="live">
+									<td><div class="frame_cell"><span class="frame_name">매거진오토</span></div></td>
+									<td><label class="switch"><input type="checkbox" checked aria-label="매거진오토 송출"><span></span></label></td>
+									<td><span class="code code__strong">GAW0040000</span></td>
+									<td><span class="prod_count">2~4개</span></td>
+									<td><div class="frame_meta"><span>MAGAZINE.html</span></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm">미리보기</button><a href="#" class="btn btn_sm">수정</a></div></td>
+								</tr>
+								<tr data-frame-row data-state="paused">
+									<td><div class="frame_cell"><span class="frame_name">매거진오토 (가격 숨김)</span></div></td>
+									<td><label class="switch"><input type="checkbox" aria-label="매거진오토 (가격 숨김) 송출"><span></span></label></td>
+									<td><span class="code code__strong">GAW0030000</span></td>
+									<td><span class="prod_count">2~4개</span></td>
+									<td><div class="frame_meta"><span>MAGAZINENO.html</span></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm">미리보기</button><a href="#" class="btn btn_sm">수정</a></div></td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+					<nav class="pager" aria-label="페이지 이동"><button type="button" class="pg_btn pg_nav" disabled>‹ 이전</button><button type="button" class="pg_btn" aria-current="page">1</button><button type="button" class="pg_btn pg_nav" disabled>다음 ›</button></nav>
+					<div class="grp_sub">
+						<span class="tag tag__app">앱</span>
+						<div class="grp_stat"><span>전체<b>3</b></span><span class="is_on">송출 중<b>3</b></span><span class="is_off">송출 중지<b>0</b></span></div>
+					</div>
+					<div class="tbl_wrap">
+						<table class="list_tbl">
+							<colgroup><col class="col_frame"><col class="col_use"><col class="col_code"><col class="col_prod"><col><col class="col_manage"></colgroup>
+							<thead><tr><th scope="col">프레임</th><th scope="col">송출</th><th scope="col">프레임 코드</th><th scope="col">상품 수</th><th scope="col">파일</th><th scope="col">관리</th></tr></thead>
+							<tbody>
+								<tr data-frame-row data-state="live">
+									<td><div class="frame_cell"><span class="frame_name">레드오토</span></div></td>
+									<td><label class="switch"><input type="checkbox" checked aria-label="레드오토 송출"><span></span></label></td>
+									<td><span class="code code__strong">GAA0050000</span></td>
+									<td><span class="prod_count">1~4개</span></td>
+									<td><div class="frame_meta"><span>RED.html</span></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm">미리보기</button><a href="#" class="btn btn_sm">수정</a></div></td>
+								</tr>
+								<tr data-frame-row data-state="live">
+									<td><div class="frame_cell"><span class="frame_name">매거진오토</span></div></td>
+									<td><label class="switch"><input type="checkbox" checked aria-label="매거진오토 송출"><span></span></label></td>
+									<td><span class="code code__strong">GAA0040000</span></td>
+									<td><span class="prod_count">2~4개</span></td>
+									<td><div class="frame_meta"><span>MAGAZINE.html</span></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm">미리보기</button><a href="#" class="btn btn_sm">수정</a></div></td>
+								</tr>
+								<tr data-frame-row data-state="live">
+									<td><div class="frame_cell"><span class="frame_name">매거진오토 (가격 숨김)</span></div></td>
+									<td><label class="switch"><input type="checkbox" checked aria-label="매거진오토 (가격 숨김) 송출"><span></span></label></td>
+									<td><span class="code code__strong">GAA0030000</span></td>
+									<td><span class="prod_count">2~4개</span></td>
+									<td><div class="frame_meta"><span>MAGAZINENO.html</span></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm">미리보기</button><a href="#" class="btn btn_sm">수정</a></div></td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+					<nav class="pager" aria-label="페이지 이동"><button type="button" class="pg_btn pg_nav" disabled>‹ 이전</button><button type="button" class="pg_btn" aria-current="page">1</button><button type="button" class="pg_btn pg_nav" disabled>다음 ›</button></nav>
+				</section>
+				<section class="grp" aria-label="비상품">
+					<div class="grp_head">
+						<h2 class="grp_title">비상품 프레임</h2>
+						<div class="grp_stat"><span>전체<b>20</b></span><span class="is_on">송출 중<b>16</b></span><span class="is_off">송출 중지<b>4</b></span></div>
+						<a href="#" class="panel_link">바로가기 ›</a>
+					</div>
+					<div class="tbl_wrap">
+						<table class="list_tbl">
+							<colgroup><col class="col_frame"><col class="col_use"><col class="col_code"><col class="col_prod"><col><col class="col_manage"></colgroup>
+							<thead><tr><th scope="col">프레임</th><th scope="col">송출</th><th scope="col">프레임 코드</th><th scope="col">상품 수</th><th scope="col">파일</th><th scope="col">관리</th></tr></thead>
+							<tbody>
+								<tr data-frame-row data-state="live">
+									<td><div class="frame_cell"><span class="frame_name">블랙골드</span></div></td>
+									<td><label class="switch"><input type="checkbox" checked aria-label="블랙골드 송출"><span></span></label></td>
+									<td><span class="code code__strong">GN00040000</span></td>
+									<td><span class="prod_none">-</span></td>
+									<td><div class="frame_meta"><span>auto_i_blackGold.html</span></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm">미리보기</button><a href="#" class="btn btn_sm">수정</a></div></td>
+								</tr>
+								<tr data-frame-row data-state="live">
+									<td><div class="frame_cell"><span class="frame_name">화이트골드</span></div></td>
+									<td><label class="switch"><input type="checkbox" checked aria-label="화이트골드 송출"><span></span></label></td>
+									<td><span class="code code__strong">GN00050000</span></td>
+									<td><span class="prod_none">-</span></td>
+									<td><div class="frame_meta"><span>auto_i_whiteGold.html</span></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm">미리보기</button><a href="#" class="btn btn_sm">수정</a></div></td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+					<nav class="pager" aria-label="페이지 이동"><button type="button" class="pg_btn pg_nav" disabled>‹ 이전</button><button type="button" class="pg_btn" aria-current="page">1</button><button type="button" class="pg_btn">2</button><button type="button" class="pg_btn pg_nav">다음 ›</button></nav>
+				</section>
+			</section>
+			<!-- 광고주 맞춤 목록 -->
+			<section class="cg_sec" id="c6">
+				<h2>광고주 맞춤 목록<code>.list_tbl__adv</code></h2>
+				<div class="tbl_wrap">
+					<table class="list_tbl list_tbl__adv">
+						<colgroup><col class="col_adv"><col class="col_frame"><col class="col_use"><col class="col_code"><col class="col_prod"><col><col class="col_manage"></colgroup>
+						<thead>
+							<tr><th scope="col">광고주ID</th><th scope="col">프레임</th><th scope="col">송출</th><th scope="col">프레임 코드</th><th scope="col">상품 수</th><th scope="col">파일</th><th scope="col">관리</th></tr>
+						</thead>
+						<tbody>
+							<tr data-frame-row data-state="live" class="is_toggle_row">
+								<td><div class="frame_cell"><button type="button" class="expand_btn" aria-expanded="true" aria-label="블랙골드 커스텀 사이즈 펼치기 / 접기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span class="adv_chip">adv_car01</span></div></td>
+								<td><div class="frame_cell"><span class="frame_name">블랙골드 커스텀</span><small class="frame_sum"><span class="sum_on">송출 중 5</span> · <span class="sum_off">송출 중지 0</span></small></div></td>
+								<td><label class="switch"><input type="checkbox" checked aria-label="블랙골드 커스텀 송출"><span></span></label></td>
+								<td></td>
+								<td></td>
+								<td><div class="frame_meta"><span>5개</span></div></td>
+								<td><div class="manage"><button type="button" class="btn btn_sm">미리보기</button><a href="#" class="btn btn_sm">수정</a></div></td>
+							</tr>
+							<tr class="size_row">
+								<td></td>
+								<td><span class="size_label"><span class="size_name">300x250</span></span></td>
+								<td><label class="switch switch__sm"><input type="checkbox" checked aria-label="블랙골드 커스텀 300x250 송출"><span></span></label></td>
+								<td><span class="code">GF0103S001</span></td>
+								<td><span class="prod_count">3개</span></td>
+								<td><span class="code">car01_blackgold_300x250.html</span></td>
+								<td><div class="manage"><button type="button" class="btn btn_xs">미리보기</button><a href="#" class="btn btn_xs">수정</a></div></td>
+							</tr>
+							<tr class="size_row">
+								<td></td>
+								<td><span class="size_label"><span class="size_name">336x280</span></span></td>
+								<td><label class="switch switch__sm"><input type="checkbox" checked aria-label="블랙골드 커스텀 336x280 송출"><span></span></label></td>
+								<td><span class="code">GF0103S002</span></td>
+								<td><span class="prod_count">3개</span></td>
+								<td><span class="code">car01_blackgold_336x280.html</span></td>
+								<td><div class="manage"><button type="button" class="btn btn_xs">미리보기</button><a href="#" class="btn btn_xs">수정</a></div></td>
+							</tr>
+							<tr class="size_row">
+								<td></td>
+								<td><span class="size_label"><span class="size_name">300x600</span></span></td>
+								<td><label class="switch switch__sm"><input type="checkbox" checked aria-label="블랙골드 커스텀 300x600 송출"><span></span></label></td>
+								<td><span class="code">GF0103S003</span></td>
+								<td><span class="prod_count">2개</span></td>
+								<td><span class="code">car01_blackgold_300x600.html</span></td>
+								<td><div class="manage"><button type="button" class="btn btn_xs">미리보기</button><a href="#" class="btn btn_xs">수정</a></div></td>
+							</tr>
+							<tr data-frame-row data-state="paused" class="is_toggle_row">
+								<td><div class="frame_cell"><button type="button" class="expand_btn" aria-expanded="false" aria-label="비비 커스텀 사이즈 펼치기 / 접기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span class="adv_chip">adv_fashion02</span></div></td>
+								<td><div class="frame_cell"><span class="frame_name">비비 커스텀</span><small class="frame_sum"><span class="sum_off">전체 송출 중지</span></small></div></td>
+								<td><label class="switch"><input type="checkbox" aria-label="비비 커스텀 송출"><span></span></label></td>
+								<td></td>
+								<td></td>
+								<td><div class="frame_meta"><span>3개</span></div></td>
+								<td><div class="manage"><button type="button" class="btn btn_sm">미리보기</button><a href="#" class="btn btn_sm">수정</a></div></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<h3 class="cg_sub">검색 결과 없음<code>.empty_row</code></h3>
+				<div class="tbl_wrap">
+					<table class="list_tbl list_tbl__adv">
+						<colgroup><col class="col_adv"><col class="col_frame"><col class="col_use"><col class="col_code"><col class="col_prod"><col><col class="col_manage"></colgroup>
+						<thead>
+							<tr><th scope="col">광고주ID</th><th scope="col">프레임</th><th scope="col">송출</th><th scope="col">프레임 코드</th><th scope="col">상품 수</th><th scope="col">파일</th><th scope="col">관리</th></tr>
+						</thead>
+						<tbody><tr class="empty_row"><td colspan="7">검색 결과가 없습니다.</td></tr></tbody>
+					</table>
+				</div>
+			</section>
+			<!-- 기본 정보 -->
+			<section class="cg_sec" id="c7">
+				<h2>기본 정보<code>.info_tbl</code></h2>
+				<form class="form_wrap">
+					<section class="box">
+						<h2 class="box_title">1. 기본 정보</h2>
+						<div class="info_tbl">
+							<label class="field"><span>프레임 이름 <span class="req" aria-hidden="true">*</span><span class="sr_only">(필수)</span></span><input type="text" class="input is_invalid" name="frame_name" value="레드오토" required><span class="field_err">이미 같은 유형에 있는 프레임 이름입니다.</span></label>
+							<div class="field" role="group">
+								<span>사용처 <span class="req" aria-hidden="true">*</span><span class="sr_only">(필수)</span></span>
+								<div class="check_group">
+									<label class="check"><input type="checkbox" name="use[]" value="web" checked>웹 · 모바일</label>
+									<label class="check"><input type="checkbox" name="use[]" value="app" checked>앱</label>
+								</div>
+							</div>
+							<div class="field" role="radiogroup">
+								<span>가격 표시 <span class="req" aria-hidden="true">*</span><span class="sr_only">(필수)</span></span>
+								<div class="check_group"><label class="check"><input type="radio" name="price" value="yes" checked>가격 있음</label><label class="check"><input type="radio" name="price" value="no">가격 없음</label></div>
+							</div>
+						</div>
+					</section>
+				</form>
+				<h3 class="cg_sub">수정 화면<code>.input[readonly]</code></h3>
+				<form class="form_wrap">
+					<section class="box">
+						<h2 class="box_title">1. 기본 정보</h2>
+						<div class="info_tbl">
+							<label class="field"><span>프레임 이름 <span class="req" aria-hidden="true">*</span><span class="sr_only">(필수)</span></span><input type="text" class="input" name="frame_name" value="레드오토" required></label> <label class="field"><span>사용처</span> <input type="text" class="input" name="frame_use" value="웹 · 모바일" readonly aria-readonly="true"></label>
+							<div class="field" role="radiogroup">
+								<span>가격 표시 <span class="req" aria-hidden="true">*</span><span class="sr_only">(필수)</span></span>
+								<div class="check_group"><label class="check"><input type="radio" name="price" value="yes" checked>가격 있음</label><label class="check"><input type="radio" name="price" value="no">가격 없음</label></div>
+							</div>
+						</div>
+					</section>
+				</form>
+			</section>
+			<!-- 광고주 고르기 -->
+			<section class="cg_sec" id="c8">
+				<h2>광고주 고르기<code>.adv_pick</code></h2>
+				<div class="cg_picks">
+					<div>
+						<h3 class="cg_sub">고르기 전</h3>
+						<div class="adv_pick">
+							<input type="hidden" name="adv_id">
+							<button type="button" class="adv_pick_btn" aria-haspopup="listbox" aria-expanded="false"><span class="adv_pick_val"><span class="adv_pick_ph">광고주 선택</span></span><svg class="adv_pick_caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+						</div>
+					</div>
+					<div>
+						<h3 class="cg_sub">고른 뒤</h3>
+						<div class="adv_pick is_picked">
+							<input type="hidden" name="adv_id" value="adv_car02">
+							<button type="button" class="adv_pick_btn" aria-haspopup="listbox" aria-expanded="false"><span class="adv_pick_val"><b>adv_car02</b><small>예시 자동차 B</small></span><svg class="adv_pick_caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+						</div>
+					</div>
+					<div>
+						<h3 class="cg_sub">펼침</h3>
+						<div class="adv_pick is_picked">
+							<input type="hidden" name="adv_id" value="adv_car02"> <button type="button" class="adv_pick_btn" aria-haspopup="listbox" aria-expanded="true"><span class="adv_pick_val"><b>adv_car02</b><small>예시 자동차 B</small></span><svg class="adv_pick_caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+							<div class="adv_pick_pop">
+								<label class="adv_pick_search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="광고주ID, 광고주 이름 검색" aria-label="광고주 검색"></label>
+								<ul class="adv_pick_list" role="listbox" aria-label="광고주">
+									<li role="option" aria-selected="false"><b>adv_car01</b><small>예시 자동차 A</small></li>
+									<li role="option" aria-selected="true" class="is_cur"><b>adv_car02</b><small>예시 자동차 B</small></li>
+									<li role="option" aria-selected="false"><b>adv_fashion02</b><small>예시 패션몰</small></li>
+									<li role="option" aria-selected="false"><b>adv_travel03</b><small>예시 여행사</small></li>
+								</ul>
+							</div>
+						</div>
+					</div>
+					<div>
+						<h3 class="cg_sub">검색</h3>
+						<div class="adv_pick is_picked">
+							<input type="hidden" name="adv_id" value="adv_car02"> <button type="button" class="adv_pick_btn" aria-haspopup="listbox" aria-expanded="true"><span class="adv_pick_val"><b>adv_car02</b><small>예시 자동차 B</small></span><svg class="adv_pick_caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+							<div class="adv_pick_pop">
+								<label class="adv_pick_search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="광고주ID, 광고주 이름 검색" aria-label="광고주 검색" value="car"></label>
+								<ul class="adv_pick_list" role="listbox" aria-label="광고주">
+									<li role="option" aria-selected="false"><b>adv_<mark>car</mark>01</b><small>예시 자동차 A</small></li>
+									<li role="option" aria-selected="true" class="is_cur"><b>adv_<mark>car</mark>02</b><small>예시 자동차 B</small></li>
+								</ul>
+							</div>
+						</div>
+					</div>
+					<div>
+						<h3 class="cg_sub">결과 없음</h3>
+						<div class="adv_pick is_picked">
+							<input type="hidden" name="adv_id" value="adv_car02"> <button type="button" class="adv_pick_btn" aria-haspopup="listbox" aria-expanded="true"><span class="adv_pick_val"><b>adv_car02</b><small>예시 자동차 B</small></span><svg class="adv_pick_caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+							<div class="adv_pick_pop">
+								<label class="adv_pick_search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="광고주ID, 광고주 이름 검색" aria-label="광고주 검색" value="zzz"></label>
+								<ul class="adv_pick_list" role="listbox" aria-label="광고주"><li class="adv_pick_none">검색 결과가 없습니다.</li></ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			<!-- 파일 끌어 놓기 -->
+			<section class="cg_sec" id="c9">
+				<h2>파일 끌어 놓기<code>.dropzone</code></h2>
+				<div class="dropzone">
+					<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2463C9" stroke-width="1.8" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+					<div class="dropzone_text"><strong>사이즈별 파일을 끌어 놓으세요</strong><span>파일 이름의 사이즈로 연결 (예: newTheme_300x250.html · newTheme_300X250.html · newTheme_300_250.html)</span></div>
+					<label class="btn btn_line"><input type="file">파일 고르기</label>
+				</div>
+				<h3 class="cg_sub">파일을 끌고 온 때<code>.is_over</code></h3>
+				<div class="dropzone is_over">
+					<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2463C9" stroke-width="1.8" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+					<div class="dropzone_text"><strong>사이즈별 파일을 끌어 놓으세요</strong><span>파일 이름의 사이즈로 연결 (예: newTheme_300x250.html · newTheme_300X250.html · newTheme_300_250.html)</span></div>
+					<label class="btn btn_line"><input type="file">파일 고르기</label>
+				</div>
+			</section>
+			<!-- 상품 수 한 번에 바꾸기 · 사이즈 추가 -->
+			<section class="cg_sec" id="c10">
+				<h2>상품 수 한 번에 바꾸기 · 사이즈 추가<code>.bulk_bar .add_size</code></h2>
+				<div class="cg_stack">
+					<div class="bulk_bar">
+						<strong>상품 수 한 번에 바꾸기</strong><span>전체 사이즈</span>
+						<span class="prod"><select aria-label="전체 상품 수 방식"><option value="fixed">고정</option><option value="range">범위</option><option value="min">이상</option></select><input type="number" min="1" class="prod_a" value="2" aria-label="전체 상품 수"><span class="prod_sep" aria-hidden="true">~</span><input type="number" min="1" class="prod_b" value="3" aria-label="전체 최대 상품 수" disabled><span class="prod_unit">개</span></span>
+						<button type="button" class="btn btn_primary" data-bulk-apply>전체에 적용</button>
+					</div>
+					<div class="add_size">
+						<label>목록에 없는 사이즈</label>
+						<input type="text" placeholder="예: 300x300" value="300">
+						<button type="button" class="btn_add">＋ 추가</button>
+						<span class="add_msg is_err" role="status">형식: 300x300</span>
+					</div>
+				</div>
+			</section>
+			<!-- 등록 파일 표 -->
+			<section class="cg_sec" id="c11">
+				<h2>등록 파일 표<code>.form_tbl</code></h2>
+				<div class="tbl_wrap">
+					<table class="form_tbl">
+						<colgroup><col class="col_no"><col class="col_size"><col class="col_prod"><col><col class="col_check"><col class="col_icon"><col class="col_icon2"></colgroup>
+						<thead>
+							<tr><th scope="col" class="ta_c">번호</th><th scope="col">사이즈</th><th scope="col">상품 수 (고정 · 범위 · 이상)</th><th scope="col">파일</th><th scope="col" class="ta_c">파일 점검</th><th scope="col" class="ta_c">미리보기</th><th scope="col" class="ta_c">소스</th></tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td class="no ta_c"></td>
+								<td><span class="cell_size"><span class="size_name">300x300</span><span class="tag tag__added">추가</span></span></td>
+								<td><span class="prod"><select aria-label="추가 사이즈 상품 수 방식"><option value="fixed">고정</option><option value="range">범위</option><option value="min">이상</option></select><input type="number" min="1" class="prod_a" value="2" aria-label="추가 사이즈 상품 수"><span class="prod_sep" aria-hidden="true">~</span><input type="number" min="1" class="prod_b" value="3" aria-label="추가 사이즈 최대 상품 수" disabled><span class="prod_unit">개</span></span></td>
+								<td><div class="file_cell"><div class="file_line"><label class="file_add"><input type="file">＋ 파일 등록<span class="sr_only"> (추가 사이즈)</span></label></div><span class="file_meta"></span></div></td>
+								<td><span class="check_text" data-check></span></td>
+								<td class="ta_c"><button type="button" class="icon_btn" aria-label="300x300 미리보기">미리보기</button></td>
+								<td class="ta_c"><button type="button" class="icon_btn" aria-label="300x300 소스보기">소스</button></td>
+							</tr>
+							<tr>
+								<td class="no ta_c"></td>
+								<td><span class="size_name">300x250</span></td>
+								<td><span class="prod"><select aria-label="300x250 상품 수 방식"><option value="fixed">고정</option><option value="range">범위</option><option value="min">이상</option></select><input type="number" min="1" class="prod_a" value="3" aria-label="300x250 상품 수"><span class="prod_sep" aria-hidden="true">~</span><input type="number" min="1" class="prod_b" value="4" aria-label="300x250 최대 상품 수" disabled><span class="prod_unit">개</span></span></td>
+								<td><div class="file_cell"><div class="file_line"><span class="file_name">magazine_300x250.html</span><button type="button" class="icon_x" aria-label="300x250 파일 삭제"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><span class="file_meta">1KB</span></div></td>
+								<td><span class="check_text" data-check></span></td>
+								<td class="ta_c"><button type="button" class="icon_btn" aria-label="300x250 미리보기">미리보기</button></td>
+								<td class="ta_c"><button type="button" class="icon_btn" aria-label="300x250 소스보기">소스</button></td>
+							</tr>
+							<tr>
+								<td class="no ta_c"></td>
+								<td><span class="size_name">336x280</span></td>
+								<td><span class="prod is_range is_bad"><select aria-label="336x280 상품 수 방식"><option value="fixed">고정</option><option value="range" selected>범위</option><option value="min">이상</option></select><input type="number" min="1" class="prod_a" value="4" aria-label="336x280 상품 수"><span class="prod_sep" aria-hidden="true">~</span><input type="number" min="1" class="prod_b" value="2" aria-label="336x280 최대 상품 수"><span class="prod_unit">개</span></span></td>
+								<td><div class="file_cell"><div class="file_line"><span class="file_name">magazine_336x280.html</span><button type="button" class="icon_x" aria-label="336x280 파일 삭제"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><span class="file_meta">1KB</span></div></td>
+								<td><span class="check_text check_text__warn" data-check>HTML 깨짐</span></td>
+								<td class="ta_c"><button type="button" class="icon_btn" aria-label="336x280 미리보기">미리보기</button></td>
+								<td class="ta_c"><button type="button" class="icon_btn" aria-label="336x280 소스보기">소스</button></td>
+							</tr>
+							<tr>
+								<td class="no ta_c"></td>
+								<td><span class="size_name">250x250</span></td>
+								<td><span class="prod is_range"><select aria-label="250x250 상품 수 방식"><option value="fixed">고정</option><option value="range" selected>범위</option><option value="min">이상</option></select><input type="number" min="1" class="prod_a" value="1" aria-label="250x250 상품 수"><span class="prod_sep" aria-hidden="true">~</span><input type="number" min="1" class="prod_b" value="2" aria-label="250x250 최대 상품 수"><span class="prod_unit">개</span></span></td>
+								<td><div class="file_cell"><div class="file_line"><label class="file_add"><input type="file">＋ 파일 등록<span class="sr_only"> (250x250)</span></label></div><span class="file_meta"></span></div></td>
+								<td><span class="check_text" data-check></span></td>
+								<td class="ta_c"><button type="button" class="icon_btn" aria-label="250x250 미리보기">미리보기</button></td>
+								<td class="ta_c"><button type="button" class="icon_btn" aria-label="250x250 소스보기">소스</button></td>
+							</tr>
+							<tr>
+								<td class="no ta_c"></td>
+								<td><span class="size_name">200x200</span></td>
+								<td><span class="prod"><select aria-label="200x200 상품 수 방식"><option value="fixed">고정</option><option value="range">범위</option><option value="min" selected>이상</option></select><input type="number" min="1" class="prod_a" value="1" aria-label="200x200 상품 수"><span class="prod_sep" aria-hidden="true">~</span><input type="number" min="1" class="prod_b" value="2" aria-label="200x200 최대 상품 수" disabled><span class="prod_unit">개 이상</span></span></td>
+								<td><div class="file_cell"><div class="file_line"><label class="file_add"><input type="file">＋ 파일 등록<span class="sr_only"> (200x200)</span></label></div><span class="file_meta"></span></div></td>
+								<td><span class="check_text" data-check></span></td>
+								<td class="ta_c"><button type="button" class="icon_btn" aria-label="200x200 미리보기">미리보기</button></td>
+								<td class="ta_c"><button type="button" class="icon_btn" aria-label="200x200 소스보기">소스</button></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<h3 class="cg_sub">상품 오토<code>.box_count</code></h3>
+				<section class="box">
+					<div class="box_head"><h2 class="box_title">2. 파일 <small>1개로 모든 사이즈에 대응</small></h2><span class="box_count">올린 파일 <b>1</b> / 1개</span></div>
+					<div class="dropzone">
+						<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2463C9" stroke-width="1.8" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+						<div class="dropzone_text"><strong>파일을 끌어 놓으세요</strong><span>.html · .zip</span></div>
+						<label class="btn btn_line"><input type="file">파일 고르기</label>
+					</div>
+					<div class="tbl_wrap">
+						<table class="form_tbl">
+							<colgroup><col class="col_size"><col class="col_prod"><col><col class="col_check"><col class="col_icon"><col class="col_icon2"></colgroup>
+							<thead>
+								<tr><th scope="col">사이즈</th><th scope="col">상품 수 (고정 · 범위 · 이상)</th><th scope="col">파일</th><th scope="col" class="ta_c">파일 점검</th><th scope="col" class="ta_c">미리보기</th><th scope="col" class="ta_c">소스</th></tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td><b>모든 사이즈</b></td>
+									<td><span class="prod is_range"><select aria-label="모든 사이즈 상품 수 방식"><option value="fixed">고정</option><option value="range" selected>범위</option><option value="min">이상</option></select><input type="number" min="1" class="prod_a" value="1" aria-label="모든 사이즈 상품 수"><span class="prod_sep" aria-hidden="true">~</span><input type="number" min="1" class="prod_b" value="4" aria-label="모든 사이즈 최대 상품 수"><span class="prod_unit">개</span></span></td>
+									<td><div class="file_cell"><div class="file_line"><span class="file_name">RED.html</span><button type="button" class="icon_x" aria-label="모든 사이즈 파일 삭제"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><span class="file_meta">1KB</span></div></td>
+									<td><span class="check_text" data-check></span></td>
+									<td class="ta_c"><button type="button" class="icon_btn" aria-label="모든 사이즈 미리보기">미리보기</button></td>
+									<td class="ta_c"><button type="button" class="icon_btn" aria-label="모든 사이즈 소스보기">소스</button></td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</section>
+			</section>
+			<!-- 아래 버튼 줄 -->
+			<section class="cg_sec" id="c12">
+				<h2>아래 버튼 줄<code>.form_foot</code></h2>
+				<div class="form_foot">
+					<span class="form_foot_note">프레임 이름을 입력해 주세요.</span>
+					<a href="#" class="btn">취소</a>
+					<button type="submit" class="btn btn_primary" disabled>등록하기</button>
+				</div>
+			</section>
+			<!-- 수정 화면 제목 -->
+			<section class="cg_sec" id="c13">
+				<h2>수정 화면 제목<code>.edit_now</code></h2>
+				<div class="cg_stack">
+					<header class="page_head">
+						<div class="page_head_text">
+							<h1 class="page_title">매거진 프레임 수정</h1>
+							<span class="edit_now"><span class="live_badge"><i class="live_dot" aria-hidden="true"></i>송출 중 <b>v6</b></span></span>
+						</div>
+						<button type="button" class="btn">버전 관리 / 삭제</button>
+					</header>
+					<header class="page_head">
+						<div class="page_head_text">
+							<h1 class="page_title">레드오토 프레임 수정</h1>
+							<span class="edit_now"><span class="tag tag__web">웹 · 모바일</span><span class="live_badge"><i class="live_dot" aria-hidden="true"></i>송출 중 <b>v6</b></span><span class="mono">GAW0050000</span></span>
+						</div>
+						<button type="button" class="btn">버전 관리 / 삭제</button>
+					</header>
+					<header class="page_head">
+						<div class="page_head_text">
+							<h1 class="page_title">매거진 프레임 수정</h1>
+							<span class="edit_now"><span class="live_badge is_off"><i class="live_dot" aria-hidden="true"></i>송출 중지</span></span>
+						</div>
+						<button type="button" class="btn">버전 관리 / 삭제</button>
+					</header>
+				</div>
+			</section>
+			<!-- 수정할 사이즈 고르기 -->
+			<section class="cg_sec" id="c14">
+				<h2>수정할 사이즈 고르기<code>.edit_split</code></h2>
+				<section class="box">
+					<div class="box_head"><h2 class="box_title">2. 사이즈별 파일</h2></div>
+					<div class="edit_split">
+						<div class="size_pick">
+							<label class="size_pick_all"><input type="checkbox">전체 14개</label> <label class="size_pick_item"><input type="checkbox"><span class="size_name">300x250</span></label> <label class="size_pick_item"><input type="checkbox"><span class="size_name">336x280</span></label> <label class="size_pick_item"><input type="checkbox"><span class="size_name">250x250</span></label> <label class="size_pick_item"><input type="checkbox"><span class="size_name">200x200</span></label> <label class="size_pick_item"><input type="checkbox"><span class="size_name">160x600</span></label>
+							<div class="size_pick_add">
+								<input type="text" placeholder="예: 300x300" aria-label="추가할 사이즈">
+								<button type="button" class="btn_add">＋ 추가</button>
+								<span class="add_msg" role="status"></span>
+							</div>
+						</div>
+						<div class="work">
+							<div class="dropzone">
+								<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2463C9" stroke-width="1.8" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+								<div class="dropzone_text"><strong data-pick-empty>수정할 사이즈를 왼쪽에서 선택하거나 파일을 끌어 놓으세요</strong><strong>사이즈별 파일을 끌어 놓으세요</strong><span>파일 이름의 사이즈로 연결 (예: magazine_300x250.html · magazine_300X250.html · magazine_300_250.html)</span></div>
+								<label class="btn btn_line"><input type="file">파일 고르기</label>
+							</div>
+						</div>
+					</div>
+				</section>
+				<h3 class="cg_sub">사이즈를 고른 뒤<code>.edit_split .form_tbl</code></h3>
+				<section class="box">
+					<div class="box_head"><h2 class="box_title">2. 사이즈별 파일</h2></div>
+					<div class="edit_split">
+						<div class="size_pick">
+							<label class="size_pick_all"><input type="checkbox">전체 15개</label> <label class="size_pick_item is_on"><input type="checkbox" checked><span class="size_name">300x250</span></label> <label class="size_pick_item is_on"><input type="checkbox" checked><span class="size_name">336x280</span></label> <label class="size_pick_item is_on"><input type="checkbox" checked><span class="size_name">250x250</span></label> <label class="size_pick_item"><input type="checkbox"><span class="size_name">200x200</span></label> <label class="size_pick_item"><input type="checkbox"><span class="size_name">160x600</span></label> <label class="size_pick_item"><input type="checkbox"><span class="size_name">120x600</span></label> <label class="size_pick_item is_on"><input type="checkbox" checked><span class="size_name">300x300</span><span class="tag tag__added">추가</span></label>
+							<div class="size_pick_add">
+								<input type="text" placeholder="예: 300x300" aria-label="추가할 사이즈" value="300">
+								<button type="button" class="btn_add">＋ 추가</button>
+								<span class="add_msg is_err" role="status">형식: 300x300</span>
+							</div>
+						</div>
+						<div class="work">
+							<div class="dropzone">
+								<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2463C9" stroke-width="1.8" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+								<div class="dropzone_text"><strong>사이즈별 파일을 끌어 놓으세요</strong><span>파일 이름의 사이즈로 연결 (예: magazine_300x250.html · magazine_300X250.html · magazine_300_250.html)</span></div>
+								<label class="btn btn_line"><input type="file">파일 고르기</label>
+							</div>
+							<div class="work_main">
+								<div class="work_head"><strong>선택한 사이즈 4개</strong></div>
+								<div class="work_body">
+									<div class="bulk_bar">
+										<strong>상품 수 한 번에 바꾸기</strong><span>선택한 <span>4</span>개 사이즈</span>
+										<span class="prod"><select aria-label="선택한 사이즈 상품 수 방식"><option value="fixed">고정</option><option value="range">범위</option><option value="min">이상</option></select><input type="number" min="1" class="prod_a" value="2" aria-label="선택한 사이즈 상품 수"><span class="prod_sep" aria-hidden="true">~</span><input type="number" min="1" class="prod_b" value="3" aria-label="선택한 사이즈 최대 상품 수" disabled><span class="prod_unit">개</span></span>
+										<button type="button" class="btn btn_primary" data-bulk-apply>적용</button>
+									</div>
+									<div class="tbl_wrap">
+										<table class="form_tbl">
+											<colgroup><col class="col_no"><col class="col_size"><col class="col_code"><col class="col_prod"><col><col class="col_check"><col class="col_icon"><col class="col_icon2"></colgroup>
+											<thead>
+												<tr><th scope="col" class="ta_c">번호</th><th scope="col">사이즈</th><th scope="col">프레임 코드</th><th scope="col">상품 수 (고정 · 범위 · 이상)</th><th scope="col">파일</th><th scope="col" class="ta_c">파일 점검</th><th scope="col" class="ta_c">미리보기</th><th scope="col" class="ta_c">소스</th></tr>
+											</thead>
+											<tbody>
+												<tr class="is_changed">
+													<td class="no ta_c"></td>
+													<td><span class="size_name">300x250</span></td>
+													<td><span class="code">GF0007S001</span></td>
+													<td><div class="prod_line"><span class="prod"><select aria-label="300x250 상품 수 방식"><option value="fixed">고정</option><option value="range">범위</option><option value="min">이상</option></select><input type="number" min="1" class="prod_a" value="3" aria-label="300x250 상품 수"><span class="prod_sep" aria-hidden="true">~</span><input type="number" min="1" class="prod_b" value="4" aria-label="300x250 최대 상품 수" disabled><span class="prod_unit">개</span></span></div></td>
+													<td><div class="file_cell"><div class="file_line"><span class="file_name is_new">magazine_v7_300x250.html</span><button type="button" class="icon_x" aria-label="300x250 새 파일 취소 (지금 파일로)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><span class="file_meta">새 파일</span></div></td>
+													<td><span class="check_text" data-check>새 파일</span></td>
+													<td class="ta_c"><button type="button" class="icon_btn" aria-label="300x250 미리보기">미리보기</button></td>
+													<td class="ta_c"><button type="button" class="icon_btn" aria-label="300x250 소스보기">소스</button></td>
+												</tr>
+												<tr class="is_prod_changed is_changed">
+													<td class="no ta_c"></td>
+													<td><span class="size_name">336x280</span></td>
+													<td><span class="code">GF0007S002</span></td>
+													<td><div class="prod_line"><span class="prod"><select aria-label="336x280 상품 수 방식"><option value="fixed">고정</option><option value="range">범위</option><option value="min">이상</option></select><input type="number" min="1" class="prod_a" value="9" aria-label="336x280 상품 수"><span class="prod_sep" aria-hidden="true">~</span><input type="number" min="1" class="prod_b" value="4" aria-label="336x280 최대 상품 수" disabled><span class="prod_unit">개</span></span><span class="tag tag__edited">수정됨</span></div></td>
+													<td><div class="file_cell"><div class="file_line"><span class="file_name">magazine_336x280.html</span><label class="file_up"><input type="file"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>파일 올리기<span class="sr_only"> (336x280)</span></label></div><span class="file_meta">현재 v6</span></div></td>
+													<td><span class="check_text check_text__same" data-check>그대로</span></td>
+													<td class="ta_c"><button type="button" class="icon_btn" aria-label="336x280 미리보기">미리보기</button></td>
+													<td class="ta_c"><button type="button" class="icon_btn" aria-label="336x280 소스보기">소스</button></td>
+												</tr>
+												<tr>
+													<td class="no ta_c"></td>
+													<td><span class="size_name">250x250</span></td>
+													<td><span class="code">GF0007S003</span></td>
+													<td><div class="prod_line"><span class="prod is_range"><select aria-label="250x250 상품 수 방식"><option value="fixed">고정</option><option value="range" selected>범위</option><option value="min">이상</option></select><input type="number" min="1" class="prod_a" value="1" aria-label="250x250 상품 수"><span class="prod_sep" aria-hidden="true">~</span><input type="number" min="1" class="prod_b" value="2" aria-label="250x250 최대 상품 수"><span class="prod_unit">개</span></span></div></td>
+													<td><div class="file_cell"><div class="file_line"><span class="file_name">magazine_250x250.html</span><label class="file_up"><input type="file"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>파일 올리기<span class="sr_only"> (250x250)</span></label></div><span class="file_meta">현재 v6</span></div></td>
+													<td><span class="check_text check_text__same" data-check>그대로</span></td>
+													<td class="ta_c"><button type="button" class="icon_btn" aria-label="250x250 미리보기">미리보기</button></td>
+													<td class="ta_c"><button type="button" class="icon_btn" aria-label="250x250 소스보기">소스</button></td>
+												</tr>
+												<tr class="is_added is_missing">
+													<td class="no ta_c"></td>
+													<td><span class="cell_size"><span class="size_name">300x300</span><span class="tag tag__added">추가</span></span></td>
+													<td><span class="code_pending">저장 후 생성</span></td>
+													<td><div class="prod_line"><span class="prod"><select aria-label="추가 사이즈 상품 수 방식"><option value="fixed">고정</option><option value="range">범위</option><option value="min">이상</option></select><input type="number" min="1" class="prod_a" value="2" aria-label="추가 사이즈 상품 수"><span class="prod_sep" aria-hidden="true">~</span><input type="number" min="1" class="prod_b" value="3" aria-label="추가 사이즈 최대 상품 수" disabled><span class="prod_unit">개</span></span></div><span class="opt">새 사이즈</span></td>
+													<td><div class="file_cell"><div class="file_line"><label class="file_add"><input type="file">＋ 파일 등록<span class="sr_only"> (추가 사이즈)</span></label></div><span class="file_meta"></span></div></td>
+													<td><span class="check_text" data-check></span></td>
+													<td class="ta_c"><button type="button" class="icon_btn" aria-label="300x300 미리보기">미리보기</button></td>
+													<td class="ta_c"><button type="button" class="icon_btn" aria-label="300x300 소스보기">소스</button></td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</section>
+			</section>
+			<!-- 버전 관리 / 삭제 -->
+			<section class="cg_sec" id="c15">
+				<h2>버전 관리 / 삭제<code>.drawer</code></h2>
+				<div class="cg_stage cg_stage__drawer">
+					<div class="drawer" role="dialog" aria-modal="true">
+						<button type="button" class="drawer_dim" aria-label="닫기"></button>
+						<div class="drawer_box">
+							<div class="drawer_head">
+								<div><h3>버전 관리 / 삭제</h3></div>
+								<button type="button" class="modal_close" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+							</div>
+							<ol class="ver_list">
+								<li class="ver_keep">
+									<ol class="ver_keep_list">
+										<li class="ver_item is_current">
+											<span class="ver_dot" aria-hidden="true"></span>
+											<div class="ver_body">
+												<div class="ver_top"><b>v6</b><span class="tag tag__new">송출 중</span><span class="tag tag__edited">파일</span><time>오늘 10:12</time></div>
+												<p class="ver_msg">블프 문구 교체</p>
+												<p class="ver_scope">300x250 수정</p>
+												<div class="ver_actions"><button type="button" class="btn btn_xs">전체 소스 파일 받기</button></div>
+											</div>
+										</li>
+										<li class="ver_item">
+											<span class="ver_dot" aria-hidden="true"></span>
+											<div class="ver_body">
+												<div class="ver_top"><b>v5</b><span class="tag tag__edited">소스</span><time>11/28 16:40</time></div>
+												<p class="ver_msg">가격 글자 크기 조정</p>
+												<p class="ver_scope">728x90 수정</p>
+												<div class="ver_actions"><button type="button" class="btn btn_xs">전체 소스 파일 받기</button> <button type="button" class="btn btn_xs">↺ 되돌리기</button></div>
+											</div>
+										</li>
+										<li class="ver_item">
+											<span class="ver_dot" aria-hidden="true"></span>
+											<div class="ver_body">
+												<div class="ver_top"><b>v4</b><span class="tag tag__edited">파일</span><time>11/20 11:05</time></div>
+												<p class="ver_msg">11월 리뉴얼 디자인</p>
+												<p class="ver_scope">전체 사이즈 수정</p>
+												<div class="ver_actions"><button type="button" class="btn btn_xs">전체 소스 파일 받기</button> <button type="button" class="btn btn_xs">↺ 되돌리기</button></div>
+											</div>
+										</li>
+									</ol>
+									<p class="ver_keep_cap">파일 보관 중 · 최근 3개 버전</p>
+								</li>
+								<li class="ver_item is_archived">
+									<span class="ver_dot" aria-hidden="true"></span>
+									<div class="ver_body">
+										<div class="ver_top"><b>v3</b><span class="tag tag__edited">소스</span><time>11/14 09:30</time></div>
+										<p class="ver_msg">배경 색 수정</p>
+										<p class="ver_scope">전체 사이즈 수정</p>
+									</div>
+								</li>
+								<li class="ver_item is_archived">
+									<span class="ver_dot" aria-hidden="true"></span>
+									<div class="ver_body">
+										<div class="ver_top"><b>v2</b><span class="tag tag__edited">파일</span><time>11/12 18:02</time></div>
+										<p class="ver_msg">로고 위치 수정</p>
+										<p class="ver_scope">300x250 · 336x280 수정</p>
+									</div>
+								</li>
+								<li class="ver_item is_archived">
+									<span class="ver_dot" aria-hidden="true"></span>
+									<div class="ver_body"><div class="ver_top"><b>v1</b><span class="tag tag__edited">등록</span><time>11/10 14:00</time></div><p class="ver_msg">처음 등록</p></div>
+								</li>
+							</ol>
+							<div class="drawer_danger">
+								<div class="size_del">
+									<p class="size_del_title">사이즈 삭제 <span>2개 선택</span></p>
+									<div class="del_chips"><label class="del_chip"><input type="checkbox" value="300x250" checked>300x250</label><label class="del_chip"><input type="checkbox" value="336x280" checked>336x280</label><label class="del_chip"><input type="checkbox" value="250x250">250x250</label><label class="del_chip"><input type="checkbox" value="200x200">200x200</label><label class="del_chip"><input type="checkbox" value="160x600">160x600</label><label class="del_chip"><input type="checkbox" value="120x600">120x600</label><label class="del_chip"><input type="checkbox" value="300x600">300x600</label><label class="del_chip"><input type="checkbox" value="728x90">728x90</label><label class="del_chip"><input type="checkbox" value="970x250">970x250</label><label class="del_chip"><input type="checkbox" value="468x60">468x60</label><label class="del_chip"><input type="checkbox" value="234x60">234x60</label><label class="del_chip"><input type="checkbox" value="320x50">320x50</label><label class="del_chip"><input type="checkbox" value="320x100">320x100</label><label class="del_chip"><input type="checkbox" value="300x100">300x100</label></div>
+									<button type="button" class="btn btn_danger"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>선택한 사이즈 삭제</button>
+								</div>
+								<button type="button" class="btn btn_danger"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>프레임 삭제</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			<!-- 광고주별 제외 배너 -->
+			<section class="cg_sec" id="c16">
+				<h2>광고주별 제외 배너<code>.excl_modal</code></h2>
+				<div class="cg_stage cg_stage__excl">
+					<div class="modal excl_modal" role="dialog" aria-modal="true">
+						<div class="modal_box">
+							<div class="modal_head">
+								<h2 class="modal_title">광고주별 제외 배너<small>Google 상품 고정 · 상품 오토, Kakao 상품 고정 프레임에 적용</small></h2>
+								<button type="button" class="modal_close" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+							</div>
+							<div class="modal_body">
+								<form class="excl_form">
+									<h3 class="excl_title">제외 수정</h3>
+									<div class="excl_field">
+										<span>광고주ID</span>
+										<div class="adv_pick is_picked">
+											<input type="hidden" name="adv_id" value="adv_beauty05">
+											<button type="button" class="adv_pick_btn" aria-haspopup="listbox" aria-expanded="false"><span class="adv_pick_val"><b>adv_beauty05</b><small>예시 뷰티</small></span><svg class="adv_pick_caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+										</div>
+									</div>
+									<div class="excl_field" role="group" aria-label="Google에서 제외할 배너">
+										<span>Google에서 제외할 배너</span>
+										<div class="excl_price"><button type="button" aria-pressed="false">가격 있는 배너</button> <button type="button" aria-pressed="true">가격 없는 배너</button></div>
+										<div class="adv_pick"><button type="button" class="adv_pick_btn" aria-expanded="false"><span class="adv_pick_val">비비 (블프 블라인드)</span><svg class="adv_pick_caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+									</div>
+									<div class="excl_field" role="group" aria-label="Kakao에서 제외할 배너">
+										<span>Kakao에서 제외할 배너</span>
+										<div class="excl_price"><button type="button" aria-pressed="false">가격 있는 배너</button> <button type="button" aria-pressed="false">가격 없는 배너</button></div>
+										<div class="adv_pick"><button type="button" class="adv_pick_btn" aria-expanded="false"><span class="adv_pick_val">베리굿투어</span><svg class="adv_pick_caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+									</div>
+									<label class="excl_field"><span>사유</span><textarea class="input">할인가 강조 요청</textarea></label>
+									<div class="excl_btns"><button type="button" class="btn">취소</button><button type="submit" class="btn btn_primary">저장</button></div>
+								</form>
+								<section class="excl_list">
+									<div class="excl_list_head">
+										<h3 class="excl_title">제외 중인 광고주</h3>
+										<div class="adv_pick">
+											<div class="search_field"><span class="search_ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input type="search" placeholder="광고주ID, 광고주 이름 검색" aria-label="제외 중인 광고주 검색"></div>
+										</div>
+									</div>
+									<p class="excl_total">전체 <b>10</b></p>
+									<div class="tbl_wrap">
+										<table class="excl_tbl">
+											<colgroup><col class="col_adv"><col><col><col class="col_memo"><col class="col_manage"></colgroup>
+											<thead><tr><th scope="col">광고주ID</th><th scope="col">Google</th><th scope="col">Kakao</th><th scope="col">사유</th><th scope="col">관리</th></tr></thead>
+											<tbody>
+												<tr>
+													<td><b>adv_car01</b><small>예시 자동차 A</small></td>
+													<td><span>가격 있는 배너</span></td>
+													<td><span>가격 있는 배너</span></td>
+													<td>가격 노출 원하지 않음</td>
+													<td><div class="manage"><button type="button" class="btn btn_sm">수정</button><button type="button" class="btn btn_sm">삭제</button></div></td>
+												</tr>
+												<tr>
+													<td><b>adv_mall04</b><small>예시 종합몰</small></td>
+													<td>매거진, 비비 (블프 블라인드), 웹 · 모바일 레드오토 <button type="button" class="excl_more">외 2개</button></td>
+													<td>매거진, 아코디언</td>
+													<td>브랜드 색과 안 맞음</td>
+													<td><div class="manage"><button type="button" class="btn btn_sm">수정</button><button type="button" class="btn btn_sm">삭제</button></div></td>
+												</tr>
+												<tr class="is_edit">
+													<td><b>adv_beauty05</b><small>예시 뷰티</small></td>
+													<td><span>가격 없는 배너</span>, 비비 (블프 블라인드)</td>
+													<td>베리굿투어</td>
+													<td>할인가 강조 요청</td>
+													<td><div class="manage"><button type="button" class="btn btn_sm">수정</button><button type="button" class="btn btn_sm">삭제</button></div></td>
+												</tr>
+												<tr>
+													<td><b>adv_travel03</b><small>예시 여행사</small></td>
+													<td>앱 매거진오토</td>
+													<td>-</td>
+													<td>글자가 작아 보임</td>
+													<td><div class="manage"><button type="button" class="btn btn_sm">수정</button><button type="button" class="btn btn_sm">삭제</button></div></td>
+												</tr>
+												<tr>
+													<td><b>adv_fashion02</b><small>예시 패션몰</small></td>
+													<td><span>가격 있는 배너</span></td>
+													<td>-</td>
+													<td>할인 전 가격 노출 우려</td>
+													<td><div class="manage"><button type="button" class="btn btn_sm">수정</button><button type="button" class="btn btn_sm">삭제</button></div></td>
+												</tr>
+												<tr>
+													<td><b>adv_shop06</b><small>예시 생활용품</small></td>
+													<td>-</td>
+													<td>아코디언</td>
+													<td>상품 사진이 잘려 보임</td>
+													<td><div class="manage"><button type="button" class="btn btn_sm">수정</button><button type="button" class="btn btn_sm">삭제</button></div></td>
+												</tr>
+												<tr>
+													<td><b>adv_food07</b><small>예시 식품</small></td>
+													<td>웹 · 모바일 레드오토, 앱 레드오토</td>
+													<td>매거진, 테트리스</td>
+													<td>빨간 배경 원하지 않음</td>
+													<td><div class="manage"><button type="button" class="btn btn_sm">수정</button><button type="button" class="btn btn_sm">삭제</button></div></td>
+												</tr>
+												<tr>
+													<td><b>adv_kids08</b><small>예시 유아용품</small></td>
+													<td><span>가격 있는 배너</span></td>
+													<td><span>가격 있는 배너</span></td>
+													<td>가격 노출 원하지 않음</td>
+													<td><div class="manage"><button type="button" class="btn btn_sm">수정</button><button type="button" class="btn btn_sm">삭제</button></div></td>
+												</tr>
+												<tr>
+													<td><b>adv_home09</b><small>예시 가구</small></td>
+													<td>비비 (블프 블라인드)</td>
+													<td>테트리스</td>
+													<td>상품 사진이 작아 보임</td>
+													<td><div class="manage"><button type="button" class="btn btn_sm">수정</button><button type="button" class="btn btn_sm">삭제</button></div></td>
+												</tr>
+												<tr>
+													<td><b>adv_sports10</b><small>예시 스포츠</small></td>
+													<td><span>가격 없는 배너</span></td>
+													<td>-</td>
+													<td>가격이 꼭 보이게 요청</td>
+													<td><div class="manage"><button type="button" class="btn btn_sm">수정</button><button type="button" class="btn btn_sm">삭제</button></div></td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+								</section>
+							</div>
+						</div>
+					</div>
+				</div>
+				<h3 class="cg_sub">배너 목록 펼침<code>.excl_pop</code></h3>
+				<div class="cg_stage cg_stage__excl">
+					<div class="modal excl_modal" role="dialog" aria-modal="true">
+						<div class="modal_box">
+							<div class="modal_head">
+								<h2 class="modal_title">광고주별 제외 배너<small>Google 상품 고정 · 상품 오토, Kakao 상품 고정 프레임에 적용</small></h2>
+								<button type="button" class="modal_close" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+							</div>
+							<div class="modal_body">
+								<form class="excl_form">
+									<h3 class="excl_title">제외 수정</h3>
+									<div class="excl_field">
+										<span>광고주ID</span>
+										<div class="adv_pick is_picked">
+											<input type="hidden" name="adv_id" value="adv_beauty05">
+											<button type="button" class="adv_pick_btn" aria-haspopup="listbox" aria-expanded="false"><span class="adv_pick_val"><b>adv_beauty05</b><small>예시 뷰티</small></span><svg class="adv_pick_caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+										</div>
+									</div>
+									<div class="excl_field" role="group" aria-label="Google에서 제외할 배너">
+										<span>Google에서 제외할 배너</span>
+										<div class="excl_price"><button type="button" aria-pressed="false">가격 있는 배너</button> <button type="button" aria-pressed="true">가격 없는 배너</button></div>
+										<div class="adv_pick">
+											<button type="button" class="adv_pick_btn" aria-expanded="true"><span class="adv_pick_val">비비 (블프 블라인드)</span><svg class="adv_pick_caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+											<div class="adv_pick_pop excl_pop">
+												<div class="excl_types"><button type="button" aria-pressed="true">상품 고정</button><button type="button" aria-pressed="false">상품 오토 <span class="tag tag__web">웹 · 모바일</span></button><button type="button" aria-pressed="false">상품 오토 <span class="tag tag__app">앱</span></button></div>
+												<div class="excl_bans"><label><input type="checkbox" value="gf-magazine"><span>매거진</span><small>가격 있음</small></label><label><input type="checkbox" value="gf-magazineNo" checked disabled><span>매거진 (가격 숨김)</span><small>가격 없음</small></label><label><input type="checkbox" value="gf-bb" checked><span>비비 (블프 블라인드)</span><small>가격 있음</small></label></div>
+											</div>
+										</div>
+									</div>
+									<div class="excl_field" role="group" aria-label="Kakao에서 제외할 배너">
+										<span>Kakao에서 제외할 배너</span>
+										<div class="excl_price"><button type="button" aria-pressed="false">가격 있는 배너</button> <button type="button" aria-pressed="false">가격 없는 배너</button></div>
+										<div class="adv_pick"><button type="button" class="adv_pick_btn" aria-expanded="false"><span class="adv_pick_val">베리굿투어</span><svg class="adv_pick_caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+									</div>
+									<label class="excl_field"><span>사유</span><textarea class="input">할인가 강조 요청</textarea></label>
+									<div class="excl_btns"><button type="button" class="btn">취소</button><button type="submit" class="btn btn_primary">저장</button></div>
+								</form>
+								<section class="excl_list">
+									<div class="excl_list_head">
+										<h3 class="excl_title">제외 중인 광고주</h3>
+										<div class="adv_pick">
+											<div class="search_field"><span class="search_ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input type="search" placeholder="광고주ID, 광고주 이름 검색" aria-label="제외 중인 광고주 검색"></div>
+										</div>
+									</div>
+									<p class="excl_total">전체 <b>10</b></p>
+									<div class="tbl_wrap">
+										<table class="excl_tbl">
+											<colgroup><col class="col_adv"><col><col><col class="col_memo"><col class="col_manage"></colgroup>
+											<thead><tr><th scope="col">광고주ID</th><th scope="col">Google</th><th scope="col">Kakao</th><th scope="col">사유</th><th scope="col">관리</th></tr></thead>
+											<tbody>
+												<tr>
+													<td><b>adv_car01</b><small>예시 자동차 A</small></td>
+													<td><span>가격 있는 배너</span></td>
+													<td><span>가격 있는 배너</span></td>
+													<td>가격 노출 원하지 않음</td>
+													<td><div class="manage"><button type="button" class="btn btn_sm">수정</button><button type="button" class="btn btn_sm">삭제</button></div></td>
+												</tr>
+												<tr>
+													<td><b>adv_mall04</b><small>예시 종합몰</small></td>
+													<td>매거진, 비비 (블프 블라인드), 웹 · 모바일 레드오토 <button type="button" class="excl_more">외 2개</button></td>
+													<td>매거진, 아코디언</td>
+													<td>브랜드 색과 안 맞음</td>
+													<td><div class="manage"><button type="button" class="btn btn_sm">수정</button><button type="button" class="btn btn_sm">삭제</button></div></td>
+												</tr>
+												<tr class="is_edit">
+													<td><b>adv_beauty05</b><small>예시 뷰티</small></td>
+													<td><span>가격 없는 배너</span>, 비비 (블프 블라인드)</td>
+													<td>베리굿투어</td>
+													<td>할인가 강조 요청</td>
+													<td><div class="manage"><button type="button" class="btn btn_sm">수정</button><button type="button" class="btn btn_sm">삭제</button></div></td>
+												</tr>
+												<tr>
+													<td><b>adv_travel03</b><small>예시 여행사</small></td>
+													<td>앱 매거진오토</td>
+													<td>-</td>
+													<td>글자가 작아 보임</td>
+													<td><div class="manage"><button type="button" class="btn btn_sm">수정</button><button type="button" class="btn btn_sm">삭제</button></div></td>
+												</tr>
+												<tr>
+													<td><b>adv_fashion02</b><small>예시 패션몰</small></td>
+													<td><span>가격 있는 배너</span></td>
+													<td>-</td>
+													<td>할인 전 가격 노출 우려</td>
+													<td><div class="manage"><button type="button" class="btn btn_sm">수정</button><button type="button" class="btn btn_sm">삭제</button></div></td>
+												</tr>
+												<tr>
+													<td><b>adv_shop06</b><small>예시 생활용품</small></td>
+													<td>-</td>
+													<td>아코디언</td>
+													<td>상품 사진이 잘려 보임</td>
+													<td><div class="manage"><button type="button" class="btn btn_sm">수정</button><button type="button" class="btn btn_sm">삭제</button></div></td>
+												</tr>
+												<tr>
+													<td><b>adv_food07</b><small>예시 식품</small></td>
+													<td>웹 · 모바일 레드오토, 앱 레드오토</td>
+													<td>매거진, 테트리스</td>
+													<td>빨간 배경 원하지 않음</td>
+													<td><div class="manage"><button type="button" class="btn btn_sm">수정</button><button type="button" class="btn btn_sm">삭제</button></div></td>
+												</tr>
+												<tr>
+													<td><b>adv_kids08</b><small>예시 유아용품</small></td>
+													<td><span>가격 있는 배너</span></td>
+													<td><span>가격 있는 배너</span></td>
+													<td>가격 노출 원하지 않음</td>
+													<td><div class="manage"><button type="button" class="btn btn_sm">수정</button><button type="button" class="btn btn_sm">삭제</button></div></td>
+												</tr>
+												<tr>
+													<td><b>adv_home09</b><small>예시 가구</small></td>
+													<td>비비 (블프 블라인드)</td>
+													<td>테트리스</td>
+													<td>상품 사진이 작아 보임</td>
+													<td><div class="manage"><button type="button" class="btn btn_sm">수정</button><button type="button" class="btn btn_sm">삭제</button></div></td>
+												</tr>
+												<tr>
+													<td><b>adv_sports10</b><small>예시 스포츠</small></td>
+													<td><span>가격 없는 배너</span></td>
+													<td>-</td>
+													<td>가격이 꼭 보이게 요청</td>
+													<td><div class="manage"><button type="button" class="btn btn_sm">수정</button><button type="button" class="btn btn_sm">삭제</button></div></td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+								</section>
+							</div>
+						</div>
+					</div>
+				</div>
+				<h3 class="cg_sub">보기만<code>.excl_modal__view</code></h3>
+				<div class="cg_stage cg_stage__excl">
+					<div class="modal excl_modal excl_modal__view" role="dialog" aria-modal="true">
+						<div class="modal_box">
+							<div class="modal_head">
+								<h2 class="modal_title">광고주별 제외 배너<small>Google 상품 고정 · 상품 오토, Kakao 상품 고정 프레임에 적용</small></h2>
+								<button type="button" class="modal_close" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+							</div>
+							<div class="modal_body">
+								<section class="excl_list">
+									<div class="excl_list_head">
+										<h3 class="excl_title">제외 중인 광고주</h3>
+										<div class="adv_pick">
+											<div class="search_field"><span class="search_ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input type="search" placeholder="광고주ID, 광고주 이름 검색" aria-label="제외 중인 광고주 검색"></div>
+										</div>
+									</div>
+									<p class="excl_total">전체 <b>10</b></p>
+									<div class="tbl_wrap">
+										<table class="excl_tbl">
+											<colgroup><col class="col_adv"><col><col><col class="col_memo"></colgroup>
+											<thead><tr><th scope="col">광고주ID</th><th scope="col">Google</th><th scope="col">Kakao</th><th scope="col">사유</th></tr></thead>
+											<tbody>
+												<tr><td><b>adv_car01</b><small>예시 자동차 A</small></td><td><span>가격 있는 배너</span></td><td><span>가격 있는 배너</span></td><td>가격 노출 원하지 않음</td></tr>
+												<tr>
+													<td><b>adv_mall04</b><small>예시 종합몰</small></td>
+													<td>매거진, 비비 (블프 블라인드), 웹 · 모바일 레드오토 <button type="button" class="excl_more">외 2개</button></td>
+													<td>매거진, 아코디언</td>
+													<td>브랜드 색과 안 맞음</td>
+												</tr>
+												<tr><td><b>adv_beauty05</b><small>예시 뷰티</small></td><td><span>가격 없는 배너</span>, 비비 (블프 블라인드)</td><td>베리굿투어</td><td>할인가 강조 요청</td></tr>
+												<tr><td><b>adv_travel03</b><small>예시 여행사</small></td><td>앱 매거진오토</td><td>-</td><td>글자가 작아 보임</td></tr>
+												<tr><td><b>adv_fashion02</b><small>예시 패션몰</small></td><td><span>가격 있는 배너</span></td><td>-</td><td>할인 전 가격 노출 우려</td></tr>
+												<tr><td><b>adv_shop06</b><small>예시 생활용품</small></td><td>-</td><td>아코디언</td><td>상품 사진이 잘려 보임</td></tr>
+												<tr><td><b>adv_food07</b><small>예시 식품</small></td><td>웹 · 모바일 레드오토, 앱 레드오토</td><td>매거진, 테트리스</td><td>빨간 배경 원하지 않음</td></tr>
+												<tr><td><b>adv_kids08</b><small>예시 유아용품</small></td><td><span>가격 있는 배너</span></td><td><span>가격 있는 배너</span></td><td>가격 노출 원하지 않음</td></tr>
+												<tr><td><b>adv_home09</b><small>예시 가구</small></td><td>비비 (블프 블라인드)</td><td>테트리스</td><td>상품 사진이 작아 보임</td></tr>
+												<tr><td><b>adv_sports10</b><small>예시 스포츠</small></td><td><span>가격 없는 배너</span></td><td>-</td><td>가격이 꼭 보이게 요청</td></tr>
+											</tbody>
+										</table>
+									</div>
+								</section>
+							</div>
+						</div>
+					</div>
+				</div>
+				<h3 class="cg_sub">검색 결과 없음</h3>
+				<div class="cg_stage cg_stage__excl">
+					<div class="modal excl_modal excl_modal__view" role="dialog" aria-modal="true">
+						<div class="modal_box">
+							<div class="modal_head">
+								<h2 class="modal_title">광고주별 제외 배너<small>Google 상품 고정 · 상품 오토, Kakao 상품 고정 프레임에 적용</small></h2>
+								<button type="button" class="modal_close" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+							</div>
+							<div class="modal_body">
+								<section class="excl_list">
+									<div class="excl_list_head">
+										<h3 class="excl_title">제외 중인 광고주</h3>
+										<div class="adv_pick">
+											<div class="search_field"><span class="search_ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input type="search" placeholder="광고주ID, 광고주 이름 검색" aria-label="제외 중인 광고주 검색" value="zzz"><button type="button" class="search_clear" aria-label="검색어 지우기">×</button></div>
+											<div class="adv_pick_pop"><ul class="adv_pick_list" role="listbox" aria-label="제외 중인 광고주"><li class="adv_pick_none">검색 결과가 없습니다.</li></ul></div>
+										</div>
+									</div>
+									<p class="excl_total">전체 <b>10</b></p>
+									<div class="tbl_wrap">
+										<table class="excl_tbl">
+											<colgroup><col class="col_adv"><col><col><col class="col_memo"></colgroup>
+											<thead><tr><th scope="col">광고주ID</th><th scope="col">Google</th><th scope="col">Kakao</th><th scope="col">사유</th></tr></thead>
+											<tbody><tr><td colspan="5" class="excl_empty">검색 결과가 없습니다.</td></tr></tbody>
+										</table>
+									</div>
+								</section>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+	</div>
+	<script src="guide.js"></script>
+</body>
+</html>

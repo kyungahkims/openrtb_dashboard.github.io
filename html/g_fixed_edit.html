@@ -58,7 +58,7 @@
 				<header class="page_head">
 					<div class="page_head_text"><h1 class="page_title">매거진 프레임 수정</h1>
 					<span class="edit_now"><span class="live_badge"><i class="live_dot" aria-hidden="true"></i>송출 중 <b>v6</b></span></span></div>
-					<button type="button" class="btn btn_gray" data-open-drawer>버전 관리 / 삭제</button>
+					<button type="button" class="btn" data-open-drawer>버전 관리 / 삭제</button>
 				</header>
 				<form class="form_wrap" novalidate data-edit-form action="#" method="post" enctype="multipart/form-data">
 					<section class="box" aria-labelledby="b1">
@@ -104,9 +104,9 @@
 										<div class="bulk_bar" data-bulk-prod="picked" data-multi-only>
 											<strong>상품 수 한 번에 바꾸기</strong><span>선택한 <span data-pick-n>0</span>개 사이즈</span>
 											<span class="prod"><select aria-label="선택한 사이즈 상품 수 방식"><option value="fixed" selected>고정</option><option value="range">범위</option><option value="min">이상</option></select><input type="number" min="1" class="prod_a" value="2" aria-label="선택한 사이즈 상품 수"><span class="prod_sep" aria-hidden="true">~</span><input type="number" min="1" class="prod_b" value="3" aria-label="선택한 사이즈 최대 상품 수"><span class="prod_unit">개</span></span>
-											<button type="button" class="btn btn_primary btn_sm" data-bulk-apply>적용</button>
+											<button type="button" class="btn btn_primary" data-bulk-apply>적용</button>
 										</div>
-										<div class="form_tbl_wrap"><table class="form_tbl form_tbl__pick">
+										<div class="tbl_wrap"><table class="form_tbl">
 												<colgroup><col class="col_no"><col class="col_size"><col class="col_code"><col class="col_prod"><col><col class="col_check"><col class="col_icon"><col class="col_icon2"></colgroup>
 												<thead><tr><th scope="col" class="ta_c">번호</th><th scope="col">사이즈</th><th scope="col">프레임 코드</th><th scope="col">상품 수 (고정 · 범위 · 이상)</th><th scope="col">파일</th><th scope="col" class="ta_c">파일 점검</th><th scope="col" class="ta_c">미리보기</th><th scope="col" class="ta_c">소스</th></tr></thead>
 												<tbody>
@@ -263,7 +263,7 @@
 					</section>
 					<div class="form_foot">
 						<span class="form_foot_note" data-save-note></span>
-						<a href="g_fixed.html" class="btn btn_ghost">취소</a>
+						<a href="g_fixed.html" class="btn">취소</a>
 						<button type="submit" class="btn btn_primary" data-save data-next-ver="v7" disabled>수정 완료</button>
 					</div>
 				</form>
@@ -305,7 +305,7 @@
 			</div>
 			<div class="modal_foot">
 				<span class="note"></span>
-				<button type="button" class="btn btn_gray" data-close>닫기</button>
+				<button type="button" class="btn" data-close>닫기</button>
 				<button type="button" class="btn btn_primary" data-src-apply>적용</button>
 			</div>
 		</div>
@@ -323,7 +323,7 @@
 								<div class="ver_top"><b>v6</b><span class="tag tag__new">송출 중</span><span class="tag tag__edited">파일</span><time>오늘 10:12</time></div>
 								<p class="ver_msg">블프 문구 교체</p>
 								<p class="ver_scope">300x250 수정</p>
-								<div class="ver_actions"><button type="button" class="btn btn_gray btn_xs">전체 소스 파일 받기</button>
+								<div class="ver_actions"><button type="button" class="btn btn_xs">전체 소스 파일 받기</button>
 								</div>
 							</div>
 						</li>
@@ -333,8 +333,8 @@
 								<div class="ver_top"><b>v5</b><span class="tag tag__edited">소스</span><time>11/28 16:40</time></div>
 								<p class="ver_msg">가격 글자 크기 조정</p>
 								<p class="ver_scope">728x90 수정</p>
-								<div class="ver_actions"><button type="button" class="btn btn_gray btn_xs">전체 소스 파일 받기</button>
-									<button type="button" class="btn btn_gray btn_xs" data-revert="v5">↺ 되돌리기</button>
+								<div class="ver_actions"><button type="button" class="btn btn_xs">전체 소스 파일 받기</button>
+									<button type="button" class="btn btn_xs" data-revert="v5">↺ 되돌리기</button>
 								</div>
 							</div>
 						</li>
@@ -344,8 +344,8 @@
 								<div class="ver_top"><b>v4</b><span class="tag tag__edited">파일</span><time>11/20 11:05</time></div>
 								<p class="ver_msg">11월 리뉴얼 디자인</p>
 								<p class="ver_scope">전체 사이즈 수정</p>
-								<div class="ver_actions"><button type="button" class="btn btn_gray btn_xs">전체 소스 파일 받기</button>
-									<button type="button" class="btn btn_gray btn_xs" data-revert="v4">↺ 되돌리기</button>
+								<div class="ver_actions"><button type="button" class="btn btn_xs">전체 소스 파일 받기</button>
+									<button type="button" class="btn btn_xs" data-revert="v4">↺ 되돌리기</button>
 								</div>
 							</div>
 						</li>
@@ -378,7 +378,7 @@
 				<div class="size_del" data-size-del>
 					<p class="size_del_title">사이즈 삭제 <span data-del-n></span></p>
 					<div class="del_chips"><label class="del_chip"><input type="checkbox" value="300x250" data-del-size>300x250</label><label class="del_chip"><input type="checkbox" value="336x280" data-del-size>336x280</label><label class="del_chip"><input type="checkbox" value="250x250" data-del-size>250x250</label><label class="del_chip"><input type="checkbox" value="200x200" data-del-size>200x200</label><label class="del_chip"><input type="checkbox" value="160x600" data-del-size>160x600</label><label class="del_chip"><input type="checkbox" value="120x600" data-del-size>120x600</label><label class="del_chip"><input type="checkbox" value="300x600" data-del-size>300x600</label><label class="del_chip"><input type="checkbox" value="728x90" data-del-size>728x90</label><label class="del_chip"><input type="checkbox" value="970x250" data-del-size>970x250</label><label class="del_chip"><input type="checkbox" value="468x60" data-del-size>468x60</label><label class="del_chip"><input type="checkbox" value="234x60" data-del-size>234x60</label><label class="del_chip"><input type="checkbox" value="320x50" data-del-size>320x50</label><label class="del_chip"><input type="checkbox" value="320x100" data-del-size>320x100</label><label class="del_chip"><input type="checkbox" value="300x100" data-del-size>300x100</label></div>
-					<button type="button" class="btn btn_danger btn_sm" data-size-del-go disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>선택한 사이즈 삭제</button>
+					<button type="button" class="btn btn_danger" data-size-del-go disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>선택한 사이즈 삭제</button>
 				</div>
 				<button type="button" class="btn btn_danger" data-delete data-name="매거진"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>프레임 삭제</button>
 			</div>

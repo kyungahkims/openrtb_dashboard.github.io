@@ -44,7 +44,7 @@
     $('.size_pick_add', form).before(item);
     $('input', item).addEventListener('change', syncPick);
     row.dataset.pickRow = size;
-    $('.form_tbl__pick tbody', form).append(row);
+    $('.edit_split .form_tbl tbody', form).append(row);
     watchProd($('.prod', row));
     picks = $$('input[data-pick]', form);
     syncAllCount();
@@ -125,7 +125,7 @@
     if (!ok) return;
     // [개발] 바뀐 파일 · 상품 수 · 변경 메모 저장 → 새 버전 생성 · 송출 반영
     leaveGuard.leave();
-    const back = $('.form_foot a.btn_ghost', form)?.href;   // [취소] 와 같은 목록으로
+    const back = $('.form_foot a', form)?.href;   // [취소] 와 같은 목록으로
     if (back) location.href = back;
   });
   syncSave();
@@ -193,7 +193,7 @@
       if (!ok) return;
       // [개발] 프레임 삭제 후 목록으로 이동 (완료 알림 없음)
       leaveGuard.leave();
-      const back = $('.form_foot a.btn_ghost', form)?.href;
+      const back = $('.form_foot a', form)?.href;
       if (back) location.href = back;
     });
   }

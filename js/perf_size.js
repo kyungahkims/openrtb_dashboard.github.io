@@ -11,8 +11,8 @@
   /* ---------- 프레임 × 사이즈 CTR 순위 ---------- */
   const rankTable = $('[data-rank-table]');
   const rankSort = { key: 'rank', dir: 'asc' };
-  const RANK_COLS = [['rank', '순위', 'ta_c'], ['size', '사이즈', ''], ['name', '프레임', ''], ['imp', '송출 수', 'ta_r'], ['clk', '클릭 수', 'ta_r'], ['roas', '세션 ROAS', 'ta_r'],
-    ['ctr', `CTR${tipMark('1 · 2 · 3위 배지 = 그 기간 상품 고정 프레임 × 사이즈 조합 전체의 CTR 순위 (1위 칸은 연노랑, 전체 순위는 왼쪽 순위 칸)')}`, 'ta_r']];
+  const RANK_COLS = [['rank', '순위', 'ta_c'], ['size', '사이즈', ''], ['name', '프레임', ''], ['imp', '송출 수', ''], ['clk', '클릭 수', ''], ['roas', '세션 ROAS', ''],
+    ['ctr', `CTR${tipMark('1 · 2 · 3위 배지 = 그 기간 상품 고정 프레임 × 사이즈 조합 전체의 CTR 순위 (1위 칸은 연노랑, 전체 순위는 왼쪽 순위 칸)')}`, '']];
   const drawRank = () => {
     const rows = sizes.flatMap(({ name: size, stats }) => FRAMES.filter((f) => stats[f.id]).map((f) => ({ f, size, name: f.name, ...stats[f.id] })))
       .sort((a, b) => b.ctr - a.ctr).map((r, i) => ({ ...r, rank: i + 1 }));
@@ -91,7 +91,7 @@
     drawSizes();
     await loadPlaces();
     if (!size) return;
-    $('.pf_tbl_wrap', placeBox).scrollTop = 0;
+    $('.tbl_wrap', placeBox).scrollTop = 0;
     placeBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   sizeTable.tBodies[0].addEventListener('click', (ev) => {

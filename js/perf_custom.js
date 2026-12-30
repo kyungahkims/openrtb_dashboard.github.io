@@ -55,7 +55,7 @@
     $('[data-kpis]').innerHTML = card(2, '', '<path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>', '일반 상품 고정보다 CTR 높은 광고주',
       `<div class="pc_kpi_split"><div><b class="pc_kpi_num">${higher}<small> / ${groups.length}곳</small></b><span class="pc_kpi_sub">광고주 맞춤 프레임 ${groups.reduce((n, g) => n + g.items.length, 0)}개</span></div>
         <span class="pc_kpi_donut" style="--p:${percent(higher) * 3.6}deg" aria-hidden="true"><span>${percent(higher)}%</span></span></div>`)
-      + card(4, ' pc_kpi__dist', PATHS.bars, `CTR 차이 분포 광고주 <small>(${groups.length}곳)</small>`,
+      + card(4, '', PATHS.bars, `CTR 차이 분포 광고주 <small>(${groups.length}곳)</small>`,
         `<div class="pc_dist">${[['is_up', '높음', up], ['is_mid', '비슷', groups.length - up - down], ['is_down', '낮음', down]].map(([cls, name, n]) => `<div class="pc_dist_row ${cls}"><span>${name}</span><span class="pc_dist_track"><i style="width:${percent(n)}%"></i></span><b>${n}</b></div>`).join('')}</div>
         <span class="pc_kpi_sub">비슷 = 일반 대비 ±${SAME.toFixed(2)}% 안</span>`)
       + average(3, '<path d="M4 18L20 6"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>', '광고주 맞춤 평균 CTR', 'ctr')
@@ -234,7 +234,7 @@
     const rank = ctrRank(rows.map((r) => r.s));
     const cells = (r, name, opt) => `<td><span class="pc_size_name">${name}</span></td>${hasCount ? `<td class="num">${r.count}</td>` : ''}${numTds(r, { tips: r.tips, ...opt })}`;
     const head = (key, [text, tip, small]) => `<th scope="col" class="num${/ctr/i.test(key) ? ' is_ctr' : /roas/i.test(key) ? ' is_roas' : ''}">${sortBtn(sizeSort, key, `${text}${small || key === 'count' ? tipMark(tip) : ''}${small ? `<small class="pc_th_sub">${small}</small>` : ''}`)}</th>`;
-    return `<div class="pf_tbl_wrap"><table class="pf_tbl pc_size_tbl">
+    return `<div class="tbl_wrap"><table class="pc_size_tbl">
       <colgroup><col class="c_size">${hasCount ? '<col class="c_cnt">' : ''}${COLS.map((key) => `<col class="${SIZE_CLS[key] ?? 'c_diff'}">`).join('')}</colgroup>
       <thead><tr class="pc_th_grp"><th colspan="${hasCount ? 5 : 4}"></th><th colspan="3" scope="colgroup" class="is_ctr">CTR</th><th colspan="3" scope="colgroup" class="is_roas">세션 ROAS</th></tr>
       <tr><th scope="col">사이즈</th>${hasCount ? head('count', ['프레임 수', '이 사이즈로 송출된 광고주 맞춤 프레임 수']) : ''}${COLS.map((key) => head(key, PAGE_DATA.cols[key])).join('')}</tr></thead>

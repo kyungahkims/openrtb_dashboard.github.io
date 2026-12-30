@@ -80,8 +80,8 @@
 						<button type="button" class="search_clear" aria-label="검색어 지우기" data-search-clear hidden>×</button>
 						<button type="button" class="search_go" data-search-go>검색</button>
 					</div>
-					<button type="button" class="btn btn_gray search_add" data-excl-open><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c1-4 3.5-6 7-6 1.5 0 2.800.4 3.900 1.1"/><path d="M16 16l5 5M21 16l-5 5"/></svg>광고주별 제외 배너</button>
-					<button type="button" class="btn btn_primary search_add" data-open="registerModal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>구글 프레임 등록</button>
+					<button type="button" class="btn" data-excl-open><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c1-4 3.5-6 7-6 1.5 0 2.800.4 3.900 1.1"/><path d="M16 16l5 5M21 16l-5 5"/></svg>광고주별 제외 배너</button>
+					<button type="button" class="btn btn_primary" data-open="registerModal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>구글 프레임 등록</button>
 					<span class="search_result" role="status" data-search-result hidden></span>
 					<div class="other_hint" data-other-hint data-other-prefix="K" hidden>
 						<span>Kakao RTB 프레임 코드입니다.</span>
@@ -90,7 +90,7 @@
 				</section>
 				<section class="grp" aria-label="상품 고정">
 					<div class="grp_head"><h2 class="grp_title">상품 고정 프레임</h2><div class="grp_stat" data-group-sum="fixed"><span>전체<b data-n="all"></b></span><span class="is_on">송출 중<b data-n="live"></b></span><span class="is_off">송출 중지<b data-n="paused"></b></span></div><a href="g_fixed.html" class="panel_link">바로가기 ›</a></div>
-					<div class="panel">
+					<div class="tbl_wrap">
 						<table class="list_tbl" data-page-size="10">
 							<colgroup><col class="col_frame"><col class="col_use"><col class="col_code"><col class="col_prod"><col><col class="col_manage"></colgroup>
 							<thead><tr><th scope="col">프레임</th><th scope="col">송출</th><th scope="col">프레임 코드</th><th scope="col">상품 수</th><th scope="col">파일</th><th scope="col">관리</th></tr></thead>
@@ -102,7 +102,7 @@
 									<td></td>
 									<td></td>
 									<td><div class="frame_meta"><span>14개</span></div></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_sm" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_fixed_edit.html" class="btn btn_gray btn_sm">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_fixed_edit.html" class="btn btn_sm">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-magazine" data-search="300x250 GF0007S001 magazine_300x250.html" hidden>
 									<td><span class="size_label"><span class="size_name">300x250</span></span></td>
@@ -110,7 +110,7 @@
 									<td><span class="code">GF0007S001</span></td>
 									<td><span class="prod_count">3개</span></td>
 									<td><span class="code">magazine_300x250.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="300x250" data-file="magazine_300x250.html">미리보기</button><a href="g_fixed_edit.html?size=300x250" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="300x250" data-file="magazine_300x250.html">미리보기</button><a href="g_fixed_edit.html?size=300x250" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-magazine" data-search="336x280 GF0007S002 magazine_336x280.html" hidden>
 									<td><span class="size_label"><span class="size_name">336x280</span></span></td>
@@ -118,7 +118,7 @@
 									<td><span class="code">GF0007S002</span></td>
 									<td><span class="prod_count">3개</span></td>
 									<td><span class="code">magazine_336x280.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="336x280" data-file="magazine_336x280.html">미리보기</button><a href="g_fixed_edit.html?size=336x280" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="336x280" data-file="magazine_336x280.html">미리보기</button><a href="g_fixed_edit.html?size=336x280" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-magazine" data-search="250x250 GF0007S003 magazine_250x250.html" hidden>
 									<td><span class="size_label"><span class="size_name">250x250</span></span></td>
@@ -126,7 +126,7 @@
 									<td><span class="code">GF0007S003</span></td>
 									<td><span class="prod_count">1~2개</span></td>
 									<td><span class="code">magazine_250x250.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="250x250" data-file="magazine_250x250.html">미리보기</button><a href="g_fixed_edit.html?size=250x250" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="250x250" data-file="magazine_250x250.html">미리보기</button><a href="g_fixed_edit.html?size=250x250" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-magazine" data-search="200x200 GF0007S004 magazine_200x200.html" hidden>
 									<td><span class="size_label"><span class="size_name">200x200</span></span></td>
@@ -134,7 +134,7 @@
 									<td><span class="code">GF0007S004</span></td>
 									<td><span class="prod_count">1개</span></td>
 									<td><span class="code">magazine_200x200.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="200x200" data-file="magazine_200x200.html">미리보기</button><a href="g_fixed_edit.html?size=200x200" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="200x200" data-file="magazine_200x200.html">미리보기</button><a href="g_fixed_edit.html?size=200x200" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-magazine" data-search="160x600 GF0007S005 magazine_160x600.html" hidden>
 									<td><span class="size_label"><span class="size_name">160x600</span></span></td>
@@ -142,7 +142,7 @@
 									<td><span class="code">GF0007S005</span></td>
 									<td><span class="prod_count">1개 이상</span></td>
 									<td><span class="code">magazine_160x600.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="160x600" data-file="magazine_160x600.html">미리보기</button><a href="g_fixed_edit.html?size=160x600" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="160x600" data-file="magazine_160x600.html">미리보기</button><a href="g_fixed_edit.html?size=160x600" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-magazine" data-search="120x600 GF0007S006 magazine_120x600.html" hidden>
 									<td><span class="size_label"><span class="size_name">120x600</span></span></td>
@@ -150,7 +150,7 @@
 									<td><span class="code">GF0007S006</span></td>
 									<td><span class="prod_count">1~3개</span></td>
 									<td><span class="code">magazine_120x600.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="120x600" data-file="magazine_120x600.html">미리보기</button><a href="g_fixed_edit.html?size=120x600" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="120x600" data-file="magazine_120x600.html">미리보기</button><a href="g_fixed_edit.html?size=120x600" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-magazine" data-search="300x600 GF0007S007 magazine_300x600.html" hidden>
 									<td><span class="size_label"><span class="size_name">300x600</span></span></td>
@@ -158,7 +158,7 @@
 									<td><span class="code">GF0007S007</span></td>
 									<td><span class="prod_count">2~4개</span></td>
 									<td><span class="code">magazine_300x600.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="300x600" data-file="magazine_300x600.html">미리보기</button><a href="g_fixed_edit.html?size=300x600" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="300x600" data-file="magazine_300x600.html">미리보기</button><a href="g_fixed_edit.html?size=300x600" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-magazine" data-search="728x90 GF0007S008 magazine_728x90.html" hidden>
 									<td><span class="size_label"><span class="size_name">728x90</span></span></td>
@@ -166,7 +166,7 @@
 									<td><span class="code">GF0007S008</span></td>
 									<td><span class="prod_count">1~4개</span></td>
 									<td><span class="code">magazine_728x90.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="728x90" data-file="magazine_728x90.html">미리보기</button><a href="g_fixed_edit.html?size=728x90" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="728x90" data-file="magazine_728x90.html">미리보기</button><a href="g_fixed_edit.html?size=728x90" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-magazine" data-search="970x250 GF0007S009 magazine_970x250.html" hidden>
 									<td><span class="size_label"><span class="size_name">970x250</span></span></td>
@@ -174,7 +174,7 @@
 									<td><span class="code">GF0007S009</span></td>
 									<td><span class="prod_count">2개 이상</span></td>
 									<td><span class="code">magazine_970x250.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="970x250" data-file="magazine_970x250.html">미리보기</button><a href="g_fixed_edit.html?size=970x250" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="970x250" data-file="magazine_970x250.html">미리보기</button><a href="g_fixed_edit.html?size=970x250" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-magazine" data-search="468x60 GF0007S010 magazine_468x60.html" hidden>
 									<td><span class="size_label"><span class="size_name">468x60</span></span></td>
@@ -182,7 +182,7 @@
 									<td><span class="code">GF0007S010</span></td>
 									<td><span class="prod_count">2개</span></td>
 									<td><span class="code">magazine_468x60.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="468x60" data-file="magazine_468x60.html">미리보기</button><a href="g_fixed_edit.html?size=468x60" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="468x60" data-file="magazine_468x60.html">미리보기</button><a href="g_fixed_edit.html?size=468x60" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-magazine" data-search="234x60 GF0007S011 magazine_234x60.html" hidden>
 									<td><span class="size_label"><span class="size_name">234x60</span></span></td>
@@ -190,7 +190,7 @@
 									<td><span class="code">GF0007S011</span></td>
 									<td><span class="prod_count">1개</span></td>
 									<td><span class="code">magazine_234x60.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="234x60" data-file="magazine_234x60.html">미리보기</button><a href="g_fixed_edit.html?size=234x60" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="234x60" data-file="magazine_234x60.html">미리보기</button><a href="g_fixed_edit.html?size=234x60" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-magazine" data-search="320x50 GF0007S012 magazine_320x50.html" hidden>
 									<td><span class="size_label"><span class="size_name">320x50</span></span></td>
@@ -198,7 +198,7 @@
 									<td><span class="code">GF0007S012</span></td>
 									<td><span class="prod_count">1개</span></td>
 									<td><span class="code">magazine_320x50.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="320x50" data-file="magazine_320x50.html">미리보기</button><a href="g_fixed_edit.html?size=320x50" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="320x50" data-file="magazine_320x50.html">미리보기</button><a href="g_fixed_edit.html?size=320x50" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-magazine" data-search="320x100 GF0007S013 magazine_320x100.html" hidden>
 									<td><span class="size_label"><span class="size_name">320x100</span></span></td>
@@ -206,7 +206,7 @@
 									<td><span class="code">GF0007S013</span></td>
 									<td><span class="prod_count">1~2개</span></td>
 									<td><span class="code">magazine_320x100.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="320x100" data-file="magazine_320x100.html">미리보기</button><a href="g_fixed_edit.html?size=320x100" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="320x100" data-file="magazine_320x100.html">미리보기</button><a href="g_fixed_edit.html?size=320x100" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-magazine" data-search="300x100 GF0007S014 magazine_300x100.html" hidden>
 									<td><span class="size_label"><span class="size_name">300x100</span></span></td>
@@ -214,7 +214,7 @@
 									<td><span class="code">GF0007S014</span></td>
 									<td><span class="prod_count">2개</span></td>
 									<td><span class="code">magazine_300x100.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="300x100" data-file="magazine_300x100.html">미리보기</button><a href="g_fixed_edit.html?size=300x100" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="300x100" data-file="magazine_300x100.html">미리보기</button><a href="g_fixed_edit.html?size=300x100" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<!-- 프레임: 매거진 (가격 숨김) -->
 								<tr data-frame-row data-id="gf-magazineNo" data-state="live" data-group="fixed" data-search="매거진 (가격 숨김) magazineNo GF0006">
@@ -223,7 +223,7 @@
 									<td></td>
 									<td></td>
 									<td><div class="frame_meta"><span>14개</span></div></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_sm" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_fixed_edit.html" class="btn btn_gray btn_sm">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_fixed_edit.html" class="btn btn_sm">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-magazineNo" data-search="300x250 GF0006S001 magazineNo_300x250.html" hidden>
 									<td><span class="size_label"><span class="size_name">300x250</span></span></td>
@@ -231,7 +231,7 @@
 									<td><span class="code">GF0006S001</span></td>
 									<td><span class="prod_count">3개</span></td>
 									<td><span class="code">magazineNo_300x250.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="300x250" data-file="magazineNo_300x250.html">미리보기</button><a href="g_fixed_edit.html?size=300x250" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="300x250" data-file="magazineNo_300x250.html">미리보기</button><a href="g_fixed_edit.html?size=300x250" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-magazineNo" data-search="336x280 GF0006S002 magazineNo_336x280.html" hidden>
 									<td><span class="size_label"><span class="size_name">336x280</span></span></td>
@@ -239,7 +239,7 @@
 									<td><span class="code">GF0006S002</span></td>
 									<td><span class="prod_count">3개</span></td>
 									<td><span class="code">magazineNo_336x280.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="336x280" data-file="magazineNo_336x280.html">미리보기</button><a href="g_fixed_edit.html?size=336x280" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="336x280" data-file="magazineNo_336x280.html">미리보기</button><a href="g_fixed_edit.html?size=336x280" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-magazineNo" data-search="250x250 GF0006S003 magazineNo_250x250.html" hidden>
 									<td><span class="size_label"><span class="size_name">250x250</span></span></td>
@@ -247,7 +247,7 @@
 									<td><span class="code">GF0006S003</span></td>
 									<td><span class="prod_count">1~2개</span></td>
 									<td><span class="code">magazineNo_250x250.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="250x250" data-file="magazineNo_250x250.html">미리보기</button><a href="g_fixed_edit.html?size=250x250" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="250x250" data-file="magazineNo_250x250.html">미리보기</button><a href="g_fixed_edit.html?size=250x250" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-magazineNo" data-search="200x200 GF0006S004 magazineNo_200x200.html" hidden>
 									<td><span class="size_label"><span class="size_name">200x200</span></span></td>
@@ -255,7 +255,7 @@
 									<td><span class="code">GF0006S004</span></td>
 									<td><span class="prod_count">1개</span></td>
 									<td><span class="code">magazineNo_200x200.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="200x200" data-file="magazineNo_200x200.html">미리보기</button><a href="g_fixed_edit.html?size=200x200" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="200x200" data-file="magazineNo_200x200.html">미리보기</button><a href="g_fixed_edit.html?size=200x200" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-magazineNo" data-search="160x600 GF0006S005 magazineNo_160x600.html" hidden>
 									<td><span class="size_label"><span class="size_name">160x600</span></span></td>
@@ -263,7 +263,7 @@
 									<td><span class="code">GF0006S005</span></td>
 									<td><span class="prod_count">1개 이상</span></td>
 									<td><span class="code">magazineNo_160x600.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="160x600" data-file="magazineNo_160x600.html">미리보기</button><a href="g_fixed_edit.html?size=160x600" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="160x600" data-file="magazineNo_160x600.html">미리보기</button><a href="g_fixed_edit.html?size=160x600" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-magazineNo" data-search="120x600 GF0006S006 magazineNo_120x600.html" hidden>
 									<td><span class="size_label"><span class="size_name">120x600</span></span></td>
@@ -271,7 +271,7 @@
 									<td><span class="code">GF0006S006</span></td>
 									<td><span class="prod_count">1~3개</span></td>
 									<td><span class="code">magazineNo_120x600.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="120x600" data-file="magazineNo_120x600.html">미리보기</button><a href="g_fixed_edit.html?size=120x600" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="120x600" data-file="magazineNo_120x600.html">미리보기</button><a href="g_fixed_edit.html?size=120x600" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-magazineNo" data-search="300x600 GF0006S007 magazineNo_300x600.html" hidden>
 									<td><span class="size_label"><span class="size_name">300x600</span></span></td>
@@ -279,7 +279,7 @@
 									<td><span class="code">GF0006S007</span></td>
 									<td><span class="prod_count">2~4개</span></td>
 									<td><span class="code">magazineNo_300x600.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="300x600" data-file="magazineNo_300x600.html">미리보기</button><a href="g_fixed_edit.html?size=300x600" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="300x600" data-file="magazineNo_300x600.html">미리보기</button><a href="g_fixed_edit.html?size=300x600" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-magazineNo" data-search="728x90 GF0006S008 magazineNo_728x90.html" hidden>
 									<td><span class="size_label"><span class="size_name">728x90</span></span></td>
@@ -287,7 +287,7 @@
 									<td><span class="code">GF0006S008</span></td>
 									<td><span class="prod_count">1~4개</span></td>
 									<td><span class="code">magazineNo_728x90.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="728x90" data-file="magazineNo_728x90.html">미리보기</button><a href="g_fixed_edit.html?size=728x90" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="728x90" data-file="magazineNo_728x90.html">미리보기</button><a href="g_fixed_edit.html?size=728x90" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-magazineNo" data-search="970x250 GF0006S009 magazineNo_970x250.html" hidden>
 									<td><span class="size_label"><span class="size_name">970x250</span></span></td>
@@ -295,7 +295,7 @@
 									<td><span class="code">GF0006S009</span></td>
 									<td><span class="prod_count">2개 이상</span></td>
 									<td><span class="code">magazineNo_970x250.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="970x250" data-file="magazineNo_970x250.html">미리보기</button><a href="g_fixed_edit.html?size=970x250" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="970x250" data-file="magazineNo_970x250.html">미리보기</button><a href="g_fixed_edit.html?size=970x250" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-magazineNo" data-search="468x60 GF0006S010 magazineNo_468x60.html" hidden>
 									<td><span class="size_label"><span class="size_name">468x60</span></span></td>
@@ -303,7 +303,7 @@
 									<td><span class="code">GF0006S010</span></td>
 									<td><span class="prod_count">2개</span></td>
 									<td><span class="code">magazineNo_468x60.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="468x60" data-file="magazineNo_468x60.html">미리보기</button><a href="g_fixed_edit.html?size=468x60" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="468x60" data-file="magazineNo_468x60.html">미리보기</button><a href="g_fixed_edit.html?size=468x60" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-magazineNo" data-search="234x60 GF0006S011 magazineNo_234x60.html" hidden>
 									<td><span class="size_label"><span class="size_name">234x60</span></span></td>
@@ -311,7 +311,7 @@
 									<td><span class="code">GF0006S011</span></td>
 									<td><span class="prod_count">1개</span></td>
 									<td><span class="code">magazineNo_234x60.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="234x60" data-file="magazineNo_234x60.html">미리보기</button><a href="g_fixed_edit.html?size=234x60" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="234x60" data-file="magazineNo_234x60.html">미리보기</button><a href="g_fixed_edit.html?size=234x60" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-magazineNo" data-search="320x50 GF0006S012 magazineNo_320x50.html" hidden>
 									<td><span class="size_label"><span class="size_name">320x50</span></span></td>
@@ -319,7 +319,7 @@
 									<td><span class="code">GF0006S012</span></td>
 									<td><span class="prod_count">1개</span></td>
 									<td><span class="code">magazineNo_320x50.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="320x50" data-file="magazineNo_320x50.html">미리보기</button><a href="g_fixed_edit.html?size=320x50" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="320x50" data-file="magazineNo_320x50.html">미리보기</button><a href="g_fixed_edit.html?size=320x50" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-magazineNo" data-search="320x100 GF0006S013 magazineNo_320x100.html" hidden>
 									<td><span class="size_label"><span class="size_name">320x100</span></span></td>
@@ -327,7 +327,7 @@
 									<td><span class="code">GF0006S013</span></td>
 									<td><span class="prod_count">1~2개</span></td>
 									<td><span class="code">magazineNo_320x100.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="320x100" data-file="magazineNo_320x100.html">미리보기</button><a href="g_fixed_edit.html?size=320x100" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="320x100" data-file="magazineNo_320x100.html">미리보기</button><a href="g_fixed_edit.html?size=320x100" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-magazineNo" data-search="300x100 GF0006S014 magazineNo_300x100.html" hidden>
 									<td><span class="size_label"><span class="size_name">300x100</span></span></td>
@@ -335,7 +335,7 @@
 									<td><span class="code">GF0006S014</span></td>
 									<td><span class="prod_count">2개</span></td>
 									<td><span class="code">magazineNo_300x100.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="300x100" data-file="magazineNo_300x100.html">미리보기</button><a href="g_fixed_edit.html?size=300x100" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="300x100" data-file="magazineNo_300x100.html">미리보기</button><a href="g_fixed_edit.html?size=300x100" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<!-- 프레임: 비비 (블프 블라인드) -->
 								<tr data-frame-row data-id="gf-bb" data-state="live" data-group="fixed" data-search="비비 (블프 블라인드) bb GF0005">
@@ -344,7 +344,7 @@
 									<td></td>
 									<td></td>
 									<td><div class="frame_meta"><span>14개</span></div></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_sm" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_fixed_edit.html" class="btn btn_gray btn_sm">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_fixed_edit.html" class="btn btn_sm">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-bb" data-search="300x250 GF0005S001 bb_300x250.html" hidden>
 									<td><span class="size_label"><span class="size_name">300x250</span></span></td>
@@ -352,7 +352,7 @@
 									<td><span class="code">GF0005S001</span></td>
 									<td><span class="prod_count">3개</span></td>
 									<td><span class="code">bb_300x250.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="300x250" data-file="bb_300x250.html">미리보기</button><a href="g_fixed_edit.html?size=300x250" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="300x250" data-file="bb_300x250.html">미리보기</button><a href="g_fixed_edit.html?size=300x250" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-bb" data-search="336x280 GF0005S002 bb_336x280.html" hidden>
 									<td><span class="size_label"><span class="size_name">336x280</span></span></td>
@@ -360,7 +360,7 @@
 									<td><span class="code">GF0005S002</span></td>
 									<td><span class="prod_count">3개</span></td>
 									<td><span class="code">bb_336x280.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="336x280" data-file="bb_336x280.html">미리보기</button><a href="g_fixed_edit.html?size=336x280" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="336x280" data-file="bb_336x280.html">미리보기</button><a href="g_fixed_edit.html?size=336x280" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-bb" data-search="250x250 GF0005S003 bb_250x250.html" hidden>
 									<td><span class="size_label"><span class="size_name">250x250</span></span></td>
@@ -368,7 +368,7 @@
 									<td><span class="code">GF0005S003</span></td>
 									<td><span class="prod_count">1~2개</span></td>
 									<td><span class="code">bb_250x250.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="250x250" data-file="bb_250x250.html">미리보기</button><a href="g_fixed_edit.html?size=250x250" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="250x250" data-file="bb_250x250.html">미리보기</button><a href="g_fixed_edit.html?size=250x250" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-bb" data-search="200x200 GF0005S004 bb_200x200.html" hidden>
 									<td><span class="size_label"><span class="size_name">200x200</span></span></td>
@@ -376,7 +376,7 @@
 									<td><span class="code">GF0005S004</span></td>
 									<td><span class="prod_count">1개</span></td>
 									<td><span class="code">bb_200x200.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="200x200" data-file="bb_200x200.html">미리보기</button><a href="g_fixed_edit.html?size=200x200" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="200x200" data-file="bb_200x200.html">미리보기</button><a href="g_fixed_edit.html?size=200x200" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-bb" data-search="160x600 GF0005S005 bb_160x600.html" hidden>
 									<td><span class="size_label"><span class="size_name">160x600</span></span></td>
@@ -384,7 +384,7 @@
 									<td><span class="code">GF0005S005</span></td>
 									<td><span class="prod_count">1개 이상</span></td>
 									<td><span class="code">bb_160x600.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="160x600" data-file="bb_160x600.html">미리보기</button><a href="g_fixed_edit.html?size=160x600" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="160x600" data-file="bb_160x600.html">미리보기</button><a href="g_fixed_edit.html?size=160x600" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-bb" data-search="120x600 GF0005S006 bb_120x600.html" hidden>
 									<td><span class="size_label"><span class="size_name">120x600</span></span></td>
@@ -392,7 +392,7 @@
 									<td><span class="code">GF0005S006</span></td>
 									<td><span class="prod_count">1~3개</span></td>
 									<td><span class="code">bb_120x600.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="120x600" data-file="bb_120x600.html">미리보기</button><a href="g_fixed_edit.html?size=120x600" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="120x600" data-file="bb_120x600.html">미리보기</button><a href="g_fixed_edit.html?size=120x600" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-bb" data-search="300x600 GF0005S007 bb_300x600.html" hidden>
 									<td><span class="size_label"><span class="size_name">300x600</span></span></td>
@@ -400,7 +400,7 @@
 									<td><span class="code">GF0005S007</span></td>
 									<td><span class="prod_count">2~4개</span></td>
 									<td><span class="code">bb_300x600.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="300x600" data-file="bb_300x600.html">미리보기</button><a href="g_fixed_edit.html?size=300x600" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="300x600" data-file="bb_300x600.html">미리보기</button><a href="g_fixed_edit.html?size=300x600" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-bb" data-search="728x90 GF0005S008 bb_728x90.html" hidden>
 									<td><span class="size_label"><span class="size_name">728x90</span></span></td>
@@ -408,7 +408,7 @@
 									<td><span class="code">GF0005S008</span></td>
 									<td><span class="prod_count">1~4개</span></td>
 									<td><span class="code">bb_728x90.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="728x90" data-file="bb_728x90.html">미리보기</button><a href="g_fixed_edit.html?size=728x90" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="728x90" data-file="bb_728x90.html">미리보기</button><a href="g_fixed_edit.html?size=728x90" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-bb" data-search="970x250 GF0005S009 bb_970x250.html" hidden>
 									<td><span class="size_label"><span class="size_name">970x250</span></span></td>
@@ -416,7 +416,7 @@
 									<td><span class="code">GF0005S009</span></td>
 									<td><span class="prod_count">2개 이상</span></td>
 									<td><span class="code">bb_970x250.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="970x250" data-file="bb_970x250.html">미리보기</button><a href="g_fixed_edit.html?size=970x250" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="970x250" data-file="bb_970x250.html">미리보기</button><a href="g_fixed_edit.html?size=970x250" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-bb" data-search="468x60 GF0005S010 bb_468x60.html" hidden>
 									<td><span class="size_label"><span class="size_name">468x60</span></span></td>
@@ -424,7 +424,7 @@
 									<td><span class="code">GF0005S010</span></td>
 									<td><span class="prod_count">2개</span></td>
 									<td><span class="code">bb_468x60.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="468x60" data-file="bb_468x60.html">미리보기</button><a href="g_fixed_edit.html?size=468x60" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="468x60" data-file="bb_468x60.html">미리보기</button><a href="g_fixed_edit.html?size=468x60" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-bb" data-search="234x60 GF0005S011 bb_234x60.html" hidden>
 									<td><span class="size_label"><span class="size_name">234x60</span></span></td>
@@ -432,7 +432,7 @@
 									<td><span class="code">GF0005S011</span></td>
 									<td><span class="prod_count">1개</span></td>
 									<td><span class="code">bb_234x60.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="234x60" data-file="bb_234x60.html">미리보기</button><a href="g_fixed_edit.html?size=234x60" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="234x60" data-file="bb_234x60.html">미리보기</button><a href="g_fixed_edit.html?size=234x60" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-bb" data-search="320x50 GF0005S012 bb_320x50.html" hidden>
 									<td><span class="size_label"><span class="size_name">320x50</span></span></td>
@@ -440,7 +440,7 @@
 									<td><span class="code">GF0005S012</span></td>
 									<td><span class="prod_count">1개</span></td>
 									<td><span class="code">bb_320x50.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="320x50" data-file="bb_320x50.html">미리보기</button><a href="g_fixed_edit.html?size=320x50" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="320x50" data-file="bb_320x50.html">미리보기</button><a href="g_fixed_edit.html?size=320x50" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-bb" data-search="320x100 GF0005S013 bb_320x100.html" hidden>
 									<td><span class="size_label"><span class="size_name">320x100</span></span></td>
@@ -448,7 +448,7 @@
 									<td><span class="code">GF0005S013</span></td>
 									<td><span class="prod_count">1~2개</span></td>
 									<td><span class="code">bb_320x100.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="320x100" data-file="bb_320x100.html">미리보기</button><a href="g_fixed_edit.html?size=320x100" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="320x100" data-file="bb_320x100.html">미리보기</button><a href="g_fixed_edit.html?size=320x100" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="gf-bb" data-search="300x100 GF0005S014 bb_300x100.html" hidden>
 									<td><span class="size_label"><span class="size_name">300x100</span></span></td>
@@ -456,7 +456,7 @@
 									<td><span class="code">GF0005S014</span></td>
 									<td><span class="prod_count">2개</span></td>
 									<td><span class="code">bb_300x100.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="300x100" data-file="bb_300x100.html">미리보기</button><a href="g_fixed_edit.html?size=300x100" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="300x100" data-file="bb_300x100.html">미리보기</button><a href="g_fixed_edit.html?size=300x100" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="empty_row" data-empty-row hidden><td colspan="6" data-empty-text></td></tr>
 							</tbody>
@@ -467,7 +467,7 @@
 				<section class="grp" aria-label="상품 오토">
 					<div class="grp_head"><h2 class="grp_title">상품 오토 프레임</h2><div class="grp_stat" data-group-sum="auto"><span>전체<b data-n="all"></b></span><span class="is_on">송출 중<b data-n="live"></b></span><span class="is_off">송출 중지<b data-n="paused"></b></span></div><a href="g_auto.html" class="panel_link">바로가기 ›</a></div>
 					<div class="grp_sub"><span class="tag tag__web">웹 · 모바일</span><div class="grp_stat" data-group-sum="auto" data-plat-sum="web"><span>전체<b data-n="all"></b></span><span class="is_on">송출 중<b data-n="live"></b></span><span class="is_off">송출 중지<b data-n="paused"></b></span></div></div>
-					<div class="panel">
+					<div class="tbl_wrap">
 						<table class="list_tbl" data-page-size="5">
 							<colgroup><col class="col_frame"><col class="col_use"><col class="col_code"><col class="col_prod"><col><col class="col_manage"></colgroup>
 							<thead><tr><th scope="col">프레임</th><th scope="col">송출</th><th scope="col">프레임 코드</th><th scope="col">상품 수</th><th scope="col">파일</th><th scope="col">관리</th></tr></thead>
@@ -479,7 +479,7 @@
 									<td><span class="code code__strong">GAW0050000</span></td>
 									<td><span class="prod_count">1~4개</span></td>
 									<td><div class="frame_meta"><span>RED.html</span></div></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_sm" data-preview-custom data-file="RED.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_auto_edit.html" class="btn btn_gray btn_sm">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm" data-preview-custom data-file="RED.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_auto_edit.html" class="btn btn_sm">수정</a></div></td>
 								</tr>
 								<!-- 프레임: 매거진오토 -->
 								<tr data-frame-row data-id="ga-web-mag" data-state="live" data-group="auto" data-plat="web" data-search="매거진오토 MAGAZINE GAW0040000">
@@ -488,7 +488,7 @@
 									<td><span class="code code__strong">GAW0040000</span></td>
 									<td><span class="prod_count">2~4개</span></td>
 									<td><div class="frame_meta"><span>MAGAZINE.html</span></div></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_sm" data-preview-custom data-file="MAGAZINE.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_auto_edit.html" class="btn btn_gray btn_sm">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm" data-preview-custom data-file="MAGAZINE.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_auto_edit.html" class="btn btn_sm">수정</a></div></td>
 								</tr>
 								<!-- 프레임: 매거진오토 (가격 숨김) -->
 								<tr data-frame-row data-id="ga-web-magno" data-state="paused" data-group="auto" data-plat="web" data-search="매거진오토 (가격 숨김) MAGAZINENO GAW0030000">
@@ -497,7 +497,7 @@
 									<td><span class="code code__strong">GAW0030000</span></td>
 									<td><span class="prod_count">2~4개</span></td>
 									<td><div class="frame_meta"><span>MAGAZINENO.html</span></div></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_sm" data-preview-custom data-file="MAGAZINENO.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_auto_edit.html" class="btn btn_gray btn_sm">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm" data-preview-custom data-file="MAGAZINENO.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_auto_edit.html" class="btn btn_sm">수정</a></div></td>
 								</tr>
 								<tr class="empty_row" data-empty-row hidden><td colspan="6" data-empty-text></td></tr>
 							</tbody>
@@ -505,7 +505,7 @@
 					</div>
 					<nav class="pager" data-pager aria-label="페이지 이동"></nav>
 					<div class="grp_sub"><span class="tag tag__app">앱</span><div class="grp_stat" data-group-sum="auto" data-plat-sum="app"><span>전체<b data-n="all"></b></span><span class="is_on">송출 중<b data-n="live"></b></span><span class="is_off">송출 중지<b data-n="paused"></b></span></div></div>
-					<div class="panel">
+					<div class="tbl_wrap">
 						<table class="list_tbl" data-page-size="5">
 							<colgroup><col class="col_frame"><col class="col_use"><col class="col_code"><col class="col_prod"><col><col class="col_manage"></colgroup>
 							<thead><tr><th scope="col">프레임</th><th scope="col">송출</th><th scope="col">프레임 코드</th><th scope="col">상품 수</th><th scope="col">파일</th><th scope="col">관리</th></tr></thead>
@@ -517,7 +517,7 @@
 									<td><span class="code code__strong">GAA0050000</span></td>
 									<td><span class="prod_count">1~4개</span></td>
 									<td><div class="frame_meta"><span>RED.html</span></div></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_sm" data-preview-custom data-file="RED.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_auto_edit.html" class="btn btn_gray btn_sm">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm" data-preview-custom data-file="RED.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_auto_edit.html" class="btn btn_sm">수정</a></div></td>
 								</tr>
 								<!-- 프레임: 매거진오토 -->
 								<tr data-frame-row data-id="ga-app-mag" data-state="live" data-group="auto" data-plat="app" data-search="매거진오토 MAGAZINE GAA0040000">
@@ -526,7 +526,7 @@
 									<td><span class="code code__strong">GAA0040000</span></td>
 									<td><span class="prod_count">2~4개</span></td>
 									<td><div class="frame_meta"><span>MAGAZINE.html</span></div></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_sm" data-preview-custom data-file="MAGAZINE.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_auto_edit.html" class="btn btn_gray btn_sm">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm" data-preview-custom data-file="MAGAZINE.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_auto_edit.html" class="btn btn_sm">수정</a></div></td>
 								</tr>
 								<!-- 프레임: 매거진오토 (가격 숨김) -->
 								<tr data-frame-row data-id="ga-app-magno" data-state="live" data-group="auto" data-plat="app" data-search="매거진오토 (가격 숨김) MAGAZINENO GAA0030000">
@@ -535,7 +535,7 @@
 									<td><span class="code code__strong">GAA0030000</span></td>
 									<td><span class="prod_count">2~4개</span></td>
 									<td><div class="frame_meta"><span>MAGAZINENO.html</span></div></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_sm" data-preview-custom data-file="MAGAZINENO.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_auto_edit.html" class="btn btn_gray btn_sm">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm" data-preview-custom data-file="MAGAZINENO.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_auto_edit.html" class="btn btn_sm">수정</a></div></td>
 								</tr>
 								<tr class="empty_row" data-empty-row hidden><td colspan="6" data-empty-text></td></tr>
 							</tbody>
@@ -545,7 +545,7 @@
 				</section>
 				<section class="grp" aria-label="비상품">
 					<div class="grp_head"><h2 class="grp_title">비상품 프레임</h2><div class="grp_stat" data-group-sum="nonprod"><span>전체<b data-n="all"></b></span><span class="is_on">송출 중<b data-n="live"></b></span><span class="is_off">송출 중지<b data-n="paused"></b></span></div><a href="g_nonprod.html" class="panel_link">바로가기 ›</a></div>
-					<div class="panel">
+					<div class="tbl_wrap">
 						<table class="list_tbl" data-page-size="10">
 							<colgroup><col class="col_frame"><col class="col_use"><col class="col_code"><col class="col_prod"><col><col class="col_manage"></colgroup>
 							<thead><tr><th scope="col">프레임</th><th scope="col">송출</th><th scope="col">프레임 코드</th><th scope="col">상품 수</th><th scope="col">파일</th><th scope="col">관리</th></tr></thead>
@@ -557,7 +557,7 @@
 									<td><span class="code code__strong">GN00040000</span></td>
 									<td><span class="prod_none">-</span></td>
 									<td><div class="frame_meta"><span>auto_i_blackGold.html</span></div></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_sm" data-preview-custom data-file="auto_i_blackGold.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_gray btn_sm">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm" data-preview-custom data-file="auto_i_blackGold.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_sm">수정</a></div></td>
 								</tr>
 								<!-- 프레임: 화이트골드 -->
 								<tr data-frame-row data-id="gn-whitegold" data-state="live" data-group="nonprod" data-search="화이트골드 auto_i_whiteGold GN00050000">
@@ -566,7 +566,7 @@
 									<td><span class="code code__strong">GN00050000</span></td>
 									<td><span class="prod_none">-</span></td>
 									<td><div class="frame_meta"><span>auto_i_whiteGold.html</span></div></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_sm" data-preview-custom data-file="auto_i_whiteGold.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_gray btn_sm">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm" data-preview-custom data-file="auto_i_whiteGold.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_sm">수정</a></div></td>
 								</tr>
 								<!-- 프레임: 실버라인 -->
 								<tr data-frame-row data-id="gn-silverline" data-state="live" data-group="nonprod" data-search="실버라인 auto_i_silverLine GN00060000">
@@ -575,7 +575,7 @@
 									<td><span class="code code__strong">GN00060000</span></td>
 									<td><span class="prod_none">-</span></td>
 									<td><div class="frame_meta"><span>auto_i_silverLine.html</span></div></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_sm" data-preview-custom data-file="auto_i_silverLine.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_gray btn_sm">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm" data-preview-custom data-file="auto_i_silverLine.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_sm">수정</a></div></td>
 								</tr>
 								<!-- 프레임: 네온사인 -->
 								<tr data-frame-row data-id="gn-neonsign" data-state="paused" data-group="nonprod" data-search="네온사인 auto_i_neonSign GN00070000">
@@ -584,7 +584,7 @@
 									<td><span class="code code__strong">GN00070000</span></td>
 									<td><span class="prod_none">-</span></td>
 									<td><div class="frame_meta"><span>auto_i_neonSign.html</span></div></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_sm" data-preview-custom data-file="auto_i_neonSign.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_gray btn_sm">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm" data-preview-custom data-file="auto_i_neonSign.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_sm">수정</a></div></td>
 								</tr>
 								<!-- 프레임: 미니멀 -->
 								<tr data-frame-row data-id="gn-minimal" data-state="live" data-group="nonprod" data-search="미니멀 auto_i_minimal GN00080000">
@@ -593,7 +593,7 @@
 									<td><span class="code code__strong">GN00080000</span></td>
 									<td><span class="prod_none">-</span></td>
 									<td><div class="frame_meta"><span>auto_i_minimal.html</span></div></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_sm" data-preview-custom data-file="auto_i_minimal.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_gray btn_sm">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm" data-preview-custom data-file="auto_i_minimal.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_sm">수정</a></div></td>
 								</tr>
 								<!-- 프레임: 그라데이션 -->
 								<tr data-frame-row data-id="gn-gradient" data-state="live" data-group="nonprod" data-search="그라데이션 auto_i_gradient GN00090000">
@@ -602,7 +602,7 @@
 									<td><span class="code code__strong">GN00090000</span></td>
 									<td><span class="prod_none">-</span></td>
 									<td><div class="frame_meta"><span>auto_i_gradient.html</span></div></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_sm" data-preview-custom data-file="auto_i_gradient.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_gray btn_sm">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm" data-preview-custom data-file="auto_i_gradient.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_sm">수정</a></div></td>
 								</tr>
 								<!-- 프레임: 다크모드 -->
 								<tr data-frame-row data-id="gn-darkmode" data-state="live" data-group="nonprod" data-search="다크모드 auto_i_darkMode GN00100000">
@@ -611,7 +611,7 @@
 									<td><span class="code code__strong">GN00100000</span></td>
 									<td><span class="prod_none">-</span></td>
 									<td><div class="frame_meta"><span>auto_i_darkMode.html</span></div></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_sm" data-preview-custom data-file="auto_i_darkMode.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_gray btn_sm">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm" data-preview-custom data-file="auto_i_darkMode.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_sm">수정</a></div></td>
 								</tr>
 								<!-- 프레임: 파스텔 -->
 								<tr data-frame-row data-id="gn-pastel" data-state="live" data-group="nonprod" data-search="파스텔 auto_i_pastel GN00110000">
@@ -620,7 +620,7 @@
 									<td><span class="code code__strong">GN00110000</span></td>
 									<td><span class="prod_none">-</span></td>
 									<td><div class="frame_meta"><span>auto_i_pastel.html</span></div></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_sm" data-preview-custom data-file="auto_i_pastel.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_gray btn_sm">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm" data-preview-custom data-file="auto_i_pastel.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_sm">수정</a></div></td>
 								</tr>
 								<!-- 프레임: 모노톤 -->
 								<tr data-frame-row data-id="gn-monotone" data-state="live" data-group="nonprod" data-search="모노톤 auto_i_monotone GN00120000">
@@ -629,7 +629,7 @@
 									<td><span class="code code__strong">GN00120000</span></td>
 									<td><span class="prod_none">-</span></td>
 									<td><div class="frame_meta"><span>auto_i_monotone.html</span></div></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_sm" data-preview-custom data-file="auto_i_monotone.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_gray btn_sm">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm" data-preview-custom data-file="auto_i_monotone.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_sm">수정</a></div></td>
 								</tr>
 								<!-- 프레임: 빈티지 -->
 								<tr data-frame-row data-id="gn-vintage" data-state="paused" data-group="nonprod" data-search="빈티지 auto_i_vintage GN00130000">
@@ -638,7 +638,7 @@
 									<td><span class="code code__strong">GN00130000</span></td>
 									<td><span class="prod_none">-</span></td>
 									<td><div class="frame_meta"><span>auto_i_vintage.html</span></div></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_sm" data-preview-custom data-file="auto_i_vintage.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_gray btn_sm">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm" data-preview-custom data-file="auto_i_vintage.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_sm">수정</a></div></td>
 								</tr>
 								<!-- 프레임: 스카이블루 -->
 								<tr data-frame-row data-id="gn-skyblue" data-state="live" data-group="nonprod" data-search="스카이블루 auto_i_skyBlue GN00140000">
@@ -647,7 +647,7 @@
 									<td><span class="code code__strong">GN00140000</span></td>
 									<td><span class="prod_none">-</span></td>
 									<td><div class="frame_meta"><span>auto_i_skyBlue.html</span></div></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_sm" data-preview-custom data-file="auto_i_skyBlue.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_gray btn_sm">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm" data-preview-custom data-file="auto_i_skyBlue.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_sm">수정</a></div></td>
 								</tr>
 								<!-- 프레임: 선셋 -->
 								<tr data-frame-row data-id="gn-sunset" data-state="live" data-group="nonprod" data-search="선셋 auto_i_sunset GN00150000">
@@ -656,7 +656,7 @@
 									<td><span class="code code__strong">GN00150000</span></td>
 									<td><span class="prod_none">-</span></td>
 									<td><div class="frame_meta"><span>auto_i_sunset.html</span></div></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_sm" data-preview-custom data-file="auto_i_sunset.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_gray btn_sm">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm" data-preview-custom data-file="auto_i_sunset.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_sm">수정</a></div></td>
 								</tr>
 								<!-- 프레임: 포레스트 -->
 								<tr data-frame-row data-id="gn-forest" data-state="live" data-group="nonprod" data-search="포레스트 auto_i_forest GN00160000">
@@ -665,7 +665,7 @@
 									<td><span class="code code__strong">GN00160000</span></td>
 									<td><span class="prod_none">-</span></td>
 									<td><div class="frame_meta"><span>auto_i_forest.html</span></div></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_sm" data-preview-custom data-file="auto_i_forest.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_gray btn_sm">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm" data-preview-custom data-file="auto_i_forest.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_sm">수정</a></div></td>
 								</tr>
 								<!-- 프레임: 오션 -->
 								<tr data-frame-row data-id="gn-ocean" data-state="live" data-group="nonprod" data-search="오션 auto_i_ocean GN00170000">
@@ -674,7 +674,7 @@
 									<td><span class="code code__strong">GN00170000</span></td>
 									<td><span class="prod_none">-</span></td>
 									<td><div class="frame_meta"><span>auto_i_ocean.html</span></div></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_sm" data-preview-custom data-file="auto_i_ocean.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_gray btn_sm">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm" data-preview-custom data-file="auto_i_ocean.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_sm">수정</a></div></td>
 								</tr>
 								<!-- 프레임: 라벤더 -->
 								<tr data-frame-row data-id="gn-lavender" data-state="live" data-group="nonprod" data-search="라벤더 auto_i_lavender GN00180000">
@@ -683,7 +683,7 @@
 									<td><span class="code code__strong">GN00180000</span></td>
 									<td><span class="prod_none">-</span></td>
 									<td><div class="frame_meta"><span>auto_i_lavender.html</span></div></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_sm" data-preview-custom data-file="auto_i_lavender.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_gray btn_sm">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm" data-preview-custom data-file="auto_i_lavender.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_sm">수정</a></div></td>
 								</tr>
 								<!-- 프레임: 코랄 -->
 								<tr data-frame-row data-id="gn-coral" data-state="live" data-group="nonprod" data-search="코랄 auto_i_coral GN00190000">
@@ -692,7 +692,7 @@
 									<td><span class="code code__strong">GN00190000</span></td>
 									<td><span class="prod_none">-</span></td>
 									<td><div class="frame_meta"><span>auto_i_coral.html</span></div></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_sm" data-preview-custom data-file="auto_i_coral.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_gray btn_sm">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm" data-preview-custom data-file="auto_i_coral.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_sm">수정</a></div></td>
 								</tr>
 								<!-- 프레임: 샌드 -->
 								<tr data-frame-row data-id="gn-sand" data-state="paused" data-group="nonprod" data-search="샌드 auto_i_sand GN00200000">
@@ -701,7 +701,7 @@
 									<td><span class="code code__strong">GN00200000</span></td>
 									<td><span class="prod_none">-</span></td>
 									<td><div class="frame_meta"><span>auto_i_sand.html</span></div></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_sm" data-preview-custom data-file="auto_i_sand.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_gray btn_sm">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm" data-preview-custom data-file="auto_i_sand.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_sm">수정</a></div></td>
 								</tr>
 								<!-- 프레임: 미드나잇 -->
 								<tr data-frame-row data-id="gn-midnight" data-state="live" data-group="nonprod" data-search="미드나잇 auto_i_midnight GN00210000">
@@ -710,7 +710,7 @@
 									<td><span class="code code__strong">GN00210000</span></td>
 									<td><span class="prod_none">-</span></td>
 									<td><div class="frame_meta"><span>auto_i_midnight.html</span></div></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_sm" data-preview-custom data-file="auto_i_midnight.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_gray btn_sm">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm" data-preview-custom data-file="auto_i_midnight.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_sm">수정</a></div></td>
 								</tr>
 								<!-- 프레임: 아이보리 -->
 								<tr data-frame-row data-id="gn-ivory" data-state="live" data-group="nonprod" data-search="아이보리 auto_i_ivory GN00220000">
@@ -719,7 +719,7 @@
 									<td><span class="code code__strong">GN00220000</span></td>
 									<td><span class="prod_none">-</span></td>
 									<td><div class="frame_meta"><span>auto_i_ivory.html</span></div></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_sm" data-preview-custom data-file="auto_i_ivory.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_gray btn_sm">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm" data-preview-custom data-file="auto_i_ivory.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_sm">수정</a></div></td>
 								</tr>
 								<!-- 프레임: 체리 -->
 								<tr data-frame-row data-id="gn-cherry" data-state="paused" data-group="nonprod" data-search="체리 auto_i_cherry GN00230000">
@@ -728,7 +728,7 @@
 									<td><span class="code code__strong">GN00230000</span></td>
 									<td><span class="prod_none">-</span></td>
 									<td><div class="frame_meta"><span>auto_i_cherry.html</span></div></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_sm" data-preview-custom data-file="auto_i_cherry.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_gray btn_sm">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm" data-preview-custom data-file="auto_i_cherry.html" data-preview-sizes="300x250,336x280,250x250,200x200,160x600,120x600,300x600,728x90,970x250,468x60,234x60,320x50,320x100,300x100">미리보기</button><a href="g_nonprod_edit.html" class="btn btn_sm">수정</a></div></td>
 								</tr>
 								<tr class="empty_row" data-empty-row hidden><td colspan="6" data-empty-text></td></tr>
 							</tbody>
@@ -738,7 +738,7 @@
 				</section>
 				<section class="grp" aria-label="광고주 맞춤 상품 고정">
 					<div class="grp_head"><h2 class="grp_title">광고주 맞춤 상품 고정 프레임</h2><div class="grp_stat" data-group-sum="adv"><span>전체<b data-n="all"></b></span><span class="is_on">송출 중<b data-n="live"></b></span><span class="is_off">송출 중지<b data-n="paused"></b></span></div><a href="g_adv.html" class="panel_link">바로가기 ›</a></div>
-					<div class="panel">
+					<div class="tbl_wrap">
 						<table class="list_tbl list_tbl__adv" data-page-size="10">
 							<colgroup><col class="col_adv"><col class="col_frame"><col class="col_use"><col class="col_code"><col class="col_prod"><col><col class="col_manage"></colgroup>
 							<thead><tr><th scope="col">광고주ID</th><th scope="col">프레임</th><th scope="col">송출</th><th scope="col">프레임 코드</th><th scope="col">상품 수</th><th scope="col">파일</th><th scope="col">관리</th></tr></thead>
@@ -751,7 +751,7 @@
 									<td></td>
 									<td></td>
 									<td><div class="frame_meta"><span>5개</span></div></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_sm" data-preview-sizes="300x250,336x280,300x600,728x90,320x100">미리보기</button><a href="g_adv_edit.html" class="btn btn_gray btn_sm">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm" data-preview-sizes="300x250,336x280,300x600,728x90,320x100">미리보기</button><a href="g_adv_edit.html" class="btn btn_sm">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="ga-car01" data-search="300x250 GF0103S001 car01_blackgold_300x250.html" hidden>
 									<td></td>
@@ -760,7 +760,7 @@
 									<td><span class="code">GF0103S001</span></td>
 									<td><span class="prod_count">3개</span></td>
 									<td><span class="code">car01_blackgold_300x250.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="300x250" data-file="car01_blackgold_300x250.html">미리보기</button><a href="g_adv_edit.html?size=300x250" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="300x250" data-file="car01_blackgold_300x250.html">미리보기</button><a href="g_adv_edit.html?size=300x250" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="ga-car01" data-search="336x280 GF0103S002 car01_blackgold_336x280.html" hidden>
 									<td></td>
@@ -769,7 +769,7 @@
 									<td><span class="code">GF0103S002</span></td>
 									<td><span class="prod_count">3개</span></td>
 									<td><span class="code">car01_blackgold_336x280.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="336x280" data-file="car01_blackgold_336x280.html">미리보기</button><a href="g_adv_edit.html?size=336x280" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="336x280" data-file="car01_blackgold_336x280.html">미리보기</button><a href="g_adv_edit.html?size=336x280" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="ga-car01" data-search="300x600 GF0103S003 car01_blackgold_300x600.html" hidden>
 									<td></td>
@@ -778,7 +778,7 @@
 									<td><span class="code">GF0103S003</span></td>
 									<td><span class="prod_count">2개</span></td>
 									<td><span class="code">car01_blackgold_300x600.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="300x600" data-file="car01_blackgold_300x600.html">미리보기</button><a href="g_adv_edit.html?size=300x600" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="300x600" data-file="car01_blackgold_300x600.html">미리보기</button><a href="g_adv_edit.html?size=300x600" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="ga-car01" data-search="728x90 GF0103S004 car01_blackgold_728x90.html" hidden>
 									<td></td>
@@ -787,7 +787,7 @@
 									<td><span class="code">GF0103S004</span></td>
 									<td><span class="prod_count">1개</span></td>
 									<td><span class="code">car01_blackgold_728x90.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="728x90" data-file="car01_blackgold_728x90.html">미리보기</button><a href="g_adv_edit.html?size=728x90" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="728x90" data-file="car01_blackgold_728x90.html">미리보기</button><a href="g_adv_edit.html?size=728x90" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="ga-car01" data-search="320x100 GF0103S005 car01_blackgold_320x100.html" hidden>
 									<td></td>
@@ -796,7 +796,7 @@
 									<td><span class="code">GF0103S005</span></td>
 									<td><span class="prod_count">2개</span></td>
 									<td><span class="code">car01_blackgold_320x100.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="320x100" data-file="car01_blackgold_320x100.html">미리보기</button><a href="g_adv_edit.html?size=320x100" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="320x100" data-file="car01_blackgold_320x100.html">미리보기</button><a href="g_adv_edit.html?size=320x100" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<!-- 프레임: 비비 커스텀 (adv_fashion02 전용) -->
 								<tr data-frame-row data-id="ga-fashion02" data-state="live" data-group="adv" data-search="비비 커스텀 adv_fashion02 fashion02_bb GF0102">
@@ -806,7 +806,7 @@
 									<td></td>
 									<td></td>
 									<td><div class="frame_meta"><span>3개</span></div></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_sm" data-preview-sizes="300x250,320x50,320x100">미리보기</button><a href="g_adv_edit.html" class="btn btn_gray btn_sm">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm" data-preview-sizes="300x250,320x50,320x100">미리보기</button><a href="g_adv_edit.html" class="btn btn_sm">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="ga-fashion02" data-search="300x250 GF0102S001 fashion02_bb_300x250.html" hidden>
 									<td></td>
@@ -815,7 +815,7 @@
 									<td><span class="code">GF0102S001</span></td>
 									<td><span class="prod_count">3개</span></td>
 									<td><span class="code">fashion02_bb_300x250.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="300x250" data-file="fashion02_bb_300x250.html">미리보기</button><a href="g_adv_edit.html?size=300x250" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="300x250" data-file="fashion02_bb_300x250.html">미리보기</button><a href="g_adv_edit.html?size=300x250" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="ga-fashion02" data-search="320x50 GF0102S002 fashion02_bb_320x50.html" hidden>
 									<td></td>
@@ -824,7 +824,7 @@
 									<td><span class="code">GF0102S002</span></td>
 									<td><span class="prod_count">1개</span></td>
 									<td><span class="code">fashion02_bb_320x50.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="320x50" data-file="fashion02_bb_320x50.html">미리보기</button><a href="g_adv_edit.html?size=320x50" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="320x50" data-file="fashion02_bb_320x50.html">미리보기</button><a href="g_adv_edit.html?size=320x50" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="ga-fashion02" data-search="320x100 GF0102S003 fashion02_bb_320x100.html" hidden>
 									<td></td>
@@ -833,7 +833,7 @@
 									<td><span class="code">GF0102S003</span></td>
 									<td><span class="prod_count">2개</span></td>
 									<td><span class="code">fashion02_bb_320x100.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="320x100" data-file="fashion02_bb_320x100.html">미리보기</button><a href="g_adv_edit.html?size=320x100" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="320x100" data-file="fashion02_bb_320x100.html">미리보기</button><a href="g_adv_edit.html?size=320x100" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<!-- 프레임: 매거진 커스텀 (adv_travel03 전용) -->
 								<tr data-frame-row data-id="ga-travel03" data-state="paused" data-group="adv" data-search="매거진 커스텀 adv_travel03 travel03_magazine GF0101">
@@ -843,7 +843,7 @@
 									<td></td>
 									<td></td>
 									<td><div class="frame_meta"><span>4개</span></div></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_sm" data-preview-sizes="300x250,336x280,250x250,728x90">미리보기</button><a href="g_adv_edit.html" class="btn btn_gray btn_sm">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_sm" data-preview-sizes="300x250,336x280,250x250,728x90">미리보기</button><a href="g_adv_edit.html" class="btn btn_sm">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="ga-travel03" data-search="300x250 GF0101S001 travel03_magazine_300x250.html" hidden>
 									<td></td>
@@ -852,7 +852,7 @@
 									<td><span class="code">GF0101S001</span></td>
 									<td><span class="prod_count">3개</span></td>
 									<td><span class="code">travel03_magazine_300x250.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="300x250" data-file="travel03_magazine_300x250.html">미리보기</button><a href="g_adv_edit.html?size=300x250" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="300x250" data-file="travel03_magazine_300x250.html">미리보기</button><a href="g_adv_edit.html?size=300x250" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="ga-travel03" data-search="336x280 GF0101S002 travel03_magazine_336x280.html" hidden>
 									<td></td>
@@ -861,7 +861,7 @@
 									<td><span class="code">GF0101S002</span></td>
 									<td><span class="prod_count">3개</span></td>
 									<td><span class="code">travel03_magazine_336x280.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="336x280" data-file="travel03_magazine_336x280.html">미리보기</button><a href="g_adv_edit.html?size=336x280" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="336x280" data-file="travel03_magazine_336x280.html">미리보기</button><a href="g_adv_edit.html?size=336x280" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="ga-travel03" data-search="250x250 GF0101S003 travel03_magazine_250x250.html" hidden>
 									<td></td>
@@ -870,7 +870,7 @@
 									<td><span class="code">GF0101S003</span></td>
 									<td><span class="prod_count">1~2개</span></td>
 									<td><span class="code">travel03_magazine_250x250.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="250x250" data-file="travel03_magazine_250x250.html">미리보기</button><a href="g_adv_edit.html?size=250x250" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="250x250" data-file="travel03_magazine_250x250.html">미리보기</button><a href="g_adv_edit.html?size=250x250" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="size_row" data-size-row data-frame="ga-travel03" data-search="728x90 GF0101S004 travel03_magazine_728x90.html" hidden>
 									<td></td>
@@ -879,7 +879,7 @@
 									<td><span class="code">GF0101S004</span></td>
 									<td><span class="prod_count">1개</span></td>
 									<td><span class="code">travel03_magazine_728x90.html</span></td>
-									<td><div class="manage"><button type="button" class="btn btn_gray btn_xs" data-preview="728x90" data-file="travel03_magazine_728x90.html">미리보기</button><a href="g_adv_edit.html?size=728x90" class="btn btn_gray btn_xs">수정</a></div></td>
+									<td><div class="manage"><button type="button" class="btn btn_xs" data-preview="728x90" data-file="travel03_magazine_728x90.html">미리보기</button><a href="g_adv_edit.html?size=728x90" class="btn btn_xs">수정</a></div></td>
 								</tr>
 								<tr class="empty_row" data-empty-row hidden><td colspan="7" data-empty-text></td></tr>
 							</tbody>
@@ -954,7 +954,7 @@
 						</div>
 					</div>
 					<label class="excl_field"><span>사유</span><textarea class="input" data-excl-memo></textarea></label>
-					<div class="excl_btns"><button type="button" class="btn btn_gray" data-excl-cancel hidden>취소</button><button type="submit" class="btn btn_primary" data-excl-save>저장</button></div>
+					<div class="excl_btns"><button type="button" class="btn" data-excl-cancel hidden>취소</button><button type="submit" class="btn btn_primary" data-excl-save>저장</button></div>
 				</form>
 				<!-- 오른쪽: 제외 중인 광고주 -->
 				<section class="excl_list" aria-labelledby="exclListTitle">
@@ -966,7 +966,7 @@
 						</div>
 					</div>
 					<p class="excl_total">전체 <b data-excl-count></b></p>
-					<div class="excl_tbl_wrap">
+					<div class="tbl_wrap">
 						<table class="excl_tbl">
 							<colgroup><col class="col_adv"><col><col><col class="col_memo"><col class="col_manage"></colgroup>
 							<thead><tr><th scope="col">광고주ID</th><th scope="col">Google</th><th scope="col">Kakao</th><th scope="col">사유</th><th scope="col">관리</th></tr></thead>

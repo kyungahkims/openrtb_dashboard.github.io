@@ -1,4 +1,4 @@
-/* 공통 컴포넌트 페이지의 틀. 컴포넌트 모양은 common.css */
+/* 컴포넌트 페이지의 틀. 컴포넌트 모양은 common.css · frame.css · perf.css */
 
 html {
   scroll-behavior: smooth;
@@ -6,10 +6,9 @@ html {
 
 .cg {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1160px);
-  justify-content: center;
-  gap: 40px;
-  padding: 0 24px 80px;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 24px;
+  padding-right: 24px;
 }
 
 .cg code {
@@ -24,23 +23,62 @@ html {
 .cg_nav {
   position: sticky;
   top: 0;
-  align-self: start;
-  max-height: 100vh;
-  padding: 40px 0 24px;
+  height: 100vh;
+  padding: 20px 14px 24px;
+  background: #14294D;
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, .3) transparent;
 }
 
 .cg_nav a {
   display: block;
-  padding: 7px 12px;
-  border-radius: 8px;
+  border-radius: 7px;
   font-size: 13px;
-  color: var(--c-text-2);
+  color: rgba(255, 255, 255, .8);
 }
 
-.cg_nav a:hover {
-  background: var(--c-primary-soft);
-  color: var(--c-primary-dark);
+.cg_files {
+  display: flex;
+  margin-bottom: 10px;
+  padding: 4px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .1);
+}
+
+.cg_files a {
+  flex: 1 0 auto;
+  padding: 7px 8px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.cg_files a[aria-current] {
+  background: #FFFFFF;
+  font-weight: 700;
+  color: #14294D;
+}
+
+.cg_nav h2 {
+  padding: 16px 12px 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #8FA9D6;
+}
+
+.cg_nav li a {
+  padding: 6px 12px;
+}
+
+.cg_nav a:not([aria-current]):hover {
+  background: rgba(255, 255, 255, .08);
+  color: #FFFFFF;
+}
+
+.cg_nav li a[aria-current] {
+  background: rgba(255, 255, 255, .16);
+  font-weight: 700;
+  color: #FFFFFF;
 }
 
 /* 머리 */
@@ -63,10 +101,14 @@ html {
   color: var(--c-text-3);
 }
 
+.cg_main {
+  padding-bottom: 80px;
+}
+
 /* 컴포넌트 하나 */
 .cg_sec {
   margin-bottom: 20px;
-  padding: 24px 28px 28px;
+  padding: 24px;
   border: 1px solid var(--c-line);
   border-radius: 12px;
   background: #FFFFFF;
@@ -241,6 +283,73 @@ h2+.cg_sub {
 
 .cg_stage__file {
   height: 340px;
+}
+
+.cg_stage__load {
+  height: 300px;
+}
+
+.cg_stage__drawer {
+  max-width: 640px;
+  height: 1180px;
+}
+
+.cg_stage__excl {
+  height: 700px;
+}
+
+.cg_stage__excl .modal_box {
+  width: 1160px;
+  height: 654px;
+}
+
+.cg_stage__excl .excl_modal__view .modal_box {
+  width: 860px;
+}
+
+.cg_stage__cal {
+  height: 340px;
+}
+
+.cg_stage__cal .flatpickr-calendar {
+  top: 16px;
+  left: 16px;
+}
+
+.cg_stage__day {
+  height: 190px;
+}
+
+.cg_stage__day .pf_day_tip {
+  top: 16px;
+  left: 16px;
+}
+
+/* 펼친 목록이 들어갈 자리 */
+.cg_picks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.cg_picks .cg_sub {
+  margin-top: 0;
+}
+
+.cg_picks>div {
+  min-height: 350px;
+}
+
+.cg_stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cg_sec>.form_foot {
+  position: static;
+  margin: 0 -24px -24px;
+  border-radius: 0 0 12px 12px;
 }
 
 .cg_ban {

@@ -23,7 +23,7 @@
     const form = el('form'), advBox = $('[data-adv-pick]', form), advId = $('[data-adv-id]', form);
     const fields = Object.fromEntries(MEDIA.map((m) => [m, $(`[data-excl-media="${m}"]`, form)]));
     const memo = el('memo'), saveBtn = el('save'), cancelBtn = el('cancel');
-    const q = el('q'), qClear = el('q-clear'), drop = el('drop'), rows = el('rows'), scroll = rows.closest('.excl_tbl_wrap');
+    const q = el('q'), qClear = el('q-clear'), drop = el('drop'), rows = el('rows'), scroll = rows.closest('.tbl_wrap');
     let draft = blank();  // 왼쪽에서 고르는 중인 값
     let edit = '';        // 수정 중인 광고주
     let opened = '';      // 배너 이름을 모두 펼친 칸 (광고주 + 매체)

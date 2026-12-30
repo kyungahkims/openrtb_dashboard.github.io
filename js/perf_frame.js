@@ -155,10 +155,10 @@
     const cells = (s, { cls = '', group = () => ['', ''], rank = 0, low = true }) => {
       const [first, attr] = group(0);
       return s.imp > 0
-        ? `<td class="num${cls}${first}"${attr}>${n0(s.clk)}</td><td class="num pf_place_ctr${cls}${rankCls(rank)}${low ? lowCls(s) : ''}"${attr}>${low ? lowTag(s) : ''}${rankTag(rank, 1)}${fmt.ctr(s.ctr)}</td>`
-        : `<td class="num${cls}${first}"${attr}>0</td><td class="num is_none pf_place_ctr${cls}"${attr}>-</td>`;
+        ? `<td class="num${cls}${first}"${attr}>${n0(s.clk)}</td><td class="num${cls}${rankCls(rank)}${low ? lowCls(s) : ''}"${attr}>${low ? lowTag(s) : ''}${rankTag(rank, 1)}${fmt.ctr(s.ctr)}</td>`
+        : `<td class="num${cls}${first}"${attr}>0</td><td class="num${cls}"${attr}>-</td>`;
     };
-    const heads = (id, cls = '') => `<th scope="col" class="ta_r pf_place_sub${cls}">${sortBtn(sort, `${id}:clk`, '클릭 수')}</th><th scope="col" class="ta_r pf_place_sub pf_place_ctr${cls}">${sortBtn(sort, `${id}:ctr`, 'CTR')}</th>`;
+    const heads = (id, cls = '') => `<th scope="col" class="${cls}">${sortBtn(sort, `${id}:clk`, '클릭 수')}</th><th scope="col" class="${cls}">${sortBtn(sort, `${id}:ctr`, 'CTR')}</th>`;
     const draw = () => {
       const { range } = period;
       const colors = picked[type];
@@ -173,7 +173,7 @@
       table.style.minWidth = `${464 + frames.length * (hasLow ? 262 : 190)}px`;   // 앞 세 칸 + 프레임마다 (표본 적음 태그가 한 줄에 들어가게)
       $('colgroup', table).innerHTML = `<col class="c_dim"><col class="c_pf_clk"><col class="c_pf_sumctr">${frames.map(() => '<col class="c_pf_clk"><col>').join('')}`;
       table.tHead.innerHTML = `<tr><th scope="col" rowspan="2">${sortBtn(sort, 'name', '지면')}</th><th scope="colgroup" colspan="2" class="pf_place_sumh">합산</th>${frames.map((f) => `<th scope="colgroup" colspan="2"><span class="pf_place_fr"><i class="pf_dot" style="background:${colors.get(f.id)}" aria-hidden="true"></i>${esc(f.name)}${pvBtn(f)}</span></th>`).join('')}</tr>
-        <tr>${heads('all', ' pf_place_sumh')}${frames.map((f) => heads(f.id)).join('')}</tr>`;
+        <tr>${heads('all', 'pf_place_sumh')}${frames.map((f) => heads(f.id)).join('')}</tr>`;
       const sorted = sortRows(rows, sort, (r, key) => {
         const [id, stat] = key.split(':');
         return key === 'name' ? r.name : (id === 'all' ? r.all : r.stats[id])[stat];
@@ -243,7 +243,7 @@
         .filter((r) => (filter.name ? r.name === filter.name : norm(r.name).includes(norm(filter.q))));
       const last = Math.max(1, Math.ceil(found.length / PAGE));
       page = Math.min(page, last);
-      table.tHead.innerHTML = `<tr><th scope="col" class="ta_c">${sortBtn(sort, 'rank', '순위')}</th><th scope="col">${sortBtn(sort, 'name', name)}</th><th scope="col" class="pf_state_col">상태</th>${cols.map(([key, text, tip]) => `<th scope="col" class="ta_r">${sortBtn(sort, key, text + (tip ? tipMark(tip) : ''))}</th>`).join('')}</tr>`;
+      table.tHead.innerHTML = `<tr><th scope="col" class="ta_c">${sortBtn(sort, 'rank', '순위')}</th><th scope="col">${sortBtn(sort, 'name', name)}</th><th scope="col" class="pf_state_col">상태</th>${cols.map(([key, text, tip]) => `<th scope="col">${sortBtn(sort, key, text + (tip ? tipMark(tip) : ''))}</th>`).join('')}</tr>`;
       table.tBodies[0].innerHTML = `<tr class="pf_total"><td class="ta_c">-</td><td><b>전체 합계</b></td><td></td>${tds({ ...sum, count, dCtr: null })}</tr>`
         + (found.slice((page - 1) * PAGE, page * PAGE).map((r) => `<tr class="pf_dim_row${open.has(r.name) ? ' is_open' : ''}${lowCls(r.all)}" data-row="${esc(r.name)}"><td class="ta_c">${r.rank}</td><td><div class="pf_name">${chevBtn(open.has(r.name), `${r.name} 프레임별 보기`)}<b>${esc(r.name)}</b>${lowTag(r.all)}</div></td><td class="pf_state_col">-</td>${tds(r.all, r.rank)}</tr>${open.has(r.name) ? subRows(r) : ''}`).join('')
           || emptyRow(cols.length + 3, rows.length ? '검색 결과가 없습니다.' : undefined));

@@ -70,7 +70,7 @@
 						<div class="bulk_bar" data-bulk-prod="all">
 							<strong>상품 수 한 번에 바꾸기</strong><span>전체 사이즈</span>
 							<span class="prod"><select aria-label="전체 상품 수 방식"><option value="fixed" selected>고정</option><option value="range">범위</option><option value="min">이상</option></select><input type="number" min="1" class="prod_a" value="2" aria-label="전체 상품 수"><span class="prod_sep" aria-hidden="true">~</span><input type="number" min="1" class="prod_b" value="3" aria-label="전체 최대 상품 수"><span class="prod_unit">개</span></span>
-							<button type="button" class="btn btn_primary btn_sm" data-bulk-apply>전체에 적용</button>
+							<button type="button" class="btn btn_primary" data-bulk-apply>전체에 적용</button>
 						</div>
 						<div class="add_size">
 							<label for="addSize">목록에 없는 사이즈</label>
@@ -78,7 +78,7 @@
 							<button type="button" class="btn_add" data-add-size-btn>＋ 추가</button>
 							<span class="add_msg" role="status" data-add-size-msg></span>
 						</div>
-						<div class="form_tbl_wrap">
+						<div class="tbl_wrap">
 							<table class="form_tbl">
 								<colgroup><col class="col_no"><col class="col_size"><col class="col_prod"><col><col class="col_check"><col class="col_icon"><col class="col_icon2"></colgroup>
 								<thead><tr><th scope="col" class="ta_c">번호</th><th scope="col">사이즈</th><th scope="col">상품 수 (고정 · 범위 · 이상)</th><th scope="col">파일</th><th scope="col" class="ta_c">파일 점검</th><th scope="col" class="ta_c">미리보기</th><th scope="col" class="ta_c">소스</th></tr></thead>
@@ -215,7 +215,7 @@
 					</section>
 					<div class="form_foot">
 						<span class="form_foot_note" data-reg-note></span>
-						<a href="g_fixed.html" class="btn btn_ghost">취소</a>
+						<a href="g_fixed.html" class="btn">취소</a>
 						<button type="submit" class="btn btn_primary" data-reg-submit disabled>등록하기</button>
 					</div>
 				</form>
@@ -256,7 +256,7 @@
 			</div>
 			<div class="modal_foot">
 				<span class="note"></span>
-				<button type="button" class="btn btn_gray" data-close>닫기</button>
+				<button type="button" class="btn" data-close>닫기</button>
 				<button type="button" class="btn btn_primary" data-src-apply>적용</button>
 			</div>
 		</div>

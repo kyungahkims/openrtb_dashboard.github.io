@@ -76,7 +76,7 @@
     if (!ok) return;
     // [개발] 등록 저장 (프레임 코드는 이때 생성)
     leaveGuard.leave();
-    const back = $('.form_foot a.btn_ghost', form)?.href;   // [취소] 와 같은 목록으로
+    const back = $('.form_foot a', form)?.href;   // [취소] 와 같은 목록으로
     if (back) location.href = back;
   });
   syncUse();
