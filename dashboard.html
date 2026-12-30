@@ -17,6 +17,23 @@
 			</div>
 			<div class="v_side"><nav class="doc_nav" aria-label="문서 바로가기"><a href="dashboard.html" class="is_active" aria-current="page">화면 목록</a><a href="openrtb_admin_policy.html">정책서</a><a href="openrtb_admin_spec.html">화면 기획서</a><a href="guide/common.html">스타일 가이드</a></nav><span class="doc_owner">담당 <b>RTB 스쿼드 김경아</b></span></div>
 		</header>
+		<section class="v_video">
+			<h2 class="v_media"><i>▶</i>사용 안내 영상<span>(3분 40초)</span></h2>
+			<video src="video/frame_guide.mp4" poster="video/frame_guide.jpg" controls preload="none" aria-label="프레임 대시보드 사용 안내 영상"></video>
+			<ol>
+				<li><button type="button" data-time="3.8"><span class="v_no">1</span><b>메뉴 고르기</b><small>0:03</small></button></li>
+				<li><button type="button" data-time="10.4"><span class="v_no">2</span><b>프레임 찾기</b><small>0:10</small></button></li>
+				<li><button type="button" data-time="21.4"><span class="v_no">3</span><b>미리보기</b><small>0:21</small></button></li>
+				<li><button type="button" data-time="33.4"><span class="v_no">4</span><b>송출 켜고 끄기</b><small>0:33</small></button></li>
+				<li><button type="button" data-time="42.6"><span class="v_no">5</span><b>새 프레임 등록</b><small>0:42</small></button></li>
+				<li><button type="button" data-time="65.6"><span class="v_no">6</span><b>수정과 버전 관리</b><small>1:05</small></button></li>
+				<li><button type="button" data-time="85.8"><span class="v_no">7</span><b>광고주 맞춤 상품 고정</b><small>1:25</small></button></li>
+				<li><button type="button" data-time="101.2"><span class="v_no">8</span><b>광고주별 제외 배너</b><small>1:41</small></button></li>
+				<li><button type="button" data-time="114"><span class="v_no">9</span><b>프레임별 성과</b><small>1:53</small></button></li>
+				<li><button type="button" data-time="170.9"><span class="v_no">10</span><b>사이즈별 성과</b><small>2:50</small></button></li>
+				<li><button type="button" data-time="186.9"><span class="v_no">11</span><b>광고주 맞춤 성과</b><small>3:06</small></button></li>
+			</ol>
+		</section>
 		<div class="v_cols">
 			<section class="v_card">
 				<h2 class="v_media"><i>G</i>Google RTB<span>(1~16번 · 16페이지)</span></h2>
@@ -101,6 +118,16 @@
 			</section>
 		</div>
 	</main>
+	<script>
+		// 사용 안내 영상: 순서를 누르면 그 부분부터 재생
+		document.querySelector('.v_video ol').addEventListener('click', (ev) => {
+			const btn = ev.target.closest('button')
+			if (!btn) return
+			const video = document.querySelector('.v_video video')
+			video.currentTime = btn.dataset.time
+			video.play()
+		})
+	</script>
 </body>
 
 </html>
